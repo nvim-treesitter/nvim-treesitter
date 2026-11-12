@@ -1,8 +1,12 @@
+# Nvim under test ("system under test")
 NVIM_VERSION ?= nightly
+# Nvim running the test harness ("host")
+NVIM_HOST_VERSION := stable
 EMMYLUA_VERSION ?= 0.25.1
 
 DEPDIR ?= .test-deps
-CURL ?= curl -sL --create-dirs
+# (fails instead of waiting forever if a server does not answer)
+CURL ?= curl -sL --create-dirs --connect-timeout 20 --speed-limit 1000 --speed-time 30
 
 ifeq ($(shell uname -s),Darwin)
     NVIM_ARCH ?= macos-arm64
@@ -20,20 +24,30 @@ endif
 
 # download test dependencies
 
-NVIM := $(DEPDIR)/nvim-$(NVIM_ARCH)
-NVIM_TARBALL := $(NVIM).tar.gz
-NVIM_URL := https://github.com/neovim/neovim/releases/download/$(NVIM_VERSION)/$(notdir $(NVIM_TARBALL))
-NVIM_BIN := $(NVIM)/nvim-$(NVIM_ARCH)/bin/nvim
-NVIM_RUNTIME=$(NVIM)/nvim-$(NVIM_ARCH)/share/nvim/runtime
+# Each version is downloaded once to $(DEPDIR)/nvim-<version>: the release build and, only for the
+# tests, the test harness modules from the same git ref (cached, "make clean" to update).
+NVIM_BIN := $(DEPDIR)/nvim-$(NVIM_VERSION)/bin/nvim
+NVIM_RUNTIME := $(DEPDIR)/nvim-$(NVIM_VERSION)/share/nvim/runtime
+NVIM_HOST := $(DEPDIR)/nvim-$(NVIM_HOST_VERSION)
+NVIM_HOST_BIN := $(NVIM_HOST)/bin/nvim
+NVIM_HOST_RUNNER := $(NVIM_HOST)/test/runner.lua
 
 .PHONY: nvim
-nvim: $(NVIM)
+nvim: $(NVIM_BIN) $(NVIM_HOST_BIN)
 
-$(NVIM):
-	$(CURL) $(NVIM_URL) -o $(NVIM_TARBALL)
-	mkdir $@
-	tar -xf $(NVIM_TARBALL) -C $@
-	rm -rf $(NVIM_TARBALL)
+# Downloads to a temp dir, renamed after the download succeeds.
+$(DEPDIR)/nvim-%/bin/nvim:
+	rm -rf $(DEPDIR)/nvim-$* $(DEPDIR)/nvim-$*.tmp
+	mkdir -p $(DEPDIR)/nvim-$*.tmp
+	$(CURL) --fail https://github.com/neovim/neovim/releases/download/$*/nvim-$(NVIM_ARCH).tar.gz \
+		| tar -xz --strip-components=1 -C $(DEPDIR)/nvim-$*.tmp
+	mv $(DEPDIR)/nvim-$*.tmp $(DEPDIR)/nvim-$*
+
+$(DEPDIR)/nvim-%/test/runner.lua: | $(DEPDIR)/nvim-%/bin/nvim
+	$(CURL) --fail --retry 3 --retry-all-errors --retry-max-time 60 -o $(DEPDIR)/nvim-$*-src.tar.gz \
+		https://github.com/neovim/neovim/archive/refs/tags/$*.tar.gz
+	tar -xzmf $(DEPDIR)/nvim-$*-src.tar.gz --strip-components=1 -C $(DEPDIR)/nvim-$* neovim-$*/test
+	rm -rf $(DEPDIR)/nvim-$*-src.tar.gz
 
 EMMYLUALS := $(DEPDIR)/emmylua_check-$(LUALS_ARCH)
 EMMYLUALS_TARBALL := $(EMMYLUALS).tar.gz
@@ -86,14 +100,6 @@ $(HLASSERT):
 	tar -xf $(HLASSERT_TARBALL) -C $@
 	rm -rf $(HLASSERT_TARBALL)
 
-PLENTEST := $(DEPDIR)/plentest.nvim
-
-.PHONY: plentest
-plentest: $(PLENTEST)
-
-$(PLENTEST):
-	git clone --filter=blob:none https://github.com/nvim-treesitter/plentest.nvim $(PLENTEST)
-
 # actual test targets
 
 .PHONY: lua
@@ -104,7 +110,7 @@ formatlua: $(STYLUA)
 	$(STYLUA)/stylua .
 
 .PHONY: checklua
-checklua: $(EMMYLUALS) $(NVIM)
+checklua: $(EMMYLUALS) $(NVIM_BIN)
 	VIMRUNTIME=$(NVIM_RUNTIME) $(EMMYLUALS)/emmylua_check --warnings-as-errors .
 
 .PHONY: query
@@ -123,14 +129,14 @@ checkquery: $(TSQUERYLS)
 	$(TSQUERYLS)/ts_query_ls check runtime/queries
 
 .PHONY: docs
-docs: $(NVIM)
+docs: $(NVIM_BIN)
 	$(NVIM_BIN) -l scripts/update-readme.lua
 
 .PHONY: tests
-tests: $(NVIM) $(HLASSERT) $(PLENTEST)
-	HLASSERT=$(HLASSERT)/highlight-assertions PLENTEST=$(PLENTEST) \
-		$(NVIM_BIN) --headless --clean -u scripts/minimal_init.lua \
-		-c "lua require('plentest').test_directory('tests/$(TESTS)', { minimal_init = './scripts/minimal_init.lua' })"
+tests: $(NVIM_BIN) $(NVIM_HOST_BIN) $(NVIM_HOST_RUNNER) $(HLASSERT)
+	HLASSERT=$(HLASSERT)/highlight-assertions NVIM_LOG_FILE=$(abspath $(DEPDIR))/nvim.log \
+		NVIM_PRG=$(abspath $(NVIM_BIN)) \
+		$(NVIM_HOST_BIN) --clean -l $(NVIM_HOST_RUNNER) --helper=tests/helper.lua tests/$(TESTS)
 
 .PHONY: all
 all: lua query docs tests
