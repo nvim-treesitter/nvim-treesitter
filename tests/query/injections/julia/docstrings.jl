@@ -11,12 +11,12 @@
 #     ^ @markdown
 
 f("text", x)
-#   ^ @!markdown
+#   ^ !@markdown
 f("text", g(x))
-#   ^ @!markdown
+#   ^ !@markdown
 f("text", -1)
-#   ^ @!markdown
+#   ^ !@markdown
 ["text", x]
-#   ^ @!markdown
+#   ^ !@markdown
 @test_throws "text" f(x)
-#              ^ @!markdown
+#              ^ !@markdown
