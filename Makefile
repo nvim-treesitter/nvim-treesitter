@@ -133,9 +133,11 @@ docs: $(NVIM_BIN)
 	$(NVIM_BIN) -l scripts/update-readme.lua
 
 .PHONY: tests
+# The specs run their checks in $(NVIM_BIN) (see tests/sut.lua).
+# LUA_PATH: `exec_lua()` requires test modules in the Nvim under test.
 tests: $(NVIM_BIN) $(NVIM_HOST_BIN) $(NVIM_HOST_RUNNER) $(HLASSERT)
 	HLASSERT=$(HLASSERT)/highlight-assertions NVIM_LOG_FILE=$(abspath $(DEPDIR))/nvim.log \
-		NVIM_PRG=$(abspath $(NVIM_BIN)) \
+		NVIM_PRG=$(abspath $(NVIM_BIN)) LUA_PATH="$(abspath $(NVIM_HOST))/?.lua;;" \
 		$(NVIM_HOST_BIN) --clean -l $(NVIM_HOST_RUNNER) --helper=tests/helper.lua tests/$(TESTS)
 
 .PHONY: all
