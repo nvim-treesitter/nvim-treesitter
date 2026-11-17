@@ -3,19 +3,19 @@ FROM python AS base
 
 RUN pip install requests && \
 # <- @keyword
-#     ^^^ @function.call
+#   ^^^ @function.call
 #         ^^^ @variable.parameter
   echo all done
 # ^^^^ @function.call
 
 FROM alpine
 # <- @keyword
-# <- @!variable.parameter
+# <- !@variable.parameter
 
 RUN apk add openssh-client
 # <- @keyword
-#     ^^^ @function.call
+#   ^^^ @function.call
 
 CMD ["/usr/bin/sh"]
 # <- @keyword
-# <- @!variable.parameter
+# <- !@variable.parameter
