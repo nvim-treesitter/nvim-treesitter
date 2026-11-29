@@ -1,10 +1,8 @@
 ; Identifiers
 (identifier) @variable
 
-[
-  "process"
-  "effect"
-] @variable.builtin
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "process" "effect"))
 
 (parameters
   (identifier)) @variable.parameter
@@ -32,6 +30,12 @@
 (int) @number
 
 (real) @number.float
+
+(unary_number
+  (int)) @number
+
+(unary_number
+  (real)) @number.float
 
 ; Types
 (_
@@ -153,7 +157,10 @@
   "<:" @operator)
 
 (merge
-  ":>" @operator)
+  [
+    ":>"
+    "+>"
+  ] @operator)
 
 (parallel
   "," @operator)
@@ -175,7 +182,10 @@
   (mem)
   "declare"
   "with"
+  "letrec"
+  "where"
   "environment"
+  "waveform"
   "case"
   "ffunction"
   "fconstant"
@@ -204,6 +214,13 @@
 (comment) @comment @spell
 
 ; Tags
+(documentation
+  [
+    "<mdoc>"
+    "</mdoc>"
+  ] @tag)
+
+; Tags
 [
   "<mdoc>"
   "</mdoc>"
@@ -214,6 +231,6 @@
   "<diagram>"
   "</diagram>"
   "<listing"
-  "<notice"
   "/>"
+  (doc_notice)
 ] @tag

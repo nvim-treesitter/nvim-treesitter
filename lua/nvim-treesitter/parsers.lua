@@ -465,10 +465,10 @@ return {
   },
   faust = {
     install_info = {
-      revision = '6074204d3511392fd0b9c4fa1cef347ded65b246',
+      revision = 'v2.0.1',
       url = 'https://github.com/khiner/tree-sitter-faust',
     },
-    tier = 2,
+    tier = 1,
   },
   fennel = {
     install_info = {
