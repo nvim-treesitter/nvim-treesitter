@@ -177,7 +177,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [markdown](https://github.com/tree-sitter-grammars/tree-sitter-markdown)[^markdown] | unstable | `HFIJ `
 [markdown_inline](https://github.com/tree-sitter-grammars/tree-sitter-markdown)[^markdown_inline] | unstable | `H  J `
 [matlab](https://github.com/acristoffers/tree-sitter-matlab) | unstable | `HFIJL`
-[menhir](https://github.com/Kerl13/tree-sitter-menhir) | unstable | `H  J `
+[menhir](https://github.com/tmcgilchrist/tree-sitter-menhir) | unstable | `H  J `
 [mermaid](https://github.com/monaqa/tree-sitter-mermaid) | unstable | `HFIJ `
 [meson](https://github.com/tree-sitter-grammars/tree-sitter-meson) | unstable | `HFIJ `
 [mlir](https://github.com/artagnon/tree-sitter-mlir) | unstable | `H  JL`
