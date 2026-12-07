@@ -102,7 +102,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [glsl](https://github.com/tree-sitter-grammars/tree-sitter-glsl) | unstable | `HFIJL`
 [gn](https://github.com/tree-sitter-grammars/tree-sitter-gn) | unstable | `HFIJL`
 [gnuplot](https://github.com/dpezto/tree-sitter-gnuplot) | stable | `HF J `
-[go](https://github.com/tree-sitter/tree-sitter-go) | unstable | `HFIJL`
+[go](https://github.com/stefanvanburen/tree-sitter-go) | unstable | `HFIJL`
 [goctl](https://github.com/chaozwn/tree-sitter-goctl) | unstable | `HFIJ `
 [godot_resource](https://github.com/PrestonKnopp/tree-sitter-godot-resource)[^godot_resource] | unstable | `HF JL`
 [gomod](https://github.com/camdencheek/tree-sitter-go-mod) | unstable | `H  J `
