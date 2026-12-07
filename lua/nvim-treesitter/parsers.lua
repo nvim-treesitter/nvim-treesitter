@@ -664,8 +664,8 @@ return {
   },
   go = {
     install_info = {
-      revision = '2346a3ab1bb3857b48b29d779a1ef9799a248cd7',
-      url = 'https://github.com/tree-sitter/tree-sitter-go',
+      revision = '8a58344a705a0a2bc6cbfe8a47889505c7e989d5',
+      url = 'https://github.com/stefanvanburen/tree-sitter-go',
     },
     tier = 2,
   },
