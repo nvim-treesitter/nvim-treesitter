@@ -3,14 +3,6 @@
 [
   (statement_block)
   (switch_statement)
-] @indent.begin
+] @indent
 
-(statement_block
-  "{" @indent.branch)
-
-(statement_block
-  "}" @indent.end)
-
-"}" @indent.branch
-
-"}" @indent.end
+"}" @outdent
