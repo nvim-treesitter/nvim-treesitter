@@ -7,41 +7,37 @@
   (while_statement)
   (repeat_statement)
   (if_statement)
-  "then"
   (for_statement)
   (return_statement)
   (table_constructor)
   (arguments)
-] @indent.begin
+] @indent
 
 [
   "end"
-  "}"
-  "]]"
-] @indent.end
-
-(")" @indent.end
-  (#not-has-parent? @indent.end parameters))
-
-(return_statement
-  (expression_list
-    (function_call))) @indent.dedent
-
-[
-  "end"
-  "then"
   "until"
+  "then"
+  "elseif"
+  "else"
   "}"
   ")"
-  "elseif"
-  (elseif_statement)
-  "else"
-  (else_statement)
-] @indent.branch
+] @outdent
 
-(comment) @indent.auto
+(for_statement
+  "do" @outdent)
 
-(string) @indent.auto
+(while_statement
+  "do" @outdent)
 
+[
+  (comment)
+  (string)
+] @opaque
+
+; unfinished code
 (ERROR
-  "function") @indent.begin
+  "function") @indent @extend
+
+; TODO: required for tree-sitter 0.27.x; drop when stable has >=0.28
+(ERROR
+  "then") @indent @extend
