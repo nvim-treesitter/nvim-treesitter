@@ -380,7 +380,62 @@ As a rule of thumb, these highlight captures usually reside in or around objects
 >[!WARNING]
 > Treesitter-based indentation is still experimental and likely to have breaking changes in the future.
 
-Indentation for a language is controlled by `indents.scm` queries. The following captures can be used to set the indentation for nodes, either relative or absolute
+Indentation for a language is controlled by `indents.scm` queries.
+
+>[!NOTE]
+> The indent queries are being migrated to a new set of captures (see [#7840](https://github.com/nvim-treesitter/nvim-treesitter/issues/7840)). New and migrated queries use the captures in the first list; a query must not mix both sets.
+
+#### Captures
+
+A node captured `@indent` opens a _scope_: the lines after its first line, through its last line, are indented one level more than the line on which the scope opens. Scopes that open on the same line count once. A line that begins with a node captured `@outdent` is indented one level less.
+
+```query
+[
+  (block)
+  (arguments)
+] @indent
+
+[
+  "}"
+  ")"
+  "else"
+] @outdent
+```
+
+* `@indent`: the lines after the first line of this node, through its last line, are indented one level. With `(#set! scope "header")`, these lines start after the first line of the node's _parent_; use this for a body without delimiters, whose own first line must be indented:
+```query
+(if_statement
+  consequence: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))
+```
+A node can have both forms of `@indent`; it then opens two scopes.
+* `@indent.always`: like `@indent`, but counts even if another scope opens on the same line.
+* `@outdent`, `@outdent.always`: a line that begins with this node is indented one level less.
+* `@indent.zero`: a line that begins with this node is not indented.
+* `@align`: the lines inside this node are aligned with the `@anchor` node of the same pattern. This applies if the anchor is on the first line of the node (`foo(a,`); otherwise the content hangs below the first line and is indented by `@indent`. Scopes inside the node add to the aligned column.
+```query
+(argument_list
+  .
+  "("
+  .
+  (_) @anchor) @align
+```
+* `@extend`: for languages that end blocks by indentation. The node also covers a new line directly after it, and following lines that are indented more than its first line. `@extend.prevent-once` on a node inside it (e.g., `(return_statement)`) ends this once.
+* `@opaque`: lines that begin inside this node (multi-line strings, comments) keep their indentation.
+
+Code that is being typed is often incomplete. A node that the parser closed with a `MISSING` token counts as still open. An opening token without its closing token usually ends up in an `ERROR` node, which a query can match:
+```query
+(ERROR
+  [
+    "{"
+    "("
+  ] @indent @extend)
+```
+
+#### Previous captures
+
+The following captures are used by queries that are not yet migrated.
 
 * `@indent.begin` specifies that the next line should be indented.  Multiple
 indents on the same line get collapsed, e.g.,
