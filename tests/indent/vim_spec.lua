@@ -10,7 +10,7 @@ local run = Runner:new('tests/indent/vim', {
 
 t.describe('indent Vim:', function()
   t.describe('whole file:', function()
-    run:whole_file('.')
+    run:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()
