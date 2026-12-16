@@ -12,6 +12,7 @@ local run = Runner:new('tests/indent', {
 t.describe('indent C++:', function()
   t.describe('whole file:', function()
     run:whole_file({ 'c/', 'cpp/' }, {
+      scratch = true,
       expected_failures = {
         -- C
         'c/preproc_func.c',
