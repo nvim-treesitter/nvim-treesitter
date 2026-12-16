@@ -18,14 +18,9 @@
   (comprehension_expression)
   (matrix_expression)
   (vector_expression)
-] @indent.begin
-
-[
-  "end"
-  ")"
-  "]"
-  "}"
-] @indent.end
+  (argument_list)
+  (curly_expression)
+] @indent
 
 [
   "end"
@@ -36,17 +31,19 @@
   (elseif_clause)
   (catch_clause)
   (finally_clause)
-] @indent.branch
+] @outdent
 
-[
-  (line_comment)
-  (block_comment)
-] @indent.ignore
+; align with the first argument
+(argument_list
+  .
+  "("
+  .
+  (_) @anchor) @align
 
-((argument_list) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+(curly_expression
+  .
+  "{"
+  .
+  (_) @anchor) @align
 
-((curly_expression) @indent.align
-  (#set! indent.open_delimiter "{")
-  (#set! indent.close_delimiter "}"))
+(block_comment) @opaque
