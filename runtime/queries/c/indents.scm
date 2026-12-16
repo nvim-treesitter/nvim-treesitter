@@ -1,73 +1,76 @@
 [
   (compound_statement)
   (field_declaration_list)
-  (case_statement)
   (enumerator_list)
-  (compound_literal_expression)
   (initializer_list)
+  (case_statement)
   (init_declarator)
-] @indent.begin
-
-; With current indent logic, if we capture expression_statement with @indent.begin
-; It will be affected by _parent_ node with error subnodes deep down the tree
-; So narrow indent capture to check for error inside expression statement only,
-(expression_statement
-  (_) @indent.begin
-  ";" @indent.end)
-
-(ERROR
-  "for"
-  "(" @indent.begin
-  ";"
-  ";"
-  ")" @indent.end)
-
-((for_statement
-  body: (_) @_body) @indent.begin
-  (#not-kind-eq? @_body "compound_statement"))
-
-(while_statement
-  condition: (_) @indent.begin)
-
-((while_statement
-  body: (_) @_body) @indent.begin
-  (#not-kind-eq? @_body "compound_statement"))
-
-((if_statement)
-  .
-  (ERROR
-    "else" @indent.begin))
-
-(if_statement
-  condition: (_) @indent.begin)
-
-; Supports if without braces (but not both if-else without braces)
-(if_statement
-  consequence: (_
-    ";" @indent.end) @_consequence
-  (#not-kind-eq? @_consequence "compound_statement")
-  alternative: (else_clause
-    "else" @indent.branch
-    [
-      (if_statement
-        (compound_statement) @indent.dedent)? @indent.dedent
-      (compound_statement)? @indent.dedent
-      (_)? @indent.dedent
-    ])?) @indent.begin
-
-(else_clause
-  (_
-    .
-    "{" @indent.branch))
-
-(compound_statement
-  "}" @indent.end)
+  (expression_statement)
+  (parenthesized_expression)
+  (parameter_list)
+  (argument_list)
+] @indent
 
 [
-  ")"
   "}"
-  (statement_identifier)
-] @indent.branch
+  ")"
+  (labeled_statement)
+] @outdent
+
+; a string continued with "\" must not be indented (cancels the scope of the declarator)
+(init_declarator
+  value: (string_literal)) @outdent
+
+; bodies without braces
+(if_statement
+  consequence: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))
+
+; a new line between such a body and its "else" continues the body
+(if_statement
+  consequence: (_) @extend
+  (#not-kind-eq? @extend "compound_statement")
+  alternative: (_))
+
+(else_clause
+  (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#not-kind-eq? @indent "if_statement")
+  (#set! scope "header"))
+
+(while_statement
+  body: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))
+
+(for_statement
+  body: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))
+
+(do_statement
+  body: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))
+
+; align with the first parameter or argument
+(parameter_list
+  .
+  "("
+  .
+  (_) @anchor) @align
+
+(argument_list
+  .
+  "("
+  .
+  (_) @anchor) @align
+
+(ERROR
+  "("
+  .
+  (_) @anchor) @align
 
 [
   "#define"
@@ -80,20 +83,14 @@
 ] @indent.zero
 
 [
-  (preproc_arg)
+  (comment)
   (string_literal)
-] @indent.ignore
+  (preproc_arg)
+] @opaque
 
-((ERROR
-  (parameter_declaration)) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-([
-  (argument_list)
-  (parameter_list)
-] @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-(comment) @indent.auto
+; unfinished code
+(ERROR
+  [
+    "{"
+    "("
+  ] @indent @extend)
