@@ -139,7 +139,16 @@
       "indent.branch": "Used to specify that a dedented region starts at the line including the captured nodes.",
       "indent.ignore": "Specifies that indentation should be ignored for this node.",
       "indent.auto": "Behaves like 'autoindent' buffer option.",
-      "indent.zero": "Sets indentation for this node to zero (no indentation)."
+      "indent.zero": "A line that begins with this node is not indented.",
+
+      "indent": "The lines after the first line of this node, through its last line, are indented one level. Nodes that open on the same line count once. With `(#set! scope \"header\")`, the indented lines start after the first line of the node's parent.",
+      "indent.always": "Like `@indent`, but always counts.",
+      "outdent": "A line that begins with this node is indented one level less.",
+      "align": "The lines inside this node are aligned with the `@anchor` node of the same pattern, if that is on the first line of this node.",
+      "anchor": "The node that an `@align` node is aligned with.",
+      "extend": "This node also covers a new line directly after it, and the following lines that are indented more than its first line.",
+      "extend.prevent-once": "Ends the innermost `@extend` once.",
+      "opaque": "Lines that begin inside this node keep their indentation."
     },
     "locals": {
       "local.definition": "various definitions",
