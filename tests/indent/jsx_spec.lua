@@ -8,9 +8,7 @@ local runner = Runner:new('tests/indent/jsx', {
 
 t.describe('indent JSX Elements:', function()
   t.describe('whole file:', function()
-    runner:whole_file('.', {
-      expected_failures = {},
-    })
+    runner:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()
