@@ -480,6 +480,44 @@ Code that is being typed is often incomplete. A node that the parser closed with
     "("
   ] @indent @extend)
 ```
+This works if the token is the last one before the new line. If more text follows on the line, capture the `ERROR` node instead (`(ERROR "function") @indent @extend`).
+
+#### How a line is indented
+
+- The captures are looked up for the first token of the line and its ancestors only. A capture on a node that is not an ancestor of that token has no effect on the line.
+- A blank line is indented like a new line after the previous non-blank line (this is the case for `o`, `O` and `<CR>`; `=` does not indent blank lines).
+- Only the innermost scope around a line counts: the line is indented one level more than the line on which that scope opens (or like the previous line, if that is in the same scope). The scopes further out have already determined the indent of that line. Outside of any scope, a line is indented relative to the previous line.
+- If the line on which the scope opens is itself indented by a scope that ends on it (`b) {` after `function f(a,`), the line on which that scope opens is used instead.
+- Outside of any scope, a line that begins with an `@outdent` node is indented one level less than the previous line. (This is the case in unfinished code, where the block that a typed `else` or `end` belongs to is not a node yet.)
+- A line in an `ERROR` node keeps its indent, unless a capture on a node inside the `ERROR` node applies to it: the `ERROR` node hides the structure between the line and the nodes around it. (This does not affect new lines.)
+- A node can have both `@indent` and `@outdent`: its first line is outdented, and the lines after it are indented relative to that line (for example an `else` clause that includes its body).
+- In an injected language, the query of that language is used, except for the first line of the injected text, which is indented by the language around it.
+- Typing a key in `'indentkeys'` indents the current line again. These keys are set by the filetype plugin (if any), not by the query.
+
+#### Debugging
+
+To see which captures affect a line, and how, use
+```vim
+:lua =require('nvim-treesitter.indent').inspect()
+```
+on that line (or pass a line number). For example,
+```
+"}" [23:5 - 23:5] @outdent: -1
+(compound_statement) [21:10 - 23:5] @indent: +1 (opens on line 21)
+(compound_statement) [18:15 - 30:1] @indent: further out (opens on line 18)
+relative to line 22 (indent 8, level 1) in the same scope: level 0
+line 23: indent 4
+```
+Use `:InspectTree` to find the nodes to capture, in particular for incomplete code.
+
+#### Tests
+
+Indent tests are in `tests/indent/{lang}_spec.lua`, with the files to indent in `tests/indent/{lang}/`; run them with `make tests TESTS=indent/{lang}_spec.lua`. The test files must be indented as expected.
+
+- `run:whole_file(dir)` checks that reindenting a file (`gg=G`) does not change it. With `{ scratch = true }`, it also removes all indentation first; use this unless the indentation is part of the syntax (as in Python or YAML).
+- `run:new_line(file, { on_line = 3, text = 'x', indent = 4 })` checks the indent of a line with the given text that is typed after line 3 (with `o` and with `<CR>`).
+
+The indent module itself is tested with inline queries in `tests/indent/engine_spec.lua`.
 
 #### Previous captures
 
