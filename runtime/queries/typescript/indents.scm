@@ -1,7 +1,7 @@
 ; inherits: ecma
 
 [
-  (enum_declaration)
-  (interface_declaration)
+  (enum_body)
+  (interface_body)
   (object_type)
-] @indent.begin
+] @indent
