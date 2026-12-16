@@ -96,6 +96,32 @@ local function getline(buf, row)
   return api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ''
 end
 
+--- Formats `node` for the output of `M.inspect()`.
+---@param node TSNode
+---@return string
+local function describe(node)
+  local srow, scol, erow, ecol = node:range()
+  local name = node:named() and ('(%s)'):format(node:type()) or ('"%s"'):format(node:type())
+  return ('%s [%d:%d - %d:%d]'):format(name, srow + 1, scol + 1, erow + 1, ecol)
+end
+
+--- Adds a line to the output of `M.inspect()`. Nodes are replaced by their description.
+---@param trace string[]?
+---@param fmt string
+---@param ... any
+local function note(trace, fmt, ...)
+  if not trace then
+    return
+  end
+  local args = { ... }
+  for i = 1, select('#', ...) do
+    if type(args[i]) == 'userdata' then
+      args[i] = describe(args[i])
+    end
+  end
+  trace[#trace + 1] = fmt:format(unpack(args, 1, select('#', ...)))
+end
+
 --- Gets the row of the last character of `node` (a node ending at column 0 does not cover that
 --- row).
 ---@param node TSNode
@@ -342,8 +368,9 @@ end
 ---@param buf integer
 ---@param parser vim.treesitter.LanguageTree
 ---@param row integer
+---@param trace string[]? collects the output of `M.inspect()`
 ---@return nvim-treesitter.indent.Level?
-local function get_level(buf, parser, row)
+local function get_level(buf, parser, row, trace)
   local line = getline(buf, row)
   local new_line = not line:find('%S')
 
@@ -357,12 +384,19 @@ local function get_level(buf, parser, row)
     pcol = #getline(buf, prow):gsub('%s+$', '')
   end
 
+  if new_line then
+    note(trace, 'line %d is blank: new line after line %d', row + 1, prow + 1)
+  end
+
   local root, query, legacy, injected = layer_at(parser, prow, pcol, not new_line)
   if not root or not query then
+    note(trace, 'no indent query')
     return
   end
+  note(trace, 'language: %s%s', query.lang, injected and ' (injected)' or '')
   local level = { net = 0, root = root, injected = injected or false } ---@type nvim-treesitter.indent.Level
   if legacy then
+    note(trace, 'the query uses the previous captures')
     level.legacy = true
     return level
   end
@@ -392,6 +426,7 @@ local function get_level(buf, parser, row)
   -- before it is: the first line after the start of the text is still indented.)
   for _, o in ipairs(opaque) do
     if o:start() < prow and end_row(o) >= row and not ends_before(o, prow, pcol) then
+      note(trace, '%s @opaque: keep the indent', o)
       level.opaque = true
       return level
     end
@@ -404,15 +439,18 @@ local function get_level(buf, parser, row)
     if body and c and (c.header_indent or c.header_always) then
       -- the new line is the first line of a body
       node = body
+      note(trace, 'first line of the body %s', body)
     elseif preceding:missing() then
       -- an unfinished node closed with a MISSING token is still open
       node = preceding
       open_ended = true
+      note(trace, 'still open: %s is missing', preceding)
     else
       local extended = extended_node(node, preceding, captures, prow)
       if extended then
         node = extended
         open_ended = true
+        note(trace, 'still open: %s @extend', extended)
       end
     end
   end
@@ -448,6 +486,7 @@ local function get_level(buf, parser, row)
       local start = nstart
 
       if c.zero and opens then
+        note(trace, '%s @indent.zero', current)
         level.zero = true
       end
 
@@ -461,39 +500,60 @@ local function get_level(buf, parser, row)
           level.align_key = ('%d:%d'):format(arow, acol)
           align_start, align_always = start, always
           level.align_first = nstart
+          note(trace, '%s @align: column %d of %s', current, level.align, c.align)
         else
           hanging = true
+          note(trace, '%s @align: not applied (the anchor is not on its first line)', current)
         end
       end
 
       local has_indent = c.indent or c.indent_always or c.header_indent or c.header_always
       local has_outdent = c.outdent or c.outdent_always
       -- a node with both captures cancels its own level
-      if not (has_indent and has_outdent) then
+      if has_indent and has_outdent then
+        note(trace, '%s @indent and @outdent: no effect', current)
+      else
         for _, scope in ipairs({
-          { c.indent, nstart, contains },
-          { c.header_indent, hstart, hcontains },
+          { c.indent, nstart, contains, '@indent' },
+          { c.header_indent, hstart, hcontains, '@indent (scope "header")' },
         }) do
-          local captured, first, inside = scope[1], scope[2], scope[3]
+          local captured, first, inside, name = scope[1], scope[2], scope[3], scope[4]
           if captured and inside then
             scopes[first] = true
-            if not vim.list_contains(starts, first) then
+            if vim.list_contains(starts, first) then
+              note(
+                trace,
+                '%s %s: not counted (another scope opens on line %d)',
+                current,
+                name,
+                first + 1
+              )
+            else
+              -- (the scopes further out determine the indent of the line where this one opens)
+              local innermost = math.max(starts[1] or -1, always_starts[1] or -1) <= first
               starts[#starts + 1] = first
+              local effect = innermost and '+1' or 'further out'
+              note(trace, '%s %s: %s (opens on line %d)', current, name, effect, first + 1)
             end
+          elseif captured then
+            note(trace, '%s %s: does not contain the line', current, name)
           end
         end
         if c.indent_always and contains then
           always = always + 1
           always_starts[#always_starts + 1] = nstart
           scopes[nstart] = true
+          note(trace, '%s @indent.always: +1', current)
         end
         if c.header_always and hcontains then
           always = always + 1
           always_starts[#always_starts + 1] = hstart
           scopes[hstart] = true
+          note(trace, '%s @indent.always (scope "header"): +1', current)
         end
         if has_outdent and opens then
           outdent = outdent + 1
+          note(trace, '%s @outdent: -1', current)
         end
       end
     end
@@ -503,6 +563,7 @@ local function get_level(buf, parser, row)
   -- An unfinished line in broken code: the ERROR node hides the structure between the line and
   -- the nodes around it, so nothing is known about the line unless a capture inside applies.
   if not new_line and in_error and not applies_in_error then
+    note(trace, 'inside an ERROR node, and no capture inside it applies')
     level.unknown = true
   end
 
@@ -536,11 +597,11 @@ local function get_level(buf, parser, row)
   return level
 end
 
---- Returns the indent for {lnum} in the current buffer. Can be set directly to 'indentexpr'.
----@param lnum integer? (1-indexed) default: |v:lnum|
----@return integer # indent in columns, or -1 to keep the indent
-function M.indentexpr(lnum)
-  lnum = lnum or vim.v.lnum
+--- Computes the indent for a line in the current buffer.
+---@param lnum integer (1-indexed)
+---@param trace string[]? collects the output of `M.inspect()`
+---@return integer
+local function compute(lnum, trace)
   local buf = api.nvim_get_current_buf()
   local parser = ts.get_parser(buf, nil, { error = false })
   if not parser then
@@ -558,7 +619,7 @@ function M.indentexpr(lnum)
 
   parser:parse({ references[#references] or row, row + 1 })
 
-  local level = get_level(buf, parser, row)
+  local level = get_level(buf, parser, row, trace)
   if not level then
     return -1
   elseif level.legacy then
@@ -587,6 +648,14 @@ function M.indentexpr(lnum)
           and other.root:equal(level.root)
         then
           local indent = vim.fn.indent(r + 1)
+          note(
+            trace,
+            'relative to line %d (indent %d, level %d) in the same scope: level %d',
+            r + 1,
+            indent,
+            other.opener_net,
+            net
+          )
           return math.max(0, indent + shiftwidth * (net - assert(other.opener_net)))
         end
         break
@@ -625,10 +694,23 @@ function M.indentexpr(lnum)
       if not outer then
         break
       end
+      note(
+        trace,
+        'line %d is indented by a scope that ends on it: relative to line %d instead',
+        opener + 1,
+        outer + 1
+      )
       opener = outer
     end
 
     local indent = vim.fn.indent(opener + 1)
+    note(
+      trace,
+      'relative to line %d (indent %d), where the innermost scope opens: level %d',
+      opener + 1,
+      indent,
+      net
+    )
     return math.max(0, indent + shiftwidth * net)
   end
 
@@ -643,6 +725,14 @@ function M.indentexpr(lnum)
       and other.root:equal(level.root)
       and other.align_key == level.align_key
     then
+      note(
+        trace,
+        'relative to line %d (indent %d, level %d): level %d',
+        r + 1,
+        vim.fn.indent(r + 1),
+        other.net,
+        level.net
+      )
       return math.max(0, vim.fn.indent(r + 1) + shiftwidth * (level.net - other.net))
     end
   end
@@ -651,7 +741,32 @@ function M.indentexpr(lnum)
   if not level.align and level.injected then
     base = vim.fn.indent(level.root:start() + 1)
   end
+  note(trace, 'no reference line: level %d from column %d', level.net, base)
   return math.max(0, base + shiftwidth * level.net)
+end
+
+--- Returns the indent for {lnum} in the current buffer. Can be set directly to 'indentexpr'.
+---@param lnum integer? (1-indexed) default: |v:lnum|
+---@return integer # indent in columns, or -1 to keep the indent
+function M.indentexpr(lnum)
+  return compute(lnum or vim.v.lnum)
+end
+
+--- Shows how the indent for {lnum} in the current buffer is computed: the nodes with captures
+--- around the line, their effect, and the line the result is relative to. Useful for writing indent
+--- queries.
+---@param lnum integer? (1-indexed) default: the cursor line
+---@return string[] # lines of text
+function M.inspect(lnum)
+  lnum = lnum or api.nvim_win_get_cursor(0)[1]
+  local trace = {} ---@type string[]
+  local indent = compute(lnum, trace)
+  if indent < 0 then
+    trace[#trace + 1] = ('line %d: keep the indent'):format(lnum)
+  else
+    trace[#trace + 1] = ('line %d: indent %d'):format(lnum, indent)
+  end
+  return trace
 end
 
 return M
