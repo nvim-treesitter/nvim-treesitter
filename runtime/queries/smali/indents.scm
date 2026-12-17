@@ -2,14 +2,14 @@
   (annotation_directive)
   (array_data_directive)
   (field_definition)
+  (list)
   (method_definition)
   (packed_switch_directive)
   (param_directive)
   (parameter_directive)
   (sparse_switch_directive)
   (subannotation_directive)
-  (list)
-] @indent.begin
+] @indent
 
 [
   ".end annotation"
@@ -21,15 +21,12 @@
   ".end parameter"
   ".end sparse-switch"
   ".end subannotation"
-  "}"
-] @indent.end @indent.branch
-
-[
   "{"
   "}"
-] @indent.branch
+] @outdent
 
+; (lines in broken code keep their indent)
 [
-  (ERROR)
   (comment)
-] @indent.auto
+  (ERROR)
+] @opaque
