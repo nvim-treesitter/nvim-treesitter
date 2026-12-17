@@ -11,7 +11,7 @@ local run = Runner:new('tests/indent/query', {
 
 t.describe('indent Query:', function()
   t.describe('whole file:', function()
-    run:whole_file('.', {})
+    run:whole_file('.', { scratch = true })
   end)
   t.describe('new line:', function()
     run:new_line('test.scm', { on_line = 3, text = '(node)', indent = 2 })
