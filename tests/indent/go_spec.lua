@@ -11,9 +11,7 @@ local run = Runner:new('tests/indent/go', {
 
 t.describe('indent Go:', function()
   t.describe('whole file:', function()
-    run:whole_file('.', {
-      expected_failures = {},
-    })
+    run:whole_file('.', { scratch = true })
   end)
 
   t.describe('new lines:', function()
