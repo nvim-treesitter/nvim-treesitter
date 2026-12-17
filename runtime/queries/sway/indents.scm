@@ -1,95 +1,88 @@
 [
-  (mod_item)
-  (struct_item)
-  (enum_item)
-  (impl_item)
-  (struct_expression)
-  (struct_pattern)
-  (tuple_struct_pattern)
-  (tuple_expression)
-  (tuple_type)
-  (tuple_pattern)
-  (match_block)
-  (call_expression)
+  (arguments)
+  (array_expression)
   (asm_block)
   (asm_parameters)
-  (assignment_expression)
-  (arguments)
+  (binary_expression)
   (block)
-  (where_clause)
-  (use_list)
-  (array_expression)
-  (ordered_field_declaration_list)
-  (field_declaration_list)
+  (declaration_list)
   (enum_variant_list)
+  (field_expression)
+  (field_declaration_list)
+  (field_initializer_list)
+  (match_block)
+  (ordered_field_declaration_list)
   (parameters)
+  (struct_pattern)
   (token_tree)
-] @indent.begin
+  (tuple_expression)
+  (tuple_pattern)
+  (tuple_struct_pattern)
+  (tuple_type)
+  (use_list)
+  (where_clause)
+] @indent
 
-(trait_item
-  body: (_) @indent.begin)
+; method chains: the call includes the arguments of the last method, and another method can follow
+(call_expression
+  function: (field_expression)) @indent @extend
 
-(string_literal
-  (escape_sequence)) @indent.begin
-
-(block
-  "}" @indent.end)
-
-(asm_block
-  "}" @indent.end)
-
-(enum_item
-  body: (enum_variant_list
-    "}" @indent.end))
-
-(impl_item
-  body: (declaration_list
-    "}" @indent.end))
-
-(match_expression
-  body: (match_block
-    "}" @indent.end))
-
-(struct_item
-  body: (field_declaration_list
-    "}" @indent.end))
-
-(struct_expression
-  body: (field_initializer_list
-    "}" @indent.end))
-
-(struct_pattern
-  "}" @indent.end)
-
-(tuple_struct_pattern
-  ")" @indent.end)
-
-(tuple_type
-  ")" @indent.end)
-
-(tuple_pattern
-  ")" @indent.end)
-
-(trait_item
-  body: (declaration_list
-    "}" @indent.end))
-
-(impl_item
-  (where_clause) @indent.dedent)
+; a new predicate can follow the last one
+(where_clause) @extend
 
 [
-  "where"
   ")"
   "]"
   "}"
-] @indent.branch
+] @outdent
 
-(impl_item
-  (declaration_list) @indent.branch)
+; values on the line after their header
+([
+  (let_declaration
+    value: (_) @indent)
+  (const_item
+    value: (_) @indent)
+]
+  (#not-kind-eq? @indent "string_literal" "raw_string_literal")
+  (#set! scope "header"))
+
+; (but not the brace on its own line after a long condition)
+(let_declaration
+  value: [
+    (if_expression
+      consequence: (block
+        .
+        "{" @outdent))
+    (match_expression
+      body: (match_block
+        .
+        "{" @outdent))
+  ])
+
+(assignment_expression
+  right: (_) @indent
+  (#not-kind-eq? @indent "string_literal" "raw_string_literal")
+  (#set! scope "header"))
+
+(match_arm
+  value: (_) @indent
+  (#not-kind-eq? @indent "block")
+  (#set! scope "header"))
+
+; a string continued with a backslash
+(string_literal
+  (escape_sequence)) @indent
 
 [
   (line_comment)
+  (block_comment)
   (string_literal)
-] @indent.ignore
+  (raw_string_literal)
+] @opaque
 
-(raw_string_literal) @indent.auto
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ] @indent @extend)
