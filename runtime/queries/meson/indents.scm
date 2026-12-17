@@ -1,13 +1,14 @@
 [
-  (list)
   (dictionaries)
-  (normal_command)
-  (if_condition)
   (foreach_command)
+  (if_condition)
+  (list)
+  (normal_command)
   (ternaryoperator)
-  (ERROR
-    "?") ; support partial ternary
-] @indent.begin
+] @indent
+
+(expression_statement
+  object: (_)) @indent
 
 [
   ")"
@@ -17,9 +18,10 @@
   (else_command)
   "endif"
   "endforeach"
-] @indent.branch @indent.end
+] @outdent
 
-(expression_statement
-  object: (_)) @indent.begin
+(comment) @opaque
 
-(comment) @indent.auto
+; an unfinished ternary
+(ERROR
+  "?" @indent @extend)
