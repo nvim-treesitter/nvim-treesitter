@@ -1,16 +1,14 @@
 [
   (block)
+  (function_call)
   (object)
   (tuple)
-  (function_call)
-] @indent.begin
+] @indent
 
 [
-  "]"
   ")"
+  "]"
   "}"
-] @indent.branch @indent.end
+] @outdent
 
-(comment) @indent.auto
-
-(ERROR) @indent.auto
+(comment) @opaque
