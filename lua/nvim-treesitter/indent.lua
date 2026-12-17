@@ -4,8 +4,6 @@
 -- last line. A line is indented one level more than the line on which the innermost scope around
 -- it opens, minus the `@outdent` nodes the line begins with. See CONTRIBUTING.md for the query
 -- captures.
---
--- Languages whose query still uses the previous captures are served by `_indent_legacy.lua`.
 
 local ts = vim.treesitter
 local api = vim.api
@@ -27,7 +25,8 @@ local KINDS = {
   ['opaque'] = 'opaque',
 }
 
-local LEGACY = {
+-- Captures of the previous indent module, which are no longer supported.
+local PREVIOUS = {
   'indent.begin',
   'indent.end',
   'indent.branch',
@@ -62,28 +61,57 @@ local LEGACY = {
 ---@field zero? boolean
 ---@field opaque? boolean
 ---@field unknown? boolean no capture applies to a line in an ERROR node
----@field legacy? boolean
 ---@field root TSNode
 ---@field injected boolean
 
----@type table<vim.treesitter.Query, boolean>
-local is_legacy = setmetatable({}, { __mode = 'k' })
+---@type table<vim.treesitter.Query, true>
+local checked = setmetatable({}, { __mode = 'k' })
 
---- Gets the indent query for `lang`, and whether it uses the previous captures.
+--- Warns (once) about captures of the previous indent module in the query for `lang`.
 ---@param lang string
----@return vim.treesitter.Query? query
----@return boolean? legacy
+---@param query vim.treesitter.Query
+local function check_captures(lang, query)
+  local found = vim.tbl_filter(function(name)
+    return vim.list_contains(query.captures, name)
+  end, PREVIOUS)
+  if #found == 0 then
+    return
+  end
+  local files = vim.tbl_filter(function(file)
+    local ok, lines = pcall(vim.fn.readfile, file)
+    local text = ok and table.concat(lines, '\n') or ''
+    return vim.iter(found):any(function(name)
+      return text:find('@' .. name, 1, true) ~= nil
+    end)
+  end, ts.query.get_files(lang, 'indents'))
+  vim.notify_once(
+    ('nvim-treesitter: the indent query for "%s" uses captures that are no longer supported (%s) and have no effect:\n%s\nSee "Migrating indent queries" in CONTRIBUTING.md.'):format(
+      lang,
+      table.concat(
+        vim.tbl_map(function(name)
+          return '@' .. name
+        end, found),
+        ', '
+      ),
+      table.concat(files, '\n')
+    ),
+    vim.log.levels.WARN
+  )
+end
+
+--- Gets the indent query for `lang`.
+---@param lang string
+---@return vim.treesitter.Query?
 local function get_query(lang)
   local ok, query = pcall(ts.query.get, lang, 'indents')
   if not ok or not query then
     return
   end
-  if is_legacy[query] == nil then
-    is_legacy[query] = vim.iter(LEGACY):any(function(name)
-      return vim.list_contains(query.captures, name)
-    end)
+  if not checked[query] then
+    checked[query] = true
+    check_captures(lang, query)
   end
-  return query, is_legacy[query]
+  return query
 end
 
 --- Gets the text of a line.
@@ -213,7 +241,6 @@ end
 ---@param first boolean whether the position is the first non-blank character of its line
 ---@return TSNode? root
 ---@return vim.treesitter.Query? query
----@return boolean? legacy
 ---@return boolean? injected
 local function layer_at(parser, row, col, first)
   -- (a position at the end of a line can also be at the end of a tree, but a tree that starts
@@ -228,14 +255,14 @@ local function layer_at(parser, row, col, first)
       or (erow == row and ecol <= to)
   end
 
-  local best_root, best_query, best_legacy, best_injected ---@type TSNode?, vim.treesitter.Query?, boolean?, boolean?
+  local best_root, best_query, best_injected ---@type TSNode?, vim.treesitter.Query?, boolean?
 
   ---@param ltree vim.treesitter.LanguageTree
   local function visit(ltree)
     local injected = ltree:parent() ~= nil
     -- (a language without indent query is skipped before looking at its trees, of which there can
     -- be many: one for every comment)
-    local query, legacy = get_query(ltree:lang())
+    local query = get_query(ltree:lang())
     if query then
       for _, tstree in pairs(ltree:trees()) do
         local root = tstree:root()
@@ -249,7 +276,7 @@ local function layer_at(parser, row, col, first)
           candidate = not outside(root:range()) and not (first and root:start() == row)
         end
         if candidate then
-          best_root, best_query, best_legacy, best_injected = root, query, legacy, injected
+          best_root, best_query, best_injected = root, query, injected
         end
       end
     end
@@ -259,7 +286,7 @@ local function layer_at(parser, row, col, first)
   end
 
   visit(parser)
-  return best_root, best_query, best_legacy, best_injected
+  return best_root, best_query, best_injected
 end
 
 --- Runs the query on the given rows and returns the captures by node.
@@ -358,18 +385,13 @@ local function get_level(buf, parser, row, trace)
     note(trace, 'line %d is blank: new line after line %d', row + 1, prow + 1)
   end
 
-  local root, query, legacy, injected = layer_at(parser, prow, pcol, not new_line)
+  local root, query, injected = layer_at(parser, prow, pcol, not new_line)
   if not root or not query then
     note(trace, 'no indent query')
     return
   end
   note(trace, 'language: %s%s', query.lang, injected and ' (injected)' or '')
   local level = { net = 0, root = root, injected = injected or false } ---@type nvim-treesitter.indent.Level
-  if legacy then
-    note(trace, 'the query uses the previous captures')
-    level.legacy = true
-    return level
-  end
 
   -- (for an existing line, the range of its first character: an empty range at the start of a
   -- token can also match a hidden token that ends there)
@@ -593,8 +615,6 @@ local function compute(lnum, trace)
   local level = get_level(buf, parser, row, trace)
   if not level then
     return -1
-  elseif level.legacy then
-    return require('nvim-treesitter._indent_legacy').get_indent(lnum)
   elseif level.opaque or level.unknown then
     -- (as a reference for other lines, an unknown line still counts with its level)
     return -1
@@ -612,7 +632,6 @@ local function compute(lnum, trace)
     if
       other
       and other.opener == level.opener
-      and not other.legacy
       and not other.opaque
       and not other.zero
       and other.root:equal(level.root)
@@ -637,13 +656,7 @@ local function compute(lnum, trace)
     local opener = level.opener
     for _ = 1, MAX_OUTER do
       other = get_level(buf, parser, opener)
-      if
-        not other
-        or other.legacy
-        or other.opaque
-        or other.zero
-        or not other.root:equal(level.root)
-      then
+      if not other or other.opaque or other.zero or not other.root:equal(level.root) then
         break
       end
       local outer ---@type integer?
@@ -686,7 +699,6 @@ local function compute(lnum, trace)
   local other = prev >= 0 and get_level(buf, parser, prev) or nil
   if
     other
-    and not other.legacy
     and not other.opaque
     and not other.zero
     and other.root:equal(level.root)

@@ -536,19 +536,33 @@ t.describe('indent module:', function()
     }, lines[2])
   end)
 
-  t.it('a query with the previous captures uses the previous module', function()
-    check({
-      lang = 'c',
-      query = [[
-        (compound_statement) @indent.begin
-        "}" @indent.branch
-      ]],
-      text = [[
-        void f() {
-            a();
-        }
-      ]],
-      new = { [1] = 4 },
-    })
+  t.it('warns once about the previous captures, which have no effect', function()
+    local messages = sut.exec_lua(function()
+      local messages = {} ---@type string[]
+      local notify_once = vim.notify_once
+      ---@diagnostic disable-next-line: duplicate-set-field
+      vim.notify_once = function(msg)
+        messages[#messages + 1] = msg
+        return true
+      end
+      vim.treesitter.query.set(
+        'c',
+        'indents',
+        '(compound_statement) @indent.begin @indent "}" @indent.branch @outdent'
+      )
+      vim.cmd.enew({ bang = true })
+      vim.api.nvim_buf_set_lines(0, 0, -1, true, { 'void f() {', 'a();', '}' })
+      vim.treesitter.start(0, 'c')
+      vim.bo.shiftwidth = 4
+      local indent = require('nvim-treesitter.indent')
+      local result = { indent.indentexpr(2), indent.indentexpr(3), indent.indentexpr(2) }
+      vim.notify_once = notify_once
+      vim.bo.modified = false
+      return { messages = messages, result = result }
+    end)
+    -- the new captures in the same query still work
+    t.eq({ 4, 0, 4 }, messages.result)
+    t.eq(1, #messages.messages)
+    t.ok(messages.messages[1]:find('@indent.begin, @indent.branch', 1, true) ~= nil)
   end)
 end)

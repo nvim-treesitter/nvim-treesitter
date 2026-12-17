@@ -430,9 +430,6 @@ As a rule of thumb, these highlight captures usually reside in or around objects
 
 Indentation for a language is controlled by `indents.scm` queries.
 
->[!NOTE]
-> The indent queries are being migrated to a new set of captures (see [#7840](https://github.com/nvim-treesitter/nvim-treesitter/issues/7840)). New and migrated queries use the captures in the first list; a query must not mix both sets.
-
 #### Captures
 
 A node captured `@indent` opens a _scope_: the lines after its first line, through its last line, are indented one level more than the line on which the scope opens. Scopes that open on the same line count once. A line that begins with a node captured `@outdent` is indented one level less.
@@ -519,99 +516,35 @@ Indent tests are in `tests/indent/{lang}_spec.lua`, with the files to indent in 
 
 The indent module itself is tested with inline queries in `tests/indent/engine_spec.lua`.
 
-#### Previous captures
+#### Migrating indent queries
 
-The following captures are used by queries that are not yet migrated.
+The captures of the previous indent module are no longer supported. A query that still uses them has no effect for these captures, and a warning is shown once. To migrate a query, run
 
-* `@indent.begin` specifies that the next line should be indented.  Multiple
-indents on the same line get collapsed, e.g.,
-```query
-  (
-   (if_statement)
-   (ERROR "else") @indent.begin
-  )
-```
-You can also `#set! indent.immediate` to permit the next line to indent even when the block intended to be indented has no content yet. (This can improve interactive typing.)
-For example for Python,
-```query
- ((if_statement) @indent.begin
-   (#set! indent.immediate 1))
-```
-will allow
-```python
-  if True:<CR>
-      # Auto indent to here
+```sh
+nvim -l scripts/migrate-indents.lua path/to/indents.scm
 ```
 
-* `@indent.end` is used to specify that the indented region ends and any text subsequent to the capture should be dedented.
+which changes the file in place:
 
-* `@indent.branch` is used to specify that a dedented region starts at the line _including_ the captured nodes.
+| Previous | Now |
+|---|---|
+| `@indent.begin` | `@indent` |
+| `@indent.branch` | `@outdent` |
+| `@indent.auto`, `@indent.ignore` | `@opaque` |
+| `@indent.end` | removed: a scope ends with its node |
 
-* `@indent.dedent` specifies dedenting starting on the _next_ line.
+The following have no direct counterpart; the script reports them, and they have to be migrated by hand:
 
-* `@indent.auto` behaves like Vim's [`autoindent`](https://neovim.io/doc/user/options.html#'autoindent') buffer option (copy whatever the indentation of previous line is when opening a new line after it).
+| Previous | Now |
+|---|---|
+| `@indent.align` with `indent.open_delimiter` | `@align` on the node, with the node after the opening delimiter as `@anchor`; add `@indent` for the node, so that its content is indented if it starts on the next line |
+| `@indent.align` without delimiters | `@align @anchor` on the node |
+| `@indent.dedent` | usually not needed, since only the innermost scope counts; otherwise `@outdent` on the token that starts the line |
+| `(#set! indent.immediate)` | `@extend` (the scope reaches a new line after the node) |
+| `(#set! indent.start_at_same_line)` | `(#set! scope "header")` on the body, or `@extend` on a token in an `ERROR` node |
+| `(#set! indent.avoid_last_matching_next)` | `@indent.always` with a `#lua-match?` on the closing delimiter (see the Python query) |
 
-* `@indent.ignore` specifies that no indent should be added to this node.
-
-* `@indent.zero` sets the indentation of this node to 0 (i.e., removes _all_ indentation).
-
-* `@indent.align` can be used to specify blocks that should have the same indentation.
-This allows
-```
-  foo(a,
-      b,
-      c)
-```
-as well as
-```
-  foo(
-    a,
-    b,
-    c)
-```
-and
-```
-  foo(
-    a,
-    b,
-    c
-  )
-```
-To specify the delimiters to align at, `#set! indent.open_delimiter` and
-`indent.close_delimiter`, e.g.,
-```query
- ((argument_list) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-```
-For some languages, the last line of an `indent.align` block must not be
-the same indent as the natural next line.
-For example in Python,
-
-```python
-  if (a > b and
-      c < d):
-      pass
-```
-is not correct, whereas
-```python
-  if (a > b and
-	c < d):
-      pass
-```
-would be correctly indented.  This behavior may be selected by setting
-`indent.avoid_last_matching_next`. For example,
-```query
- (if_statement
-  condition: (parenthesized_expression) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")")
-  (#set! indent.avoid_last_matching_next 1)
- )
-```
-specifies that the last line of an `@indent.align` capture
-should be additionally indented to avoid clashing with the indent of the first
-line of the block inside an `if`.
+Afterwards, check the result with the tests of the language, or with `:lua =require('nvim-treesitter.indent').inspect()` on a few lines; in particular, an opening bracket captured `@outdent` (previously `@indent.branch`) is usually no longer wanted.
 
 ### Locals
 
