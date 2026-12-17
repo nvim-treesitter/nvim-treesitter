@@ -14,10 +14,10 @@
   (recInitializer)
   (arrInitializer)
   (defaultValue)
-] @indent.begin
+] @indent
 
 (defProc
-  (block) @indent.begin)
+  (block) @indent)
 
 [
   (kEnd)
@@ -30,4 +30,4 @@
   (declSection)
   "]"
   ")"
-] @indent.branch
+] @outdent

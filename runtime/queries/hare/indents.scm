@@ -10,36 +10,30 @@
   (array_literal)
   (struct_literal)
   (tuple_literal)
-] @indent.begin
+] @indent
 
 (if_statement
   ("("
     condition: (_)
-    ")") @indent.begin)
-
-[
-  "}"
-  "]"
-  ")"
-] @indent.end
+    ")") @indent)
 
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
 [
   "["
   "]"
-] @indent.branch
+] @outdent
 
 [
   "("
   ")"
-] @indent.branch
+] @outdent
 
 [
   (ERROR)
   (comment)
   (concatenated_string)
-] @indent.auto
+] @opaque

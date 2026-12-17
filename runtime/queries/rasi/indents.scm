@@ -1,6 +1,6 @@
-(rule_set) @indent.begin
+(rule_set) @indent
 
 (block
-  "}" @indent.branch)
+  "}" @outdent)
 
-(comment) @indent.ignore
+(comment) @opaque

@@ -5,14 +5,7 @@
   (block_statement
     (block_statement_start))
   (mustache_statement)
-] @indent.begin
-
-(element_node
-  (element_node_end
-    ">" @indent.end))
-
-(element_node_void
-  "/>" @indent.end)
+] @indent
 
 [
   ">"
@@ -20,15 +13,15 @@
   "</"
   "{{/"
   "}}"
-] @indent.branch
+] @outdent
 
 (mustache_statement
   (helper_invocation
     helper: (identifier) @_identifier
-    (#eq? @_identifier "else"))) @indent.branch
+    (#eq? @_identifier "else"))) @outdent
 
 (mustache_statement
   ((identifier) @_identifier
-    (#eq? @_identifier "else"))) @indent.branch
+    (#eq? @_identifier "else"))) @outdent
 
-(comment_statement) @indent.ignore
+(comment_statement) @opaque

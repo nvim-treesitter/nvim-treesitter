@@ -1,13 +1,5 @@
-(node_children) @indent.begin
+(node_children) @indent
 
-"}" @indent.end
+"}" @outdent
 
-[
-  "{"
-  "}"
-] @indent.branch
-
-[
-  "("
-  ")"
-] @indent.branch
+")" @outdent

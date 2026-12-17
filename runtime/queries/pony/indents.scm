@@ -22,50 +22,35 @@
   (tuple_expression)
   (array_literal)
   (object_literal)
-] @indent.begin
+] @indent
 
 (try_statement
-  (block) @indent.begin)
+  (block) @indent)
 
 (repeat_statement
-  (block) @indent.begin)
+  (block) @indent)
 
 (recover_statement
-  (block) @indent.begin)
+  (block) @indent)
 
 (return_statement
-  (block) @indent.begin)
+  (block) @indent)
 
 (continue_statement
-  (block) @indent.begin)
+  (block) @indent)
 
 (break_statement
-  (block) @indent.begin)
+  (block) @indent)
 
-[
-  "}"
-  "]"
-  ")"
-] @indent.end
+"}" @outdent
 
-[
-  "{"
-  "}"
-] @indent.branch
+"]" @outdent
 
-[
-  "["
-  "]"
-] @indent.branch
-
-[
-  "("
-  ")"
-] @indent.branch
+")" @outdent
 
 [
   (ERROR)
   (string)
   (line_comment)
   (block_comment)
-] @indent.auto
+] @opaque

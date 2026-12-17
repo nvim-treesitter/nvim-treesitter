@@ -2,4 +2,4 @@
   (pool)
   (rule)
   (build)
-] @indent.begin
+] @indent

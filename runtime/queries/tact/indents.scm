@@ -21,7 +21,7 @@
   (return_statement)
   (static_call_expression)
   (method_call_expression)
-] @indent.begin
+] @indent
 
 ; indent.branch      ; dedent itself when matching this node
 ; -------------
@@ -29,22 +29,14 @@
   "}"
   ")"
   ">"
-] @indent.branch
-
-; indent.end         ; marks the end of indented block
-; ----------
-[
-  "}"
-  ")"
-  ">"
-] @indent.end
+] @outdent
 
 ; indent.auto        ; behaves like 'autoindent' buffer option
 ; -----------
 [
   (comment)
   (ERROR)
-] @indent.auto
+] @opaque
 
 ; indent.align       ; behaves like python aligned/hanging indent
 ; indent.dedent      ; dedent children when matching this node

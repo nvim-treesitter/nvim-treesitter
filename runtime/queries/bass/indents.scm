@@ -2,30 +2,24 @@
   (list)
   (scope)
   (cons)
-] @indent.begin
-
-[
-  ")"
-  "}"
-  "]"
-] @indent.end
+] @indent
 
 [
   "("
   ")"
-] @indent.branch
+] @outdent
 
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
 [
   "["
   "]"
-] @indent.branch
+] @outdent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

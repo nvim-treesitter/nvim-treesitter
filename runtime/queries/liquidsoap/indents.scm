@@ -20,28 +20,10 @@
   "{"
   "["
   "("
-] @indent.begin
+] @indent
 
 (ERROR
-  "def") @indent.begin
-
-(def
-  "def_end" @indent.end)
-
-(if
-  "if_end" @indent.end)
-
-(block
-  "block_end" @indent.end)
-
-(for
-  "for_end" @indent.end)
-
-(while
-  "while_end" @indent.end)
-
-(try
-  "try_end" @indent.end)
+  "def") @indent
 
 [
   "then"
@@ -49,7 +31,7 @@
   "else"
   "elsif"
   "catch"
-] @indent.branch
+] @outdent
 
 [
   "def_end"
@@ -61,6 +43,6 @@
   "}"
   "]"
   ")"
-] @indent.branch @indent.end
+] @outdent
 
-(comment) @indent.auto
+(comment) @opaque
