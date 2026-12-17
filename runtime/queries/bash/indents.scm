@@ -1,15 +1,15 @@
 [
-  (if_statement)
-  (for_statement)
-  (while_statement)
-  (case_statement)
-  (function_definition)
-  (compound_statement)
-  (subshell)
-  (command_substitution)
-  (do_group)
   (case_item)
-] @indent.begin
+  (case_statement)
+  (command_substitution)
+  (compound_statement)
+  (do_group)
+  (for_statement)
+  (function_definition)
+  (if_statement)
+  (subshell)
+  (while_statement)
+] @indent
 
 [
   "fi"
@@ -21,12 +21,4 @@
   "do"
   (elif_clause)
   (else_clause)
-] @indent.branch
-
-[
-  "fi"
-  "done"
-  "esac"
-  "}"
-  ")"
-] @indent.end
+] @outdent
