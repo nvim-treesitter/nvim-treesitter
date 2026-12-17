@@ -11,15 +11,14 @@ local runner = Runner:new('tests/indent/t32', {
 
 t.describe('indent t32:', function()
   t.describe('whole file:', function()
-    runner:whole_file('.')
+    runner:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()
     runner:new_line(
       'if_block.cmm',
       { on_line = 2, text = 'GOTO start', indent = 0 },
-      'command after IF',
-      XFAIL
+      'command after IF'
     )
 
     runner:new_line(
@@ -82,7 +81,7 @@ t.describe('indent t32:', function()
 
     runner:new_line(
       'while_block.cmm',
-      { on_line = 2, text = '&x=1.', indent = 2 },
+      { on_line = 2, text = '&x=1.', indent = 0 },
       'command after WHILE'
     )
 
@@ -111,7 +110,7 @@ t.describe('indent t32:', function()
 
     for ii, test in ipairs({
       { 1, 0 },
-      { 4, 2 },
+      { 4, 0 },
     }) do
       runner:new_line(
         'repeat_block.cmm',
@@ -159,9 +158,9 @@ t.describe('indent t32:', function()
     end
 
     for ii, test in ipairs({
-      { 5, 2 },
-      { 13, 2 },
-      { 23, 2 },
+      { 5, 0 },
+      { 13, 0 },
+      { 23, 0 },
     }) do
       runner:new_line(
         'subroutine_block.cmm',

@@ -1,22 +1,27 @@
+[
+  (block)
+  (if_block)
+] @indent
+
 (block
-  ")" @indent.branch .) @indent.begin
+  ")" @outdent .)
 
-(if_block) @indent.begin
-
+; the condition is followed by a block
 (if_block
-  (block)) @indent.dedent
+  (block)) @outdent
 
-(elif_block) @indent.branch
-
-(else_block) @indent.branch
+[
+  (elif_block)
+  (else_block)
+] @outdent
 
 (else_block
-  (if_block) @indent.dedent)
+  (if_block) @outdent)
 
-(while_block
-  (command_expression)) @indent.auto
-
-(repeat_block
-  (command_expression)) @indent.auto
-
-(comment) @indent.auto
+[
+  (while_block
+    (command_expression))
+  (repeat_block
+    (command_expression))
+  (comment)
+] @opaque
