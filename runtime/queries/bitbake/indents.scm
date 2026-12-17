@@ -10,154 +10,43 @@
   (binary_operator)
   (lambda)
   (concatenated_string)
-] @indent.begin
+  (list)
+  (dictionary)
+  (set)
+  (tuple)
+  (argument_list)
+  (parameters)
+  (if_statement)
+  (for_statement)
+  (while_statement)
+  (with_statement)
+  (try_statement)
+  (python_function_definition)
+  ; shell functions
+  (function_definition)
+  (anonymous_python_function)
+] @indent
 
-((list) @indent.align
-  (#set! indent.open_delimiter "[")
-  (#set! indent.close_delimiter "]"))
-
-((dictionary) @indent.align
-  (#set! indent.open_delimiter "{")
-  (#set! indent.close_delimiter "}"))
-
-((set) @indent.align
-  (#set! indent.open_delimiter "{")
-  (#set! indent.close_delimiter "}"))
-
-((for_statement) @indent.begin
-  (#set! indent.immediate 1))
-
-((if_statement) @indent.begin
-  (#set! indent.immediate 1))
-
-((while_statement) @indent.begin
-  (#set! indent.immediate 1))
-
-((try_statement) @indent.begin
-  (#set! indent.immediate 1))
-
-(ERROR
-  "try"
-  ":" @indent.begin
-  (#set! indent.immediate 1))
-
-((python_function_definition) @indent.begin
-  (#set! indent.immediate 1))
-
-(function_definition) @indent.begin
-
-(anonymous_python_function) @indent.begin
-
-((with_statement) @indent.begin
-  (#set! indent.immediate 1))
-
-(if_statement
-  condition: (parenthesized_expression) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")")
-  (#set! indent.avoid_last_matching_next 1))
-
-(while_statement
-  condition: (parenthesized_expression) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")")
-  (#set! indent.avoid_last_matching_next 1))
-
-(ERROR
-  "(" @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")")
-  .
-  (_))
-
-((argument_list) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-((parameters) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")")
-  (#set! indent.avoid_last_matching_next 1))
-
-((tuple) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-(ERROR
-  "[" @indent.align
-  (#set! indent.open_delimiter "[")
-  (#set! indent.close_delimiter "]")
-  .
-  (_))
-
-(ERROR
-  "{" @indent.align
-  (#set! indent.open_delimiter "{")
-  (#set! indent.close_delimiter "}")
-  .
-  (_))
+; blocks end with their indentation
+[
+  (if_statement)
+  (for_statement)
+  (while_statement)
+  (with_statement)
+  (try_statement)
+  (python_function_definition)
+  (elif_clause)
+  (else_clause)
+  (except_clause)
+  (finally_clause)
+] @extend
 
 [
+  (return_statement)
   (break_statement)
   (continue_statement)
-] @indent.dedent
-
-(ERROR
-  (_) @indent.branch
-  ":"
-  .
-  (#lua-match? @indent.branch "^else"))
-
-(ERROR
-  (_) @indent.branch @indent.dedent
-  ":"
-  .
-  (#lua-match? @indent.branch "^elif"))
-
-(parenthesized_expression
-  ")" @indent.end)
-
-(generator_expression
-  ")" @indent.end)
-
-(list_comprehension
-  "]" @indent.end)
-
-(set_comprehension
-  "}" @indent.end)
-
-(dictionary_comprehension
-  "}" @indent.end)
-
-(tuple_pattern
-  ")" @indent.end)
-
-(list_pattern
-  "]" @indent.end)
-
-(function_definition
-  "}" @indent.end)
-
-(anonymous_python_function
-  "}" @indent.end)
-
-(return_statement
-  [
-    (_) @indent.end
-    (_
-      [
-        (_)
-        ")"
-        "}"
-        "]"
-      ] @indent.end .)
-    (attribute
-      attribute: (_) @indent.end)
-    (call
-      arguments: (_
-        ")" @indent.end))
-    "return" @indent.end
-  ] .)
+  (raise_statement)
+] @extend.prevent-once
 
 [
   ")"
@@ -167,6 +56,88 @@
   (else_clause)
   (except_clause)
   (finally_clause)
-] @indent.branch
+] @outdent
 
-(string) @indent.auto
+; align with the first element (unless that is a collection that continues on the next lines)
+(argument_list
+  .
+  "("
+  .
+  (_) @anchor) @align
+
+(parameters
+  .
+  "("
+  .
+  (_) @anchor) @align
+
+; (not in the condition of "if", where the aligned lines would line up with the block)
+((parenthesized_expression
+  .
+  "("
+  .
+  (_) @anchor) @align
+  (#not-has-parent? @align if_statement))
+
+(tuple
+  .
+  "("
+  .
+  (_) @anchor
+  (#not-kind-eq? @anchor "list" "dictionary" "set" "tuple")) @align
+
+(list
+  .
+  "["
+  .
+  (_) @anchor
+  (#not-kind-eq? @anchor "list" "dictionary" "set" "tuple")) @align
+
+(dictionary
+  .
+  "{"
+  .
+  (_) @anchor
+  (#not-kind-eq? @anchor "list" "dictionary" "set" "tuple")) @align
+
+(set
+  .
+  "{"
+  .
+  (_) @anchor
+  (#not-kind-eq? @anchor "list" "dictionary" "set" "tuple")) @align
+
+; PEP 8: continuation lines in the header of a block get an extra level to distinguish them from
+; the block, unless the closing bracket is on its own line
+(python_function_definition
+  parameters: (parameters) @indent.always
+  (#lua-match? @indent.always "[^\n ]%)$"))
+
+([
+  (if_statement
+    condition: (parenthesized_expression) @indent.always)
+  (elif_clause
+    condition: (parenthesized_expression) @indent.always)
+  (while_statement
+    condition: (parenthesized_expression) @indent.always)
+]
+  (#lua-match? @indent.always "[^\n ]%)$"))
+
+(string) @opaque
+
+; unfinished code
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ]
+  .
+  (_) @anchor) @align @extend

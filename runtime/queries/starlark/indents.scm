@@ -1,49 +1,44 @@
 [
-  (list)
+  (argument_list)
+  (binary_operator)
   (dictionary)
-  (set)
+  (dictionary_comprehension)
   (for_statement)
+  (function_definition)
   (if_statement)
+  (lambda)
+  (list)
+  (list_comprehension)
+  (list_pattern)
+  (parameters)
+  (parenthesized_expression)
+  (set)
+  (set_comprehension)
+  (tuple)
+  (tuple_pattern)
   (while_statement)
   (with_statement)
-  (parenthesized_expression)
-  (dictionary_comprehension)
-  (list_comprehension)
-  (set_comprehension)
-  (tuple_pattern)
-  (list_pattern)
-  (binary_operator)
-  (lambda)
-  (function_definition)
-] @indent.begin
+] @indent
 
-(if_statement
-  condition: (parenthesized_expression) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-((ERROR
+([
+  (argument_list)
+  (parameters)
+  (tuple)
+]
   "("
   .
-  (_)) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+  (_) @anchor) @align
 
-((argument_list) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+(if_statement
+  condition: (parenthesized_expression
+    "("
+    .
+    (_) @anchor) @align)
 
-((argument_list) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-((parameters) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-((tuple) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+(ERROR
+  "("
+  .
+  (_) @anchor) @align
 
 [
   ")"
@@ -51,6 +46,6 @@
   "}"
   (elif_clause)
   (else_clause)
-] @indent.branch
+] @outdent
 
-(string) @indent.auto
+(string) @opaque
