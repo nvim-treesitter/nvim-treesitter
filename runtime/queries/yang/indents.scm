@@ -1,20 +1,13 @@
-(module) @indent.begin
-
-(submodule) @indent.begin
-
-(statement) @indent.begin
-
-(extension_statement) @indent.begin
-
-(statement
-  ";" @indent.end)
-
-(extension_statement
-  ";" @indent.end)
+[
+  (extension_statement)
+  (module)
+  (statement)
+  (submodule)
+] @indent
 
 (block
-  "}" @indent.end @indent.branch)
+  "}" @outdent)
 
-((string) @indent.align
-  (#set! indent.open_delimiter "\"")
-  (#set! indent.close_delimiter "\""))
+; the lines of a string are aligned with its first line
+(string
+  (string_fragment) @anchor) @align
