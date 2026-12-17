@@ -1,49 +1,41 @@
 [
+  (arguments)
+  (block)
   (class_body)
+  (formal_parameter_list)
   (function_body)
   (function_expression_body)
-  (declaration
-    (initializers))
-  (switch_block)
-  (formal_parameter_list)
-  (formal_parameter)
+  (initializers)
   (list_literal)
   (return_statement)
-  (arguments)
+  (switch_block)
+  (switch_statement_case)
+  (switch_statement_default)
   (try_statement)
-] @indent.begin
+] @indent
 
-(switch_block
-  (_) @indent.begin
-  (#set! indent.immediate 1)
-  (#set! indent.start_at_same_line 1))
+[
+  ")"
+  "]"
+  "}"
+] @outdent
 
+; the statements of a case, until `break` or `return`
 [
   (switch_statement_case)
   (switch_statement_default)
-] @indent.branch
+] @extend
 
 [
-  "("
-  ")"
-  "{"
-  "}"
-  "["
-  "]"
-] @indent.branch
+  (break_statement)
+  (return_statement)
+] @extend.prevent-once
 
-"}" @indent.end
+(comment) @opaque
 
-(return_statement
-  ";" @indent.end)
-
-(break_statement
-  ";" @indent.end)
-
-(comment) @indent.ignore
-
-; dedenting the else block is painfully slow; replace with simpler strategy
-; (if_statement) @indent.begin
-; (if_statement
-;   (block) @indent.branch)
-(if_statement) @indent.auto
+(ERROR
+  [
+    "("
+    "["
+    "{"
+  ] @indent @extend)
