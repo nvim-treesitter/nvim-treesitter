@@ -10,23 +10,16 @@
   "match"
   ":"
   "="
-] @indent.begin
+] @indent
 
 (ERROR
-  ":") @indent.begin
+  ":") @indent
 
 (ERROR
-  "=") @indent.begin
-
-(arguments
-  ")" @indent.end)
-
-"}" @indent.end
-
-(end_marker) @indent.end
+  "=") @indent
 
 [
   ")"
   "]"
   "}"
-] @indent.branch
+] @outdent

@@ -1,11 +1,11 @@
 [
   (object)
   (array)
-] @indent.begin
+] @indent
 
 [
   "}"
   "]"
-] @indent.branch
+] @outdent
 
-(comment) @indent.ignore
+(comment) @opaque

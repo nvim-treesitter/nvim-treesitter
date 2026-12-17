@@ -6,7 +6,7 @@
   (array_creation)
   (formal_parameters)
   (actual_parameters)
-] @indent.begin
+] @indent
 
 [
   "("
@@ -14,17 +14,11 @@
   "["
   "]"
   "}"
-] @indent.branch
+] @outdent
 
-[
-  ")"
-  "]"
-  "}"
-] @indent.end
-
-(comment_line) @indent.ignore
+(comment_line) @opaque
 
 [
   (ERROR)
   (comment_block)
-] @indent.auto
+] @opaque

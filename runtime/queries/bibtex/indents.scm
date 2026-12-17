@@ -1,8 +1,8 @@
-(entry) @indent.begin
+(entry) @indent
 
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
-(comment) @indent.ignore
+(comment) @opaque

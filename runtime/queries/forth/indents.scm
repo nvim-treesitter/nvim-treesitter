@@ -1,3 +1,3 @@
-(word_definition) @indent.begin
+(word_definition) @indent
 
-(end_definition) @indent.end @indent.branch
+(end_definition) @outdent

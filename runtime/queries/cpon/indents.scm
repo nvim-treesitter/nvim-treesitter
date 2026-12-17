@@ -3,15 +3,15 @@
   (map)
   (imap)
   (array)
-] @indent.begin
+] @indent
 
 [
   "]"
   "}"
   ">"
-] @indent.end @indent.branch
+] @outdent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

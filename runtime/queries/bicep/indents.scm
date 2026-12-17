@@ -1,27 +1,16 @@
 [
   (array)
   (object)
-] @indent.begin
+] @indent
 
-"}" @indent.end
+"}" @outdent
 
-[
-  "{"
-  "}"
-] @indent.branch
+"]" @outdent
 
-[
-  "["
-  "]"
-] @indent.branch
-
-[
-  "("
-  ")"
-] @indent.branch
+")" @outdent
 
 [
   (ERROR)
   (comment)
   (diagnostic_comment)
-] @indent.auto
+] @opaque

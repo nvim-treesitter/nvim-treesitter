@@ -4,46 +4,40 @@
   (state)
   (block)
   (member_decl)
-] @indent.begin
-
-(block
-  "}" @indent.end)
+] @indent
 
 [
   "else"
   "}"
-] @indent.branch
+] @outdent
 
-(call_expression) @indent.begin
-
-(call_expression
-  ")" @indent.end)
+(call_expression) @indent
 
 (if_statement
-  condition: (_) @indent.begin)
+  condition: (_) @indent)
 
 (if_statement
   consequence: (_) @_consequence
-  (#not-kind-eq? @_consequence block)) @indent.begin
+  (#not-kind-eq? @_consequence block)) @indent
 
 (else_statement
   consequence: (_) @_consequence
-  (#not-kind-eq? @_consequence block)) @indent.begin
+  (#not-kind-eq? @_consequence block)) @indent
 
 (while_statement
   body: (statement
     (_) @_body)
-  (#not-kind-eq? @_body block)) @indent.begin
+  (#not-kind-eq? @_body block)) @indent
 
 (for_statement
   body: (statement
     (_) @_body)
-  (#not-kind-eq? @_body block)) @indent.begin
+  (#not-kind-eq? @_body block)) @indent
 
-(init_declarator) @indent.begin
+(init_declarator) @indent
 
 (transition
-  condition: (_) @indent.begin)
+  condition: (_) @indent)
 
 [
   "#define"
@@ -56,6 +50,6 @@
 [
   (preproc_arg)
   (string_literal)
-] @indent.ignore
+] @opaque
 
-(comment) @indent.auto
+(comment) @opaque

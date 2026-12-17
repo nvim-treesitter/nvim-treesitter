@@ -1,1 +1,1 @@
-(document) @indent.auto
+(document) @opaque
