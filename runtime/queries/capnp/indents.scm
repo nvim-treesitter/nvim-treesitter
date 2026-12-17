@@ -1,40 +1,44 @@
 [
   (annotation_targets)
   (const)
+  (const_list)
   (enum)
-  (interface)
-  (implicit_generics)
+  (field)
   (generics)
   (group)
+  (implicit_generics)
+  (interface)
+  (method)
   (method_parameters)
   (named_return_types)
   (struct)
+  (struct_shorthand)
   (union)
-  (field)
-] @indent.begin
-
-((struct_shorthand
-  (property)) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-((method
-  (field_version)) @indent.align
-  (#set! indent.open_delimiter field_version))
-
-((const_list
-  (const_value)) @indent.align
-  (#set! indent.open_delimiter "[")
-  (#set! indent.close_delimiter "]"))
-
-(concatenated_string) @indent.align
+] @indent
 
 [
-  "}"
   ")"
-] @indent.end @indent.branch
+  "}"
+] @outdent
 
+(struct_shorthand
+  .
+  "("
+  .
+  (property) @anchor) @align
+
+(const_list
+  .
+  "["
+  .
+  (const_value) @anchor) @align
+
+(concatenated_string
+  .
+  (_) @anchor) @align
+
+; (lines in broken code keep their indent)
 [
-  (ERROR)
   (comment)
-] @indent.auto
+  (ERROR)
+] @opaque
