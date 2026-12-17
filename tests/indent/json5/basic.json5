@@ -1,0 +1,11 @@
+// comment
+{
+  name: "example",
+  tags: [
+    "a",
+    "b",
+  ],
+  nested: {
+    value: 1,
+  },
+}
