@@ -118,11 +118,11 @@ return {
   },
   bp = {
     install_info = {
-      revision = '7fcdf705e70651ac4e767a88a6977f639ecad73a',
+      revision = 'v0.8.0',
       url = 'https://github.com/ambroisie/tree-sitter-bp',
     },
     readme_note = 'Android Blueprint',
-    tier = 2,
+    tier = 1,
   },
   bpftrace = {
     install_info = {
@@ -203,10 +203,10 @@ return {
   },
   cmake = {
     install_info = {
-      revision = 'a3ec2b2144daf7132e7ee824d8cab9610523d10f',
+      revision = 'v0.7.6',
       url = 'https://github.com/uyha/tree-sitter-cmake',
     },
-    tier = 2,
+    tier = 1,
   },
   comment = {
     install_info = {
@@ -284,10 +284,10 @@ return {
   },
   d = {
     install_info = {
-      revision = '64f27931b4e6fdd75af1102c79bacbca68a8dacc',
+      revision = 'v0.9.1',
       url = 'https://github.com/gdamore/tree-sitter-d',
     },
-    tier = 2,
+    tier = 1,
   },
   dart = {
     install_info = {
@@ -446,17 +446,17 @@ return {
   },
   enforce = {
     install_info = {
-      revision = 'f6daeccf744141c13b4a94c39d7de22307173735',
+      revision = 'v0.4.1',
       url = 'https://github.com/simonvic/tree-sitter-enforce',
     },
-    tier = 2,
+    tier = 1,
   },
   erlang = {
     install_info = {
-      revision = '050f27b277519c217b370b25e1977f1fa5da3027',
+      revision = '0.23.0',
       url = 'https://github.com/WhatsApp/tree-sitter-erlang',
     },
-    tier = 2,
+    tier = 1,
   },
   facility = {
     install_info = {
@@ -890,10 +890,10 @@ return {
   },
   idris = {
     install_info = {
-      revision = '5104c80fda9cb767f8d8000452c38ddf09ecb382',
+      revision = 'v0.1.0',
       url = 'https://github.com/kayhide/tree-sitter-idris',
     },
-    tier = 2,
+    tier = 1,
   },
   ini = {
     install_info = {
@@ -1127,10 +1127,10 @@ return {
   },
   liquidsoap = {
     install_info = {
-      revision = '270e01c2b590b79d48955df1e02b8431ae9d5356',
+      revision = 'v1.2.5',
       url = 'https://github.com/savonet/tree-sitter-liquidsoap',
     },
-    tier = 2,
+    tier = 1,
   },
   llvm = {
     install_info = {
@@ -1211,10 +1211,10 @@ return {
   },
   menhir = {
     install_info = {
-      revision = 'c627248d76a61be0bd8114f0b11e6320eb83666e',
+      revision = 'v0.6.1',
       url = 'https://github.com/tmcgilchrist/tree-sitter-menhir',
     },
-    tier = 2,
+    tier = 1,
   },
   mermaid = {
     install_info = {
@@ -1352,10 +1352,10 @@ return {
   },
   pascal = {
     install_info = {
-      revision = '3a274dce7346b7d5e3238ff7450e0a45c0701d78',
+      revision = 'v0.10.3',
       url = 'https://github.com/Isopod/tree-sitter-pascal',
     },
-    tier = 2,
+    tier = 1,
   },
   passwd = {
     install_info = {
@@ -1414,10 +1414,10 @@ return {
   },
   pkl = {
     install_info = {
-      revision = '438dc0ddd3785ffa4d173a91fa956e193957d022',
+      revision = 'v0.22.0',
       url = 'https://github.com/apple/tree-sitter-pkl',
     },
-    tier = 2,
+    tier = 1,
   },
   po = {
     install_info = {
@@ -1452,10 +1452,10 @@ return {
   powershell = {
     filetype = 'ps1',
     install_info = {
-      revision = '65ea6919e816a7ac142acec7ee72757f89db8439',
+      revision = 'v0.26.6',
       url = 'https://github.com/airbus-cert/tree-sitter-powershell',
     },
-    tier = 2,
+    tier = 1,
   },
   printf = {
     install_info = {
@@ -1561,11 +1561,11 @@ return {
   },
   qmljs = {
     install_info = {
-      revision = 'de96ed62abded51fcdfcbeaaa120e0dd0d20c697',
+      revision = '0.3.1',
       url = 'https://github.com/yuja/tree-sitter-qmljs',
     },
     requires = { 'ecma' },
-    tier = 2,
+    tier = 1,
   },
   query = {
     install_info = {
@@ -1612,10 +1612,10 @@ return {
   },
   rbs = {
     install_info = {
-      revision = 'ff2d91789c0edec421b5c51bad79f59a2abfa81e',
+      revision = 'v0.2.3',
       url = 'https://github.com/joker1007/tree-sitter-rbs',
     },
-    tier = 2,
+    tier = 1,
   },
   re2c = {
     install_info = {
@@ -1747,10 +1747,10 @@ return {
   },
   scheme = {
     install_info = {
-      revision = '45c72463ac4260ef6e07d1c0642ed43d4e9957b4',
+      revision = 'v0.25.0',
       url = 'https://github.com/6cdh/tree-sitter-scheme',
     },
-    tier = 2,
+    tier = 1,
   },
   scss = {
     install_info = {
@@ -1918,10 +1918,10 @@ return {
   superhtml = {
     install_info = {
       location = 'tree-sitter-superhtml',
-      revision = 'b00f3d25e7e8103d18c08961ca39be7c282923ed',
+      revision = 'v0.7.1',
       url = 'https://github.com/kristoff-it/superhtml',
     },
-    tier = 2,
+    tier = 1,
   },
   surface = {
     install_info = {
@@ -2021,10 +2021,10 @@ return {
   },
   tera = {
     install_info = {
-      revision = '5fff1363a3e474765ee8dfd546630c2a8a7c6cc4',
+      revision = 'v0.1.3',
       url = 'https://github.com/uncenter/tree-sitter-tera',
     },
-    tier = 2,
+    tier = 1,
   },
   terraform = {
     install_info = {
@@ -2163,10 +2163,10 @@ return {
   },
   usd = {
     install_info = {
-      revision = '7bbe1e8dc991bd488e6a96f7931316f55a401589',
+      revision = 'v0.8.1',
       url = 'https://github.com/ColinKennedy/tree-sitter-usd',
     },
-    tier = 2,
+    tier = 1,
   },
   uxntal = {
     install_info = {
@@ -2228,10 +2228,10 @@ return {
   },
   vrl = {
     install_info = {
-      revision = '8cf3be35891e366087c01bef55d3fe96750997a5',
+      revision = 'v0.2.0',
       url = 'https://github.com/belltoy/tree-sitter-vrl',
     },
-    tier = 2,
+    tier = 1,
   },
   vue = {
     install_info = {
