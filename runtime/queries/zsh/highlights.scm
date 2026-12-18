@@ -101,13 +101,18 @@
   "select"
   "until"
   "while"
+  "repeat"
 ] @keyword.repeat
+
+"always" @keyword.exception
 
 [
   "declare"
   "typeset"
   "readonly"
   "local"
+  "integer"
+  "float"
   "unset"
   "unsetenv"
 ] @keyword
