@@ -954,7 +954,7 @@ return {
     },
     readme_note = 'basic highlighting',
     requires = { 'jinja_inline' },
-    tier = 1,
+    tier = 3,
   },
   jinja_inline = {
     install_info = {
@@ -963,7 +963,7 @@ return {
       url = 'https://github.com/cathaysia/tree-sitter-jinja',
     },
     readme_note = 'needed for full highlighting',
-    tier = 1,
+    tier = 3,
   },
   jjdescription = {
     install_info = {
