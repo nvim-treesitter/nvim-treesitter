@@ -17,3 +17,20 @@
 ] @keyword.modifier
 
 "__launch_bounds__" @keyword.modifier
+
+; C++ modules and reflection (not supported by the cpp grammar yet)
+[
+  "export"
+  "import"
+  "module"
+] @keyword.import
+
+(module_name
+  (identifier) @module)
+
+"^^" @operator
+
+[
+  "[:"
+  ":]"
+] @punctuation.bracket
