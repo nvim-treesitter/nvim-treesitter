@@ -56,6 +56,7 @@
   "impl"
   "in"
   "inline"
+  "noinline"
   "let"
   "move"
   "mut"
