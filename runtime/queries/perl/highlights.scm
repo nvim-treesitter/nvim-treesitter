@@ -40,6 +40,10 @@
 
 "return" @keyword.return
 
+(format_statement
+  "format" @keyword
+  name: (bareword)? @function)
+
 [
   "sub"
   "method"
@@ -93,6 +97,7 @@
   phase: _ @keyword)
 
 [
+  "not"
   "or"
   "xor"
   "and"
@@ -122,6 +127,7 @@
 (boolean) @boolean
 
 [
+  (format_content)
   (string_literal)
   (interpolated_string_literal)
   (quoted_word_list)
