@@ -27,7 +27,7 @@ Before describing these in detail, some general advice:
 >
 > Tier 1 parsers (preferred) in addition need to
 > * make regular releases following semver (_patch_ for fixes not affecting queries; _minor_ for changes introducing new nodes or patterns; _major_ for changes removing nodes or previously valid patterns)
-> * provide WASM release artifacts
+> * provide WASM release artifacts (recommended; not required as long as Nvim does not use them)
 
 To add a new parser, edit the following files:
 
