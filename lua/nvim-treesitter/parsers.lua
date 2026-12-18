@@ -147,10 +147,10 @@ return {
   },
   c3 = {
     install_info = {
-      revision = 'a279a2fe3c3ed07b40ded315cf72de8a76236dae',
+      revision = 'v13.0.1',
       url = 'https://github.com/c3lang/tree-sitter-c3',
     },
-    tier = 2,
+    tier = 1,
   },
   c_sharp = {
     install_info = {
@@ -869,10 +869,10 @@ return {
   },
   hurl = {
     install_info = {
-      revision = '83defb6c6577442ffdf313f0e464e1524094ea01',
+      revision = 'v1.8.0',
       url = 'https://github.com/pfeiferj/tree-sitter-hurl',
     },
-    tier = 2,
+    tier = 1,
   },
   hyprlang = {
     install_info = {
@@ -1374,10 +1374,10 @@ return {
   perl = {
     install_info = {
       generate = true,
-      revision = '958801eabfa4c0e4e5d7fc618d76836b65ef43a9',
+      revision = 'v2.1.3',
       url = 'https://github.com/tree-sitter-perl/tree-sitter-perl',
     },
-    tier = 2,
+    tier = 1,
   },
   php = {
     install_info = {
@@ -1978,10 +1978,10 @@ return {
   },
   t32 = {
     install_info = {
-      revision = 'd36444f35ca71cc2dbd4c7db6ef872281fafedd1',
+      revision = 'v10.0.0',
       url = 'https://github.com/xasc/tree-sitter-t32',
     },
-    tier = 2,
+    tier = 1,
   },
   tablegen = {
     install_info = {
