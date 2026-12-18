@@ -407,7 +407,7 @@ return {
       revision = 'f742f2fe327463335e8671a87c0b9b396905d1d1',
       url = 'https://github.com/connorlay/tree-sitter-eex',
     },
-    tier = 2,
+    tier = 3,
   },
   elixir = {
     install_info = {
@@ -609,7 +609,7 @@ return {
       revision = 'f4685bf11ac466dd278449bcfe5fd014e94aa504',
       url = 'https://github.com/shunsambongi/tree-sitter-gitignore',
     },
-    tier = 2,
+    tier = 3,
   },
   gleam = {
     install_info = {
@@ -714,7 +714,7 @@ return {
       revision = '949a8a470559543857a62102c84700d291fc984c',
       url = 'https://github.com/omertuc/tree-sitter-go-work',
     },
-    tier = 2,
+    tier = 3,
   },
   gpg = {
     install_info = {
@@ -817,7 +817,7 @@ return {
       url = 'https://github.com/winston0410/tree-sitter-hjson',
     },
     requires = { 'json' },
-    tier = 2,
+    tier = 3,
   },
   hlsl = {
     install_info = {
@@ -832,7 +832,7 @@ return {
       revision = 'c390f10519ae69fdb03b3e5764f5592fb6924bcc',
       url = 'https://github.com/antosha417/tree-sitter-hocon',
     },
-    tier = 2,
+    tier = 3,
   },
   hoon = {
     install_info = {
@@ -1280,7 +1280,7 @@ return {
       revision = '0a95cfdc0745b6ae82f60d3a339b37f19b7b9267',
       url = 'https://github.com/alemuller/tree-sitter-ninja',
     },
-    tier = 2,
+    tier = 3,
   },
   nix = {
     install_info = {
@@ -1362,7 +1362,7 @@ return {
       revision = '20239395eacdc2e0923a7e5683ad3605aee7b716',
       url = 'https://github.com/ath3/tree-sitter-passwd',
     },
-    tier = 2,
+    tier = 3,
   },
   pem = {
     install_info = {
@@ -1929,7 +1929,7 @@ return {
       revision = 'f4586b35ac8548667a9aaa4eae44456c1f43d032',
       url = 'https://github.com/connorlay/tree-sitter-surface',
     },
-    tier = 2,
+    tier = 3,
   },
   svelte = {
     install_info = {
@@ -1960,7 +1960,7 @@ return {
       revision = '440d5f913d9465c9c776a1bd92334d32febcf065',
       url = 'https://github.com/RaafatTurki/tree-sitter-sxhkdrc',
     },
-    tier = 2,
+    tier = 3,
   },
   systemtap = {
     install_info = {
@@ -2313,7 +2313,7 @@ return {
       revision = '2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502',
       url = 'https://github.com/Hubro/tree-sitter-yang',
     },
-    tier = 2,
+    tier = 3,
   },
   yuck = {
     install_info = {
