@@ -104,6 +104,7 @@
   "declare"
   "implements"
   "override"
+  "virtual"
 ] @keyword
 
 [
