@@ -50,6 +50,10 @@
 
 (comment) @comment @spell
 
+(inline_prefix) @comment
+
+(inline_doc_comment) @comment.documentation @spell
+
 (method_member
   (method_name
     [
