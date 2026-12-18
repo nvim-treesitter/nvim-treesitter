@@ -211,7 +211,14 @@
   (erased_modifier)
   (consume_modifier)
   (update_modifier)
+  (into_modifier)
+  (tracked_modifier)
 ] @keyword.modifier
+
+[
+  "${"
+  "$["
+] @punctuation.special
 
 (null_literal) @constant.builtin
 
