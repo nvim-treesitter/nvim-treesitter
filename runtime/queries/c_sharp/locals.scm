@@ -3,19 +3,14 @@
   .
   (identifier) @local.definition.var)
 
-(variable_declarator
-  (tuple_pattern
-    (identifier) @local.definition.var))
-
 (declaration_expression
+  name: (identifier) @local.definition.var)
+
+(parenthesized_variable_designation
   name: (identifier) @local.definition.var)
 
 (foreach_statement
   left: (identifier) @local.definition.var)
-
-(foreach_statement
-  left: (tuple_pattern
-    (identifier) @local.definition.var))
 
 (parameter
   (identifier) @local.definition.parameter)
