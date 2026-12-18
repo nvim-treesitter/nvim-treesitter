@@ -32,7 +32,7 @@ Language | Tier | Queries
 [c](https://github.com/tree-sitter-grammars/tree-sitter-c) | unstable | `HFIJL`
 [c3](https://github.com/c3lang/tree-sitter-c3) | stable | `HFIJ `
 [c_sharp](https://github.com/tree-sitter/tree-sitter-c-sharp) | stable | `HF JL`
-[caddy](https://github.com/opa-oz/tree-sitter-caddy) | unmaintained | `HFIJ `
+[caddy](https://github.com/opa-oz/tree-sitter-caddy) | unstable | `HFIJ `
 [cairo](https://github.com/tree-sitter-grammars/tree-sitter-cairo) | unstable | `HFIJL`
 [capnp](https://github.com/tree-sitter-grammars/tree-sitter-capnp) | unstable | `HFIJL`
 [chatito](https://github.com/tree-sitter-grammars/tree-sitter-chatito) | unstable | `HFIJL`
