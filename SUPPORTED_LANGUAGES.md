@@ -110,7 +110,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [gotmpl](https://github.com/ngalaiko/tree-sitter-go-template) | unstable | `HF JL`
 [gowork](https://github.com/omertuc/tree-sitter-go-work) | unmaintained | `H  J `
 [gpg](https://github.com/tree-sitter-grammars/tree-sitter-gpg-config) | unstable | `H  J `
-[graphql](https://github.com/bkegley/tree-sitter-graphql) | unstable | `H IJ `
+[graphql](https://github.com/joowani/tree-sitter-graphql) | unstable | `H IJ `
 [gren](https://github.com/gren-lang/tree-sitter-gren) | unstable | `H  J `
 [groovy](https://github.com/murtaza64/tree-sitter-groovy) | unstable | `HFIJL`
 [groq](https://github.com/ajrussellaudio/tree-sitter-groq) | unstable | `HFIJ `
