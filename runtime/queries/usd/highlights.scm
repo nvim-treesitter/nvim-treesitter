@@ -22,9 +22,54 @@
 
 (string) @string
 
-(uniform) @function.builtin
+[
+  (uniform)
+  (varying)
+] @function.builtin
+
+[
+  (display_unit)
+  (permission)
+] @constant.builtin
 
 (variant_set_definition) @keyword
+
+; Array edits
+[
+  "edit"
+  "write"
+  "insert"
+  "erase"
+  "minsize"
+  "resize"
+  "maxsize"
+  "fill"
+  "to"
+  "at"
+] @keyword
+
+(array_edit_append
+  "append" @keyword)
+
+(array_edit_prepend
+  "prepend" @keyword)
+
+; Splines
+[
+  (spline_curve_type)
+  (spline_tangent_algorithm)
+  "pre"
+  "post"
+  "loop"
+  "sloped"
+  "repeat"
+  "reset"
+  "oscillate"
+  "none"
+  "held"
+  "linear"
+  "curve"
+] @keyword
 
 ; Prefer namespace highlighting, if any.
 ;
