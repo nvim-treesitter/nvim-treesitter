@@ -1,4 +1,3 @@
-; fold.scm
 [
   (comment)
   (entry)
