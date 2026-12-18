@@ -329,8 +329,8 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [yang](https://github.com/Hubro/tree-sitter-yang) | unmaintained | `HFIJ `
 [yuck](https://github.com/tree-sitter-grammars/tree-sitter-yuck) | unstable | `HFIJL`
 [zig](https://github.com/tree-sitter-grammars/tree-sitter-zig) | unstable | `HFIJL`
-[ziggy](https://github.com/kristoff-it/ziggy) | unmaintained | `H I  `
-[ziggy_schema](https://github.com/kristoff-it/ziggy) | unmaintained | `H I  `
+[ziggy](https://github.com/kristoff-it/ziggy) | unstable | `H I  `
+[ziggy_schema](https://github.com/kristoff-it/ziggy) | unstable | `H I  `
 [zsh](https://github.com/georgeharker/tree-sitter-zsh) | stable | `HF JL`
 [^bp]: Android Blueprint
 [^ecma]: queries required by javascript, typescript, tsx, qmljs
