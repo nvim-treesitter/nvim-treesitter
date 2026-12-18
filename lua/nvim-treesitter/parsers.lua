@@ -2331,18 +2331,18 @@ return {
   ziggy = {
     install_info = {
       location = 'tree-sitter-ziggy',
-      revision = '4353b20ef2ac750e35c6d68e4eb2a07c2d7cf901',
+      revision = '7fc62a537ba3e3a84287025b5b794e0cfaadef2f',
       url = 'https://github.com/kristoff-it/ziggy',
     },
-    tier = 3,
+    tier = 2,
   },
   ziggy_schema = {
     install_info = {
       location = 'tree-sitter-ziggy-schema',
-      revision = '4353b20ef2ac750e35c6d68e4eb2a07c2d7cf901',
+      revision = '7fc62a537ba3e3a84287025b5b794e0cfaadef2f',
       url = 'https://github.com/kristoff-it/ziggy',
     },
-    tier = 3,
+    tier = 2,
   },
   zsh = {
     install_info = {

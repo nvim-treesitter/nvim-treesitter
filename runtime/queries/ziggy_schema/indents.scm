@@ -1,3 +1,6 @@
-(struct) @indent.begin
+[
+  (struct)
+  (union)
+] @indent.begin
 
 "}" @indent.end
