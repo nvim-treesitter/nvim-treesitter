@@ -22,7 +22,12 @@
 (attribute) @attribute
 
 ; Conditionals
-"if" @keyword.conditional
+[
+  "if"
+  "else"
+  "otherwise"
+  "fallback"
+] @keyword.conditional
 
 ; Repeats
 "for" @keyword.repeat
@@ -31,7 +36,12 @@
   "_" @punctuation.special)
 
 ; Keywords
-"let" @keyword
+[
+  "let"
+  "try"
+] @keyword
+
+"func" @keyword.function
 
 "in" @keyword.operator
 
@@ -55,7 +65,12 @@
   "!~"
   "!"
   "="
+  "->"
+  "~"
 ] @operator
+
+; Variables
+(identifier) @variable
 
 ; Fields & Properties
 (field
@@ -80,8 +95,12 @@
 
 (builtin_function) @function.builtin
 
-; Variables
-(identifier) @variable
+; Parameters
+(parameter
+  name: (identifier) @variable.parameter)
+
+(labeled_argument
+  label: (identifier) @variable.parameter)
 
 ; Types
 (primitive_type) @type.builtin
@@ -124,6 +143,9 @@
   (ellipsis)
   "?"
 ] @punctuation.special
+
+(spread_expression
+  "..." @punctuation.special)
 
 ; Literals
 (string) @string
