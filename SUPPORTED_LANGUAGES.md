@@ -37,23 +37,23 @@ Language | Tier | Queries
 [capnp](https://github.com/tree-sitter-grammars/tree-sitter-capnp) | unstable | `HFIJL`
 [chatito](https://github.com/tree-sitter-grammars/tree-sitter-chatito) | unstable | `HFIJL`
 [circom](https://github.com/Decurity/tree-sitter-circom) | unstable | `HF JL`
-[clojure](https://github.com/sogaiu/tree-sitter-clojure) | unstable | `HF JL`
+[clojure](https://github.com/clj-commons/tree-sitter-clojure) | unstable | `HF JL`
 [cmake](https://github.com/uyha/tree-sitter-cmake) | unstable | `HFIJ `
 [comment](https://github.com/stsewd/tree-sitter-comment) | unstable | `H    `
 [commonlisp](https://github.com/tree-sitter-grammars/tree-sitter-commonlisp) | unstable | `HF JL`
 [cooklang](https://github.com/addcninblue/tree-sitter-cooklang) | unstable | `H  J `
-[corn](https://github.com/jakestanger/tree-sitter-corn) | unstable | `HFIJL`
+[corn](https://github.com/corn-config/tree-sitter-corn) | unstable | `HFIJL`
 [cpon](https://github.com/tree-sitter-grammars/tree-sitter-cpon) | unstable | `HFIJL`
 [cpp](https://github.com/tree-sitter/tree-sitter-cpp) | unstable | `HFIJL`
 [css](https://github.com/tree-sitter/tree-sitter-css) | unstable | `HFIJ `
 [csv](https://github.com/tree-sitter-grammars/tree-sitter-csv) | unstable | `H    `
 [cuda](https://github.com/tree-sitter-grammars/tree-sitter-cuda) | unstable | `HFIJL`
-[cue](https://github.com/eonpatapon/tree-sitter-cue) | unstable | `HFIJL`
+[cue](https://github.com/cue-lang/tree-sitter-cue) | unstable | `HFIJL`
 [d](https://github.com/gdamore/tree-sitter-d) | unstable | `HFIJL`
 [dart](https://github.com/UserNobody14/tree-sitter-dart) | unstable | `HFIJL`
 [desktop](https://github.com/ValdezFOmar/tree-sitter-desktop) | stable | `HF J `
 [devicetree](https://github.com/joelspadin/tree-sitter-devicetree) | unstable | `HFIJL`
-[dhall](https://github.com/jbellerb/tree-sitter-dhall) | unstable | `HF J `
+[dhall](https://github.com/waves/tree-sitter-dhall) | unstable | `HF J `
 [diff](https://github.com/tree-sitter-grammars/tree-sitter-diff) | unstable | `HF J `
 [disassembly](https://github.com/ColinKennedy/tree-sitter-disassembly) | unstable | `H  J `
 [djot](https://github.com/treeman/tree-sitter-djot) | unmaintained | `HFIJL`
@@ -97,8 +97,8 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [gitignore](https://github.com/shunsambongi/tree-sitter-gitignore) | unstable | `H  J `
 [gleam](https://github.com/gleam-lang/tree-sitter-gleam) | unstable | `HFIJL`
 [glimmer](https://github.com/ember-tooling/tree-sitter-glimmer)[^glimmer] | unstable | `HFIJL`
-[glimmer_javascript](https://github.com/NullVoxPopuli/tree-sitter-glimmer-javascript) | unstable | `HFIJL`
-[glimmer_typescript](https://github.com/NullVoxPopuli/tree-sitter-glimmer-typescript) | unstable | `HFIJ `
+[glimmer_javascript](https://github.com/ember-tooling/tree-sitter-glimmer-javascript) | unstable | `HFIJL`
+[glimmer_typescript](https://github.com/ember-tooling/tree-sitter-glimmer-typescript) | unstable | `HFIJ `
 [glsl](https://github.com/tree-sitter-grammars/tree-sitter-glsl) | unstable | `HFIJL`
 [gn](https://github.com/tree-sitter-grammars/tree-sitter-gn) | unstable | `HFIJL`
 [gnuplot](https://github.com/dpezto/tree-sitter-gnuplot) | stable | `HF J `
@@ -111,7 +111,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [gowork](https://github.com/omertuc/tree-sitter-go-work) | unstable | `H  J `
 [gpg](https://github.com/tree-sitter-grammars/tree-sitter-gpg-config) | unstable | `H  J `
 [graphql](https://github.com/bkegley/tree-sitter-graphql) | unstable | `H IJ `
-[gren](https://github.com/MaeBrooks/tree-sitter-gren) | unstable | `H  J `
+[gren](https://github.com/gren-lang/tree-sitter-gren) | unstable | `H  J `
 [groovy](https://github.com/murtaza64/tree-sitter-groovy) | unstable | `HFIJL`
 [groq](https://github.com/ajrussellaudio/tree-sitter-groq) | unstable | `HFIJ `
 [gstlaunch](https://github.com/tree-sitter-grammars/tree-sitter-gstlaunch) | unstable | `H    `
@@ -120,7 +120,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [haskell](https://github.com/tree-sitter-grammars/tree-sitter-haskell) | unstable | `HF JL`
 [haskell_persistent](https://github.com/MercuryTechnologies/tree-sitter-haskell-persistent) | unstable | `HF   `
 [hcl](https://github.com/tree-sitter-grammars/tree-sitter-hcl) | unstable | `HFIJ `
-[heex](https://github.com/connorlay/tree-sitter-heex) | unstable | `HFIJL`
+[heex](https://github.com/phoenixframework/tree-sitter-heex) | unstable | `HFIJL`
 [helm](https://github.com/ngalaiko/tree-sitter-go-template) | unstable | `HF JL`
 [hjson](https://github.com/winston0410/tree-sitter-hjson) | unstable | `HFIJL`
 [hlsl](https://github.com/tree-sitter-grammars/tree-sitter-hlsl) | unstable | `HFIJL`
@@ -151,7 +151,7 @@ html_tags (queries only)[^html_tags] | unstable | `H IJ `
 [jsonnet](https://github.com/sourcegraph/tree-sitter-jsonnet) | unstable | `HF JL`
 jsx (queries only)[^jsx] | unstable | `HFIJ `
 [julia](https://github.com/tree-sitter-grammars/tree-sitter-julia) | unstable | `HFIJL`
-[just](https://github.com/IndianBoy42/tree-sitter-just) | unstable | `HFIJL`
+[just](https://github.com/casey/tree-sitter-just) | unstable | `HFIJL`
 [kcl](https://github.com/kcl-lang/tree-sitter-kcl) | unstable | `HF J `
 [kconfig](https://github.com/tree-sitter-grammars/tree-sitter-kconfig) | unstable | `HFIJL`
 [kdl](https://github.com/tree-sitter-grammars/tree-sitter-kdl) | stable | `HFIJL`
@@ -194,7 +194,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [objdump](https://github.com/ColinKennedy/tree-sitter-objdump) | unstable | `H  J `
 [ocaml](https://github.com/tree-sitter/tree-sitter-ocaml) | unstable | `HFIJL`
 [ocaml_interface](https://github.com/tree-sitter/tree-sitter-ocaml) | unstable | `HFIJL`
-[ocamllex](https://github.com/atom-ocaml/tree-sitter-ocamllex) | unstable | `H  J `
+[ocamllex](https://github.com/314eter/tree-sitter-ocamllex) | unstable | `H  J `
 [odin](https://github.com/tree-sitter-grammars/tree-sitter-odin) | unstable | `HFIJL`
 [pascal](https://github.com/Isopod/tree-sitter-pascal) | unstable | `HFIJL`
 [passwd](https://github.com/ath3/tree-sitter-passwd) | unstable | `H    `
@@ -246,7 +246,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [ron](https://github.com/tree-sitter-grammars/tree-sitter-ron) | unstable | `HFIJL`
 [rst](https://github.com/stsewd/tree-sitter-rst) | unstable | `H  JL`
 [ruby](https://github.com/tree-sitter/tree-sitter-ruby) | unstable | `HFIJL`
-[runescript](https://github.com/2004Scape/tree-sitter-runescript) | unstable | `H  J `
+[runescript](https://github.com/LostCityRS/tree-sitter-runescript) | unstable | `H  J `
 [rust](https://github.com/tree-sitter/tree-sitter-rust) | unstable | `HFIJL`
 [scala](https://github.com/tree-sitter/tree-sitter-scala) | unstable | `HFIJL`
 [scfg](https://github.com/rockorager/tree-sitter-scfg) | unstable | `H  J `
@@ -288,7 +288,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [teal](https://github.com/euclidianAce/tree-sitter-teal) | unstable | `HFIJL`
 [templ](https://github.com/vrischmann/tree-sitter-templ) | unstable | `HF J `
 [tera](https://github.com/uncenter/tree-sitter-tera) | unstable | `H  J `
-[terraform](https://github.com/MichaHoffmann/tree-sitter-hcl) | unstable | `HFIJ `
+[terraform](https://github.com/tree-sitter-grammars/tree-sitter-hcl) | unstable | `HFIJ `
 [textproto](https://github.com/PorterAtGoogle/tree-sitter-textproto) | unstable | `HFIJ `
 [thrift](https://github.com/tree-sitter-grammars/tree-sitter-thrift) | unstable | `HFIJL`
 [tiger](https://github.com/ambroisie/tree-sitter-tiger) | unstable | `HFIJL`

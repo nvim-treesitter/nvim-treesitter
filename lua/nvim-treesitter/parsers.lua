@@ -197,7 +197,7 @@ return {
   clojure = {
     install_info = {
       revision = '56a4c9de7940d18bad086cce0815544e0ac2b7f6',
-      url = 'https://github.com/sogaiu/tree-sitter-clojure',
+      url = 'https://github.com/clj-commons/tree-sitter-clojure',
     },
     tier = 2,
   },
@@ -232,7 +232,7 @@ return {
   corn = {
     install_info = {
       revision = '464654742cbfd3a3de560aba120998f1d5dfa844',
-      url = 'https://github.com/jakestanger/tree-sitter-corn',
+      url = 'https://github.com/corn-config/tree-sitter-corn',
     },
     tier = 2,
   },
@@ -278,7 +278,7 @@ return {
   cue = {
     install_info = {
       revision = 'eefee1c1ee76ccf0d7880814155b67c1738d5f89',
-      url = 'https://github.com/eonpatapon/tree-sitter-cue',
+      url = 'https://github.com/cue-lang/tree-sitter-cue',
     },
     tier = 2,
   },
@@ -313,7 +313,7 @@ return {
   dhall = {
     install_info = {
       revision = '62013259b26ac210d5de1abf64cf1b047ef88000',
-      url = 'https://github.com/jbellerb/tree-sitter-dhall',
+      url = 'https://github.com/waves/tree-sitter-dhall',
     },
     tier = 2,
   },
@@ -629,7 +629,7 @@ return {
   glimmer_javascript = {
     install_info = {
       revision = 'd9cf7a2f1dad3c6b660148eaf77e955d418fdb8b',
-      url = 'https://github.com/NullVoxPopuli/tree-sitter-glimmer-javascript',
+      url = 'https://github.com/ember-tooling/tree-sitter-glimmer-javascript',
     },
     requires = { 'ecma' },
     tier = 2,
@@ -637,7 +637,7 @@ return {
   glimmer_typescript = {
     install_info = {
       revision = '12d98944c1d5077b957cbdb90d663a7c4d50118c',
-      url = 'https://github.com/NullVoxPopuli/tree-sitter-glimmer-typescript',
+      url = 'https://github.com/ember-tooling/tree-sitter-glimmer-typescript',
     },
     requires = { 'typescript' },
     tier = 2,
@@ -734,7 +734,7 @@ return {
   gren = {
     install_info = {
       revision = 'cecd8ce9b18f1803d37682f33b6224978fd04d31',
-      url = 'https://github.com/MaeBrooks/tree-sitter-gren',
+      url = 'https://github.com/gren-lang/tree-sitter-gren',
     },
     tier = 2,
   },
@@ -798,7 +798,7 @@ return {
   heex = {
     install_info = {
       revision = '5842537f734d7c12685bf27d6005313e3e5a47a0',
-      url = 'https://github.com/connorlay/tree-sitter-heex',
+      url = 'https://github.com/phoenixframework/tree-sitter-heex',
     },
     tier = 2,
   },
@@ -1022,7 +1022,7 @@ return {
   just = {
     install_info = {
       revision = '5685543a6e64f66335e25518c9ae8ffa1dae3d01',
-      url = 'https://github.com/IndianBoy42/tree-sitter-just',
+      url = 'https://github.com/casey/tree-sitter-just',
     },
     tier = 2,
   },
@@ -1339,7 +1339,7 @@ return {
     install_info = {
       generate = true,
       revision = '64d543e98b4092e2efe5d0c93d78ff4db9cbff39',
-      url = 'https://github.com/atom-ocaml/tree-sitter-ocamllex',
+      url = 'https://github.com/314eter/tree-sitter-ocamllex',
     },
     tier = 2,
   },
@@ -1720,7 +1720,7 @@ return {
   runescript = {
     install_info = {
       revision = 'cf85bbd5da0c5ad243301d889c7f84d790a4cae4',
-      url = 'https://github.com/2004Scape/tree-sitter-runescript',
+      url = 'https://github.com/LostCityRS/tree-sitter-runescript',
     },
     tier = 2,
   },
@@ -2030,7 +2030,7 @@ return {
     install_info = {
       location = 'dialects/terraform',
       revision = '64ad62785d442eb4d45df3a1764962dafd5bc98b',
-      url = 'https://github.com/MichaHoffmann/tree-sitter-hcl',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-hcl',
     },
     requires = { 'hcl' },
     tier = 2,
