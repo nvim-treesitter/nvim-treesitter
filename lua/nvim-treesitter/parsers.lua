@@ -765,7 +765,7 @@ return {
       revision = '1a7ded90288189746c54861ac144ede97df95081',
       url = 'https://github.com/slackhq/tree-sitter-hack',
     },
-    tier = 2,
+    tier = 3,
   },
   hare = {
     install_info = {
@@ -1967,7 +1967,7 @@ return {
       revision = 'f2b378a9af0b7e1192cff67a5fb45508c927205d',
       url = 'https://github.com/ok-ryoko/tree-sitter-systemtap',
     },
-    tier = 2,
+    tier = 3,
   },
   systemverilog = {
     install_info = {
@@ -2181,7 +2181,7 @@ return {
       revision = '1edcc6f0a634c6943cbd9df748fb3c6d5b94c467',
       url = 'https://github.com/vlang/v-analyzer',
     },
-    tier = 2,
+    tier = 3,
   },
   vala = {
     install_info = {

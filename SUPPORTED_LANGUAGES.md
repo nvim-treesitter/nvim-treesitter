@@ -115,7 +115,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [groovy](https://github.com/murtaza64/tree-sitter-groovy) | unstable | `HFIJL`
 [groq](https://github.com/ajrussellaudio/tree-sitter-groq) | unstable | `HFIJ `
 [gstlaunch](https://github.com/tree-sitter-grammars/tree-sitter-gstlaunch) | unstable | `H    `
-[hack](https://github.com/slackhq/tree-sitter-hack) | unstable | `H  J `
+[hack](https://github.com/slackhq/tree-sitter-hack) | unmaintained | `H  J `
 [hare](https://github.com/tree-sitter-grammars/tree-sitter-hare) | unstable | `HFIJL`
 [haskell](https://github.com/tree-sitter-grammars/tree-sitter-haskell) | unstable | `HF JL`
 [haskell_persistent](https://github.com/MercuryTechnologies/tree-sitter-haskell-persistent) | unstable | `HF   `
@@ -279,7 +279,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [sway](https://github.com/FuelLabs/tree-sitter-sway.git) | unstable | `HFIJL`
 [swift](https://github.com/alex-pinkus/tree-sitter-swift) | unstable | `HFIJL`
 [sxhkdrc](https://github.com/RaafatTurki/tree-sitter-sxhkdrc) | unstable | `HF J `
-[systemtap](https://github.com/ok-ryoko/tree-sitter-systemtap) | unstable | `HF JL`
+[systemtap](https://github.com/ok-ryoko/tree-sitter-systemtap) | unmaintained | `HF JL`
 [systemverilog](https://github.com/gmlarumbe/tree-sitter-systemverilog) | unstable | `HF J `
 [t32](https://github.com/xasc/tree-sitter-t32) | stable | `HFIJL`
 [tablegen](https://github.com/tree-sitter-grammars/tree-sitter-tablegen) | unstable | `HFIJL`
@@ -308,7 +308,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [unison](https://github.com/kylegoetz/tree-sitter-unison) | unmaintained | `HF J `
 [usd](https://github.com/ColinKennedy/tree-sitter-usd) | stable | `HFIJL`
 [uxntal](https://github.com/tree-sitter-grammars/tree-sitter-uxntal) | unstable | `HFIJL`
-[v](https://github.com/vlang/v-analyzer) | unstable | `HFIJL`
+[v](https://github.com/vlang/v-analyzer) | unmaintained | `HFIJL`
 [vala](https://github.com/vala-lang/tree-sitter-vala) | unstable | `HF J `
 [vento](https://github.com/ventojs/tree-sitter-vento) | unmaintained | `H  J `
 [vhdl](https://github.com/jpt13653903/tree-sitter-vhdl) | stable | `HF J `
