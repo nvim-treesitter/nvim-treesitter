@@ -1691,10 +1691,10 @@ return {
   },
   roc = {
     install_info = {
-      revision = '40e52f343f1b1f270d6ecb2ca898ca9b8cba6936',
+      revision = 'dbff3e8d78c7c2defd727188466fc91d4ee61ca8',
       url = 'https://github.com/faldor20/tree-sitter-roc',
     },
-    tier = 3,
+    tier = 2,
   },
   ron = {
     install_info = {

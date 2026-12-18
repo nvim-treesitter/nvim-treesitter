@@ -65,7 +65,6 @@
 [
   "|"
   "&"
-  "<-"
   ".."
   (operator)
 ] @operator
@@ -74,23 +73,34 @@
 
 [
   "if"
-  "then"
   "else"
+  "else if"
+  (match)
 ] @keyword.conditional
 
 [
-  (implements)
-  (when)
-  (is)
+  "for"
+  "in"
+  "while"
+  (break_expr)
+] @keyword.repeat
+
+"return" @keyword.return
+
+"crash" @keyword.exception
+
+[
   (as)
   "as"
   (to)
+  "var"
 ] @keyword
 
 ;----headers-----
 [
   "app"
   "expect"
+  "hosted"
   "module"
   "package"
 ] @keyword
@@ -108,10 +118,7 @@
 (tags_type
   (tag_type) @constructor)
 
-[
-  (tag)
-  (opaque_tag)
-] @constructor
+(tag) @constructor
 
 ;-----builtins----
 (variable_expr
@@ -156,16 +163,11 @@
 ;-----consts-----
 [
   (int)
-  (uint)
-  (iint)
   (xint)
-  (natural)
+  (number_with_suffix)
 ] @number
 
-[
-  (decimal)
-  (float)
-] @number.float
+(float) @number.float
 
 [
   (string)
