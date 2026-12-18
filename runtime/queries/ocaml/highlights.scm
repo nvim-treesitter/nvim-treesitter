@@ -16,6 +16,10 @@
   (class_name)
   (class_type_name)
   (type_constructor)
+  (block_access_type)
+  (mode)
+  (modality)
+  (kind_name)
 ] @type
 
 [
@@ -123,19 +127,26 @@
   "as"
   "assert"
   "begin"
+  "borrow_"
   "constraint"
   "end"
+  "exclave_"
   "external"
+  "global_"
   "in"
   "inherit"
   "initializer"
+  "kind_"
+  "kind_of_"
   "let"
+  "local_"
   "match"
   "method"
   "module"
   "new"
   "of"
   "sig"
+  "stack_"
   "val"
   "when"
   "with"
@@ -245,6 +256,10 @@
   "|]"
   "[<"
   "[>"
+  "[:"
+  ":]"
+  "#("
+  "#{"
 ] @punctuation.bracket
 
 (object_type
@@ -273,6 +288,7 @@
   "+="
   ":="
   ".."
+  ".#"
 ] @punctuation.delimiter
 
 (range_pattern
