@@ -2155,11 +2155,10 @@ return {
   },
   unison = {
     install_info = {
-      generate = true,
-      revision = 'f3360279ea9e788e52a725b7dec8509bc44cae45',
+      revision = 'bd385224a50baa039d0390fc749be0a0a3071b75',
       url = 'https://github.com/kylegoetz/tree-sitter-unison',
     },
-    tier = 3,
+    tier = 2,
   },
   usd = {
     install_info = {
