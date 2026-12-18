@@ -56,6 +56,8 @@
 
 "return" @keyword.return
 
+(break) @keyword.repeat
+
 "abort" @keyword.exception
 
 [
