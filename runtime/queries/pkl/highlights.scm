@@ -31,9 +31,17 @@
   "%"
   "|>"
   "..."
+  "...?"
+  "!!"
   "|"
   "->"
 ] @operator
+
+(memberPredicate
+  [
+    "[["
+    "]]"
+  ] @punctuation.bracket)
 
 [
   ","
