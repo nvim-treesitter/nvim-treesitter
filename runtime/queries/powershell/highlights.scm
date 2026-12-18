@@ -106,6 +106,8 @@
   "-not"
   "-bnot"
   "!"
+  "&&"
+  "||"
   "="
   "|"
   (pre_increment_expression)
