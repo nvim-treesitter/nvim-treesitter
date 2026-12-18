@@ -1,29 +1,24 @@
+(identifier) @type
+
+[
+  "any"
+  "struct"
+  "union"
+] @keyword
+
+"$" @variable.builtin
+
 (struct_field
   key: (_) @keyword)
 
-(tag_name) @function
+(union_field
+  key: (_) @keyword)
 
 [
-  "unknown"
-  "any"
-  "struct"
-  "root"
-  "enum"
-  "null"
-] @keyword
-
-(string) @string
-
-(number) @number
-
-[
-  "true"
-  "false"
-] @boolean
-
-(identifier) @type
-
-"?" @type
+  "?"
+  "[]"
+  "{:}"
+] @type
 
 [
   "bool"
@@ -34,15 +29,14 @@
 
 (doc_comment) @comment.documentation
 
+"=" @operator
+
 [
   ","
   ":"
-  "|"
 ] @punctuation.delimiter
 
 [
-  "["
-  "]"
   "{"
   "}"
 ] @punctuation.bracket

@@ -5,18 +5,15 @@
 
 (null) @constant.builtin
 
-[
-  (integer)
-  (float)
-] @number
+(number) @number
 
 (struct_field
   key: (_) @keyword)
 
-(struct
-  name: (_) @type)
+(enum) @constant
 
-(tag) @function
+(union
+  (enum) @function)
 
 [
   (string)
@@ -37,5 +34,3 @@
   "("
   ")"
 ] @punctuation.bracket
-
-(top_comment) @comment
