@@ -112,7 +112,12 @@
 ((method_call_expression
   (member_access_expression
     (identifier) @function.macro))
-  (#match? @function.macro "^assert[A-Za-z_0-9]*|error|info|debug|print|warning|warning_once$"))
+  (#lua-match? @function.macro "^assert[%w_]*$"))
+
+((method_call_expression
+  (member_access_expression
+    (identifier) @function.macro))
+  (#any-of? @function.macro "error" "info" "debug" "print" "warning" "warning_once"))
 
 (lambda_expression
   (identifier) @variable.parameter)
