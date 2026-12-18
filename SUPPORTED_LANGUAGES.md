@@ -251,7 +251,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [scala](https://github.com/tree-sitter/tree-sitter-scala) | stable | `HFIJL`
 [scfg](https://github.com/rockorager/tree-sitter-scfg) | unstable | `H  J `
 [scheme](https://github.com/6cdh/tree-sitter-scheme) | stable | `HF J `
-[scss](https://github.com/serenadeai/tree-sitter-scss) | unstable | `HFIJ `
+[scss](https://github.com/simeonoff/tree-sitter-scss) | unstable | `HFIJ `
 [sflog](https://github.com/aheber/tree-sitter-sfapex)[^sflog] | unstable | `H    `
 [slang](https://github.com/tree-sitter-grammars/tree-sitter-slang)[^slang] | unstable | `HFIJL`
 [slim](https://github.com/theoo/tree-sitter-slim) | unstable | `HFIJL`

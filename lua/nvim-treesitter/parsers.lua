@@ -1754,11 +1754,9 @@ return {
   },
   scss = {
     install_info = {
-      generate = true,
-      revision = 'c478c6868648eff49eb04a4df90d703dc45b312a',
-      url = 'https://github.com/serenadeai/tree-sitter-scss',
+      revision = 'db0072fc9af1a2b488b646b4e6360e96541f495d',
+      url = 'https://github.com/simeonoff/tree-sitter-scss',
     },
-    requires = { 'css' },
     tier = 2,
   },
   sflog = {
