@@ -126,10 +126,10 @@ return {
   },
   bpftrace = {
     install_info = {
-      revision = 'fbfd2612d3a8f56973672d978fe9facd7c33dbb4',
+      revision = 'v0.6.1',
       url = 'https://github.com/sgruszka/tree-sitter-bpftrace',
     },
-    tier = 2,
+    tier = 1,
   },
   brightscript = {
     install_info = {
@@ -269,11 +269,11 @@ return {
   },
   cuda = {
     install_info = {
-      revision = 'd58080a327756e4d1d16ec329ba7cb2048f6c6cd',
+      revision = 'v0.21.2',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-cuda',
     },
     requires = { 'cpp' },
-    tier = 2,
+    tier = 1,
   },
   cue = {
     install_info = {
@@ -667,10 +667,10 @@ return {
   },
   go = {
     install_info = {
-      revision = '228db229cbf039a2adddb7c74fae11a45c11cbc4',
+      revision = 'v0.25.2',
       url = 'https://github.com/stefanvanburen/tree-sitter-go',
     },
-    tier = 2,
+    tier = 1,
   },
   goctl = {
     install_info = {
@@ -1321,19 +1321,19 @@ return {
   ocaml = {
     install_info = {
       location = 'grammars/ocaml',
-      revision = 'a1c562e73ab787dcc69fdc2e5510c53bbce5364f',
+      revision = 'v0.26.0',
       url = 'https://github.com/tree-sitter/tree-sitter-ocaml',
     },
-    tier = 2,
+    tier = 1,
   },
   ocaml_interface = {
     install_info = {
       location = 'grammars/interface',
-      revision = 'a1c562e73ab787dcc69fdc2e5510c53bbce5364f',
+      revision = 'v0.26.0',
       url = 'https://github.com/tree-sitter/tree-sitter-ocaml',
     },
     requires = { 'ocaml' },
-    tier = 2,
+    tier = 1,
   },
   ocamllex = {
     install_info = {
@@ -1382,21 +1382,21 @@ return {
   php = {
     install_info = {
       location = 'php',
-      revision = 'c1e13490bd656b8869cd47e6f74997ed46750a08',
+      revision = 'v0.25.2',
       url = 'https://github.com/tree-sitter/tree-sitter-php',
     },
     readme_note = 'PHP with embedded HTML',
     requires = { 'php_only' },
-    tier = 2,
+    tier = 1,
   },
   php_only = {
     install_info = {
       location = 'php_only',
-      revision = 'c1e13490bd656b8869cd47e6f74997ed46750a08',
+      revision = 'v0.25.2',
       url = 'https://github.com/tree-sitter/tree-sitter-php',
     },
     readme_note = 'PHP without embedded HTML',
-    tier = 2,
+    tier = 1,
   },
   phpdoc = {
     install_info = {
@@ -1488,10 +1488,10 @@ return {
   },
   proto = {
     install_info = {
-      revision = '68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c',
+      revision = '0.6.1',
       url = 'https://github.com/coder3101/tree-sitter-proto',
     },
-    tier = 2,
+    tier = 1,
   },
   prql = {
     install_info = {
@@ -1577,10 +1577,10 @@ return {
   },
   r = {
     install_info = {
-      revision = '58a22794466c0fc15b0d3b40531db751593721e8',
+      revision = 'v1.3.0',
       url = 'https://github.com/r-lib/tree-sitter-r',
     },
-    tier = 2,
+    tier = 1,
   },
   racket = {
     install_info = {
@@ -1733,10 +1733,10 @@ return {
   },
   scala = {
     install_info = {
-      revision = 'f5d6aad9c5f1b77c547b39b094c279ec31611437',
+      revision = 'v0.26.15',
       url = 'https://github.com/tree-sitter/tree-sitter-scala',
     },
-    tier = 2,
+    tier = 1,
   },
   scfg = {
     install_info = {
@@ -2200,10 +2200,10 @@ return {
   },
   vhdl = {
     install_info = {
-      revision = '2c1f70a3d2fdfb5828fb87d11df58822a1d642bd',
+      revision = 'v2.1.1',
       url = 'https://github.com/jpt13653903/tree-sitter-vhdl',
     },
-    tier = 2,
+    tier = 1,
   },
   vhs = {
     install_info = {
@@ -2347,9 +2347,9 @@ return {
   },
   zsh = {
     install_info = {
-      revision = '77eee01fa3226133e7ae49c2297de558ebb75df0',
+      revision = 'v0.64.3',
       url = 'https://github.com/georgeharker/tree-sitter-zsh',
     },
-    tier = 2,
+    tier = 1,
   },
 }
