@@ -161,10 +161,10 @@ return {
   },
   caddy = {
     install_info = {
-      revision = '2686186edb61be47960431c93a204fb249681360',
+      revision = '2b0dd9066900568a3d6b33dc51d2e271cb48bd92',
       url = 'https://github.com/opa-oz/tree-sitter-caddy',
     },
-    tier = 3,
+    tier = 2,
   },
   cairo = {
     install_info = {
