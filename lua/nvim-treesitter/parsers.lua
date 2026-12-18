@@ -725,9 +725,8 @@ return {
   },
   graphql = {
     install_info = {
-      generate = true,
-      revision = '5e66e961eee421786bdda8495ed1db045e06b5fe',
-      url = 'https://github.com/bkegley/tree-sitter-graphql',
+      revision = 'b1d368c339806d971818a4ca2099763a6c561f56',
+      url = 'https://github.com/joowani/tree-sitter-graphql',
     },
     tier = 2,
   },
