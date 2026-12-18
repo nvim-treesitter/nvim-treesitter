@@ -277,10 +277,10 @@ return {
   },
   cue = {
     install_info = {
-      revision = 'eefee1c1ee76ccf0d7880814155b67c1738d5f89',
+      revision = 'v0.2.0',
       url = 'https://github.com/cue-lang/tree-sitter-cue',
     },
-    tier = 2,
+    tier = 1,
   },
   d = {
     install_info = {
@@ -1028,10 +1028,10 @@ return {
   },
   kcl = {
     install_info = {
-      revision = '28e40b9df67f0f463dacccb65d0d0ed3721a4de2',
+      revision = 'v0.2.0',
       url = 'https://github.com/kcl-lang/tree-sitter-kcl',
     },
-    tier = 2,
+    tier = 1,
   },
   kconfig = {
     install_info = {
