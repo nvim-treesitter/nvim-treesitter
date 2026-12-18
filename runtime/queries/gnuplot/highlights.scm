@@ -430,6 +430,11 @@
 
 (format_specifier) @string.special
 
+[
+  (shell_command)
+  (command_substitution)
+] @string.special
+
 ; watchpoint target (`watch y=50`): the axis/expression name being watched
 (plot_element
   target: (identifier) @variable.member)
