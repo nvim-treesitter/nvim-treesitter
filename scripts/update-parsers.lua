@@ -49,7 +49,15 @@ for k, p in pairs(parsers) do
 
       local sha ---@type string?
       if parsers[name].tier == 1 then
-        sha = stdout[#stdout - 1] and stdout[#stdout - 1]:match('v[%d%.]+$')
+        -- pick the highest semver release tag (with or without `v` prefix), ignoring other tags
+        local latest ---@type vim.Version?
+        for _, l in ipairs(stdout) do
+          local tag = l:match('refs/tags/(v?%d+%.%d+%.%d+)$')
+          local version = tag and vim.version.parse(tag)
+          if version and (not latest or vim.version.gt(version, latest)) then
+            latest, sha = version, tag
+          end
+        end
       else
         local branch = info.branch
         local line = 1
