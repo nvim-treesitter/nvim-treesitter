@@ -205,3 +205,6 @@
   ] @function)
 
 (field) @variable.member
+
+(not
+  "!" @operator)
