@@ -347,6 +347,7 @@ return {
   },
   dot = {
     install_info = {
+      generate = true,
       revision = '80327abbba6f47530edeb0df9f11bd5d5c93c14d',
       url = 'https://github.com/rydesun/tree-sitter-dot',
     },
@@ -402,6 +403,7 @@ return {
   },
   eex = {
     install_info = {
+      generate = true,
       revision = 'f742f2fe327463335e8671a87c0b9b396905d1d1',
       url = 'https://github.com/connorlay/tree-sitter-eex',
     },
@@ -603,6 +605,7 @@ return {
   },
   gitignore = {
     install_info = {
+      generate = true,
       revision = 'f4685bf11ac466dd278449bcfe5fd014e94aa504',
       url = 'https://github.com/shunsambongi/tree-sitter-gitignore',
     },
@@ -707,6 +710,7 @@ return {
   },
   gowork = {
     install_info = {
+      generate = true,
       revision = '949a8a470559543857a62102c84700d291fc984c',
       url = 'https://github.com/omertuc/tree-sitter-go-work',
     },
@@ -721,6 +725,7 @@ return {
   },
   graphql = {
     install_info = {
+      generate = true,
       revision = '5e66e961eee421786bdda8495ed1db045e06b5fe',
       url = 'https://github.com/bkegley/tree-sitter-graphql',
     },
@@ -756,6 +761,7 @@ return {
   },
   hack = {
     install_info = {
+      generate = true,
       revision = '1a7ded90288189746c54861ac144ede97df95081',
       url = 'https://github.com/slackhq/tree-sitter-hack',
     },
@@ -806,6 +812,7 @@ return {
   },
   hjson = {
     install_info = {
+      generate = true,
       revision = '02fa3b79b3ff9a296066da6277adfc3f26cbc9e0',
       url = 'https://github.com/winston0410/tree-sitter-hjson',
     },
@@ -967,6 +974,7 @@ return {
   },
   jq = {
     install_info = {
+      generate = true,
       revision = 'c204e36d2c3c6fce1f57950b12cabcc24e5cc4d9',
       url = 'https://github.com/flurie/tree-sitter-jq',
     },
@@ -1268,6 +1276,7 @@ return {
   },
   ninja = {
     install_info = {
+      generate = true,
       revision = '0a95cfdc0745b6ae82f60d3a339b37f19b7b9267',
       url = 'https://github.com/alemuller/tree-sitter-ninja',
     },
@@ -1660,6 +1669,7 @@ return {
   },
   rnoweb = {
     install_info = {
+      generate = true,
       revision = '1a74dc0ed731ad07db39f063e2c5a6fe528cae7f',
       url = 'https://github.com/bamonroe/tree-sitter-rnoweb',
     },
@@ -1744,6 +1754,7 @@ return {
   },
   scss = {
     install_info = {
+      generate = true,
       revision = 'c478c6868648eff49eb04a4df90d703dc45b312a',
       url = 'https://github.com/serenadeai/tree-sitter-scss',
     },
@@ -1914,6 +1925,7 @@ return {
   },
   surface = {
     install_info = {
+      generate = true,
       revision = 'f4586b35ac8548667a9aaa4eae44456c1f43d032',
       url = 'https://github.com/connorlay/tree-sitter-surface',
     },
@@ -1944,6 +1956,7 @@ return {
   },
   sxhkdrc = {
     install_info = {
+      generate = true,
       revision = '440d5f913d9465c9c776a1bd92334d32febcf065',
       url = 'https://github.com/RaafatTurki/tree-sitter-sxhkdrc',
     },
@@ -2052,6 +2065,7 @@ return {
   },
   todotxt = {
     install_info = {
+      generate = true,
       revision = '3937c5cd105ec4127448651a21aef45f52d19609',
       url = 'https://github.com/arnarg/tree-sitter-todotxt',
     },
@@ -2171,6 +2185,7 @@ return {
   },
   vala = {
     install_info = {
+      generate = true,
       revision = 'dff1b1cf0c80ce625902b90359dbd50be6bfdbde',
       url = 'https://github.com/vala-lang/tree-sitter-vala',
     },
@@ -2228,6 +2243,7 @@ return {
   },
   wgsl = {
     install_info = {
+      generate = true,
       revision = '40259f3c77ea856841a4e0c4c807705f3e4a2b65',
       url = 'https://github.com/szebniok/tree-sitter-wgsl',
     },
@@ -2293,6 +2309,7 @@ return {
   },
   yang = {
     install_info = {
+      generate = true,
       revision = '2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502',
       url = 'https://github.com/Hubro/tree-sitter-yang',
     },
