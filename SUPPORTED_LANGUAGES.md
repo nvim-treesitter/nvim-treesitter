@@ -311,7 +311,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [v](https://github.com/vlang/v-analyzer) | unmaintained | `HFIJL`
 [vala](https://github.com/vala-lang/tree-sitter-vala) | unstable | `HF J `
 [vento](https://github.com/ventojs/tree-sitter-vento) | unmaintained | `H  J `
-[vhdl](https://github.com/jpt13653903/tree-sitter-vhdl) | stable | `HF J `
+[vhdl](https://github.com/jpt13653903/tree-sitter-vhdl) | stable | `HFIJ `
 [vhs](https://github.com/charmbracelet/tree-sitter-vhs) | unstable | `H  J `
 [vim](https://github.com/tree-sitter-grammars/tree-sitter-vim) | unstable | `HF JL`
 [vimdoc](https://github.com/neovim/tree-sitter-vimdoc) | unstable | `H  J `
