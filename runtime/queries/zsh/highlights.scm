@@ -17,6 +17,8 @@
   (case_fallthrough)
   (case_test_next)
   "&"
+  "&!"
+  "&|"
 ] @punctuation.delimiter
 
 [
@@ -82,6 +84,8 @@
   "then"
   "else"
   "elif"
+  "} else"
+  "} elif"
   "fi"
   "case"
   "in"
@@ -231,6 +235,15 @@
   pattern: "#" @attribute.builtin)
 
 (expansion_modifier) @attribute.builtin
+
+(expansion_default
+  [
+    ":-"
+    ":="
+    ":+"
+    ":?"
+    "::="
+  ] @punctuation.special)
 
 (simple_variable_name) @variable
 
