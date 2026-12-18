@@ -98,7 +98,12 @@
   (mlStringLiteralExpr)
 ] @string
 
-(escapeSequence) @string.escape
+[
+  (escapeSequence)
+  (mlStringContinuation)
+] @string.escape
+
+(thisType) @type.builtin
 
 (intLiteralExpr) @number
 
