@@ -12,19 +12,24 @@
 (literal_boolean) @boolean
 
 ; Keywords
-(type_kw) @keyword.type
+"type" @keyword.type
 
 [
-  (kw_forall)
-  (do)
-  (kw_let)
-  (ability)
-  (where)
+  "forall"
+  "∀"
+  "do"
+  "let"
+  "ability"
+  "where"
+  "handle"
+  "namespace"
+  "use"
 ] @keyword
 
-(structural) @keyword.modifier
-
-(unique) @keyword.modifier
+[
+  "structural"
+  "unique"
+] @keyword.modifier
 
 (type_constructor) @constructor
 
@@ -33,19 +38,19 @@
 
 [
   (operator)
-  (pipe)
-  (arrow_symbol)
+  "|"
+  "->"
   (or)
-  (kw_equals)
+  "="
 ] @operator
 
 [
   "if"
   "else"
   "then"
-  (match)
-  (with)
-  (cases)
+  "match"
+  "with"
+  "cases"
 ] @keyword.conditional
 
 (blank_pattern) @variable.builtin
@@ -106,10 +111,7 @@
   param: (regular_identifier) @variable.parameter)
 
 ; Punctuation
-[
-  (type_signature_colon)
-  ":"
-] @punctuation.delimiter
+":" @punctuation.delimiter
 
 [
   "("
