@@ -1677,10 +1677,10 @@ return {
   },
   robot = {
     install_info = {
-      revision = 'v1.3.0',
+      revision = '85c0bf63b7146292404974e6b01d3f5cb2c80708',
       url = 'https://github.com/Hubro/tree-sitter-robot',
     },
-    tier = 3,
+    tier = 2,
   },
   robots_txt = {
     install_info = {

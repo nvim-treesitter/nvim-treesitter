@@ -240,7 +240,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [rescript](https://github.com/rescript-lang/tree-sitter-rescript) | unstable | `HFIJL`
 [rifleconf](https://github.com/purarue/tree-sitter-rifleconf) | unstable | `H  J `
 [rnoweb](https://github.com/bamonroe/tree-sitter-rnoweb) | unstable | `HF J `
-[robot](https://github.com/Hubro/tree-sitter-robot) | unmaintained | `HFIJ `
+[robot](https://github.com/Hubro/tree-sitter-robot) | unstable | `HFIJ `
 [robots_txt](https://github.com/opa-oz/tree-sitter-robots-txt) | unstable | `H  J `
 [roc](https://github.com/faldor20/tree-sitter-roc) | unmaintained | `H IJL`
 [ron](https://github.com/tree-sitter-grammars/tree-sitter-ron) | unstable | `HFIJL`
