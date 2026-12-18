@@ -5,7 +5,7 @@
     (identifier) @local.definition))
 
 ; (argument_patterns(long_identifier)@local.definition)
-(exposes_list
+(module_exposes
   (ident) @local.reference)
 
 (import_expr
@@ -35,10 +35,17 @@
 (identifier_pattern
   (identifier) @local.definition)
 
-(when_is_branch
+(match_branch
   pattern: (_
     (identifier_pattern
       (identifier) @local.definition)))
+
+(var_declaration
+  name: (identifier) @local.definition.var)
+
+(for_expr
+  pattern: (identifier_pattern
+    (identifier) @local.definition.var))
 
 (spread_pattern
   (identifier) @local.definition)
