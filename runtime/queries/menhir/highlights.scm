@@ -10,6 +10,7 @@
   "%public"
   "%inline"
   "%prec"
+  "%merge"
 ] @keyword
 
 "%on_error_reduce" @keyword.exception
