@@ -1,18 +1,17 @@
 (identifier) @type
 
 [
-  "any"
   "struct"
   "union"
-] @keyword
+] @keyword.type
 
 "$" @variable.builtin
 
 (struct_field
-  key: (_) @keyword)
+  key: (_) @variable.member)
 
 (union_field
-  key: (_) @keyword)
+  key: (_) @variable.member)
 
 [
   "?"
@@ -21,13 +20,14 @@
 ] @type
 
 [
+  "any"
   "bool"
   "bytes"
   "int"
   "float"
-] @constant.builtin
+] @type.builtin
 
-(doc_comment) @comment.documentation
+(doc_comment) @comment.documentation @spell
 
 "=" @operator
 
