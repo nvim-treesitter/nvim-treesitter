@@ -46,7 +46,7 @@
   [
     "#{"
     "}"
-  ] @string.special)
+  ] @punctuation.special)
 
 ; Escape sequences
 (escape_sequence) @string.escape

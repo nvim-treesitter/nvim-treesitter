@@ -228,8 +228,9 @@
 [
   ".."
   "..."
-  "_"
 ] @punctuation.special
+
+"_" @character.special
 
 (pointer_type
   "*" @punctuation.special)
