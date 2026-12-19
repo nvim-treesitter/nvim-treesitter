@@ -56,6 +56,7 @@
   "impl"
   "in"
   "inline"
+  "noinline"
   "let"
   "move"
   "mut"
@@ -204,3 +205,6 @@
   ] @function)
 
 (field) @variable.member
+
+(not
+  "!" @operator)

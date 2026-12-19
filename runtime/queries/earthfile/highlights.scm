@@ -8,11 +8,13 @@
   ] @punctuation.bracket)
 
 [
+  "ADD"
   "ARG"
   "AS LOCAL"
   "BUILD"
   "CACHE"
   "CMD"
+  "COMMAND"
   "COPY"
   "DO"
   "ENTRYPOINT"
@@ -22,20 +24,30 @@
   "FROM"
   "FUNCTION"
   "GIT CLONE"
+  "HEALTHCHECK"
   "HOST"
   "IMPORT"
   "LABEL"
   "LET"
+  "LOCALLY"
+  "ONBUILD"
+  "PIPELINE"
   "PROJECT"
   "RUN"
   "SAVE ARTIFACT"
   "SAVE IMAGE"
   "SET"
+  "SHELL"
+  "STOPSIGNAL"
+  "TRIGGER"
   "USER"
   "VERSION"
   "VOLUME"
   "WORKDIR"
 ] @keyword
+
+(healthcheck_command
+  "NONE" @constant.builtin)
 
 (for_command
   [
@@ -65,6 +77,7 @@
 (try_command
   [
     "TRY"
+    "CATCH"
     "FINALLY"
     "END"
   ] @keyword.exception)

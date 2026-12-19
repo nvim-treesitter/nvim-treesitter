@@ -1,19 +1,10 @@
-; highlights.scm
 [
   (key_string)
   (json_key_string)
 ] @property
 
-[
-  "[QueryStringParams]"
-  "[FormParams]"
-  "[MultipartFormData]"
-  "[Cookies]"
-  "[Captures]"
-  "[Asserts]"
-  "[Options]"
-  "[BasicAuth]"
-] @module
+(_
+  section_header: _ @module)
 
 [
   "\\"
@@ -27,65 +18,35 @@
   (json_string_escaped_char)
 ] @string.escape
 
-[
-  "status"
-  "url"
-  "header"
-  "cookie"
-  "body"
-  "xpath"
-  "jsonpath"
-  "regex"
-  "variable"
-  "duration"
-  "sha256"
-  "md5"
-  "bytes"
-] @function.builtin
+(_
+  query_name: _ @function.builtin)
+
+(_
+  filter_key: _ @function.builtin)
+
+(function) @function.builtin
+
+"null" @constant.builtin
+
+(_
+  option_key: _ @constant.builtin)
+
+(verbosity_option
+  level: _ @constant.builtin)
 
 [
-  "null"
-  "cacert"
-  "compressed"
-  "location"
-  "insecure"
-  "path-as-is"
-  "proxy"
-  "max-redirs"
-  "retry"
-  "retry-interval"
-  "retry-max-count"
-  "verbose"
-  "very-verbose"
-] @constant.builtin
-
-(variable_option
-  "variable" @constant.builtin)
-
-(boolean) @boolean
+  (boolean)
+  (json_boolean)
+] @boolean
 
 (variable_name) @variable
 
-[
-  "not"
-  "equals"
-  "notEquals"
-  "greaterThan"
-  "greaterThanOrEquals"
-  "lessThan"
-  "lessThanOrEquals"
-  "startsWith"
-  "endsWith"
-  "contains"
-  "matches"
-  "exists"
-  "includes"
-  "isInteger"
-  "isFloat"
-  "isBoolean"
-  "isString"
-  "isCollection"
-] @keyword.operator
+"not" @keyword.operator
+
+(_
+  predicate_name: _ @keyword.operator)
+
+"redact" @keyword
 
 [
   "=="
@@ -124,25 +85,82 @@
   (value_string)
   (quoted_string)
   (json_string)
+  (oneline_string)
+  (multiline_string_content)
+  (xml_attribute_value)
+  (xml_cdata)
 ] @string
 
 [
   "base64,"
   "hex,"
   (version)
+  (certificate_attribute)
+  (duration_unit)
 ] @string.special
 
 [
   "file,"
   (file_value)
+  (filename)
+  (filename_password)
 ] @string.special.path
 
 (regex) @string.regexp
 
 (multiline_string_type) @type
 
-(comment) @comment @spell
-
-(filter) @attribute
+[
+  (comment)
+  (xml_comment)
+] @comment @spell
 
 (method) @type.builtin
+
+((request
+  (value_string) @string.special.url)
+  (#trim! @string.special.url 1 1 1 1)
+  (#gsub! @string.special.url "^%s*(.-)%s*$" "%1"))
+
+; Link literal URLs, not unresolved templates or Hurl escape sequences.
+((request
+  (value_string) @string.special.url)
+  (#lua-match? @string.special.url "^%s*https?://%S+%s*$")
+  (#not-lua-match? @string.special.url "{{")
+  (#not-lua-match? @string.special.url "\\")
+  (#trim! @string.special.url 1 1 1 1)
+  (#gsub! @string.special.url "^%s*(.-)%s*$" "%1")
+  (#set! @string.special.url url @string.special.url))
+
+[
+  (xml_open_tag
+    (xml_name) @tag)
+  (xml_close_tag
+    (xml_name) @tag)
+  (xml_self_closing_tag
+    (xml_name) @tag)
+]
+
+(xml_attribute
+  (xml_name) @tag.attribute)
+
+(xml_open_tag
+  [
+    "<"
+    ">"
+  ] @tag.delimiter)
+
+(xml_close_tag
+  [
+    "</"
+    ">"
+  ] @tag.delimiter)
+
+(xml_self_closing_tag
+  [
+    "<"
+    "/>"
+  ] @tag.delimiter)
+
+((xml) @_xml
+  (#set! @_xml bo.commentstring "<!-- %s -->"))

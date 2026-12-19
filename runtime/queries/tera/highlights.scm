@@ -81,6 +81,8 @@
   "include"
   "import"
   "extends"
+  "ignore"
+  "missing"
 ] @keyword.import
 
 [

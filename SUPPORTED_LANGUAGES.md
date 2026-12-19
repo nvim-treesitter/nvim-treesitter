@@ -27,7 +27,7 @@ Language | Tier | Queries
 [bitbake](https://github.com/tree-sitter-grammars/tree-sitter-bitbake) | unstable | `HFIJL`
 [blade](https://github.com/EmranMR/tree-sitter-blade) | unstable | `HFIJ `
 [bp](https://github.com/ambroisie/tree-sitter-bp)[^bp] | stable | `HFIJL`
-[bpftrace](https://github.com/sgruszka/tree-sitter-bpftrace) | stable | `H  J `
+[bpftrace](https://github.com/sgruszka/tree-sitter-bpftrace) | stable | `HF J `
 [brightscript](https://github.com/ajdelcimmuto/tree-sitter-brightscript) | unstable | `HFIJ `
 [c](https://github.com/tree-sitter-grammars/tree-sitter-c) | unstable | `HFIJL`
 [c3](https://github.com/c3lang/tree-sitter-c3) | stable | `HFIJ `
@@ -98,7 +98,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [gleam](https://github.com/gleam-lang/tree-sitter-gleam) | unstable | `HFIJL`
 [glimmer](https://github.com/ember-tooling/tree-sitter-glimmer)[^glimmer] | unstable | `HFIJL`
 [glimmer_javascript](https://github.com/ember-tooling/tree-sitter-glimmer-javascript) | unstable | `HFIJL`
-[glimmer_typescript](https://github.com/ember-tooling/tree-sitter-glimmer-typescript) | unstable | `HFIJ `
+[glimmer_typescript](https://github.com/ember-tooling/tree-sitter-glimmer-typescript) | stable | `HFIJ `
 [glsl](https://github.com/tree-sitter-grammars/tree-sitter-glsl) | unstable | `HFIJL`
 [gn](https://github.com/tree-sitter-grammars/tree-sitter-gn) | unstable | `HFIJL`
 [gnuplot](https://github.com/dpezto/tree-sitter-gnuplot) | stable | `HF J `
@@ -311,7 +311,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [v](https://github.com/vlang/v-analyzer) | unmaintained | `HFIJL`
 [vala](https://github.com/vala-lang/tree-sitter-vala) | unstable | `HF J `
 [vento](https://github.com/ventojs/tree-sitter-vento) | unmaintained | `H  J `
-[vhdl](https://github.com/jpt13653903/tree-sitter-vhdl) | stable | `HF J `
+[vhdl](https://github.com/jpt13653903/tree-sitter-vhdl) | stable | `HFIJ `
 [vhs](https://github.com/charmbracelet/tree-sitter-vhs) | unstable | `H  J `
 [vim](https://github.com/tree-sitter-grammars/tree-sitter-vim) | unstable | `HF JL`
 [vimdoc](https://github.com/neovim/tree-sitter-vimdoc) | unstable | `H  J `

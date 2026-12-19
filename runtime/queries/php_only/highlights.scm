@@ -137,6 +137,7 @@
   ">"
   "<>"
   "<=>"
+  "|>"
   "=="
   "!="
   "==="
@@ -478,3 +479,8 @@
 
 (visibility_modifier
   (operation) @label)
+
+[
+  (argument_placeholder)
+  (variadic_placeholder)
+] @character.special

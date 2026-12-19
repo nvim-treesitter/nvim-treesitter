@@ -33,6 +33,7 @@
 
 [
   (expression)
+  (script_go_expression)
   (dynamic_class_attribute_value)
 ] @function.method
 

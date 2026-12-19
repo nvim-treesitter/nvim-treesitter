@@ -77,6 +77,9 @@
 (syntax
   version: (string) @string.special)
 
+(edition
+  year: (string) @string.special)
+
 (escape_sequence) @string.escape
 
 (int_lit) @number

@@ -61,6 +61,7 @@
   "%else"
   "%endif"
   "%argsof"
+  "%typeof"
   "%include"
 ] @keyword.directive
 

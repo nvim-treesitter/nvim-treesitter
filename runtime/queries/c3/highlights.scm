@@ -75,6 +75,7 @@
   "alias"
   "asm"
   "attrdef"
+  "attrmacro"
   "catch"
   "defer"
   "try"
@@ -96,6 +97,8 @@
   "$eval"
   "$error"
   "$exec"
+  "$expand"
+  "$feat"
   "$feature"
   "$for"
   "$foreach"
@@ -124,13 +127,21 @@
 
 [
   "bitstruct"
+  "cenum"
+  "constdef"
+  "constset"
+  "distinct"
   "enum"
+  "excuse"
   "faultdef"
+  "faultset"
   "interface"
   "struct"
   "typedef"
   "union"
 ] @keyword.type
+
+"lengthof" @keyword.operator
 
 [
   "case"
