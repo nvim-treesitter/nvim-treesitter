@@ -39,3 +39,6 @@
   (shell_command_expression
     (string_content) @injection.content)
   (#set! injection.language "bash"))
+
+((comment) @injection.content
+  (#set! injection.language "comment"))
