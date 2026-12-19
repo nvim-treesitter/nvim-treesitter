@@ -84,6 +84,7 @@
   "variables"
   "when"
   "with"
+  (pcal_end_with)
 ] @keyword
 
 "assert" @keyword.debug
@@ -112,8 +113,6 @@
   "while"
   "do"
   (pcal_end_while)
-  "with"
-  (pcal_end_with)
 ] @keyword.repeat
 
 (pcal_return) @keyword.return
