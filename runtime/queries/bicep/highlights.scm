@@ -5,6 +5,7 @@
   "with"
   "as"
   "from"
+  "module"
 ] @keyword.import
 
 ; Namespaces
@@ -129,7 +130,6 @@
 
 ; Keywords
 [
-  "module"
   "metadata"
   "output"
   "param"

@@ -82,8 +82,9 @@
 [
   "as"
   "label"
-  "module"
 ] @keyword
+
+"module" @keyword.type
 
 "def" @keyword.function
 

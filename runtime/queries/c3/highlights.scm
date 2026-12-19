@@ -123,10 +123,7 @@
 
 "return" @keyword.return
 
-[
-  "import"
-  "module"
-] @keyword.import
+"import" @keyword.import
 
 [
   "bitstruct"
@@ -142,6 +139,7 @@
   "struct"
   "typedef"
   "union"
+  "module"
 ] @keyword.type
 
 "lengthof" @keyword.operator

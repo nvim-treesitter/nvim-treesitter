@@ -70,8 +70,6 @@
 
 [
   "import"
-  "module"
-  "namespace"
   "parameters"
 ] @keyword.import
 
@@ -134,7 +132,11 @@
   (totality)
 ] @keyword.modifier
 
-"data" @keyword.type
+[
+  "data"
+  "module"
+  "namespace"
+] @keyword.type
 
 [
   "="

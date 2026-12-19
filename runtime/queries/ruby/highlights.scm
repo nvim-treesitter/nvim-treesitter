@@ -11,12 +11,14 @@
   "do"
   "end"
   "ensure"
-  "module"
   "rescue"
   "then"
 ] @keyword
 
-"class" @keyword.type
+[
+  "class"
+  "module"
+] @keyword.type
 
 [
   "return"
