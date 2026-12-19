@@ -141,13 +141,14 @@
   "let"
   "local_"
   "module"
-  "new"
   "of"
   "sig"
   "stack_"
   "val"
   "with"
 ] @keyword
+
+"new" @keyword.operator
 
 [
   "object"

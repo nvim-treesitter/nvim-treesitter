@@ -218,12 +218,14 @@
   "on"
   "extends"
   "in"
-  "new"
   "super"
   "with"
 ] @keyword
 
-"is" @keyword.operator
+[
+  "is"
+  "new"
+] @keyword.operator
 
 [
   "class"

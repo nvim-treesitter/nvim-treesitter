@@ -155,10 +155,7 @@
 
 (function_declaration_kind) @keyword.function
 
-[
-  "new"
-  "delete"
-] @keyword.operator
+"delete" @keyword.operator
 
 [
   "."
@@ -285,6 +282,9 @@
   "set"
   "typeset"
 ] @keyword
+
+(new_expression
+  "new" @keyword.operator)
 
 [
   "enum"
