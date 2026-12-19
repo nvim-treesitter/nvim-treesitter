@@ -45,12 +45,14 @@ function M.get_installed(type)
   local installed = {} --- @type table<string, boolean>
   if not (type and type == 'parsers') then
     for f in vim.fs.dir(M.get_install_dir('queries')) do
-      installed[f] = true
+      installed[f] = f:sub(1, 1) ~= '.' or nil -- (hidden: being installed or removed)
     end
   end
   if not (type and type == 'queries') then
     for f in vim.fs.dir(M.get_install_dir('parser')) do
-      installed[vim.fn.fnamemodify(f, ':r')] = true
+      if f:sub(1, 1) ~= '.' then
+        installed[vim.fn.fnamemodify(f, ':r')] = true
+      end
     end
   end
   return vim.tbl_keys(installed)

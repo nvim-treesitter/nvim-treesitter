@@ -1,0 +1,17 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "tstest",
+  "rules": {
+    "source_file": {
+      "type": "REPEAT",
+      "content": { "type": "SYMBOL", "name": "word" }
+    },
+    "word": { "type": "PATTERN", "value": "\\w+" }
+  },
+  "extras": [{ "type": "PATTERN", "value": "\\s" }],
+  "conflicts": [],
+  "precedences": [],
+  "externals": [],
+  "inline": [],
+  "supertypes": []
+}
