@@ -98,7 +98,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [gleam](https://github.com/gleam-lang/tree-sitter-gleam) | unstable | `HFIJL`
 [glimmer](https://github.com/ember-tooling/tree-sitter-glimmer)[^glimmer] | unstable | `HFIJL`
 [glimmer_javascript](https://github.com/ember-tooling/tree-sitter-glimmer-javascript) | unstable | `HFIJL`
-[glimmer_typescript](https://github.com/ember-tooling/tree-sitter-glimmer-typescript) | unstable | `HFIJ `
+[glimmer_typescript](https://github.com/ember-tooling/tree-sitter-glimmer-typescript) | stable | `HFIJ `
 [glsl](https://github.com/tree-sitter-grammars/tree-sitter-glsl) | unstable | `HFIJL`
 [gn](https://github.com/tree-sitter-grammars/tree-sitter-gn) | unstable | `HFIJL`
 [gnuplot](https://github.com/dpezto/tree-sitter-gnuplot) | stable | `HF J `
