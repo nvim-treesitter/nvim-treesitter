@@ -66,11 +66,11 @@
 
 ((scoped_identifier
   scope: (identifier) @type)
-  (#match? @type "^[A-Z]"))
+  (#lua-match? @type "^[A-Z]"))
 
 ((method_invocation
   object: (identifier) @type)
-  (#match? @type "^[A-Z]"))
+  (#lua-match? @type "^[A-Z]"))
 
 (method_declaration
   (formal_parameters

@@ -59,11 +59,11 @@
 
 (normal_command
   (identifier) @keyword.repeat
-  (#match? @keyword.repeat "\\c^(continue|break)$"))
+  (#any-of? @keyword.repeat "continue" "CONTINUE" "break" "BREAK"))
 
 (normal_command
   (identifier) @keyword.return
-  (#match? @keyword.return "\\c^return$"))
+  (#any-of? @keyword.return "return" "RETURN"))
 
 (function_command
   (function)
@@ -91,7 +91,17 @@
 
 ;
 ((argument) @boolean
-  (#match? @boolean "\\c^(1|on|yes|true|y|0|off|no|false|n|ignore|notfound|.*-notfound)$"))
+  (#any-of? @boolean
+    "1" "0" "ON" "on" "YES" "yes" "TRUE" "true" "Y" "y" "OFF" "off" "NO" "no" "FALSE" "false" "N"
+    "n" "IGNORE" "ignore" "NOTFOUND" "notfound"))
+
+;
+((argument) @boolean
+  (#lua-match? @boolean "%-NOTFOUND$"))
+
+;
+((argument) @boolean
+  (#lua-match? @boolean "%-notfound$"))
 
 ;
 (if_command
@@ -116,19 +126,57 @@
 
 (normal_command
   (identifier) @function.builtin
-  (#match? @function.builtin
-    "\\c^(cmake_host_system_information|cmake_language|cmake_minimum_required|cmake_parse_arguments|cmake_path|cmake_policy|configure_file|execute_process|file|find_file|find_library|find_package|find_path|find_program|foreach|get_cmake_property|get_directory_property|get_filename_component|get_property|include|include_guard|list|macro|mark_as_advanced|math|message|option|separate_arguments|set|set_directory_properties|set_property|site_name|string|unset|variable_watch|add_compile_definitions|add_compile_options|add_custom_command|add_custom_target|add_definitions|add_dependencies|add_executable|add_library|add_link_options|add_subdirectory|add_test|aux_source_directory|build_command|create_test_sourcelist|define_property|enable_language|enable_testing|export|fltk_wrap_ui|get_source_file_property|get_target_property|get_test_property|include_directories|include_external_msproject|include_regular_expression|install|link_directories|link_libraries|load_cache|project|remove_definitions|set_source_files_properties|set_target_properties|set_tests_properties|source_group|target_compile_definitions|target_compile_features|target_compile_options|target_include_directories|target_link_directories|target_link_libraries|target_link_options|target_precompile_headers|target_sources|try_compile|try_run|ctest_build|ctest_configure|ctest_coverage|ctest_empty_binary_directory|ctest_memcheck|ctest_read_custom_files|ctest_run_script|ctest_sleep|ctest_start|ctest_submit|ctest_test|ctest_update|ctest_upload)$"))
+  (#any-of? @function.builtin
+    "cmake_host_system_information" "CMAKE_HOST_SYSTEM_INFORMATION" "cmake_language"
+    "CMAKE_LANGUAGE" "cmake_minimum_required" "CMAKE_MINIMUM_REQUIRED" "cmake_parse_arguments"
+    "CMAKE_PARSE_ARGUMENTS" "cmake_path" "CMAKE_PATH" "cmake_policy" "CMAKE_POLICY" "configure_file"
+    "CONFIGURE_FILE" "execute_process" "EXECUTE_PROCESS" "file" "FILE" "find_file" "FIND_FILE"
+    "find_library" "FIND_LIBRARY" "find_package" "FIND_PACKAGE" "find_path" "FIND_PATH"
+    "find_program" "FIND_PROGRAM" "foreach" "FOREACH" "get_cmake_property" "GET_CMAKE_PROPERTY"
+    "get_directory_property" "GET_DIRECTORY_PROPERTY" "get_filename_component"
+    "GET_FILENAME_COMPONENT" "get_property" "GET_PROPERTY" "include" "INCLUDE" "include_guard"
+    "INCLUDE_GUARD" "list" "LIST" "macro" "MACRO" "mark_as_advanced" "MARK_AS_ADVANCED" "math"
+    "MATH" "message" "MESSAGE" "option" "OPTION" "separate_arguments" "SEPARATE_ARGUMENTS" "set"
+    "SET" "set_directory_properties" "SET_DIRECTORY_PROPERTIES" "set_property" "SET_PROPERTY"
+    "site_name" "SITE_NAME" "string" "STRING" "unset" "UNSET" "variable_watch" "VARIABLE_WATCH"
+    "add_compile_definitions" "ADD_COMPILE_DEFINITIONS" "add_compile_options" "ADD_COMPILE_OPTIONS"
+    "add_custom_command" "ADD_CUSTOM_COMMAND" "add_custom_target" "ADD_CUSTOM_TARGET"
+    "add_definitions" "ADD_DEFINITIONS" "add_dependencies" "ADD_DEPENDENCIES" "add_executable"
+    "ADD_EXECUTABLE" "add_library" "ADD_LIBRARY" "add_link_options" "ADD_LINK_OPTIONS"
+    "add_subdirectory" "ADD_SUBDIRECTORY" "add_test" "ADD_TEST" "aux_source_directory"
+    "AUX_SOURCE_DIRECTORY" "build_command" "BUILD_COMMAND" "create_test_sourcelist"
+    "CREATE_TEST_SOURCELIST" "define_property" "DEFINE_PROPERTY" "enable_language" "ENABLE_LANGUAGE"
+    "enable_testing" "ENABLE_TESTING" "export" "EXPORT" "fltk_wrap_ui" "FLTK_WRAP_UI"
+    "get_source_file_property" "GET_SOURCE_FILE_PROPERTY" "get_target_property"
+    "GET_TARGET_PROPERTY" "get_test_property" "GET_TEST_PROPERTY" "include_directories"
+    "INCLUDE_DIRECTORIES" "include_external_msproject" "INCLUDE_EXTERNAL_MSPROJECT"
+    "include_regular_expression" "INCLUDE_REGULAR_EXPRESSION" "install" "INSTALL" "link_directories"
+    "LINK_DIRECTORIES" "link_libraries" "LINK_LIBRARIES" "load_cache" "LOAD_CACHE" "project"
+    "PROJECT" "remove_definitions" "REMOVE_DEFINITIONS" "set_source_files_properties"
+    "SET_SOURCE_FILES_PROPERTIES" "set_target_properties" "SET_TARGET_PROPERTIES"
+    "set_tests_properties" "SET_TESTS_PROPERTIES" "source_group" "SOURCE_GROUP"
+    "target_compile_definitions" "TARGET_COMPILE_DEFINITIONS" "target_compile_features"
+    "TARGET_COMPILE_FEATURES" "target_compile_options" "TARGET_COMPILE_OPTIONS"
+    "target_include_directories" "TARGET_INCLUDE_DIRECTORIES" "target_link_directories"
+    "TARGET_LINK_DIRECTORIES" "target_link_libraries" "TARGET_LINK_LIBRARIES" "target_link_options"
+    "TARGET_LINK_OPTIONS" "target_precompile_headers" "TARGET_PRECOMPILE_HEADERS" "target_sources"
+    "TARGET_SOURCES" "try_compile" "TRY_COMPILE" "try_run" "TRY_RUN" "ctest_build" "CTEST_BUILD"
+    "ctest_configure" "CTEST_CONFIGURE" "ctest_coverage" "CTEST_COVERAGE"
+    "ctest_empty_binary_directory" "CTEST_EMPTY_BINARY_DIRECTORY" "ctest_memcheck" "CTEST_MEMCHECK"
+    "ctest_read_custom_files" "CTEST_READ_CUSTOM_FILES" "ctest_run_script" "CTEST_RUN_SCRIPT"
+    "ctest_sleep" "CTEST_SLEEP" "ctest_start" "CTEST_START" "ctest_submit" "CTEST_SUBMIT"
+    "ctest_test" "CTEST_TEST" "ctest_update" "CTEST_UPDATE" "ctest_upload" "CTEST_UPLOAD"))
 
 (normal_command
   (identifier) @_function
   (argument_list
     .
     (argument) @variable)
-  (#match? @_function "\\c^set$"))
+  (#any-of? @_function "set" "SET"))
 
 (normal_command
   (identifier) @_function
-  (#match? @_function "\\c^set$")
+  (#any-of? @_function "set" "SET")
   (argument_list
     .
     (argument)
@@ -140,7 +188,7 @@
 
 (normal_command
   (identifier) @_function
-  (#match? @_function "\\c^unset$")
+  (#any-of? @_function "unset" "UNSET")
   (argument_list
     .
     (argument)
@@ -149,7 +197,7 @@
 
 (normal_command
   (identifier) @_function
-  (#match? @_function "\\c^list$")
+  (#any-of? @_function "list" "LIST")
   (argument_list
     .
     (argument) @constant
@@ -160,7 +208,7 @@
 
 (normal_command
   (identifier) @_function
-  (#match? @_function "\\c^list$")
+  (#any-of? @_function "list" "LIST")
   (argument_list
     .
     (argument) @constant
@@ -172,7 +220,7 @@
 
 (normal_command
   (identifier) @_function
-  (#match? @_function "\\c^list$")
+  (#any-of? @_function "list" "LIST")
   (argument_list
     .
     (argument) @_transform @constant
@@ -185,7 +233,7 @@
 
 (normal_command
   (identifier) @_function
-  (#match? @_function "\\c^list$")
+  (#any-of? @_function "list" "LIST")
   (argument_list
     .
     (argument) @_transform @constant
@@ -201,7 +249,7 @@
 
 (normal_command
   (identifier) @_function
-  (#match? @_function "\\c^list$")
+  (#any-of? @_function "list" "LIST")
   (argument_list
     .
     (argument) @_transform @constant

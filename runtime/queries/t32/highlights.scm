@@ -143,7 +143,7 @@
 ; Returns
 ((command_expression
   command: (identifier) @keyword.return)
-  (#match? @keyword.return "^[eE][nN][dD]([dD][oO])?$"))
+  (#any-of? @keyword.return "END" "end" "ENDDO" "enddo"))
 
 ((command_expression
   command: (identifier) @keyword.return)

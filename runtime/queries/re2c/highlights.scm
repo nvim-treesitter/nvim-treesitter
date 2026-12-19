@@ -96,7 +96,7 @@
 (option_name) @constant.builtin
 
 ((option_name) @constant.macro
-  (#match? @constant.macro "^YY"))
+  (#lua-match? @constant.macro "^YY"))
 
 (field_expression
   argument: (identifier) @variable)
