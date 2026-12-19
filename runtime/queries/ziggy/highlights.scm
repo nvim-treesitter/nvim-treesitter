@@ -1,14 +1,14 @@
 [
   (true)
   (false)
-] @constant.builtin
+] @boolean
 
 (null) @constant.builtin
 
 (number) @number
 
 (struct_field
-  key: (_) @keyword)
+  key: (_) @property)
 
 (enum) @constant
 
@@ -20,7 +20,7 @@
   (line_string)*
 ] @string
 
-(comment) @comment
+(comment) @comment @spell
 
 (escape_sequence) @string.escape
 
