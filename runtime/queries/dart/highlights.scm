@@ -172,11 +172,12 @@
 [
   (hex_integer_literal)
   (decimal_integer_literal)
-  (decimal_floating_point_literal)
   ; TODO: inaccessible nodes
   ; (octal_integer_literal)
   ; (hex_floating_point_literal)
 ] @number
+
+(decimal_floating_point_literal) @number.float
 
 (symbol_literal) @string.special.symbol
 
