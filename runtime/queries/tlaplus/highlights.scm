@@ -147,7 +147,7 @@
 (octal_number
   (value) @number)
 
-(real_number) @number
+(real_number) @number.float
 
 (real_number_set) @type
 

@@ -10,9 +10,10 @@
 
 [
   (integer_value)
-  (float_value)
   "0"
 ] @number
+
+(float_value) @number.float
 
 (boolean_value) @boolean
 
