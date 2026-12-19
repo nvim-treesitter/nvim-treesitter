@@ -30,7 +30,6 @@
   "join_none"
   "join_any"
   "default"
-  "break"
   "tagged"
   "extern"
   "alias"
@@ -69,7 +68,6 @@
   "genvar"
   "inside"
   "rand"
-  "continue"
   "randc"
   "event"
   "global"
@@ -107,6 +105,8 @@
   "repeat"
   "forever"
   "while"
+  "break"
+  "continue"
 ] @keyword.repeat
 
 ; for

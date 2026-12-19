@@ -95,10 +95,7 @@
 
 ; Keywords
 [
-  "break"
   "const"
-  "continue"
-  "default"
   "defer"
   "goto"
   "range"
@@ -119,7 +116,11 @@
 
 "go" @keyword.coroutine
 
-"for" @keyword.repeat
+[
+  "for"
+  "break"
+  "continue"
+] @keyword.repeat
 
 [
   "import"
@@ -131,6 +132,7 @@
   "case"
   "switch"
   "if"
+  "default"
 ] @keyword.conditional
 
 ; Builtin types

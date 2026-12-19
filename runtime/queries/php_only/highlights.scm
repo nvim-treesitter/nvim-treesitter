@@ -28,6 +28,12 @@
   "unset"
 ] @keyword
 
+(default_statement
+  "default" @keyword.conditional)
+
+(match_default_expression
+  "default" @keyword.conditional)
+
 [
   "enum"
   "class"

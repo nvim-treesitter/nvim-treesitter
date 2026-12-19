@@ -24,6 +24,7 @@
   "for"
   "to"
   "while"
+  (break_expression)
 ] @keyword.repeat
 
 "new" @keyword.operator
@@ -32,7 +33,6 @@
 
 [
   "array"
-  (break_expression)
   "else"
   "end"
   "if"

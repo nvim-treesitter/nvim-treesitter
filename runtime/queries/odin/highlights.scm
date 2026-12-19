@@ -50,7 +50,6 @@
   "switch"
   "case"
   "where"
-  "break"
   "or_break"
   "or_continue"
   (fallthrough_statement)
@@ -71,6 +70,7 @@
   "for"
   "do"
   "continue"
+  "break"
 ] @keyword.repeat
 
 ; Variables

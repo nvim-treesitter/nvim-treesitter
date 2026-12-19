@@ -293,7 +293,6 @@
   "throw"
   "catch"
   "finally"
-  (break_statement)
 ] @keyword.exception
 
 [
@@ -301,4 +300,5 @@
   "while"
   "continue"
   "for"
+  (break_statement)
 ] @keyword.repeat

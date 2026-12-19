@@ -29,11 +29,15 @@
     "source"))
 
 (command
+  name: (simple_word) @keyword.repeat
+  (#any-of? @keyword.repeat "break" "continue"))
+
+(command
   name: (simple_word) @keyword
   (#any-of? @keyword
-    "append" "break" "catch" "continue" "default" "dict" "error" "eval" "global" "lappend" "lassign"
-    "lindex" "linsert" "list" "llength" "lmap" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch"
-    "lset" "lsort" "package" "return" "switch" "throw" "unset" "variable"))
+    "append" "catch" "default" "dict" "error" "eval" "global" "lappend" "lassign" "lindex" "linsert"
+    "list" "llength" "lmap" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch" "lset" "lsort"
+    "package" "return" "switch" "throw" "unset" "variable"))
 
 [
   "error"

@@ -342,7 +342,6 @@
   "if"
   "else"
   "switch"
-  "break"
   "case"
   "when"
 ] @keyword.conditional
@@ -354,6 +353,7 @@
   "continue"
   "goto"
   "foreach"
+  "break"
 ] @keyword.repeat
 
 [
@@ -495,6 +495,9 @@
   "file"
   "unsafe"
 ] @keyword
+
+(switch_section
+  "default" @keyword.conditional)
 
 (attribute_target_specifier
   .

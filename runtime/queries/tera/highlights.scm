@@ -96,7 +96,7 @@
 [
   "break"
   "continue"
-] @keyword.return
+] @keyword.repeat
 
 [
   "set"

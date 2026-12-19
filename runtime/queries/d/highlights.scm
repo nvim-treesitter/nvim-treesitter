@@ -42,7 +42,6 @@
   (else)
   (switch)
   (case)
-  (break)
 ] @keyword.conditional
 
 [
@@ -52,6 +51,7 @@
   (foreach_reverse)
   (while)
   (continue)
+  (break)
 ] @keyword.repeat
 
 (return) @keyword.return
