@@ -192,11 +192,11 @@
 ((sym_lit
   name: (sym_name) @function.macro)
   (#any-of? @function.macro
-    "." ".." "->" "->>" "amap" "areduce" "as->" "assert" "binding" "bound-fn" "delay" "do" "dosync"
-    "doto" "extend-protocol" "extend-type" "gen-class" "gen-interface" "io!" "lazy-cat" "lazy-seq"
-    "let" "letfn" "locking" "memfn" "monitor-enter" "monitor-exit" "proxy" "proxy-super" "pvalues"
-    "refer-clojure" "reify" "set!" "some->" "some->>" "time" "unquote" "unquote-splicing" "var"
-    "vswap!" "with-bindings" "with-in-str" "with-loading-context" "with-local-vars" "with-open"
+    "." ".." "->" "->>" "amap" "areduce" "as->" "binding" "bound-fn" "delay" "dosync" "doto"
+    "extend-protocol" "extend-type" "gen-class" "gen-interface" "io!" "lazy-cat" "lazy-seq" "letfn"
+    "locking" "memfn" "monitor-enter" "monitor-exit" "proxy" "proxy-super" "pvalues" "refer-clojure"
+    "reify" "set!" "some->" "some->>" "time" "unquote" "unquote-splicing" "var" "vswap!"
+    "with-bindings" "with-in-str" "with-loading-context" "with-local-vars" "with-open"
     "with-out-str" "with-precision" "with-redefs"))
 
 ; All builtin functions
@@ -345,3 +345,12 @@
   (#eq? @_include "ns")
   .
   (sym_lit) @module)
+
+; Special forms
+((sym_lit
+  name: (sym_name) @keyword)
+  (#any-of? @keyword "let" "do"))
+
+((sym_lit
+  name: (sym_name) @keyword.debug)
+  (#eq? @keyword.debug "assert"))
