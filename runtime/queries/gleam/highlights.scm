@@ -24,7 +24,7 @@
 ] @keyword.conditional
 
 ; Exceptions
-"assert" @keyword.exception
+"assert" @keyword.debug
 
 ; Punctuation
 [

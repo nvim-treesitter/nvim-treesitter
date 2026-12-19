@@ -145,7 +145,7 @@
 
 "func" @keyword.function
 
-"assert" @keyword.exception
+"assert" @keyword.debug
 
 ; Operators
 [

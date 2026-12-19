@@ -143,7 +143,6 @@
 ] @keyword.function
 
 [
-  "assert"
   "exec"
   "global"
   "nonlocal"
@@ -152,6 +151,8 @@
   "with"
   "as"
 ] @keyword
+
+"assert" @keyword.debug
 
 [
   "type"

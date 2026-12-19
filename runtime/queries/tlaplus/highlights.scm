@@ -70,7 +70,6 @@
 [
   (pcal_algorithm_start)
   "algorithm"
-  "assert"
   "begin"
   "call"
   "define"
@@ -86,6 +85,8 @@
   "when"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
 
 "procedure" @keyword.function
 

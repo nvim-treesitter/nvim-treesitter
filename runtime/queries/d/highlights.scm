@@ -71,7 +71,6 @@
 ] @keyword.modifier
 
 [
-  (assert)
   (try)
   (catch)
   (finally)
@@ -113,7 +112,10 @@
 (parameter_attribute
   (out) @keyword.modifier)
 
-(debug) @keyword.debug
+[
+  (debug)
+  (assert)
+] @keyword.debug
 
 ; Operators
 [
