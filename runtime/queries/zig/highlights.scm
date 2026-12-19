@@ -99,8 +99,8 @@
   "..."
 ] @variable.builtin
 
-((identifier) @variable.builtin
-  (#eq? @variable.builtin "_"))
+((identifier) @character.special
+  (#eq? @character.special "_"))
 
 (calling_convention
   (identifier) @variable.builtin)
