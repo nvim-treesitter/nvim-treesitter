@@ -144,7 +144,6 @@
 ; Keywords
 [
   "let"
-  "new"
   "out"
 ] @keyword
 
@@ -156,6 +155,7 @@
   "as"
   "in"
   "is"
+  "new"
 ] @keyword.operator
 
 [

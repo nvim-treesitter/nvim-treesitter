@@ -357,6 +357,9 @@
   "with"
 ] @keyword
 
+(prefixed_expression
+  "new" @keyword.operator)
+
 [
   "null"
   (unit)

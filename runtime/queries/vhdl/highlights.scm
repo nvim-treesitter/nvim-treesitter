@@ -31,7 +31,6 @@
   "label"
   "literal"
   "map"
-  "new"
   "package"
   "parameter"
   "port"
@@ -92,6 +91,7 @@
   "to"
   "downto"
   "of"
+  "new"
 ] @keyword.operator
 
 [

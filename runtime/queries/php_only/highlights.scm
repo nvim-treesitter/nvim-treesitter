@@ -5,6 +5,7 @@
   "instanceof"
   "or"
   "xor"
+  "new"
 ] @keyword.operator
 
 [
@@ -24,7 +25,6 @@
   "implements"
   "insteadof"
   "print"
-  "new"
   "unset"
 ] @keyword
 

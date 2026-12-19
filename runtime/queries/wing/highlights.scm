@@ -132,6 +132,9 @@
   "test"
 ] @keyword
 
+(new_expression
+  "new" @keyword.operator)
+
 "bring" @keyword.import
 
 [
