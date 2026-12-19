@@ -725,9 +725,8 @@ return {
   },
   graphql = {
     install_info = {
-      generate = true,
-      revision = '5e66e961eee421786bdda8495ed1db045e06b5fe',
-      url = 'https://github.com/bkegley/tree-sitter-graphql',
+      revision = 'b1d368c339806d971818a4ca2099763a6c561f56',
+      url = 'https://github.com/joowani/tree-sitter-graphql',
     },
     tier = 2,
   },
@@ -1754,11 +1753,9 @@ return {
   },
   scss = {
     install_info = {
-      generate = true,
-      revision = 'c478c6868648eff49eb04a4df90d703dc45b312a',
-      url = 'https://github.com/serenadeai/tree-sitter-scss',
+      revision = 'db0072fc9af1a2b488b646b4e6360e96541f495d',
+      url = 'https://github.com/simeonoff/tree-sitter-scss',
     },
-    requires = { 'css' },
     tier = 2,
   },
   sflog = {
