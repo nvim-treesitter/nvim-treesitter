@@ -125,6 +125,7 @@
   "?."
   "?:"
   "?"
+  "->"
 ] @punctuation.delimiter
 
 (interpolation
@@ -163,7 +164,6 @@
   ">>="
   "&="
   "^="
-  "->"
 ] @operator
 
 "@" @attribute

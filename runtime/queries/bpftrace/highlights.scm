@@ -150,12 +150,12 @@
   "::"
   "@"
   "."
+  "->"
 ] @punctuation.delimiter
 
 ; Operators
 [
   ; Field access
-  "->"
   ; Range
   ".."
   ; Assignment

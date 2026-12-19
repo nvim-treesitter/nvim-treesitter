@@ -59,7 +59,6 @@
 [
   "constructor"
   "fun"
-  "=>"
 ] @keyword.function
 
 "_" @character.special
@@ -118,6 +117,7 @@
   ":"
   "."
   ","
+  "=>"
 ] @punctuation.delimiter
 
 [

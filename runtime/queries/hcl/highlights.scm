@@ -30,12 +30,12 @@
   ".*"
   ","
   "[*]"
+  "=>"
 ] @punctuation.delimiter
 
 [
   (ellipsis)
   "?"
-  "=>"
 ] @punctuation.special
 
 [

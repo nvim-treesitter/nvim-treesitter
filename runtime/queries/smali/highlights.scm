@@ -208,12 +208,12 @@
 ] @punctuation.bracket
 
 [
-  "->"
   ","
   ":"
   ";"
   "@"
   "/"
+  "->"
 ] @punctuation.delimiter
 
 (line_directive

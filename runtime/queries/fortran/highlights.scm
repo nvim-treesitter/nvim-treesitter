@@ -361,6 +361,14 @@
   "=>"
 ] @punctuation.delimiter
 
+; pointer assignment and initialization
+[
+  (pointer_association_statement
+    "=>" @operator)
+  (pointer_init_declarator
+    "=>" @operator)
+]
+
 ; Literals
 (string_literal) @string
 

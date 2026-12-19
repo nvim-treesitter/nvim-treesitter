@@ -18,7 +18,7 @@ class Box<T> {
                 // ^ @function.method
   // ^ @keyword.modifier
     return $this->data;
-              // ^ @operator
+              // ^ @punctuation.delimiter
           // ^ @variable.builtin
   }
 }

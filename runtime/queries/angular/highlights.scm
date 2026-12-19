@@ -163,7 +163,7 @@
   ] @operator)
 
 (arrow_function
-  "=>" @operator)
+  "=>" @punctuation.delimiter)
 
 (object
   (spread

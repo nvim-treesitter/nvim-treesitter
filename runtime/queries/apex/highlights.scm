@@ -131,7 +131,7 @@
     "~"
   ]) @operator
 
-"=>" @operator
+"=>" @punctuation.delimiter
 
 [
   (boolean_type)

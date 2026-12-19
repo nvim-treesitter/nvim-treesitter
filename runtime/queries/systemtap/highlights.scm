@@ -68,7 +68,6 @@
   "-"
   "--"
   "-="
-  "->"
   "."
   ".="
   "/"
@@ -98,6 +97,7 @@
 [
   ","
   (null_statement)
+  "->"
 ] @punctuation.delimiter
 
 [

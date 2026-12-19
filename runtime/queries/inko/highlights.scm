@@ -10,9 +10,9 @@
 
 [
   ","
-  "->"
   "."
   ":"
+  "->"
 ] @punctuation.delimiter
 
 [

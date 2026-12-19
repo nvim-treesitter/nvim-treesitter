@@ -303,7 +303,6 @@
   "..="
   "<<"
   "=<<"
-  "->"
   (match_case)
 ] @operator
 
@@ -339,6 +338,7 @@
 [
   ","
   ":"
+  "->"
 ] @punctuation.delimiter
 
 (ternary_expression

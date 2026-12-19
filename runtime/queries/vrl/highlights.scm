@@ -86,10 +86,10 @@
 ] @operator
 
 [
-  "->"
   ":"
   ";"
   ","
+  "->"
 ] @punctuation.delimiter
 
 [

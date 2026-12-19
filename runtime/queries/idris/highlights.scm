@@ -48,6 +48,9 @@
   (colon)
   (pat_op)
   (tuple_operator)
+  "->"
+  "=>"
+  "⇒"
 ] @punctuation.delimiter
 
 (pat_name
@@ -79,11 +82,8 @@
   (wildcard)
   "."
   "|"
-  "=>"
-  "⇒"
   "<="
   "⇐"
-  "->"
   "→"
   "<-"
   "←"

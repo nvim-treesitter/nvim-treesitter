@@ -2,7 +2,7 @@
 newtype T1 = ?shape(
 //     TODO: ?operator (? not captureable at the moment)
   ?'int' => int
-//       ^ @operator
+//       ^ @punctuation.delimiter
 );
 
 <<A3(1), A2(2,3,)>>

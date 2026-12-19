@@ -222,6 +222,7 @@
   ","
   "|"
   ":"
+  "=>"
 ] @punctuation.delimiter
 
 [
@@ -249,7 +250,6 @@
   "|>"
   ":>"
   "+="
-  "=>"
   (uncurry)
 ] @operator
 

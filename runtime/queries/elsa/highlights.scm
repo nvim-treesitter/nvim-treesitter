@@ -19,7 +19,6 @@
 ; Operators
 [
   "\\"
-  "->"
   "="
   (step)
 ] @operator
@@ -30,7 +29,10 @@
   ")"
 ] @punctuation.bracket
 
-":" @punctuation.delimiter
+[
+  ":"
+  "->"
+] @punctuation.delimiter
 
 ; Comments
 (comment) @comment @spell

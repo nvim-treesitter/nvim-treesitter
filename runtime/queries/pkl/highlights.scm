@@ -34,7 +34,6 @@
   "...?"
   "!!"
   "|"
-  "->"
 ] @operator
 
 (memberPredicate
@@ -48,6 +47,7 @@
   ":"
   "."
   "?."
+  "->"
 ] @punctuation.delimiter
 
 [
