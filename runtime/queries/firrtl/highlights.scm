@@ -136,7 +136,6 @@
   "+"
   "-"
   "="
-  "=>"
   "<="
   "<-"
 ] @operator
@@ -186,13 +185,13 @@
   ","
   "."
   ":"
+  "=>"
 ] @punctuation.delimiter
 
 ; Comments
 (comment) @comment @spell
 
 [
-  "=>"
   "<="
   "="
 ] @operator

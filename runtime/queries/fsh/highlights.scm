@@ -9,11 +9,12 @@
   ":"
 ] @operator
 
+"->" @punctuation.delimiter
+
 [
   "#"
   ".."
   "*"
-  "->"
 ] @punctuation.special
 
 ; Entities

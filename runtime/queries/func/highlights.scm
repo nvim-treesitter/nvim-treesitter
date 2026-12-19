@@ -19,6 +19,8 @@
   "impure"
   "inline_ref"
   "method_id"
+  "const"
+  "global"
 ] @keyword
 
 "type" @keyword.type
@@ -51,8 +53,6 @@
 
 ; Qualifiers
 [
-  "const"
-  "global"
   (var)
   "inline"
 ] @keyword.modifier

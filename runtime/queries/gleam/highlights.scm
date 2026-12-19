@@ -6,6 +6,7 @@
   "todo"
   "use"
   "echo"
+  "const"
 ] @keyword
 
 "type" @keyword.type
@@ -23,7 +24,7 @@
 ] @keyword.conditional
 
 ; Exceptions
-"assert" @keyword.exception
+"assert" @keyword.debug
 
 ; Punctuation
 [
@@ -151,7 +152,6 @@
 
 ; Type Qualifiers
 [
-  "const"
   "external"
   (opacity_modifier)
   (visibility_modifier)

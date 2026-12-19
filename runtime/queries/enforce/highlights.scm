@@ -24,7 +24,7 @@
   name: (identifier) @variable.parameter)
 
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z_][A-Z%d_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Preprocessor directives
 [

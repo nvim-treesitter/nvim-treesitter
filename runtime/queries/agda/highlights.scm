@@ -63,7 +63,6 @@
   "let"
   "field"
   "mutual"
-  "module"
   "infix"
   "infixl"
   "infixr"
@@ -75,7 +74,10 @@
   "public"
 ] @keyword.modifier
 
-"record" @keyword.type
+[
+  "record"
+  "module"
+] @keyword.type
 
 ;(expr
 ;	f_name: (atom) @function)

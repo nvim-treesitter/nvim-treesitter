@@ -125,7 +125,6 @@
 [
   "and"
   "as"
-  "assert"
   "begin"
   "borrow_"
   "constraint"
@@ -140,8 +139,6 @@
   "kind_of_"
   "let"
   "local_"
-  "module"
-  "new"
   "of"
   "sig"
   "stack_"
@@ -149,11 +146,16 @@
   "with"
 ] @keyword
 
+"assert" @keyword.debug
+
+"new" @keyword.operator
+
 [
   "object"
   "class"
   "struct"
   "type"
+  "module"
 ] @keyword.type
 
 [
@@ -282,13 +284,13 @@
   "!"
   ">"
   "&"
-  "->"
   ";;"
   ":>"
   "+="
   ":="
   ".."
   ".#"
+  "->"
 ] @punctuation.delimiter
 
 (range_pattern

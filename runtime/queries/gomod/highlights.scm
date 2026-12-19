@@ -5,10 +5,11 @@
   "toolchain"
   "exclude"
   "retract"
-  "module"
 ] @keyword
 
-"=>" @operator
+"module" @keyword.type
+
+"=>" @punctuation.delimiter
 
 (comment) @comment @spell
 

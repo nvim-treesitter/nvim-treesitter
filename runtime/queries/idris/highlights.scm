@@ -48,6 +48,9 @@
   (colon)
   (pat_op)
   (tuple_operator)
+  "->"
+  "=>"
+  "⇒"
 ] @punctuation.delimiter
 
 (pat_name
@@ -70,8 +73,6 @@
 
 [
   "import"
-  "module"
-  "namespace"
   "parameters"
 ] @keyword.import
 
@@ -81,11 +82,8 @@
   (wildcard)
   "."
   "|"
-  "=>"
-  "⇒"
   "<="
   "⇐"
-  "->"
   "→"
   "<-"
   "←"
@@ -134,7 +132,11 @@
   (totality)
 ] @keyword.modifier
 
-"data" @keyword.type
+[
+  "data"
+  "module"
+  "namespace"
+] @keyword.type
 
 [
   "="

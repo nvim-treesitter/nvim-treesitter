@@ -163,7 +163,10 @@
   "rec"
 ] @keyword.modifier
 
-"type" @keyword.type
+[
+  "type"
+  "module"
+] @keyword.type
 
 [
   "and"
@@ -174,12 +177,12 @@
 [
   "external"
   "let"
-  "module"
-  "assert"
   "await"
   "lazy"
   "constraint"
 ] @keyword
+
+"assert" @keyword.debug
 
 "await" @keyword.coroutine
 
@@ -219,6 +222,7 @@
   ","
   "|"
   ":"
+  "=>"
 ] @punctuation.delimiter
 
 [
@@ -246,7 +250,6 @@
   "|>"
   ":>"
   "+="
-  "=>"
   (uncurry)
 ] @operator
 

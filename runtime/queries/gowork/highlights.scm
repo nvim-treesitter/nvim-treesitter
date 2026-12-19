@@ -5,7 +5,7 @@
 
 "use" @keyword.import
 
-"=>" @operator
+"=>" @punctuation.delimiter
 
 (comment) @comment @spell
 

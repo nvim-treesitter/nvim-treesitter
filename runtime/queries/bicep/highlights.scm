@@ -5,6 +5,8 @@
   "with"
   "as"
   "from"
+  "module"
+  "using"
 ] @keyword.import
 
 ; Namespaces
@@ -129,7 +131,6 @@
 
 ; Keywords
 [
-  "module"
   "metadata"
   "output"
   "param"
@@ -137,7 +138,6 @@
   "existing"
   "targetScope"
   "var"
-  "using"
   "test"
 ] @keyword
 
@@ -145,7 +145,7 @@
 
 "func" @keyword.function
 
-"assert" @keyword.exception
+"assert" @keyword.debug
 
 ; Operators
 [

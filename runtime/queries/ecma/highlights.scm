@@ -25,10 +25,10 @@
   (#lua-match? @type "^[A-Z]"))
 
 ((identifier) @constant
-  (#lua-match? @constant "^_*[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((shorthand_property_identifier) @constant
-  (#lua-match? @constant "^_*[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin "arguments" "module" "console" "window" "document"))
@@ -220,6 +220,7 @@
   "."
   ","
   ":"
+  "=>"
 ] @punctuation.delimiter
 
 [
@@ -242,7 +243,6 @@
   "==="
   "!="
   "!=="
-  "=>"
   ">"
   ">="
   ">>"

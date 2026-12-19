@@ -6,9 +6,9 @@
 
 ### GET USERS
 GET {{ENDPOINT}}/users HTTP/1.1
-#   ^^ @punctuation.bracket
+#   ^^ @punctuation.special
 #     ^^^^^^^^ @variable
-#             ^^ @punctuation.bracket
+#             ^^ @punctuation.special
 #               ^^^^^^ @string.special.url
 #                      ^^^^^^^^ @string.special
 

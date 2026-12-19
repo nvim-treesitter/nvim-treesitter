@@ -55,7 +55,6 @@
   "*="
   "/="
   "%="
-  "->"
   "^"
   "^="
   "&="
@@ -64,7 +63,6 @@
   ">>"
   ">>>"
   "<<"
-  "::"
 ] @operator
 
 ; Types
@@ -128,7 +126,7 @@
 
 ; Variables
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z_][A-Z%d_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (this) @variable.builtin
 
@@ -169,7 +167,6 @@
 
 ; Keywords
 [
-  "assert"
   "default"
   "extends"
   "implements"
@@ -180,6 +177,8 @@
   "with"
 ] @keyword
 
+"assert" @keyword.debug
+
 (switch_label
   "default" @keyword.conditional)
 
@@ -188,6 +187,7 @@
   "class"
   "enum"
   "interface"
+  "module"
 ] @keyword.type
 
 (synchronized_statement
@@ -254,7 +254,6 @@
 [
   "exports"
   "import"
-  "module"
   "opens"
   "package"
   "provides"
@@ -272,6 +271,8 @@
   "."
   "..."
   ","
+  "->"
+  "::"
 ] @punctuation.delimiter
 
 [

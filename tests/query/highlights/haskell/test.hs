@@ -4,7 +4,7 @@
 {-| Main module -}
  -- ^ @comment.documentation
 module Main 
--- ^ @keyword.import
+-- ^ @keyword.type
      -- ^ @module
   ( main
    -- ^ @variable
@@ -79,7 +79,7 @@ recordDotSyntax rec = rec.field
 
 main :: IO ()
 -- ^ @function
-  -- ^ @operator
+  -- ^ @punctuation.delimiter
      -- ^ @type
         -- ^ @type
 main = undefined
@@ -87,7 +87,7 @@ main = undefined
       -- ^ @keyword.exception
 
 someFunc0 :: Int -> Int
-              -- ^ @operator
+              -- ^ @punctuation.delimiter
 someFunc0 x = someFunc1 x
        -- ^ @variable.parameter
             -- ^ @function.call
@@ -109,7 +109,7 @@ scopedTypeParam (f :: Int -> Int) = someFunc x
 someInfix :: Integral a => a -> Double
             -- ^ @type
                    -- ^ @variable
-                      -- ^ @operator
+                      -- ^ @punctuation.delimiter
                         -- ^ @variable
                               -- ^ @type
 someInfix x = fromIntegral x `myAdd` floatVal

@@ -18,7 +18,7 @@
 
 ((substitution
   (key) @constant)
-  (#lua-match? @constant "^[A-Z_][A-Z0-9_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (substitution
   (key) @function

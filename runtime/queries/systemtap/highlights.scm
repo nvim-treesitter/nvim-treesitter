@@ -68,7 +68,6 @@
   "-"
   "--"
   "-="
-  "->"
   "."
   ".="
   "/"
@@ -98,6 +97,7 @@
 [
   ","
   (null_statement)
+  "->"
 ] @punctuation.delimiter
 
 [
@@ -159,4 +159,4 @@
 
 "private" @keyword.modifier
 
-"global" @keyword.modifier
+"global" @keyword

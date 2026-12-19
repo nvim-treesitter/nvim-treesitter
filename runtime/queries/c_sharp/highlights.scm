@@ -398,7 +398,6 @@
   "<<="
   ">>="
   ">>>="
-  "=>"
   "??"
   "??="
   ".."
@@ -412,6 +411,7 @@
   ","
   ":"
   "::"
+  "=>"
 ] @punctuation.delimiter
 
 (conditional_expression
@@ -447,6 +447,13 @@
   "using"
   "as"
 ] @keyword.import
+
+[
+  (using_statement
+    "using" @keyword)
+  (local_declaration_statement
+    "using" @keyword)
+]
 
 (alias_qualified_name
   (identifier

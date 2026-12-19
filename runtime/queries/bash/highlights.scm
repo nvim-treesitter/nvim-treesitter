@@ -232,7 +232,7 @@
 (variable_name) @variable
 
 ((variable_name) @constant
-  (#lua-match? @constant "^[A-Z][A-Z_0-9]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((variable_name) @variable.builtin
   (#any-of? @variable.builtin

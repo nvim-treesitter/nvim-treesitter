@@ -29,8 +29,6 @@
   "**"
   ".."
   "..."
-  "=>"
-  "->"
   "|"
 ] @operator
 
@@ -48,6 +46,8 @@
   ","
   ":"
   "."
+  "->"
+  "=>"
 ] @punctuation.delimiter
 
 ; Literals

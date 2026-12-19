@@ -1,15 +1,11 @@
 (shebang) @keyword.directive
 
 ; Includes
-[
-  "import"
-  "module"
-] @keyword.import
+"import" @keyword.import
 
 ; Keywords
 [
   "asm"
-  "assert"
   "const"
   "defer"
   "goto"
@@ -17,12 +13,15 @@
   "unsafe"
 ] @keyword
 
+"assert" @keyword.debug
+
 [
   "enum"
   "union"
   "struct"
   "interface"
   "type"
+  "module"
 ] @keyword.type
 
 [
@@ -58,7 +57,6 @@
   "__global"
   "shared"
   "static"
-  "const"
 ] @keyword.modifier
 
 [

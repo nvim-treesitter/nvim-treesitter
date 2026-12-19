@@ -64,7 +64,6 @@
   "="
   "=<"
   ":="
-  "?."
   (symfony_condition_operator)
   (condition_bool_legacy)
   (constant_null_coalescing)
@@ -79,6 +78,7 @@
 [
   ","
   "."
+  "?."
 ] @punctuation.delimiter
 
 (symfony_property_access

@@ -8,7 +8,6 @@
 [
   "declare"
   "implements"
-  "module"
   "asserts"
   "infer"
   "using"
@@ -19,6 +18,7 @@
   "interface"
   "enum"
   "type"
+  "module"
 ] @keyword.type
 
 [

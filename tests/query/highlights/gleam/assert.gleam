@@ -1,6 +1,6 @@
 pub fn main() {
   assert Ok(i) == parse_int("123")
-  // <- @keyword.exception
+  // <- @keyword.debug
   //     ^^ @constructor
   //       ^ @punctuation.bracket
   //        ^ @variable

@@ -1,10 +1,11 @@
 [
   "!instanceof"
-  "assert"
   "extends"
   "instanceof"
   "package"
 ] @keyword
+
+"assert" @keyword.debug
 
 "class" @keyword.type
 
@@ -96,6 +97,7 @@
   ":"
   ","
   "."
+  "?."
 ] @punctuation.delimiter
 
 (number_literal) @number
@@ -137,7 +139,6 @@
   "?:"
   ".&"
   ".@"
-  "?."
   "*."
   "*:"
   "++"

@@ -114,7 +114,7 @@
   (#lua-match? @type "^[A-Z]"))
 
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z_0-9]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Enums
 (enumerator
@@ -149,6 +149,7 @@
   "."
   ":"
   ";"
+  "->"
 ] @punctuation.delimiter
 
 [
@@ -201,7 +202,6 @@
   "|="
   "<<="
   ">>="
-  "->"
 ] @operator
 
 [

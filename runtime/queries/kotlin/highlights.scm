@@ -39,12 +39,12 @@
 
 ; SCREAMING CASE identifiers are assumed to be constants
 ((simple_identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z0-9_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (_
   (navigation_suffix
     (simple_identifier) @constant
-    (#lua-match? @constant "^[A-Z][A-Z0-9_]*$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (enum_entry
   (simple_identifier) @constant)
@@ -344,12 +344,10 @@
   "/="
   "%"
   "%="
-  "?."
   "?:"
   "!!"
   ".."
   "..<"
-  "->"
 ] @operator
 
 [
@@ -367,6 +365,8 @@
   ";"
   ":"
   "::"
+  "->"
+  "?."
 ] @punctuation.delimiter
 
 (super_expression

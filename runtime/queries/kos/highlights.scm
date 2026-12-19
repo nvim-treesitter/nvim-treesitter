@@ -59,14 +59,12 @@
 [
   "constructor"
   "fun"
-  "=>"
 ] @keyword.function
 
 "_" @character.special
 
 [
   (line)
-  "assert"
   ;"async"
   "const"
   "do"
@@ -79,6 +77,8 @@
   "var"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
 
 "public" @keyword.modifier
 
@@ -117,6 +117,7 @@
   ":"
   "."
   ","
+  "=>"
 ] @punctuation.delimiter
 
 [

@@ -15,6 +15,8 @@
   ","
   ":"
   "::"
+  "=>"
+  "."
 ] @punctuation.delimiter
 
 ; Constant
@@ -123,10 +125,7 @@
 
 "return" @keyword.return
 
-[
-  "import"
-  "module"
-] @keyword.import
+"import" @keyword.import
 
 [
   "bitstruct"
@@ -142,6 +141,7 @@
   "struct"
   "typedef"
   "union"
+  "module"
 ] @keyword.type
 
 "lengthof" @keyword.operator
@@ -173,6 +173,9 @@
   "tlocal"
 ] @keyword.modifier
 
+(const_declaration
+  "const" @keyword)
+
 ; Operator (from `c3c --list-operators`)
 [
   "&"
@@ -183,7 +186,6 @@
   "="
   ">"
   "/"
-  "."
   "<"
   "-"
   "%"
@@ -200,7 +202,6 @@
   "?:"
   "=="
   ">="
-  "=>"
   "<="
   "-="
   "--"

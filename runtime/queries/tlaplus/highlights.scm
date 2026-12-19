@@ -70,7 +70,6 @@
 [
   (pcal_algorithm_start)
   "algorithm"
-  "assert"
   "begin"
   "call"
   "define"
@@ -85,7 +84,10 @@
   "variables"
   "when"
   "with"
+  (pcal_end_with)
 ] @keyword
+
+"assert" @keyword.debug
 
 "procedure" @keyword.function
 
@@ -111,8 +113,6 @@
   "while"
   "do"
   (pcal_end_while)
-  "with"
-  (pcal_end_with)
 ] @keyword.repeat
 
 (pcal_return) @keyword.return

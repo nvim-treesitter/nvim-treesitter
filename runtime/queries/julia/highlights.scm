@@ -112,6 +112,7 @@
 [
   "global"
   "local"
+  "const"
 ] @keyword
 
 (compound_statement
@@ -189,10 +190,7 @@
   (continue_statement)
 ] @keyword.repeat
 
-[
-  "const"
-  "mutable"
-] @keyword.modifier
+"mutable" @keyword.modifier
 
 (function_definition
   [
@@ -271,7 +269,7 @@
   ":" @operator)
 
 (arrow_function_expression
-  "->" @operator)
+  "->" @punctuation.delimiter)
 
 [
   "."

@@ -13,7 +13,7 @@
 
 ; Constants
 ((symbol) @constant
-  (#lua-match? @constant "^_*[A-Z][A-Z0-9_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Functions
 (list
@@ -70,8 +70,7 @@
     "take" "take-all" "insecure!" "from" "cd" "wrap-cmd" "mkfile" "path-base" "not"))
 
 ((symbol) @function.macro
-  (#any-of? @function.macro
-    "op" "current-scope" "quote" "let" "provide" "module" "or" "and" "curryfn" "for" "$" "linux"))
+  (#any-of? @function.macro "op" "current-scope" "quote" "provide" "module" "curryfn" "$" "linux"))
 
 ; Conditionals
 ((symbol) @keyword.conditional
@@ -124,3 +123,13 @@
 
 ; Comments
 (comment) @comment @spell
+
+; Special forms
+((symbol) @keyword.repeat
+  (#eq? @keyword.repeat "for"))
+
+((symbol) @keyword
+  (#eq? @keyword "let"))
+
+((symbol) @keyword.operator
+  (#any-of? @keyword.operator "or" "and"))

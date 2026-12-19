@@ -5,7 +5,6 @@
   "from"
   "implies"
   "in"
-  "module"
   "order"
   "select"
   "where"
@@ -17,6 +16,7 @@
 [
   "newtype"
   "class"
+  "module"
 ] @keyword.type
 
 [
@@ -91,7 +91,6 @@
   "*"
   "%"
   "+"
-  "::"
 ] @operator
 
 [
@@ -106,6 +105,7 @@
 [
   ","
   "|"
+  "::"
 ] @punctuation.delimiter
 
 (moduleExpr

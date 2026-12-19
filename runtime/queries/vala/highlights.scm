@@ -14,12 +14,12 @@
 ; highlight constants
 ((member_access_expression
   (identifier) @constant)
-  (#lua-match? @constant "^[%u][%u%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((member_access_expression
   (member_access_expression) @keyword.import
   (identifier) @constant)
-  (#lua-match? @constant "^[%u][%u%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; highlight types and probable types
 (type
@@ -314,9 +314,6 @@
   "<<="
   ">>"
   ">>="
-  "."
-  "?."
-  "->"
   "!"
   "!="
   "~"
@@ -329,12 +326,15 @@
   ">="
   "||"
   "&&"
-  "=>"
 ] @operator
 
 [
   ","
   ";"
+  "->"
+  "=>"
+  "."
+  "?."
 ] @punctuation.delimiter
 
 [

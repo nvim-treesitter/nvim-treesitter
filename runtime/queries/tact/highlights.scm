@@ -23,6 +23,7 @@
   "."
   ":"
   "?"
+  "->"
 ] @punctuation.delimiter
 
 ; punctuation.bracket
@@ -70,7 +71,6 @@
   "&&="
   "||"
   "||="
-  "->"
   ".."
 ] @operator
 

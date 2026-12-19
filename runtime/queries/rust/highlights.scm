@@ -14,7 +14,7 @@
 
 ; Assume all-caps names are constants
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Other identifiers
 (type_identifier) @type
@@ -124,7 +124,7 @@
 
 ((scoped_identifier
   name: (identifier) @constant)
-  (#lua-match? @constant "^[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((scoped_identifier
   path: (identifier) @type
@@ -280,6 +280,9 @@
   "dyn"
   "extern"
 ] @keyword.modifier
+
+(const_item
+  "const" @keyword)
 
 (lifetime
   "'" @keyword.modifier)

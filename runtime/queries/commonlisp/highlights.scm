@@ -5,7 +5,7 @@
 ;(list_lit . (sym_lit) @function.builtin (#cl-standard-macro? @function.macro))
 (dis_expr) @comment
 
-(defun_keyword) @function.macro
+(defun_keyword) @keyword.function
 
 (defun_header
   function_name: (_) @function)
@@ -44,29 +44,18 @@
 [
   (accumulation_verb)
   (for_clause_word)
-  "for"
   "and"
   "finally"
   "thereis"
   "always"
-  "when"
-  "if"
-  "unless"
-  "else"
-  "do"
-  "loop"
   "below"
   "in"
   "from"
   "across"
-  "repeat"
   "being"
   "into"
   "with"
   "as"
-  "while"
-  "until"
-  "return"
   "initially"
 ] @function.macro
 
@@ -146,20 +135,17 @@
   (sym_lit) @function.macro
   ; Generated via https://github.com/theHamsta/nvim-treesitter-commonlisp/blob/22fdc9fd6ed594176cc7299cc6f68dd21c94c63b/scripts/generate-symbols.lisp#L1-L21
   (#any-of? @function.macro
-    "do*" "step" "handler-bind" "decf" "prog1" "destructuring-bind" "defconstant" "do" "lambda"
-    "with-standard-io-syntax" "case" "restart-bind" "ignore-errors" "with-slots" "prog2" "defclass"
-    "define-condition" "print-unreadable-object" "defvar" "when" "with-open-file" "prog" "incf"
-    "declaim" "and" "loop-finish" "multiple-value-bind" "pop" "psetf" "defmacro" "with-open-stream"
-    "define-modify-macro" "defsetf" "formatter" "call-method" "handler-case" "pushnew" "or"
-    "with-hash-table-iterator" "ecase" "cond" "defun" "remf" "ccase" "define-compiler-macro"
-    "dotimes" "multiple-value-list" "assert" "deftype" "with-accessors" "trace"
-    "with-simple-restart" "do-symbols" "nth-value" "define-symbol-macro" "psetq" "rotatef" "dolist"
-    "check-type" "multiple-value-setq" "push" "pprint-pop" "loop" "define-setf-expander"
-    "pprint-exit-if-list-exhausted" "with-condition-restarts" "defstruct" "with-input-from-string"
-    "with-compilation-unit" "defgeneric" "with-output-to-string" "untrace" "defparameter"
-    "ctypecase" "do-external-symbols" "etypecase" "do-all-symbols" "with-package-iterator" "unless"
-    "defmethod" "in-package" "defpackage" "return" "typecase" "shiftf" "setf" "pprint-logical-block"
-    "time" "restart-case" "prog*" "define-method-combination" "optimize"))
+    "step" "decf" "destructuring-bind" "with-standard-io-syntax" "restart-bind" "with-slots"
+    "defclass" "define-condition" "print-unreadable-object" "with-open-file" "prog" "incf" "declaim"
+    "loop-finish" "multiple-value-bind" "pop" "psetf" "with-open-stream" "define-modify-macro"
+    "defsetf" "formatter" "call-method" "pushnew" "with-hash-table-iterator" "remf"
+    "define-compiler-macro" "multiple-value-list" "deftype" "with-accessors" "trace"
+    "with-simple-restart" "nth-value" "define-symbol-macro" "psetq" "rotatef" "check-type"
+    "multiple-value-setq" "push" "pprint-pop" "define-setf-expander" "pprint-exit-if-list-exhausted"
+    "with-condition-restarts" "defstruct" "with-input-from-string" "with-compilation-unit"
+    "with-output-to-string" "untrace" "with-package-iterator" "in-package" "defpackage" "shiftf"
+    "setf" "pprint-logical-block" "time" "restart-case" "prog*" "define-method-combination"
+    "optimize"))
 
 ; constant
 ((sym_lit) @constant
@@ -312,3 +298,89 @@
 ] @number
 
 (char_lit) @character
+
+; Special forms
+(list_lit
+  .
+  (sym_lit) @keyword.conditional
+  (#any-of? @keyword.conditional
+    "case" "ccase" "cond" "ctypecase" "ecase" "etypecase" "typecase" "unless" "when"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.function
+  (#any-of? @keyword.function "defgeneric" "defmacro" "defmethod" "defun" "lambda"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.repeat
+  (#any-of? @keyword.repeat
+    "do*" "do-all-symbols" "do-external-symbols" "do-symbols" "dolist" "dotimes" "loop" "do"))
+
+(list_lit
+  .
+  (sym_lit) @keyword
+  (#any-of? @keyword "defconstant" "defparameter" "defvar" "prog1" "prog2"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.exception
+  (#any-of? @keyword.exception "handler-bind" "handler-case" "ignore-errors"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.operator
+  (#any-of? @keyword.operator "and" "or"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.debug
+  (#eq? @keyword.debug "assert"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.return
+  (#eq? @keyword.return "return"))
+
+[
+  "when"
+  "if"
+  "unless"
+  "else"
+] @keyword.conditional
+
+[
+  "for"
+  "do"
+  "loop"
+  "repeat"
+  "while"
+  "until"
+] @keyword.repeat
+
+"return" @keyword.return
+
+(list_lit
+  .
+  (sym_lit) @keyword.conditional
+  (#eq? @keyword.conditional "if"))
+
+(list_lit
+  .
+  (sym_lit) @keyword
+  (#any-of? @keyword "let" "let*" "progn" "block"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.function
+  (#any-of? @keyword.function "flet" "labels"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.return
+  (#eq? @keyword.return "return-from"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.exception
+  (#eq? @keyword.exception "unwind-protect"))

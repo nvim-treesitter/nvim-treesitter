@@ -17,7 +17,7 @@
 
 ; Constants
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Includes
 [
@@ -80,6 +80,13 @@
   "static"
   "nullable"
 ] @keyword.modifier
+
+[
+  (global_declaration
+    "const" @keyword)
+  (const_declaration
+    "const" @keyword)
+]
 
 ; Attributes
 [

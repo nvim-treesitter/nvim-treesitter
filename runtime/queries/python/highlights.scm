@@ -11,7 +11,7 @@
   (#lua-match? @type "^[A-Z].*[a-z]"))
 
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z_0-9]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((identifier) @constant.builtin
   (#lua-match? @constant.builtin "^__[a-zA-Z0-9_]*__$"))
@@ -122,7 +122,6 @@
   "|"
   "|="
   "~"
-  "->"
 ] @operator
 
 ; Keywords
@@ -143,7 +142,6 @@
 ] @keyword.function
 
 [
-  "assert"
   "exec"
   "global"
   "nonlocal"
@@ -152,6 +150,8 @@
   "with"
   "as"
 ] @keyword
+
+"assert" @keyword.debug
 
 [
   "type"
@@ -261,6 +261,7 @@
   ":"
   ";"
   (ellipsis)
+  "->"
 ] @punctuation.delimiter
 
 ((identifier) @type.builtin

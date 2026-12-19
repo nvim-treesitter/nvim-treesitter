@@ -33,6 +33,11 @@
   ";"
   (qualified_module) ; grabs the `.` (dot), ex: import System.IO
   "."
+  "->"
+  "=>"
+  "⇒"
+  "::"
+  "∷"
 ] @punctuation.delimiter
 
 ; ----------------------------------------------------------------------------
@@ -45,10 +50,7 @@
   "of"
 ] @keyword.conditional
 
-[
-  "import"
-  "module"
-] @keyword.import
+"import" @keyword.import
 
 [
   (operator)
@@ -56,13 +58,8 @@
   (all_names)
   "="
   "|"
-  "::"
-  "∷"
-  "=>"
-  "⇒"
   "<="
   "⇐"
-  "->"
   "→"
   "<-"
   "←"
@@ -108,6 +105,7 @@
   "type"
   "newtype"
   "class"
+  "module"
 ] @keyword.type
 
 (class_instance

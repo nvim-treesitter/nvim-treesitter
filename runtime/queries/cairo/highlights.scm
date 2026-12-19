@@ -55,7 +55,7 @@
 
 ((scoped_identifier
   name: (identifier) @constant)
-  (#lua-match? @constant "^[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((scoped_identifier
   path: (identifier) @type
@@ -150,10 +150,11 @@
 "loop" @keyword.repeat
 
 [
-  "assert"
   "static_assert"
   "nopanic"
 ] @keyword.exception
+
+"assert" @keyword.debug
 
 ; Fields
 (implicit_arguments
@@ -260,7 +261,7 @@
 
 ; Constants
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z_][A-Z0-9_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (enum_variant
   name: (identifier) @constant)
@@ -382,9 +383,9 @@
   ","
   ":"
   ";"
+  "::"
   "->"
   "=>"
-  "::"
 ] @punctuation.delimiter
 
 [

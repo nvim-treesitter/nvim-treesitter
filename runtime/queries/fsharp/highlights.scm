@@ -233,6 +233,7 @@
   ";"
   ":"
   "."
+  "->"
 ] @punctuation.delimiter
 
 [
@@ -242,7 +243,6 @@
   "<"
   "-"
   "~"
-  "->"
   "<-"
   "&"
   "&&"
@@ -332,6 +332,7 @@
   "class"
   "struct"
   "namespace"
+  "module"
 ] @keyword.type
 
 ((identifier) @keyword.exception
@@ -339,7 +340,6 @@
 
 [
   "as"
-  "assert"
   "begin"
   "end"
   "default"
@@ -353,9 +353,13 @@
   "of"
   "struct"
   "val"
-  "module"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
+
+(prefixed_expression
+  "new" @keyword.operator)
 
 [
   "null"
