@@ -180,7 +180,6 @@
 [
   "abstract"
   "construct"
-  "continue"
   "default"
   "errordomain"
   "get"
@@ -195,6 +194,9 @@
   "virtual"
   "with"
 ] @keyword
+
+(switch_section
+  "default" @keyword.conditional)
 
 [
   "enum"
@@ -225,11 +227,6 @@
   "if"
   "switch"
 ] @keyword.conditional
-
-; specially highlight break statements in switch sections
-(switch_section
-  (break_statement
-    "break" @keyword.conditional))
 
 [
   "extern"

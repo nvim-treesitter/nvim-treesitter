@@ -55,6 +55,7 @@
   "while"
   "repeat"
   "until"
+  (break)
 ] @keyword.repeat
 
 "return" @keyword.return
@@ -62,7 +63,6 @@
 [
   "in"
   "local"
-  (break)
   (goto)
   "do"
   "end"

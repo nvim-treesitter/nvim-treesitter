@@ -340,10 +340,10 @@
   "do"
   "while"
   "continue"
+  "break"
 ] @keyword.repeat
 
 [
-  "break"
   "const"
   "debugger"
   "extends"

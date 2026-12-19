@@ -180,6 +180,9 @@
   "with"
 ] @keyword
 
+(switch_label
+  "default" @keyword.conditional)
+
 [
   "record"
   "class"

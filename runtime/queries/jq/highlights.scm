@@ -84,8 +84,9 @@
   "as"
   "label"
   "module"
-  "break"
 ] @keyword
+
+"break" @keyword.repeat
 
 [
   "import"

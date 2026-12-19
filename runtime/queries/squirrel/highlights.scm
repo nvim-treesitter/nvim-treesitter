@@ -38,7 +38,6 @@
   "switch"
   "case"
   "default"
-  "break"
 ] @keyword.conditional
 
 ; Repeats
@@ -48,6 +47,7 @@
   "do"
   "while"
   "continue"
+  "break"
 ] @keyword.repeat
 
 ; Exceptions

@@ -207,6 +207,7 @@
   "while"
   "do"
   "break"
+  "continue"
 ] @keyword.repeat
 
 "return" @keyword.return
@@ -223,7 +224,6 @@
 [
   (abstract)
   (all_rows_clause)
-  "continue"
   "extends"
   (final)
   "get"

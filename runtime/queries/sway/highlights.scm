@@ -195,11 +195,13 @@
   "else"
 ] @keyword.conditional
 
-"while" @keyword.repeat
-
 [
+  "while"
   "break"
   "continue"
+] @keyword.repeat
+
+[
   "return"
   "yield"
 ] @keyword.return
