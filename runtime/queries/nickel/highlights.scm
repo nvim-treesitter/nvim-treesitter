@@ -69,7 +69,6 @@
   ">="
   "@"
   ".."
-  "=>"
   "++"
 ] @operator
 
@@ -103,6 +102,7 @@
   ";"
   "|"
   "->"
+  "=>"
 ] @punctuation.delimiter
 
 (multstr_start) @string

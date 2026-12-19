@@ -40,8 +40,9 @@
   "="
   "|"
   "&"
-  "->"
 ] @operator
+
+"->" @punctuation.delimiter
 
 (attribute
   "@" @attribute

@@ -150,7 +150,6 @@
 ; Operators
 [
   "="
-  "->"
   "<"
   "**"
   "*"
@@ -177,6 +176,7 @@
   ","
   "."
   ":"
+  "->"
 ] @punctuation.delimiter
 
 ; RBS Inline syntax

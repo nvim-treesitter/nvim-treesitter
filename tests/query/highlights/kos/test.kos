@@ -176,7 +176,7 @@ print("hello \(123 + var) world \(true)")
 #              ^ punctuation.delimiter
 #               ^ variable.parameter
 #                ^ punctuation.bracket
-#                  ^ keyword.function
+#                  ^ punctuation.delimiter
 #                     ^ variable
 #                       ^ operator
 #                         ^ variable

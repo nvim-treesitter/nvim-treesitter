@@ -67,6 +67,7 @@
   ","
   "."
   "::"
+  "->"
 ] @punctuation.delimiter
 
 "..." @punctuation.special
@@ -93,7 +94,6 @@
   "^"
   "<<"
   ">>"
-  "->"
   "<"
   "<="
   ">="

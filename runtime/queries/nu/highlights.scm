@@ -125,7 +125,6 @@ file_path: (val_string) @variable.parameter
   ".."
   "..="
   "..<"
-  "=>"
   "|"
   "o>"
   "out>"
@@ -176,6 +175,7 @@ file_path: (val_string) @variable.parameter
   ","
   ";"
   ":"
+  "=>"
 ] @punctuation.delimiter
 
 (param_long_flag

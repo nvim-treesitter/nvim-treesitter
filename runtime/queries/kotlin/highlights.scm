@@ -349,7 +349,6 @@
   "!!"
   ".."
   "..<"
-  "->"
 ] @operator
 
 [
@@ -367,6 +366,7 @@
   ";"
   ":"
   "::"
+  "->"
 ] @punctuation.delimiter
 
 (super_expression

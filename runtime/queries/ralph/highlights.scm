@@ -103,11 +103,11 @@
   ","
   ":"
   ";"
+  "->"
 ] @punctuation.delimiter
 
 [
   "="
-  "->"
   (op_byte_vec_add)
   (op_add)
   (op_sub)

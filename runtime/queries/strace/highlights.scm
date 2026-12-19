@@ -31,6 +31,7 @@
   "*"
   "&&"
   "=="
+  "=>"
 ] @operator
 
 ; Punctuation
@@ -48,9 +49,6 @@
   "]"
 ] @punctuation.bracket
 
-[
-  ","
-  "=>"
-] @punctuation.delimiter
+"," @punctuation.delimiter
 
 (comment) @comment @spell

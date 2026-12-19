@@ -122,7 +122,6 @@
   "|"
   "|="
   "~"
-  "->"
 ] @operator
 
 ; Keywords
@@ -262,6 +261,7 @@
   ":"
   ";"
   (ellipsis)
+  "->"
 ] @punctuation.delimiter
 
 ((identifier) @type.builtin

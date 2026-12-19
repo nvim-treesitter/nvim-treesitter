@@ -312,7 +312,6 @@
   "|"
   "|="
   "~"
-  "->"
 ] @operator
 
 [
@@ -352,11 +351,11 @@
 
 [
   ":"
-  "->"
   ";"
   "."
   ","
   (ellipsis)
+  "->"
 ] @punctuation.delimiter
 
 (variable_expansion

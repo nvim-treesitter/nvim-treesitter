@@ -9,7 +9,7 @@
 
 "module" @keyword.type
 
-"=>" @operator
+"=>" @punctuation.delimiter
 
 (comment) @comment @spell
 

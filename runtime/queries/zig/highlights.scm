@@ -267,8 +267,8 @@
   "."
   ","
   ":"
-  "=>"
   "->"
+  "=>"
 ] @punctuation.delimiter
 
 (payload

@@ -39,7 +39,6 @@
 (escape_sequence) @string.escape
 
 [
-  "=>"
   ".."
   "??"
   "=="
@@ -93,6 +92,7 @@
   ":"
   "?."
   "?"
+  "=>"
 ] @punctuation.delimiter
 
 ; Types

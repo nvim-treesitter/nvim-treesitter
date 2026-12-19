@@ -228,7 +228,6 @@
   "|"
   "|="
   "~"
-  "->"
 ] @operator
 
 ; Keywords
@@ -300,6 +299,7 @@
   ":"
   ";"
   (ellipsis)
+  "->"
 ] @punctuation.delimiter
 
 ; Starlark-specific

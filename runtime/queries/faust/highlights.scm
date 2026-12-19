@@ -143,8 +143,6 @@
   (delay)
   (one_sample_delay)
   "="
-  "=>"
-  "->"
 ] @operator
 
 (recursive
@@ -200,6 +198,8 @@
   ","
   ";"
   "."
+  "=>"
+  "->"
 ] @punctuation.delimiter
 
 [

@@ -332,10 +332,10 @@
 (comment) @comment @spell
 
 [
-  "=>"
   ","
   ";"
   "->"
+  "=>"
 ] @punctuation.delimiter
 
 ([

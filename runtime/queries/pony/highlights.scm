@@ -225,6 +225,7 @@
   "%?"
   "%%?"
   "<:"
+  "->"
 ] @operator
 
 ; Literals
@@ -314,7 +315,6 @@
   ":"
   "~"
   ".>"
-  "->"
   "=>"
 ] @punctuation.delimiter
 
