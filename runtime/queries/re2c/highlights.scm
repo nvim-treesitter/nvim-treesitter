@@ -103,7 +103,7 @@
 (field_expression
   argument: (identifier) @variable)
 
-(field_identifier) @property
+(field_identifier) @variable.member
 
 ; Literals
 (regex) @string.regexp
