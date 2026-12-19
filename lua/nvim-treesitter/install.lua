@@ -10,45 +10,13 @@ local parsers = require('nvim-treesitter.parsers')
 ---@type fun(path: string, new_path: string, flags?: table): string?
 local uv_copyfile = async.wrap(4, uv.fs_copyfile)
 
----@type fun(path: string): string?
-local uv_rmdir = async.wrap(2, uv.fs_rmdir)
-
----@type fun(path: string, new_path: string): string?
-local uv_rename = async.wrap(3, uv.fs_rename)
-
----@type fun(path: string, new_path: string, flags?: table): string?
-local uv_symlink = async.wrap(4, uv.fs_symlink)
-
----@type fun(path: string): string?
-local uv_unlink = async.wrap(2, uv.fs_unlink)
-
 --- Yield to the main loop, so that the API can be called after a uv callback.
 ---@async
 local function schedule()
   async.await(vim.schedule)
 end
 
----@async
----@param path string
----@return string? err
-local function rmpath(path)
-  local stat = uv.fs_lstat(path)
-  if not stat then
-    return
-  end
-
-  if stat.type == 'directory' then
-    for file in fs.dir(path) do
-      rmpath(fs.joinpath(path, file))
-    end
-    return uv_rmdir(path)
-  else
-    return uv_unlink(path)
-  end
-end
-
 local MAX_JOBS = 100
-local INSTALL_TIMEOUT = 60000
 
 --- Run tasks concurrently, at most `max_jobs` at a time, and wait until all are done.
 --- A task that fails does not affect the others.
@@ -112,6 +80,83 @@ local function system(cmd, opts)
 end
 
 local M = {}
+
+---
+--- ATOMIC FILE OPERATIONS
+---
+--- A task can be cancelled at every `await`, and Nvim can exit while a task is suspended there.
+--- Parsers and queries are therefore staged under a hidden name in their target directory, where
+--- they are not found by Nvim, and renamed into place synchronously (see `try_install_lang()`).
+--- Hidden names contain the pid, so that `sweep()` can remove what an interrupted install left.
+
+--- Hidden name for `path` in the same directory, unique to this call: `.<name>.<pid>.<hrtime>`
+---@param path string
+---@return string
+local function hidden(path)
+  local name = ('.%s.%d.%d'):format(fs.basename(path), uv.os_getpid(), uv.hrtime())
+  return fs.joinpath(fs.dirname(path), name)
+end
+
+--- Remove a file, link, or directory, if possible. (Synchronous: a cancelled task cannot await.)
+---@param path string
+local function remove(path)
+  pcall(fs.rm, path, { recursive = true, force = true })
+end
+
+--- Rename `staged` to `target`, replacing what is there.
+---@param staged string
+---@param target string
+---@return string? err
+local function replace(staged, target)
+  if uv.fs_rename(staged, target) then
+    return
+  end
+
+  -- A directory, or a loaded parser on Windows, cannot be replaced: move it out of the way.
+  local old = hidden(target)
+  local moved = uv.fs_rename(target, old)
+  local ok, err = uv.fs_rename(staged, target)
+  if not ok then
+    if moved then
+      uv.fs_rename(old, target)
+    end
+    return err
+  end
+  remove(old) -- (not possible for a loaded parser on Windows: left to `sweep()`)
+end
+
+--- Move `path` to a hidden name and remove it, so that it is never partially removed.
+---@param path string
+---@return string? err
+local function discard(path)
+  if not uv.fs_lstat(path) then
+    return
+  end
+  local old = hidden(path)
+  local ok, err = uv.fs_rename(path, old)
+  if not ok then
+    return err
+  end
+  remove(old)
+end
+
+--- Remove the hidden files and directories of processes that are no longer running.
+---@param cache_dir string
+local function sweep(cache_dir)
+  local dirs = {
+    [cache_dir] = '^%.tree%-sitter%-.+%.(%d+)%.%d+$',
+    [config.get_install_dir('parser')] = '^%..+%.(%d+)%.%d+$',
+    [config.get_install_dir('queries')] = '^%..+%.(%d+)%.%d+$',
+  }
+  for dir, pattern in pairs(dirs) do
+    for name in fs.dir(dir) do
+      local pid = tonumber(name:match(pattern)) --[[@as integer?]]
+      if pid and pid ~= uv.os_getpid() and select(3, uv.kill(pid, 0)) == 'ESRCH' then
+        remove(fs.joinpath(dir, name))
+      end
+    end
+  end
+end
 
 ---
 --- PARSER INFO
@@ -191,24 +236,17 @@ local function do_generate(logger, repo, compile_location)
   end
 end
 
+--- Download and extract the sources of a parser to `<workdir>/src`.
 ---@async
 ---@param logger Logger
 ---@param url string
 ---@param project_name string
----@param cache_dir string
 ---@param revision string
----@param output_dir string
+---@param workdir string
 ---@return string? err
-local function do_download(logger, url, project_name, cache_dir, revision, output_dir)
-  local tmp = output_dir .. '-tmp'
-
-  rmpath(tmp)
-  schedule()
-
+local function do_download(logger, url, project_name, revision, workdir)
   url = url:gsub('.git$', '')
   local target = string.format('%s/archive/%s.tar.gz', url, revision)
-
-  local tarball_path = fs.joinpath(cache_dir, project_name .. '.tar.gz')
 
   do -- Download tarball
     logger:info('Downloading %s...', project_name)
@@ -222,128 +260,177 @@ local function do_download(logger, url, project_name, cache_dir, revision, outpu
       '-L', -- follow redirects
       target,
       '--output',
-      tarball_path,
+      fs.joinpath(workdir, 'src.tar.gz'),
     })
     if r.code > 0 then
       return logger:error('Error during download: %s', r.stderr)
     end
   end
 
-  do -- Create tmp dir
-    logger:debug('Creating temporary directory: %s', tmp)
-    local ok, err = pcall(fs.mkdir, tmp, { parents = true })
-    if not ok then
-      return logger:error('Could not create %s-tmp: %s', project_name, err)
-    end
-  end
-
   do -- Extract tarball
-    logger:debug('Extracting %s into %s...', tarball_path, project_name)
+    logger:debug('Extracting %s into %s...', project_name, workdir)
+    local ok, err = pcall(fs.mkdir, fs.joinpath(workdir, 'src'))
+    if not ok then
+      return logger:error('Could not create source directory: %s', err)
+    end
     -- Windows tar can't handle drive letters
     local r = system(
-      { 'tar', '-xzf', project_name .. '.tar.gz', '-C', project_name .. '-tmp' },
-      { cwd = cache_dir }
+      { 'tar', '-xzf', 'src.tar.gz', '--strip-components=1', '-C', 'src' },
+      { cwd = workdir }
     )
     if r.code > 0 then
       return logger:error('Error during tarball extraction: %s', r.stderr)
     end
   end
-
-  do -- Remove tarball
-    logger:debug('Removing %s...', tarball_path)
-    local err = uv_unlink(tarball_path)
-    schedule()
-    if err then
-      return logger:error('Could not remove tarball: %s', err)
-    end
-  end
-
-  do -- Move tmp dir to output dir
-    local dir_rev = revision:find('^v%d') and revision:sub(2) or revision
-    local repo_project_name = url:match('[^/]-$')
-    local extracted = fs.joinpath(tmp, repo_project_name .. '-' .. dir_rev)
-    logger:debug('Moving %s to %s/...', extracted, output_dir)
-    local err = uv_rename(extracted, output_dir)
-    schedule()
-    if err then
-      return logger:error('Could not rename temp: %s', err)
-    end
-  end
-
-  rmpath(tmp)
-  schedule()
 end
 
 ---@async
 ---@param logger Logger
 ---@param compile_location string
+---@param output string
 ---@return string? err
-local function do_compile(logger, compile_location)
+local function do_compile(logger, compile_location, output)
   logger:info(string.format('Compiling parser'))
 
-  local r = system({
-    'tree-sitter',
-    'build',
-    '-o',
-    'parser.so',
-  }, { cwd = compile_location })
+  local r = system({ 'tree-sitter', 'build', '-o', output }, { cwd = compile_location })
   if r.code > 0 then
     return logger:error('Error during "tree-sitter build": %s', r.stderr)
   end
 end
 
+--- Copy the queries in `query_src` to the directory `staged`.
 ---@async
----@param logger Logger
----@param compile_location string
----@param target_location string
----@return string? err
-local function do_install(logger, compile_location, target_location)
-  logger:info(string.format('Installing parser'))
-
-  local tempfile = target_location .. tostring(uv.hrtime())
-  uv_rename(target_location, tempfile) -- parser may be in use: rename...
-  uv_unlink(tempfile) -- ...and mark for garbage collection
-
-  local err = uv_copyfile(compile_location, target_location)
-  schedule()
-  if err then
-    return logger:error('Error during parser installation: %s', err)
-  end
-end
-
----@async
----@param logger Logger
 ---@param query_src string
----@param query_dir string
+---@param staged string
 ---@return string? err
-local function do_link_queries(logger, query_src, query_dir)
-  uv_unlink(query_dir)
-  local err = uv_symlink(query_src, query_dir, { dir = true, junction = true })
-  schedule()
-  if err then
-    return logger:error(err)
-  end
-end
-
----@async
----@param logger Logger
----@param query_src string
----@param query_dir string
----@return string? err
-local function do_copy_queries(logger, query_src, query_dir)
-  rmpath(query_dir)
-  local ok, mkdir_err = pcall(fs.mkdir, query_dir)
+local function do_copy_queries(query_src, staged)
+  local ok, mkdir_err = pcall(fs.mkdir, staged)
   if not ok then
-    return logger:error(mkdir_err --[[@as string]])
+    return mkdir_err --[[@as string]]
   end
 
-  local err ---@type string?
   for f in fs.dir(query_src) do
-    err = uv_copyfile(fs.joinpath(query_src, f), fs.joinpath(query_dir, f))
+    local err = uv_copyfile(fs.joinpath(query_src, f), fs.joinpath(staged, f))
+    schedule()
+    if err then
+      return err
+    end
   end
-  schedule()
-  if err then
-    return logger:error(err)
+end
+
+--- Build the parser and stage it and the queries under hidden names, then install them.
+---@async
+---@param logger Logger
+---@param lang string
+---@param workdir string
+---@param install_dir string
+---@param generate boolean?
+---@param temp string[] paths to remove afterwards
+---@return string? err
+local function stage_and_commit(logger, lang, workdir, install_dir, generate, temp)
+  local repo = get_parser_install_info(lang)
+  local revision = repo and repo.revision
+  local parser = fs.joinpath(install_dir, lang) .. '.so'
+  local staged_parser ---@type string?
+
+  if repo then
+    local ok, mkdir_err = pcall(fs.mkdir, workdir, { parents = true })
+    if not ok then
+      return logger:error('Could not create build directory: %s', mkdir_err)
+    end
+
+    local compile_location ---@type string
+    if repo.path then
+      compile_location = fs.normalize(repo.path)
+    else
+      revision = revision or repo.branch or 'main'
+      local err = do_download(logger, repo.url, 'tree-sitter-' .. lang, revision, workdir)
+      if err then
+        return err
+      end
+      compile_location = fs.joinpath(workdir, 'src')
+    end
+
+    if repo.location then
+      compile_location = fs.joinpath(compile_location, repo.location)
+    end
+
+    if repo.generate or generate then
+      local err = do_generate(logger, repo, compile_location)
+      if err then
+        return err
+      end
+    end
+
+    do -- compile parser
+      local output = fs.joinpath(workdir, 'parser.so')
+      local err = do_compile(logger, compile_location, output)
+      if err then
+        return err
+      end
+
+      logger:info('Installing parser')
+      staged_parser = hidden(parser)
+      temp[#temp + 1] = staged_parser
+      err = uv_copyfile(output, staged_parser)
+      schedule()
+      if err then
+        return logger:error('Error during parser installation: %s', err)
+      end
+    end
+  end
+
+  local queries = fs.joinpath(config.get_install_dir('queries'), lang)
+  local staged_queries ---@type string?
+  do -- stage queries
+    local runtime_queries = M.get_package_path('runtime', 'queries', lang)
+    local query_src ---@type string?
+    local link = true
+    if repo and repo.queries and repo.path then -- link queries from local repo
+      query_src = fs.joinpath(fs.normalize(repo.path), repo.queries)
+    elseif repo and repo.queries then -- copy queries from tarball
+      query_src = fs.joinpath(workdir, 'src', repo.queries)
+      link = false
+    elseif uv.fs_stat(runtime_queries) then -- link queries from runtime
+      query_src = runtime_queries
+    end
+
+    local stat = uv.fs_lstat(queries)
+    local linked = stat and stat.type == 'link' and uv.fs_realpath(queries)
+    if query_src and not (link and linked and linked == uv.fs_realpath(query_src)) then
+      staged_queries = hidden(queries)
+      temp[#temp + 1] = staged_queries
+      local err ---@type string?
+      if link then
+        local _
+        _, err = uv.fs_symlink(query_src, staged_queries, { dir = true, junction = true })
+      else
+        err = do_copy_queries(query_src, staged_queries)
+      end
+      if err then
+        return logger:error('Error during query installation: %s', err)
+      end
+    end
+  end
+
+  -- Install: synchronous from here on, so the task cannot be cancelled in between. Without the
+  -- revision file, which is written last, the language is installed again by the next update.
+  local revfile = fs.joinpath(config.get_install_dir('parser-info'), lang .. '.revision')
+  if staged_parser then
+    remove(revfile)
+    local err = replace(staged_parser, parser)
+    if err then
+      return logger:error('Error during parser installation: %s', err)
+    end
+  end
+  if staged_queries then
+    local err = replace(staged_queries, queries)
+    if err then
+      return logger:error('Error during query installation: %s', err)
+    end
+  end
+  if staged_parser then
+    fn.writefile(revision or '', revfile)
   end
 end
 
@@ -356,93 +443,21 @@ end
 local function try_install_lang(lang, cache_dir, install_dir, generate)
   local logger = log.new('install/' .. lang)
 
-  local repo = get_parser_install_info(lang)
-  local project_name = 'tree-sitter-' .. lang
-  if repo then
-    local revision = repo.revision
-
-    local compile_location ---@type string
-    if repo.path then
-      compile_location = fs.normalize(repo.path)
-    else
-      local project_dir = fs.joinpath(cache_dir, project_name)
-      rmpath(project_dir)
-
-      revision = revision or repo.branch or 'main'
-
-      local err = do_download(logger, repo.url, project_name, cache_dir, revision, project_dir)
-      if err then
-        return err
-      end
-      compile_location = fs.joinpath(cache_dir, project_name)
-    end
-
-    if repo.location then
-      compile_location = fs.joinpath(compile_location, repo.location)
-    end
-
-    do -- generate parser from grammar
-      if repo.generate or generate then
-        local err = do_generate(logger, repo, compile_location)
-        if err then
-          return err
-        end
-      end
-    end
-
-    do -- compile parser
-      local err = do_compile(logger, compile_location)
-      if err then
-        return err
-      end
-    end
-
-    do -- install parser
-      local parser_lib_name = fs.joinpath(compile_location, 'parser.so')
-      local install_location = fs.joinpath(install_dir, lang) .. '.so'
-      local err = do_install(logger, parser_lib_name, install_location)
-      if err then
-        return err
-      end
-
-      local revfile = fs.joinpath(config.get_install_dir('parser-info') or '', lang .. '.revision')
-      fn.writefile(revision or '', revfile)
-    end
-  end
-
-  do -- install queries
-    local query_src = M.get_package_path('runtime', 'queries', lang)
-    local query_dir = fs.joinpath(config.get_install_dir('queries'), lang)
-    local task ---@type function
-
-    if repo and repo.queries and repo.path then -- link queries from local repo
-      query_src = fs.joinpath(fs.normalize(repo.path), repo.queries)
-      task = do_link_queries
-    elseif repo and repo.queries then -- copy queries from tarball
-      query_src = fs.joinpath(cache_dir, project_name, repo.queries)
-      task = do_copy_queries
-    elseif uv.fs_stat(query_src) then -- link queries from runtime
-      task = do_link_queries
-    end
-
-    if task then
-      local err = task(logger, query_src, query_dir)
-      if err then
-        return err
-      end
-    end
-  end
-
-  -- clean up
-  if repo and not repo.path then
-    rmpath(fs.joinpath(cache_dir, project_name))
-    schedule()
+  -- unique, so that installs of the same language (by another Nvim) do not interfere
+  local workdir = hidden(fs.joinpath(cache_dir, 'tree-sitter-' .. lang))
+  local temp = { workdir }
+  local ok, err = pcall(stage_and_commit, logger, lang, workdir, install_dir, generate, temp)
+  vim.iter(temp):each(remove)
+  if not ok then
+    error(err, 0) -- (cancelled)
+  elseif err then
+    return err
   end
 
   logger:info('Language installed')
 end
 
-local installing = {} ---@type table<string,boolean?>
+local installing = {} ---@type table<string,vim.async.Task<string? ...>>
 
 ---@async
 ---@param lang string
@@ -451,17 +466,17 @@ local installing = {} ---@type table<string,boolean?>
 ---@param generate? boolean
 ---@return boolean success
 local function install_lang(lang, cache_dir, install_dir, generate)
-  if installing[lang] then
-    local success = vim.wait(INSTALL_TIMEOUT, function()
-      return not installing[lang]
+  -- a language that is already being installed is not installed twice
+  local task = installing[lang]
+  if not task then
+    task = async.run(try_install_lang, lang, cache_dir, install_dir, generate)
+    installing[lang] = task
+    task:on_complete(function()
+      installing[lang] = nil
     end)
-    return success
   end
-
-  installing[lang] = true
-  local err = try_install_lang(lang, cache_dir, install_dir, generate)
-  installing[lang] = nil
-  return not err
+  local ok, err = async.pawait(task)
+  return ok and not err
 end
 
 --- Reload the parser table and user modifications in case of update
@@ -488,6 +503,7 @@ local function install(languages, options)
 
   local cache_dir = fs.normalize(fn.stdpath('cache') --[[@as string]])
   fs.mkdir(cache_dir, { parents = true })
+  sweep(cache_dir)
 
   local install_dir = config.get_install_dir('parser')
   local installed = options.force and {} or config.get_installed()
@@ -557,7 +573,6 @@ function M.update(languages, options)
   end)
 end
 
----@async
 ---@param logger Logger
 ---@param lang string
 ---@param parser string
@@ -566,29 +581,14 @@ end
 local function uninstall_lang(logger, lang, parser, queries)
   logger:debug('Uninstalling ' .. lang)
 
-  if uv.fs_stat(parser) then
-    logger:debug('Unlinking ' .. parser)
-    local perr = uv_unlink(parser)
-    schedule()
-    if perr then
-      return logger:error(perr)
+  for _, path in ipairs({ parser, queries }) do
+    logger:debug('Removing ' .. path)
+    local err = discard(path)
+    if err then
+      return logger:error(err)
     end
   end
-
-  local stat = uv.fs_lstat(queries)
-  if stat then
-    logger:debug('Unlinking ' .. queries)
-    local qerr ---@type string?
-    if stat.type == 'link' then
-      qerr = uv_unlink(queries)
-    else
-      qerr = rmpath(queries)
-    end
-    schedule()
-    if qerr then
-      return logger:error(qerr)
-    end
-  end
+  remove(fs.joinpath(config.get_install_dir('parser-info'), lang .. '.revision'))
 
   logger:info('Language uninstalled')
 end
@@ -603,6 +603,7 @@ function M.uninstall(languages, options)
 
     local parser_dir = config.get_install_dir('parser')
     local query_dir = config.get_install_dir('queries')
+    sweep(fs.normalize(fn.stdpath('cache') --[[@as string]]))
     local installed = config.get_installed()
 
     local tasks = {} ---@type (async fun())[]
