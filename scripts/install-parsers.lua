@@ -1,32 +1,23 @@
 #!/usr/bin/env -S nvim -l
 vim.opt.rtp:append('.')
 
-local generate = false
+local opts = { force = true, summary = true } ---@type InstallOptions
+local languages = {} ---@type string[]
 local update = false
-local max_jobs = nil ---@type number?
-local parsers = {}
-for i = 1, #_G.arg do
-  if _G.arg[i] == '--generate' then
-    generate = true
-  elseif _G.arg[i] == '--update' then
+for _, a in ipairs(_G.arg) do
+  if a == '--generate' then
+    opts.generate = true
+  elseif a == '--update' then
     update = true
-  elseif _G.arg[i]:find('^%-%-max%-jobs') then
-    max_jobs = tonumber(_G.arg[i]:match('=(%d+)'))
+  elseif vim.startswith(a, '--max-jobs=') then
+    opts.max_jobs = tonumber(a:match('%d+$'))
   else
-    parsers[#parsers + 1] = _G.arg[i] ---@type string
+    languages[#languages + 1] = a
   end
 end
 
-local task = update and require('nvim-treesitter').update('all', { summary = true })
-  or require('nvim-treesitter').install(
-    #parsers > 0 and parsers or 'all',
-    { force = true, summary = true, generate = generate, max_jobs = max_jobs }
-  )
-
-local ok, err_or_ok = task:pwait(1800000) -- wait max. 30 minutes
-if not ok then
-  print('ERROR: ', err_or_ok)
-  vim.cmd.cq()
-elseif not err_or_ok then
-  vim.cmd.cq()
+local ts = require('nvim-treesitter')
+local task = (update and ts.update or ts.install)(#languages > 0 and languages or 'all', opts)
+if not task:wait(30 * 60 * 1000) then
+  os.exit(1)
 end

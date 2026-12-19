@@ -7,7 +7,7 @@
 -- Compares lua/nvim-treesitter/parsers.lua in the working tree against <ref> (default: HEAD).
 -- Without languages, reports the parsers in $UPDATED_PARSERS (as set by update-parsers.lua).
 
-vim.o.rtp = vim.o.rtp .. ',.'
+vim.opt.rtp:append('.')
 
 local base = (_G.arg[1] or ''):match('^%-%-base=(.+)')
 local langs = vim.list_slice(_G.arg, base and 2 or 1) ---@type string[]
@@ -64,15 +64,14 @@ end
 ---@param b table<string,true>
 ---@return string
 local function minus(a, b)
-  local items = vim.tbl_filter(function(k)
-    return not b[k]
-  end, vim.tbl_keys(a))
-  table.sort(items)
   return vim
-    .iter(items)
-    :map(function(s)
+    .iter(vim.spairs(a))
+    :filter(function(k)
+      return not b[k]
+    end)
+    :map(function(k)
       -- inline code containing a backtick needs a longer delimiter
-      return s:find('`') and ('`` %s ``'):format(s) or ('`%s`'):format(s)
+      return k:find('`') and ('`` %s ``'):format(k) or ('`%s`'):format(k)
     end)
     :join(', ')
 end

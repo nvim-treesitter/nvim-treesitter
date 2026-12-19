@@ -3,16 +3,15 @@ vim.opt.rtp:append('.')
 
 local query_types = require('nvim-treesitter.health').bundled_queries
 local configs = require('nvim-treesitter.parsers')
-local parsers = #_G.arg > 0 and { unpack(_G.arg) }
-  or require('nvim-treesitter.config').get_installed('queries')
+local parsers = #_G.arg > 0 and _G.arg or require('nvim-treesitter.config').get_installed('queries')
 
 -- Check queries for each installed parser in parsers
 local errors = {} ---@type string[]
 local timings = {} ---@type { duration: number, lang: string, query_type: string }[]
 do
-  print('::group::Check parsers')
+  print('::group::Check queries')
 
-  for _, lang in pairs(parsers) do
+  for _, lang in ipairs(parsers) do
     if configs[lang] and configs[lang].install_info then
       for _, query_type in pairs(query_types) do
         local before = vim.uv.hrtime()
@@ -39,7 +38,7 @@ if #errors > 0 then
     print(err)
   end
   print('::endgroup::')
-  print('Check failed!\n')
+  print('Check failed!')
   vim.cmd.cq()
 else
   print('::group::Timings')
