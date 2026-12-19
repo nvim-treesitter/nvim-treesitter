@@ -47,7 +47,7 @@
   "-%}"
   "{%~"
   "~%}"
-] @tag.delimiter
+] @punctuation.special
 
 [
   ","
