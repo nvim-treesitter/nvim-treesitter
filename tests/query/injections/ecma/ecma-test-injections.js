@@ -7,3 +7,14 @@ svg`<p></p>`;
 svg(`<p></p>`);
    // ^ @html
 
+html`<div>${body}</div>`;
+//    ^ @html
+//                ^ @html
+
+css`color: ${color};`;
+//  ^ @styled
+
+// content after a substitution is part of the injected document
+`#graphql query B { b ${frag} c }`;
+//        ^ @graphql
+//                            ^ @graphql
