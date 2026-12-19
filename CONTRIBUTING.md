@@ -174,28 +174,28 @@ The valid captures are listed below.
 @function             ; function definitions
 @function.builtin     ; built-in functions
 @function.call        ; function calls
-@function.macro       ; preprocessor macros
+@function.macro       ; preprocessor macros (and macros in Lisps that are not special forms)
 
 @function.method      ; method definitions
 @function.method.call ; method calls
 
 @constructor          ; constructor calls and definitions
-@operator             ; symbolic operators (e.g. `+` / `*`)
+@operator             ; symbolic operators (e.g. `+` / `*`, and arrows that operate on values, e.g. `<-` for assignment)
 ```
 
 #### Keywords
 
 ```query
-@keyword                   ; keywords not fitting into specific categories
+@keyword                   ; keywords not fitting into specific categories (including declarations like `let` / `var` / `const`)
 @keyword.coroutine         ; keywords related to coroutines (e.g. `go` in Go, `async/await` in Python)
 @keyword.function          ; keywords that define a function (e.g. `func` in Go, `def` in Python, `fun`, `lambda`)
-@keyword.operator          ; operators that are English words (e.g. `and` / `or`)
-@keyword.import            ; keywords for including or exporting modules (e.g. `import` / `from` in Python, `use` in Rust)
-@keyword.type              ; keywords describing namespaces and composite types (e.g. `struct`, `enum`, `interface`, `type` / `typedef`)
-@keyword.modifier          ; keywords modifying other constructs (e.g. `const`, `static`, `public`)
+@keyword.operator          ; operators that are English words (e.g. `and` / `or`, `new`)
+@keyword.import            ; keywords for including or exporting modules (e.g. `import` / `from` in Python, `use` in Rust, `using` in C#)
+@keyword.type              ; keywords describing namespaces and composite types (e.g. `struct`, `enum`, `interface`, `type` / `typedef`, `module` / `namespace` declarations)
+@keyword.modifier          ; keywords modifying other constructs (e.g. `static`, `public`, `const` as a type qualifier)
 @keyword.repeat            ; keywords related to loops (e.g. `for` / `while`), including `break` / `continue`
 @keyword.return            ; keywords like `return` and `yield`
-@keyword.debug             ; keywords related to debugging
+@keyword.debug             ; keywords related to debugging (e.g. `assert`, `debugger`)
 @keyword.exception         ; keywords related to exceptions (e.g. `throw` / `catch`)
 
 @keyword.conditional         ; keywords related to conditionals (e.g. `if` / `else`, `switch` / `case` / `default`)
@@ -208,9 +208,9 @@ The valid captures are listed below.
 #### Punctuation
 
 ```query
-@punctuation.delimiter ; delimiters (e.g. `;` / `.` / `,`)
+@punctuation.delimiter ; delimiters (e.g. `;` / `.` / `,`, including `?.`, `::` as path separator, and arrows that separate syntax, e.g. `->` for return types)
 @punctuation.bracket   ; brackets (e.g. `()` / `{}` / `[]`)
-@punctuation.special   ; special symbols (e.g. `{}` in string interpolation)
+@punctuation.special   ; special symbols (e.g. `{}` in string interpolation, template delimiters `{{ }}` / `{% %}`)
 ```
 
 #### Comments
@@ -292,6 +292,22 @@ Mainly for markup languages.
 > The main types of nodes that should be spell checked are
 > - comments (except commented-out code, e.g. s-expression comments, and generated text, e.g. in git messages)
 > - strings; where it makes sense. Strings that have interpolation or are typically used for non text purposes are not spell checked (e.g. bash).
+
+#### Conventions
+
+* Capture keywords by their role in the language, not by their spelling. For example, `const x = 1` is `@keyword` (like `let`), but `const int` in C is `@keyword.modifier`; `using` that brings names into scope is `@keyword.import`, but a `using` resource declaration in C# is `@keyword`; `new Foo()` is `@keyword.operator`, but `new` in a declaration is `@keyword`.
+* Capture arrows (`->`, `=>`, `<-`, …) according to one of two categories:
+  - Arrows that *separate parts of a construct* are `@punctuation.delimiter`, like `.` and `:` in the same roles in other languages. These are arrows for member access (`p->x`), return and function types (`-> T`, `a -> b`), match and case arms (`pattern => expr`), lambda and clause bodies (`x => x + 1`), and key–value pairs (`"key" => value`).
+  - Arrows that *operate on values* are `@operator`, like `=`. These are arrows for assignment and binding (`x <- 1`, `x <- action` in `do` blocks), channel operations (`ch <- v`), pipes, logical implication, and relations.
+
+  If a language uses the same arrow in both categories, use nested patterns to distinguish them (e.g. Fortran `=>` for pointer assignment and for renames).
+* Capture special forms and core macros of Lisps that correspond to keywords in other languages (e.g. `if`, `let`, `defun`, `loop`) with the specific keyword capture; use `@function.macro` for other macros.
+* For ALL_CAPS constants, use
+  ```query
+  ((identifier) @constant
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+  ```
+  unless the language assigns meaning to capitalization (e.g. Ruby constants).
 
 #### Predicates
 
