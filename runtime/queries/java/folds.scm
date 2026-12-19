@@ -6,3 +6,8 @@
   (annotation_argument_list)
   (import_declaration)+
 ] @fold
+
+[
+  (block_comment)+
+  (line_comment)+
+] @fold

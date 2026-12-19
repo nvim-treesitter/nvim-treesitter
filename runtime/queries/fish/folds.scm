@@ -6,3 +6,5 @@
   (while_statement)
   (begin_statement)
 ] @fold
+
+(comment)+ @fold

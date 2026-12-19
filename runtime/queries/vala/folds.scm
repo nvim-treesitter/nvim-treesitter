@@ -9,3 +9,5 @@
   (block)
   (class_member)
 ] @fold
+
+(comment)+ @fold

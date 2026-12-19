@@ -6,5 +6,9 @@
   (union_type)
   (list_literal)
   (record_literal)
-  (block_comment)
+] @fold
+
+[
+  (block_comment)+
+  (line_comment)+
 ] @fold

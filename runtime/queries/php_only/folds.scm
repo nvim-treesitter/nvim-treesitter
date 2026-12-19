@@ -17,3 +17,5 @@
   (array_creation_expression)
   (match_expression)
 ] @fold
+
+(comment)+ @fold

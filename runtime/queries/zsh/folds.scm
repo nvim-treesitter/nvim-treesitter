@@ -8,3 +8,5 @@
   (c_style_for_statement)
   (heredoc_redirect)
 ] @fold
+
+(comment)+ @fold

@@ -4,3 +4,5 @@
   (resource_declaration)
   (service_declaration)
 ] @fold
+
+(comment)+ @fold

@@ -6,3 +6,5 @@
   (msgstr_plural)
   (message)
 ] @fold
+
+(comment)+ @fold

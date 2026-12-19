@@ -15,5 +15,9 @@
   (subscript_expression)
   (ternary_expression)
   (string)
-  (comment)
+] @fold
+
+[
+  (comment)+
+  (diagnostic_comment)+
 ] @fold

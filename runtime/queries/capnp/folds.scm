@@ -12,3 +12,5 @@
   (struct_shorthand)
   (union)
 ] @fold
+
+(comment)+ @fold

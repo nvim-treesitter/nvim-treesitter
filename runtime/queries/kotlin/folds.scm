@@ -11,3 +11,8 @@
   (enum_class_body)
   (interpolated_expression)
 ] @fold
+
+[
+  (line_comment)+
+  (multiline_comment)+
+] @fold

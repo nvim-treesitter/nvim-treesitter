@@ -5,6 +5,10 @@
   (actual_parameters)
   (decl_class)
   (decl_enum)
-  (comment_block)
   (doc_block)
+] @fold
+
+[
+  (comment_block)+
+  (comment_line)+
 ] @fold

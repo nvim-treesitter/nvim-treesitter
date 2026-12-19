@@ -15,3 +15,4 @@
 ] @fold
 
 ; vim: sw=2 foldmethod=marker
+(comment)+ @fold

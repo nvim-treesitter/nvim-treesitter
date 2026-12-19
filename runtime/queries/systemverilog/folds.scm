@@ -21,3 +21,8 @@
   (text_macro_definition)
   (include_compiler_directive)+
 ] @fold
+
+[
+  (block_comment)+
+  (one_line_comment)+
+] @fold

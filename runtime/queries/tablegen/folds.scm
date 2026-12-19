@@ -11,3 +11,8 @@
   (let)
   (value_suffix)
 ] @fold
+
+[
+  (comment)+
+  (multiline_comment)+
+] @fold

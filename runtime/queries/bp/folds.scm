@@ -4,3 +4,5 @@
   (module)
   (select_expression)
 ] @fold
+
+(comment)+ @fold

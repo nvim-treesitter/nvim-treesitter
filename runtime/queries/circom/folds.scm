@@ -8,6 +8,7 @@
   (call_expression)
   (array_expression)
   (tuple_expression)
-  (comment)
   (include_directive)+
 ] @fold
+
+(comment)+ @fold

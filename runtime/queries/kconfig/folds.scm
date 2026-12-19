@@ -7,3 +7,5 @@
   (if)
   (help_text)
 ] @fold
+
+(comment)+ @fold

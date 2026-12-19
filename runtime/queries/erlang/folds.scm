@@ -7,3 +7,5 @@
   (export_attribute)
   (export_type_attribute)
 ] @fold
+
+(comment)+ @fold

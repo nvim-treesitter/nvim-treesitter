@@ -10,7 +10,6 @@
   (parenthesized_expression)
   (string)
   (verbatim_string)
-  (comment)
   (if_statement)
   (else_statement)
   (while_statement)
@@ -21,3 +20,5 @@
   (try_statement)
   (catch_statement)
 ] @fold
+
+(comment)+ @fold

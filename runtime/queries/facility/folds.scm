@@ -4,3 +4,8 @@
   (dto)
   (enum)
 ] @fold
+
+[
+  (comment)+
+  (doc_comment)+
+] @fold

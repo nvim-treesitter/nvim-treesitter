@@ -6,3 +6,8 @@
   (if_expression)
   (struct_declaration)
 ] @fold
+
+[
+  (block_comment)+
+  (line_comment)+
+] @fold

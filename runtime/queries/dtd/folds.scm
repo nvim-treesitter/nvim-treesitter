@@ -1,4 +1,3 @@
-[
-  (conditionalSect)
-  (Comment)
-] @fold
+(conditionalSect) @fold
+
+(Comment)+ @fold

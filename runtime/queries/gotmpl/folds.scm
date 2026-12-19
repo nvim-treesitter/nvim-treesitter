@@ -4,5 +4,6 @@
   (block_action)
   (with_action)
   (define_action)
-  (comment)
 ] @fold
+
+(comment)+ @fold

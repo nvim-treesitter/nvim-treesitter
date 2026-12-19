@@ -4,3 +4,5 @@
   (function)
   (import)+
 ] @fold
+
+(comment)+ @fold

@@ -16,3 +16,5 @@
   (struct_literal)
   (tuple_literal)
 ] @fold
+
+(comment)+ @fold

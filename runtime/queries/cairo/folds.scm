@@ -24,3 +24,5 @@
   (tuple_expression)
   (attribute_item)
 ] @fold
+
+(comment)+ @fold

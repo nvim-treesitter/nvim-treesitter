@@ -11,3 +11,5 @@
   (anon_function)
   (table_constructor)
 ] @fold
+
+(comment)+ @fold
