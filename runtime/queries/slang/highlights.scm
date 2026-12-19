@@ -25,7 +25,7 @@
   (field_identifier) @variable.member)
 
 (field_initializer
-  (field_identifier) @property)
+  (field_identifier) @variable.member)
 
 (function_declarator
   declarator: (field_identifier) @function.method)

@@ -7,7 +7,7 @@
 (type_spec
   name: (type_identifier) @type.definition)
 
-(field_identifier) @property
+(field_identifier) @variable.member
 
 (identifier) @variable
 
