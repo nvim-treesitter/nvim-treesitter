@@ -212,7 +212,7 @@
 ] @string
 
 (string_constant_expr
-  (string_escape) @string)
+  (string_escape) @string.escape)
 
 (string_constant_expr
   (regular_string_part) @string)
@@ -223,7 +223,7 @@
 ] @character
 
 (char_constant_expr
-  (string_escape) @character)
+  (string_escape) @string.escape)
 
 (char_constant_expr
   (regular_string_part) @character)
