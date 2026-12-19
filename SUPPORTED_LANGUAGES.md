@@ -118,7 +118,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [hack](https://github.com/slackhq/tree-sitter-hack) | unmaintained | `H  J `
 [hare](https://github.com/tree-sitter-grammars/tree-sitter-hare) | unstable | `HFIJL`
 [haskell](https://github.com/tree-sitter-grammars/tree-sitter-haskell) | unstable | `HF JL`
-[haskell_persistent](https://github.com/MercuryTechnologies/tree-sitter-haskell-persistent) | unstable | `HF   `
+[haskell_persistent](https://github.com/MercuryTechnologies/tree-sitter-haskell-persistent) | unstable | `HF J `
 [hcl](https://github.com/tree-sitter-grammars/tree-sitter-hcl) | unstable | `HFIJ `
 [heex](https://github.com/phoenixframework/tree-sitter-heex) | unstable | `HFIJL`
 [helm](https://github.com/ngalaiko/tree-sitter-go-template) | unstable | `HF JL`
@@ -329,8 +329,8 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [yang](https://github.com/Hubro/tree-sitter-yang) | unmaintained | `HFIJ `
 [yuck](https://github.com/tree-sitter-grammars/tree-sitter-yuck) | unstable | `HFIJL`
 [zig](https://github.com/tree-sitter-grammars/tree-sitter-zig) | unstable | `HFIJL`
-[ziggy](https://github.com/kristoff-it/ziggy) | unstable | `H I  `
-[ziggy_schema](https://github.com/kristoff-it/ziggy) | unstable | `H I  `
+[ziggy](https://github.com/kristoff-it/ziggy) | unstable | `H IJ `
+[ziggy_schema](https://github.com/kristoff-it/ziggy) | unstable | `H IJ `
 [zsh](https://github.com/georgeharker/tree-sitter-zsh) | stable | `HF JL`
 [^bp]: Android Blueprint
 [^ecma]: queries required by javascript, typescript, tsx, qmljs

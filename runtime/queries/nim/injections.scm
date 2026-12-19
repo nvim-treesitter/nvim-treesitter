@@ -68,6 +68,14 @@
 ; =============================================================================
 ; comments
 ; NOTE: ts "comment" parser heavily impacts performance
+([
+  (comment
+    (comment_content) @injection.content)
+  (block_comment
+    (comment_content) @injection.content)
+]
+  (#set! injection.language "comment"))
+
 ; markdown parser in documentation_comment
 (documentation_comment
   (comment_content) @injection.content
