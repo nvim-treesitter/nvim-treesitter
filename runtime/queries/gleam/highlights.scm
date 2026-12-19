@@ -6,6 +6,7 @@
   "todo"
   "use"
   "echo"
+  "const"
 ] @keyword
 
 "type" @keyword.type
@@ -151,7 +152,6 @@
 
 ; Type Qualifiers
 [
-  "const"
   "external"
   (opacity_modifier)
   (visibility_modifier)

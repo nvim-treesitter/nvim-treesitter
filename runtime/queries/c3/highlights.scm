@@ -173,6 +173,9 @@
   "tlocal"
 ] @keyword.modifier
 
+(const_declaration
+  "const" @keyword)
+
 ; Operator (from `c3c --list-operators`)
 [
   "&"

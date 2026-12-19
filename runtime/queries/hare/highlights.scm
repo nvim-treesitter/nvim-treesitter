@@ -81,6 +81,13 @@
   "nullable"
 ] @keyword.modifier
 
+[
+  (global_declaration
+    "const" @keyword)
+  (const_declaration
+    "const" @keyword)
+]
+
 ; Attributes
 [
   "@fini"
