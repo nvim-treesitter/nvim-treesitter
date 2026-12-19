@@ -30,7 +30,7 @@
   "-"
 ] @operator
 
-"=" @keyword.operator
+"=" @operator
 
 [
   "("
