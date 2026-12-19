@@ -7,7 +7,7 @@
   "local"
 ] @keyword
 
-(break_statement) @keyword
+(break_statement) @keyword.repeat
 
 (do_statement
   [

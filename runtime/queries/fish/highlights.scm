@@ -78,11 +78,12 @@
   ] @keyword.repeat)
 
 ; Keywords
+"in" @keyword
+
 [
-  "in"
   (break)
   (continue)
-] @keyword
+] @keyword.repeat
 
 "return" @keyword.return
 

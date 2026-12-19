@@ -46,7 +46,7 @@
 (otherwise_clause
   "otherwise" @keyword.conditional)
 
-(break_statement) @keyword.conditional
+(break_statement) @keyword.repeat
 
 ; Repeats
 (for_statement

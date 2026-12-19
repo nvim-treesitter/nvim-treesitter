@@ -35,7 +35,7 @@ in
   while 12 do break
   /* <- @keyword.repeat */
   /*       ^ @keyword.repeat */
-  /*          ^ @keyword */
+  /*          ^ @keyword.repeat */
 
 end
 /* <- @keyword */
