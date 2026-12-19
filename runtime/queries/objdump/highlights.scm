@@ -6,11 +6,6 @@
   (address)
 ] @number
 
-; [
-;   "file" "format"
-;   "File" "Offset:"
-;   "discriminator"
-; ] @none
 "Disassembly of section " @markup.heading
 
 (section_address) @string.special

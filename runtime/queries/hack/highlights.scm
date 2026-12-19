@@ -5,8 +5,6 @@
 ((variable) @variable.builtin
   (#eq? @variable.builtin "$this"))
 
-(braced_expression) @none
-
 (scoped_identifier
   (qualified_identifier
     (identifier) @type))

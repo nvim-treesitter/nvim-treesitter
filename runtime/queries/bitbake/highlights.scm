@@ -107,9 +107,6 @@
   "$BB_ENV_PASSTHROUGH_ADDITIONS"
 ] @variable.builtin
 
-; Reset highlighting in f-string interpolations
-(interpolation) @none
-
 ; Identifier naming conventions
 ((python_identifier) @type
   (#lua-match? @type "^[A-Z].*[a-z]"))

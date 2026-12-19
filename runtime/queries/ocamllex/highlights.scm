@@ -1,6 +1,3 @@
-; Allow OCaml highlighter
-(ocaml) @none
-
 ; Regular expressions
 (regexp_name) @variable
 

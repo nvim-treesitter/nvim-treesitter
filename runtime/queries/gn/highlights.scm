@@ -44,8 +44,6 @@
 
 (escape_sequence) @string.escape
 
-(expansion) @none
-
 (integer) @number
 
 (hex) @string.special

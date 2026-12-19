@@ -121,8 +121,7 @@
 
       "conceal": "captures that are only meant to be concealed",
       "spell": "for defining regions to be spellchecked",
-      "nospell": "for defining regions that should NOT be spellchecked",
-      "none": "completely disable the highlight"
+      "nospell": "for defining regions that should NOT be spellchecked"
     },
     "injections": {
       "injection.content": "indicates that the captured node should have its contents re-parsed using another language",

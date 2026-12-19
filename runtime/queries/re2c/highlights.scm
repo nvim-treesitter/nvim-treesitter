@@ -141,8 +141,6 @@
 (set_header
   value: (dstring) @string.special)
 
-(host_lang) @none
-
 ; Punctuation
 [
   ":"

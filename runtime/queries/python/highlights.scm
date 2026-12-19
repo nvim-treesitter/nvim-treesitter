@@ -3,8 +3,8 @@
 ; Variables
 (identifier) @variable
 
-; Reset highlighting in f-string interpolations
-(interpolation) @none @nospell
+; Do not spell-check f-string interpolations
+(interpolation) @nospell
 
 ; Identifier naming conventions
 ((identifier) @type

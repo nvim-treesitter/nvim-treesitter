@@ -7,6 +7,4 @@
 
 (label) @label
 
-(data) @none
-
 (comment) @comment @spell

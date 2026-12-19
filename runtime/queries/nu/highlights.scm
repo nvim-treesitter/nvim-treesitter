@@ -329,7 +329,7 @@ key: (identifier) @property
     "in" @variable.parameter.builtin
     "nu" @module
     "env" @constant
-  ]) @none
+  ])
 
 ; ---
 ; types

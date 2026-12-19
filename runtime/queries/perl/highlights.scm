@@ -117,8 +117,6 @@
 
 (data_section) @comment
 
-(pod) @none
-
 [
   (number)
   (version)
