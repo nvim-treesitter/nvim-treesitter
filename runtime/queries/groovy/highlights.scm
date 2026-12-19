@@ -241,12 +241,12 @@
 (function_declaration
   function: (identifier) @function)
 
-(annotation) @function.macro
+(annotation) @attribute
 
 (annotation
-  (identifier) @function.macro)
+  (identifier) @attribute)
 
-"@interface" @function.macro
+"@interface" @keyword
 
 (groovy_doc) @comment.documentation @spell
 
