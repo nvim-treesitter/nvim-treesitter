@@ -49,6 +49,10 @@
   "}}"
   "{{-"
   "-}}"
+] @punctuation.special
+  (#set! priority 110))
+
+([
   ")"
   "("
 ] @punctuation.bracket
