@@ -614,11 +614,11 @@
     "always-evt" "block-device-type-bits" "character-device-type-bits" "check-tail-contract"
     "contract-continuation-mark-key" "contract-random-generate-fail" "directory-type-bits" "empty"
     "empty-sequence" "empty-stream" "eof" "equal<%>" "error-message-adjuster-key"
-    "externalizable<%>" "failure-result/c" "false" "false/c" "fifo-type-bits" "file-type-bits"
+    "externalizable<%>" "failure-result/c" "false/c" "fifo-type-bits" "file-type-bits"
     "for-clause-syntax-protect" "group-execute-bit" "group-permission-bits" "group-read-bit"
     "group-write-bit" "impersonator-prop:application-mark" "impersonator-prop:blame"
     "impersonator-prop:contracted" "legacy-match-expander?" "match-...-nesting" "match-expander?"
-    "mixin-contract" "never-evt" "null" "object%" "other-execute-bit" "other-permission-bits"
+    "mixin-contract" "never-evt" "object%" "other-execute-bit" "other-permission-bits"
     "other-read-bit" "other-write-bit" "pi" "pi.f" "predicate/c" "printable<%>" "prop:arity-string"
     "prop:arrow-contract" "prop:authentic" "prop:blame" "prop:chaperone-contract"
     "prop:checked-procedure" "prop:contract" "prop:contracted" "prop:custom-print-quotable"
@@ -641,11 +641,16 @@
     "struct:exn:fail:read:eof" "struct:exn:fail:read:non-char" "struct:exn:fail:syntax"
     "struct:exn:fail:syntax:missing-module" "struct:exn:fail:syntax:unbound"
     "struct:exn:fail:unsupported" "struct:exn:fail:user" "struct:srcloc" "symbolic-link-type-bits"
-    "syntax-local-match-introduce" "syntax-pattern-variable?" "the-unsupplied-arg" "true"
-    "unspecified-dom" "user-execute-bit" "user-permission-bits" "user-read-bit" "user-write-bit"
-    "writable<%>"))
+    "syntax-local-match-introduce" "syntax-pattern-variable?" "the-unsupplied-arg" "unspecified-dom"
+    "user-execute-bit" "user-permission-bits" "user-read-bit" "user-write-bit" "writable<%>"))
 
 (dot) @variable.builtin
+
+((symbol) @boolean
+  (#any-of? @boolean "true" "false"))
+
+((symbol) @constant.builtin
+  (#eq? @constant.builtin "null"))
 
 ;------------------------------------------------------------------;;
 ;                          Special cases                           ;;

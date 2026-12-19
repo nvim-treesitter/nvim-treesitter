@@ -22,7 +22,7 @@
 
 (lineComment) @comment
 
-(boolean) @constant.builtin
+(boolean) @boolean
 
 (date) @string.special
 
