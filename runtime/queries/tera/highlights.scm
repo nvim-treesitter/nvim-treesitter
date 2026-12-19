@@ -49,6 +49,9 @@
   ")"
   "["
   "]"
+] @punctuation.bracket
+
+[
   "{%"
   "%}"
   "-%}"
@@ -57,7 +60,7 @@
   "{{"
   "-}}"
   "{{-"
-] @punctuation.bracket
+] @punctuation.special
 
 ; Tags
 ;-----------

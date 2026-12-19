@@ -9,10 +9,13 @@
 [
   (php_tag)
   (php_end_tag)
+  "("
+  ")"
+] @punctuation.bracket
+
+[
   "{{"
   "}}"
   "{!!"
   "!!}"
-  "("
-  ")"
-] @punctuation.bracket
+] @punctuation.special

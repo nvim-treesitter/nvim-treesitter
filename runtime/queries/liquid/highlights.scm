@@ -90,7 +90,7 @@
   "%}"
   "{%-"
   "-%}"
-] @tag.delimiter
+] @punctuation.special
   (#set! priority 110))
 
 [

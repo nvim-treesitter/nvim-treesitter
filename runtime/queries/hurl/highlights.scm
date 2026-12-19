@@ -77,9 +77,12 @@
   "]"
   "{"
   "}"
+] @punctuation.bracket
+
+[
   "{{"
   "}}"
-] @punctuation.bracket
+] @punctuation.special
 
 [
   (value_string)

@@ -1,24 +1,27 @@
 ; HEEx delimiters
 [
-  "%>"
-  "--%>"
   "-->"
   "/>"
   "<!"
   "<!--"
   "<"
+  "</"
+  "</:"
+  "<:"
+  ">"
+] @tag.delimiter
+
+[
+  "%>"
+  "--%>"
   "<%!--"
   "<%"
   "<%#"
   "<%%="
   "<%="
-  "</"
-  "</:"
-  "<:"
-  ">"
   "{"
   "}"
-] @tag.delimiter
+] @punctuation.special
 
 ; HEEx operators are highlighted as such
 "=" @operator
