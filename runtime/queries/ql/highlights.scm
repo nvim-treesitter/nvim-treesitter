@@ -91,7 +91,6 @@
   "*"
   "%"
   "+"
-  "::"
 ] @operator
 
 [
@@ -106,6 +105,7 @@
 [
   ","
   "|"
+  "::"
 ] @punctuation.delimiter
 
 (moduleExpr

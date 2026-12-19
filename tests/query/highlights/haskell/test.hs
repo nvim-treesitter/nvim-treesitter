@@ -79,7 +79,7 @@ recordDotSyntax rec = rec.field
 
 main :: IO ()
 -- ^ @function
-  -- ^ @operator
+  -- ^ @punctuation.delimiter
      -- ^ @type
         -- ^ @type
 main = undefined

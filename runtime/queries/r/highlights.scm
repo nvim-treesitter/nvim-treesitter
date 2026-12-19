@@ -44,8 +44,6 @@
   "-"
   "*"
   "/"
-  "::"
-  ":::"
   "**"
   "^"
   "$"
@@ -67,7 +65,11 @@
   "]]"
 ] @punctuation.bracket
 
-(comma) @punctuation.delimiter
+[
+  (comma)
+  "::"
+  ":::"
+] @punctuation.delimiter
 
 ; Variables
 (identifier) @variable
