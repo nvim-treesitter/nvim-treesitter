@@ -30,7 +30,7 @@
 ((member_access_expression
   .
   (identifier) @type)
-  (#match? @type "^[A-Z][A-Za-z_0-9]{2,}$"))
+  (#lua-match? @type "^%u[%w_][%w_]+$"))
 
 ; highlight creation methods in object creation expressions
 ((object_creation_expression
