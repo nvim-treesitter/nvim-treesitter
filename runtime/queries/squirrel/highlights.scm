@@ -5,6 +5,7 @@
   "rawcall"
   "resume"
   "var"
+  "const"
 ] @keyword
 
 [
@@ -61,10 +62,7 @@
 "local" @keyword.modifier
 
 ; Qualifiers
-[
-  "static"
-  "const"
-] @keyword.modifier
+"static" @keyword.modifier
 
 ; Variables
 [

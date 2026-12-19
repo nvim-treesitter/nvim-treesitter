@@ -58,7 +58,6 @@
   "__global"
   "shared"
   "static"
-  "const"
 ] @keyword.modifier
 
 [

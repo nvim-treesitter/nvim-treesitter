@@ -28,7 +28,7 @@
 ] @keyword.type
 
 ; Builtins
-"const" @keyword.modifier
+"const" @keyword
 
 [
   (primitive_type)

@@ -8,7 +8,7 @@
   "render"
 ] @keyword
 
-"const" @keyword.modifier
+"const" @keyword
 
 [
   "if"

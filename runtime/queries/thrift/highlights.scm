@@ -123,6 +123,7 @@
 [
   "extends"
   "uri"
+  "const"
 ] @keyword
 
 [
@@ -171,7 +172,6 @@
 ; Qualifiers
 [
   "client"
-  "const"
   "idempotent"
   "optional"
   "permanent"
