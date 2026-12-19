@@ -286,7 +286,7 @@
 (list_lit
   .
   (sym_lit) @operator
-  (#match? @operator "^([+*-+=<>]|<=|>=|/=)$"))
+  (#any-of? @operator "+" "-" "*" "=" "<" ">" "<=" ">=" "/="))
 
 ((sym_lit) @string.special.symbol
   (#lua-match? @string.special.symbol "^[&]"))

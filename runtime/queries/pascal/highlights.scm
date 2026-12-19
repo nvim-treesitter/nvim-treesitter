@@ -484,40 +484,40 @@
 ; VERY QUESTIONABLE: Highlighting of identifiers based on spelling
 (exprBinary
   ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (exprUnary
   ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (assignment
   rhs: ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (exprBrackets
   ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (exprParens
   ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (exprDot
   rhs: ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (exprTpl
   args: ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (exprArgs
   ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (declEnumValue
   ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))
 
 (defaultValue
   ((identifier) @constant
-    (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2,3}[A-Z].+$")))
+    (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")))

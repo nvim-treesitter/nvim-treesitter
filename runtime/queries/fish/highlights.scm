@@ -18,14 +18,28 @@
   name: (word) @function.builtin
   (#eq? @function.builtin "test")
   argument: (word) @operator
-  (#match? @operator "^(!?\\=|-[a-zA-Z]+)$"))
+  (#any-of? @operator "=" "!="))
+
+; match operators of test command
+(command
+  name: (word) @function.builtin
+  (#eq? @function.builtin "test")
+  argument: (word) @operator
+  (#lua-match? @operator "^%-%a+$"))
 
 ; match operators of [ command
 (command
   name: (word) @punctuation.bracket
   (#eq? @punctuation.bracket "[")
   argument: (word) @operator
-  (#match? @operator "^(!?\\=|-[a-zA-Z]+)$"))
+  (#any-of? @operator "=" "!="))
+
+; match operators of [ command
+(command
+  name: (word) @punctuation.bracket
+  (#eq? @punctuation.bracket "[")
+  argument: (word) @operator
+  (#lua-match? @operator "^%-%a+$"))
 
 [
   "not"

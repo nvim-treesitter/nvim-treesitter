@@ -85,5 +85,5 @@
   (#set! injection.language "regex"))
 
 ((block_comment) @injection.content
-  (#match? @injection.content "/\\*!([a-zA-Z]+:)?re2c")
+  (#lua-match? @injection.content "^/%*!%a*:?re2c")
   (#set! injection.language "re2c"))
