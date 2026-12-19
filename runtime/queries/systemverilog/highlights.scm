@@ -217,7 +217,6 @@
   "inout"
   "signed"
   "unsigned"
-  "assert"
   "cover"
   "assume"
   "disable"
@@ -228,6 +227,8 @@
   "virtual"
   "extern"
 ] @keyword.modifier
+
+"assert" @keyword.debug
 
 [
   "include"

@@ -12,7 +12,6 @@
   "unset"
   "EXPORT_FUNCTIONS"
   "python"
-  "assert"
   "exec"
   "global"
   "nonlocal"
@@ -21,6 +20,8 @@
   "with"
   "as"
 ] @keyword
+
+"assert" @keyword.debug
 
 [
   "async"

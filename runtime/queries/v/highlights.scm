@@ -9,13 +9,14 @@
 ; Keywords
 [
   "asm"
-  "assert"
   "const"
   "defer"
   "goto"
   "sql"
   "unsafe"
 ] @keyword
+
+"assert" @keyword.debug
 
 [
   "enum"

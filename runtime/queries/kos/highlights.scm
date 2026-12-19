@@ -66,7 +66,6 @@
 
 [
   (line)
-  "assert"
   ;"async"
   "const"
   "do"
@@ -79,6 +78,8 @@
   "var"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
 
 "public" @keyword.modifier
 

@@ -1,12 +1,13 @@
 ; basic keywords
 [
-  "assert"
   "in"
   "inherit"
   "let"
   "rec"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
 
 ; if/then/else
 [

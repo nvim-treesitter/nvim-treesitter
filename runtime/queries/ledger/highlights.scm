@@ -32,7 +32,6 @@
 [
   "account"
   "alias"
-  "assert"
   "check"
   "commodity"
   "comment"
@@ -52,3 +51,5 @@
   "C"
   "P"
 ] @keyword
+
+"assert" @keyword.debug

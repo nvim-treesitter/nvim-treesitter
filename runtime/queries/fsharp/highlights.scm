@@ -339,7 +339,6 @@
 
 [
   "as"
-  "assert"
   "begin"
   "end"
   "default"
@@ -356,6 +355,8 @@
   "module"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
 
 (prefixed_expression
   "new" @keyword.operator)

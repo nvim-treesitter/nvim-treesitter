@@ -169,7 +169,6 @@
 
 ; Keywords
 [
-  "assert"
   "default"
   "extends"
   "implements"
@@ -179,6 +178,8 @@
   "to"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
 
 (switch_label
   "default" @keyword.conditional)

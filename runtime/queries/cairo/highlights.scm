@@ -150,10 +150,11 @@
 "loop" @keyword.repeat
 
 [
-  "assert"
   "static_assert"
   "nopanic"
 ] @keyword.exception
+
+"assert" @keyword.debug
 
 ; Fields
 (implicit_arguments
