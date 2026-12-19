@@ -23,7 +23,7 @@
 (command_paragraph
   (command) @keyword
   (#lua-match? @keyword "^=item")
-  (content) @none)
+  (content))
 
 (command_paragraph
   (command) @keyword

@@ -55,7 +55,7 @@ if [[ -f "$file" ]]; then
 #  ^^ @punctuation.bracket
 #     ^^ @operator @operator
 #        ^^^^^^^ @string
-#         ^ @punctuation.special @none
+#         ^ @punctuation.special
 #                ^^ @punctuation.bracket
 #                  ^ @punctuation.delimiter
 #                     ^^^^ @keyword.conditional
@@ -90,13 +90,13 @@ while read line; do
     echo "$line"
     #^^^ @function.call @function.builtin @number
     #    ^^^^^^^ @string
-    #     ^ @punctuation.special @none
+    #     ^ @punctuation.special
 done
 #^^^ @keyword.repeat
 
 case $input in
 #^^^ @keyword.conditional
-#    ^ @punctuation.special @none
+#    ^ @punctuation.special
 #           ^^ @keyword.conditional
     "yes"|"y")
     #^^^^ @string @variable.parameter
@@ -248,26 +248,26 @@ cat <<< "string"
 # Special variables
 echo $0 $1 $@ $* $# $?
 #^^^ @function.call @function.builtin @number
-#    ^^ @punctuation.special @none @variable.builtin
+#    ^^ @punctuation.special @variable.builtin
 #     ^ @variable.builtin
-#       ^^ @punctuation.special @none @variable.builtin
+#       ^^ @punctuation.special @variable.builtin
 #        ^ @variable.builtin
-#          ^^ @punctuation.special @none @variable.builtin
+#          ^^ @punctuation.special @variable.builtin
 #           ^ @variable.builtin
-#             ^^ @punctuation.special @none @variable.builtin
+#             ^^ @punctuation.special @variable.builtin
 #              ^ @variable.builtin
-#                ^^ @punctuation.special @none @variable.builtin
+#                ^^ @punctuation.special @variable.builtin
 #                 ^ @variable.builtin
-#                   ^^ @punctuation.special @none @variable.builtin
+#                   ^^ @punctuation.special @variable.builtin
 #                    ^ @variable.builtin
 # NOTE: $$ is not captured by current query/grammar
 
 # Conditional operators
 [[ $a == $b ]] && echo "equal"
 #^ @punctuation.bracket
-#  ^ @punctuation.special @none
+#  ^ @punctuation.special
 #     ^^ @operator @operator
-#        ^ @punctuation.special @none
+#        ^ @punctuation.special
 #           ^^ @punctuation.bracket
 #              ^^ @operator
 #                 ^^^^ @function.builtin @function.call @number
@@ -275,9 +275,9 @@ echo $0 $1 $@ $* $# $?
 
 [[ $a != $b ]] || echo "not equal"
 #^ @punctuation.bracket
-#  ^^ @punctuation.special @none
+#  ^^ @punctuation.special
 #     ^^ @operator
-#        ^^ @punctuation.special @none
+#        ^^ @punctuation.special
 #              ^^ @operator
 #                 ^^^^ @function.call @function.builtin @number
 #                      ^^^^^^^^^^^ @string
@@ -335,7 +335,7 @@ hash[key]="value"
 echo "double quotes with $var"
 #^^^ @function.call @function.builtin @number
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^ @string
-#                        ^ @punctuation.special @none
+#                        ^ @punctuation.special
 
 echo 'single quotes $var'
 #^^^ @function.call @function.builtin @number

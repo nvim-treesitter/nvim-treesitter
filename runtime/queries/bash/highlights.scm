@@ -208,11 +208,11 @@
 (file_descriptor) @operator
 
 (simple_expansion
-  "$" @punctuation.special) @none
+  "$" @punctuation.special)
 
 (expansion
   "${" @punctuation.special
-  "}" @punctuation.special) @none
+  "}" @punctuation.special)
 
 (expansion
   operator: _ @punctuation.special)

@@ -21,8 +21,6 @@
 
 (doctype) @keyword.directive
 
-(content) @none
-
 (tag
   (attributes
     (attribute

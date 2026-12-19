@@ -39,11 +39,6 @@
 ] @punctuation.special
 
 [
-  ":"
-  "="
-] @none
-
-[
   "for"
   "endfor"
   "in"

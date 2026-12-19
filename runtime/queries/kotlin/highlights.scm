@@ -390,5 +390,5 @@
 ; NOTE: `interpolated_identifier`s can be highlighted in any way
 (string_literal
   (interpolation_expression_start) @punctuation.special
-  (interpolated_expression) @none
+  (interpolated_expression)
   (interpolation_expression_end) @punctuation.special)

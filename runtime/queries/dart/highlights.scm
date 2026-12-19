@@ -30,11 +30,11 @@
 (template_substitution
   "$" @punctuation.special
   "{" @punctuation.special
-  "}" @punctuation.special) @none
+  "}" @punctuation.special)
 
 (template_substitution
   "$" @punctuation.special
-  (identifier_dollar_escaped) @variable) @none
+  (identifier_dollar_escaped) @variable)
 
 (escape_sequence) @string.escape
 

@@ -3,9 +3,6 @@
 ; Variables
 (identifier) @variable
 
-; Reset highlighting in f-string interpolations
-(interpolation) @none
-
 ; Identifier naming conventions
 ((identifier) @type
   (#lua-match? @type "^[A-Z].*[a-z]"))

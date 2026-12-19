@@ -1,7 +1,5 @@
 ; inherits: html
 
-(raw_text) @none
-
 [
   "as"
   "key"

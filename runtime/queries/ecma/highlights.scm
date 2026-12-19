@@ -303,7 +303,7 @@
   [
     "${"
     "}"
-  ] @punctuation.special) @none
+  ] @punctuation.special)
 
 ; Imports
 ;----------

@@ -24,12 +24,6 @@
 (self_type
   (identifier) @variable.parameter)
 
-(interpolation
-  (identifier) @none)
-
-(interpolation
-  (block) @none)
-
 ; types
 (type_definition
   name: (type_identifier) @type.definition)

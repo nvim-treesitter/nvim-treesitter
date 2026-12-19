@@ -62,7 +62,7 @@
 
 (html_character_reference) @tag
 
-(jsx_text) @none @spell
+(jsx_text) @spell
 
 (html_character_reference) @character.special
 
