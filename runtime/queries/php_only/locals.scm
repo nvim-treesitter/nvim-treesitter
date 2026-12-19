@@ -19,6 +19,14 @@
 
 ; Definitions
 ;------------
+(catch_clause
+  (variable_name
+    (name) @local.definition.var))
+
+(assignment_expression
+  (variable_name
+    (name) @local.definition.var))
+
 (simple_parameter
   (variable_name
     (name) @local.definition.var))
