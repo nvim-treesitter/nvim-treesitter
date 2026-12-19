@@ -3,7 +3,7 @@
   (false)
 ] @boolean
 
-(null) @constant
+(null) @constant.builtin
 
 (string) @string
 
