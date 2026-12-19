@@ -126,7 +126,7 @@ return {
   },
   bpftrace = {
     install_info = {
-      revision = 'v0.6.1',
+      revision = 'v0.6.2',
       url = 'https://github.com/sgruszka/tree-sitter-bpftrace',
     },
     tier = 1,
@@ -1374,7 +1374,7 @@ return {
   perl = {
     install_info = {
       generate = true,
-      revision = 'v2.1.3',
+      revision = 'v2.1.4',
       url = 'https://github.com/tree-sitter-perl/tree-sitter-perl',
     },
     tier = 1,
