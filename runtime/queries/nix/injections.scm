@@ -267,14 +267,13 @@
         (string_fragment) @injection.filename .)
     ])
   . ; only match on adjacent text, so that we can use a comment to change the language
-  argument: [
-    (string_expression
-      (string_fragment) @injection.content)
-    (indented_string_expression
-      (string_fragment) @injection.content)
-  ])
-  (#lua-match? @_func "^%a*%.*writeText$")
-  (#set! injection.combined))
+  argument: (string_expression
+    [
+      (string_fragment) @injection.content
+      (interpolation)
+    ]+))
+  ; writeText, writeTextDir (writeTextFile takes an attribute set)
+  (#lua-match? @_func "^%a*%.*writeText%a*$"))
 
 ((apply_expression
   function: (apply_expression
@@ -288,14 +287,13 @@
         (string_fragment) @injection.filename .)
     ])
   . ; only match on adjacent text, so that we can use a comment to change the language
-  argument: [
-    (string_expression
-      (string_fragment) @injection.content)
-    (indented_string_expression
-      (string_fragment) @injection.content)
-  ])
-  (#lua-match? @_func "^%a*%.*writeTextDir$")
-  (#set! injection.combined))
+  argument: (indented_string_expression
+    [
+      (string_fragment) @injection.content
+      (interpolation)
+    ]+))
+  ; writeText, writeTextDir (writeTextFile takes an attribute set)
+  (#lua-match? @_func "^%a*%.*writeText%a*$"))
 
 ; (runTest) testScript
 (apply_expression
