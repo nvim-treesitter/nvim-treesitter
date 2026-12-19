@@ -1,10 +1,7 @@
 (shebang) @keyword.directive
 
 ; Includes
-[
-  "import"
-  "module"
-] @keyword.import
+"import" @keyword.import
 
 ; Keywords
 [
@@ -24,6 +21,7 @@
   "struct"
   "interface"
   "type"
+  "module"
 ] @keyword.type
 
 [

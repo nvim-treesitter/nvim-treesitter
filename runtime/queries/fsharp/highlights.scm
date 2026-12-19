@@ -332,6 +332,7 @@
   "class"
   "struct"
   "namespace"
+  "module"
 ] @keyword.type
 
 ((identifier) @keyword.exception
@@ -352,7 +353,6 @@
   "of"
   "struct"
   "val"
-  "module"
   "with"
 ] @keyword
 

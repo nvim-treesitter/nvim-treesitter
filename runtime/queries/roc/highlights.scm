@@ -101,9 +101,10 @@
   "app"
   "expect"
   "hosted"
-  "module"
   "package"
 ] @keyword
+
+"module" @keyword.type
 
 "import" @keyword.import
 

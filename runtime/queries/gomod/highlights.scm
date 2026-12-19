@@ -5,8 +5,9 @@
   "toolchain"
   "exclude"
   "retract"
-  "module"
 ] @keyword
+
+"module" @keyword.type
 
 "=>" @operator
 

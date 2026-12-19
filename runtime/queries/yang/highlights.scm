@@ -4,7 +4,7 @@
 [
   "module"
   "submodule"
-] @keyword
+] @keyword.type
 
 ; Keywords
 (statement_keyword) @keyword

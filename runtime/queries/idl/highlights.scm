@@ -20,13 +20,13 @@
   "connector"
   "eventtype"
   "valuetype"
+  "module"
 ] @keyword.type
 
 (import_dcl
   "import" @keyword.directive)
 
 [
-  "module"
   "attribute"
   "factory"
   "manages"

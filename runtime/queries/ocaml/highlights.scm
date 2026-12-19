@@ -139,7 +139,6 @@
   "kind_of_"
   "let"
   "local_"
-  "module"
   "of"
   "sig"
   "stack_"
@@ -156,6 +155,7 @@
   "class"
   "struct"
   "type"
+  "module"
 ] @keyword.type
 
 [
