@@ -56,7 +56,7 @@
   (#eq? @variable.parameter.builtin "arg"))
 
 ; Literals
-(bool) @constant.builtin
+(bool) @boolean
 
 (integer) @number
 

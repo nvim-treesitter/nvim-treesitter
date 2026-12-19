@@ -16,7 +16,7 @@
 
 (integer) @number
 
-(null) @constant
+(null) @constant.builtin
 
 (setter) @function
 
