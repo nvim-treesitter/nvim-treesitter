@@ -143,8 +143,6 @@
 
 ; Keywords
 [
-  "abstract"
-  "external"
   "let"
   "new"
   "out"
@@ -179,7 +177,11 @@
   "else"
 ] @keyword.conditional
 
-(modifier) @keyword.modifier
+[
+  (modifier)
+  "abstract"
+  "external"
+] @keyword.modifier
 
 (importExpr
   [

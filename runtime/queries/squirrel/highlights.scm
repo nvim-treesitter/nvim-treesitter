@@ -1,7 +1,6 @@
 ; Keywords
 [
   "clone"
-  "delete"
   "extends"
   "rawcall"
   "resume"
@@ -19,6 +18,7 @@
   "in"
   "instanceof"
   "typeof"
+  "delete"
 ] @keyword.operator
 
 [

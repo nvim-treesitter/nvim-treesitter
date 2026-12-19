@@ -36,10 +36,9 @@
   "_" @punctuation.special)
 
 ; Keywords
-[
-  "let"
-  "try"
-] @keyword
+"let" @keyword
+
+"try" @keyword.exception
 
 "func" @keyword.function
 

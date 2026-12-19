@@ -52,8 +52,6 @@
   "data"
   "rewrite"
   "postulate"
-  "public"
-  "private"
   "tactic"
   "Prop"
   "quote"
@@ -62,7 +60,6 @@
   "in"
   "hiding"
   "constructor"
-  "abstract"
   "let"
   "field"
   "mutual"
@@ -71,6 +68,12 @@
   "infixl"
   "infixr"
 ] @keyword
+
+[
+  "abstract"
+  "private"
+  "public"
+] @keyword.modifier
 
 "record" @keyword.type
 

@@ -80,11 +80,12 @@
 
 ; Keywords
 [
-  "def"
   "as"
   "label"
   "module"
 ] @keyword
+
+"def" @keyword.function
 
 "break" @keyword.repeat
 

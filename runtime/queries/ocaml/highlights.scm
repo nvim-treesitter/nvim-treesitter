@@ -140,7 +140,6 @@
   "kind_of_"
   "let"
   "local_"
-  "method"
   "module"
   "new"
   "of"
@@ -170,6 +169,7 @@
   "fun"
   "function"
   "functor"
+  "method"
 ] @keyword.function
 
 [

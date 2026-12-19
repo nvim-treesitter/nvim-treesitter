@@ -140,15 +140,12 @@
   "kind_of_"
   "let"
   "local_"
-  "match"
-  "method"
   "module"
   "new"
   "of"
   "sig"
   "stack_"
   "val"
-  "when"
   "with"
 ] @keyword
 
@@ -172,12 +169,15 @@
   "fun"
   "function"
   "functor"
+  "method"
 ] @keyword.function
 
 [
   "if"
   "then"
   "else"
+  "match"
+  "when"
 ] @keyword.conditional
 
 [

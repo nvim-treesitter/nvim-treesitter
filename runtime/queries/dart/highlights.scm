@@ -215,7 +215,6 @@
   ; assert
   (case_builtin)
   "late"
-  "required"
   "on"
   "extends"
   "in"
@@ -268,6 +267,7 @@
   "final"
   "base"
   "sealed"
+  "required"
 ] @keyword.modifier
 
 ; when used as an identifier:

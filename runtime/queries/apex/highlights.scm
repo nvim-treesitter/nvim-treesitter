@@ -200,6 +200,7 @@
   "if"
   "else"
   "switch"
+  "when"
 ] @keyword.conditional
 
 [
@@ -242,7 +243,6 @@
   (transient)
   "trigger"
   (virtual)
-  "when"
   (with_sharing)
   (without_sharing)
   (inherited_sharing)

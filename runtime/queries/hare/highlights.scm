@@ -45,6 +45,7 @@
 [
   "def"
   "let"
+  "defer"
 ] @keyword
 
 [
@@ -57,7 +58,6 @@
 "fn" @keyword.function
 
 [
-  "defer"
   "yield"
   "return"
 ] @keyword.return

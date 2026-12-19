@@ -99,13 +99,9 @@
   "where"
   "let"
   "in"
-  "class"
   "instance"
   "pattern"
-  "data"
-  "newtype"
   "family"
-  "type"
   "as"
   "hiding"
   "deriving"
@@ -119,6 +115,13 @@
   "infixl"
   "infixr"
 ] @keyword
+
+[
+  "class"
+  "data"
+  "newtype"
+  "type"
+] @keyword.type
 
 ; ----------------------------------------------------------------------------
 ; Functions and variables
