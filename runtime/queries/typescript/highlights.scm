@@ -8,8 +8,6 @@
 [
   "declare"
   "implements"
-  "type"
-  "override"
   "module"
   "asserts"
   "infer"
@@ -21,6 +19,7 @@
   "namespace"
   "interface"
   "enum"
+  "type"
 ] @keyword.type
 
 [
@@ -40,6 +39,7 @@
   "protected"
   "public"
   "readonly"
+  "override"
 ] @keyword.modifier
 
 ; types

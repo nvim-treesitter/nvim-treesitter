@@ -78,6 +78,8 @@
   "default"
   "readonly"
   "required"
+  "override"
+  "virtual"
 ] @keyword.modifier
 
 ; from typescript
@@ -103,8 +105,6 @@
   "signal"
   "declare"
   "implements"
-  "override"
-  "virtual"
 ] @keyword
 
 [

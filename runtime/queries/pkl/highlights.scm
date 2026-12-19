@@ -145,18 +145,19 @@
 [
   "abstract"
   "external"
-  "for"
-  "is"
   "let"
   "new"
   "out"
 ] @keyword
+
+"for" @keyword.repeat
 
 "function" @keyword.function
 
 [
   "as"
   "in"
+  "is"
 ] @keyword.operator
 
 [

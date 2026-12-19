@@ -178,20 +178,16 @@
 (endif_directive) @keyword
 
 [
-  "abstract"
   "construct"
   "default"
   "errordomain"
   "get"
-  "inline"
   "new"
   "out"
-  "override"
   "partial"
   "ref"
   "set"
   "signal"
-  "virtual"
   "with"
 ] @keyword
 
@@ -219,6 +215,10 @@
   "owned"
   "weak"
   "unowned"
+  "abstract"
+  "inline"
+  "override"
+  "virtual"
 ] @keyword.modifier
 
 [

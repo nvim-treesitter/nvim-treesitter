@@ -123,7 +123,6 @@
 [
   "exception"
   "extends"
-  "typedef"
   "uri"
 ] @keyword
 
@@ -135,6 +134,7 @@
   "interaction"
   "namespace"
   "service"
+  "typedef"
 ] @keyword.type
 
 ; Deprecated Keywords
