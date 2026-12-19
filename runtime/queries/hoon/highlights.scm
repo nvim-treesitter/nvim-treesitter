@@ -20,9 +20,9 @@
 
 (aura) @constant.builtin
 
-(lineComment) @comment
+(lineComment) @comment @spell
 
-(boolean) @constant.builtin
+(boolean) @boolean
 
 (date) @string.special
 

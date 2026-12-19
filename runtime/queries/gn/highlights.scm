@@ -44,8 +44,6 @@
 
 (escape_sequence) @string.escape
 
-(expansion) @none
-
 (integer) @number
 
 (hex) @string.special
@@ -75,4 +73,4 @@
   ] @punctuation.special)
 
 ; Comments
-(comment) @comment
+(comment) @comment @spell

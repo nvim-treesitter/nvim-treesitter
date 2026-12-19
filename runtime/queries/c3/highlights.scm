@@ -76,11 +76,14 @@
   "asm"
   "attrdef"
   "attrmacro"
-  "catch"
   "defer"
-  "try"
   "var"
 ] @keyword
+
+[
+  "catch"
+  "try"
+] @keyword.exception
 
 [
   "$assert"

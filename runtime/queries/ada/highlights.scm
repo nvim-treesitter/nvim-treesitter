@@ -6,7 +6,6 @@
 [
   "abort"
   "abs"
-  "abstract"
   "accept"
   "access"
   "all"
@@ -23,7 +22,6 @@
   "entry"
   "exit"
   "generic"
-  "interface"
   "is"
   "limited"
   "mod"
@@ -35,26 +33,29 @@
   "overriding"
   "package"
   "pragma"
-  "private"
-  "protected"
   "range"
   "separate"
-  "subtype"
   "synchronized"
   "tagged"
   "task"
   "terminate"
-  "type"
   "until"
-  "when"
 ] @keyword
 
-"record" @keyword.type
+[
+  "record"
+  "interface"
+  "subtype"
+  "type"
+] @keyword.type
 
 [
   "aliased"
   "constant"
   "renames"
+  "abstract"
+  "private"
+  "protected"
 ] @keyword.modifier
 
 [
@@ -93,6 +94,7 @@
   "then"
   "elsif"
   "select"
+  "when"
 ] @keyword.conditional
 
 [

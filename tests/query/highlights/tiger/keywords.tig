@@ -13,7 +13,7 @@ let
   /* <- @keyword.import */
 
   type array_of_int = array of int
-  /* <- @keyword */
+  /* <- @keyword.type */
   /*                  ^ @keyword */
   /*                        ^ @keyword */
 
@@ -23,9 +23,9 @@ in
   12;
 
   if 12 then 27 else 42;
-  /* <- @keyword */
-  /*    ^ @keyword */
-  /*            ^ @keyword */
+  /* <- @keyword.conditional */
+  /*    ^ @keyword.conditional */
+  /*            ^ @keyword.conditional */
 
   for i := 12 to 27 do 42;
   /* <- @keyword.repeat */
@@ -35,7 +35,7 @@ in
   while 12 do break
   /* <- @keyword.repeat */
   /*       ^ @keyword.repeat */
-  /*          ^ @keyword */
+  /*          ^ @keyword.repeat */
 
 end
 /* <- @keyword */

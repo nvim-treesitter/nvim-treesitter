@@ -4,7 +4,6 @@
 
 (title) @markup.heading
 
-; (text) @none
 (branch) @markup.link
 
 (change) @keyword
@@ -39,11 +38,10 @@
 (trailer
   (token) @label)
 
-; (trailer (value) @none)
 (breaking_change
   (token) @comment.error)
 
 (breaking_change
-  (value) @none @spell)
+  (value) @spell)
 
 (scissor) @comment

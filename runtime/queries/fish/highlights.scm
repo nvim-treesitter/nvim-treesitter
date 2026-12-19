@@ -78,11 +78,12 @@
   ] @keyword.repeat)
 
 ; Keywords
+"in" @keyword
+
 [
-  "in"
   (break)
   (continue)
-] @keyword
+] @keyword.repeat
 
 "return" @keyword.return
 
@@ -159,7 +160,7 @@
 (variable_expansion) @constant
 
 (variable_expansion
-  "$" @punctuation.special) @none
+  "$" @punctuation.special)
 
 ; Reference: https://fishshell.com/docs/current/language.html#special-variables
 ((variable_name) @variable.builtin
@@ -188,10 +189,9 @@
     "SHLVL" "status" "status_generation" "TERM" "USER" "EUID" "version" "FISH_VERSION"))
 
 ; Nodes
-[
-  (integer)
-  (float)
-] @number
+(integer) @number
+
+(float) @number.float
 
 (comment) @comment
 

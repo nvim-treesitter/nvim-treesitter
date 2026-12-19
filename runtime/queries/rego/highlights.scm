@@ -15,8 +15,9 @@
   (contains)
   (else)
   (default)
-  "null"
 ] @keyword
+
+"null" @constant.builtin
 
 [
   "true"

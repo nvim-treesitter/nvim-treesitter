@@ -143,20 +143,19 @@
 
 ; Keywords
 [
-  "abstract"
-  "external"
-  "for"
-  "is"
   "let"
   "new"
   "out"
 ] @keyword
+
+"for" @keyword.repeat
 
 "function" @keyword.function
 
 [
   "as"
   "in"
+  "is"
 ] @keyword.operator
 
 [
@@ -178,7 +177,11 @@
   "else"
 ] @keyword.conditional
 
-(modifier) @keyword.modifier
+[
+  (modifier)
+  "abstract"
+  "external"
+] @keyword.modifier
 
 (importExpr
   [

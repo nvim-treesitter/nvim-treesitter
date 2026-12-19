@@ -14,7 +14,6 @@
 "nil" @constant.builtin
 
 [
-  "use"
   "as"
   "module"
   "def"
@@ -24,6 +23,8 @@
   "end"
   "alias"
 ] @keyword
+
+"use" @keyword.import
 
 [
   "interface"

@@ -186,11 +186,12 @@
   "where"
   "environment"
   "waveform"
-  "case"
   "ffunction"
   "fconstant"
   "fvariable"
 ] @keyword
+
+"case" @keyword.conditional
 
 (xor) @keyword.operator
 

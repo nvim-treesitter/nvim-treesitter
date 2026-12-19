@@ -57,4 +57,4 @@
 [
   (hash_literal)
   (comment)
-] @comment
+] @comment @spell

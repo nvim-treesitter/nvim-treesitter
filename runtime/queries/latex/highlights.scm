@@ -11,7 +11,7 @@
 (text_mode
   command: _ @function @nospell
   content: (curly_group
-    (_) @none @spell))
+    (_) @spell))
 
 ; Variables, parameters
 (placeholder) @variable

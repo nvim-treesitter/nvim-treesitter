@@ -5,6 +5,8 @@
   (exposing)
   (alias)
   (infix)
+  "let"
+  "in"
 ] @keyword
 
 ; Keywords - Conditionals
@@ -12,8 +14,6 @@
   "if"
   "then"
   "else"
-  "let"
-  "in"
   (when)
   (is)
 ] @keyword.conditional
@@ -53,7 +53,7 @@
 [
   (block_comment)
   (line_comment)
-] @comment
+] @comment @spell
 
 ; Strings
 [

@@ -99,7 +99,7 @@
 [
   (line_comment)
   (block_comment)
-] @comment
+] @comment @spell
 
 ; ---
 ; Extraneous
@@ -195,11 +195,13 @@
   "else"
 ] @keyword.conditional
 
-"while" @keyword.repeat
-
 [
+  "while"
   "break"
   "continue"
+] @keyword.repeat
+
+[
   "return"
   "yield"
 ] @keyword.return
@@ -222,7 +224,6 @@
   "abi"
   "impl"
   "where"
-  "trait"
   "for"
   "let"
   "contract"
@@ -237,6 +238,7 @@
   "storage"
   "configurable"
   "type"
+  "trait"
 ] @keyword.type
 
 [

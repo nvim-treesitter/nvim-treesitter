@@ -17,10 +17,7 @@
 
 (doc_comment) @comment.documentation @spell
 
-[
-  "service"
-  "errors"
-] @keyword
+"errors" @keyword
 
 [
   "method"
@@ -30,6 +27,7 @@
 [
   "enum"
   "data"
+  "service"
 ] @keyword.type
 
 "extern" @keyword.modifier

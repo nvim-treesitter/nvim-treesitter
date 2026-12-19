@@ -112,17 +112,21 @@
 ] @punctuation.bracket
 
 [
-  "delete"
   "limit"
-  "next"
   "probe"
 ] @keyword
 
 "function" @keyword.function
 
-"in" @keyword.operator
+[
+  "in"
+  "delete"
+] @keyword.operator
 
-"return" @keyword.return
+[
+  "return"
+  "next"
+] @keyword.return
 
 [
   "if"

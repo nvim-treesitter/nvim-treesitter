@@ -15,4 +15,4 @@
 
 (matching_curlies
   nim_expression: (nim_expression
-    escaped_curly: (escaped_curly)+ @string.escape) @none)
+    escaped_curly: (escaped_curly)+ @string.escape))

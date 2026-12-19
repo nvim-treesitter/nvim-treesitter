@@ -56,7 +56,7 @@
   (#eq? @variable.parameter.builtin "arg"))
 
 ; Literals
-(bool) @constant.builtin
+(bool) @boolean
 
 (integer) @number
 
@@ -131,8 +131,6 @@
 
 ; Keywords
 [
-  (break_statement)
-  (continue_statement)
   "atomic"
   (quit_statement)
 ] @keyword
@@ -168,6 +166,8 @@
   "od"
   "repeat"
   "until"
+  (break_statement)
+  (continue_statement)
 ] @keyword.repeat
 
 [

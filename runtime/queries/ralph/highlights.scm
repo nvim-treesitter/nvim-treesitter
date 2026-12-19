@@ -27,8 +27,9 @@
   (typed_num)
 ] @number
 
+(bool) @boolean
+
 [
-  (bool)
   (bytes)
   (address)
 ] @constant.builtin

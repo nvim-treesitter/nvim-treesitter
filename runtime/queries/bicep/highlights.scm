@@ -136,11 +136,12 @@
   "resource"
   "existing"
   "targetScope"
-  "type"
   "var"
   "using"
   "test"
 ] @keyword
+
+"type" @keyword.type
 
 "func" @keyword.function
 
@@ -218,8 +219,6 @@
 ] @punctuation.delimiter
 
 ; Interpolation
-(interpolation) @none
-
 (interpolation
   "${" @punctuation.special
   "}" @punctuation.special)

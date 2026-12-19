@@ -187,7 +187,7 @@
 ] @operator
 
 ; Text
-(CharData) @none @spell
+(CharData) @spell
 
 (CDSect
   (CDStart) @module

@@ -1,7 +1,6 @@
 ; Keywords
 [
   "clone"
-  "delete"
   "extends"
   "rawcall"
   "resume"
@@ -19,6 +18,7 @@
   "in"
   "instanceof"
   "typeof"
+  "delete"
 ] @keyword.operator
 
 [
@@ -38,7 +38,6 @@
   "switch"
   "case"
   "default"
-  "break"
 ] @keyword.conditional
 
 ; Repeats
@@ -48,6 +47,7 @@
   "do"
   "while"
   "continue"
+  "break"
 ] @keyword.repeat
 
 ; Exceptions

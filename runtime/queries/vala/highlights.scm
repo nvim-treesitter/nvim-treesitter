@@ -178,23 +178,21 @@
 (endif_directive) @keyword
 
 [
-  "abstract"
   "construct"
-  "continue"
   "default"
   "errordomain"
   "get"
-  "inline"
   "new"
   "out"
-  "override"
   "partial"
   "ref"
   "set"
   "signal"
-  "virtual"
   "with"
 ] @keyword
+
+(switch_section
+  "default" @keyword.conditional)
 
 [
   "enum"
@@ -217,6 +215,10 @@
   "owned"
   "weak"
   "unowned"
+  "abstract"
+  "inline"
+  "override"
+  "virtual"
 ] @keyword.modifier
 
 [
@@ -225,11 +227,6 @@
   "if"
   "switch"
 ] @keyword.conditional
-
-; specially highlight break statements in switch sections
-(switch_section
-  (break_statement
-    "break" @keyword.conditional))
 
 [
   "extern"

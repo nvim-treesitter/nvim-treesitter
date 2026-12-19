@@ -94,8 +94,6 @@
 
 [
   (delete_statement)
-  (break_statement)
-  (continue_statement)
   (next_statement)
   (nextfile_statement)
 ] @keyword
@@ -115,6 +113,8 @@
   "while"
   "for"
   "in"
+  (break_statement)
+  (continue_statement)
 ] @keyword.repeat
 
 [
@@ -156,10 +156,12 @@
     "!="
     "~"
     "!~"
-    "in"
     "&&"
     "||"
   ] @operator)
+
+(binary_exp
+  "in" @keyword.operator)
 
 (unary_exp
   [

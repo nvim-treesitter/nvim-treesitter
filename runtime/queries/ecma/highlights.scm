@@ -303,7 +303,7 @@
   [
     "${"
     "}"
-  ] @punctuation.special) @none
+  ] @punctuation.special)
 
 ; Imports
 ;----------
@@ -340,21 +340,23 @@
   "do"
   "while"
   "continue"
+  "break"
 ] @keyword.repeat
 
 [
-  "break"
   "const"
-  "debugger"
   "extends"
   "get"
   "let"
   "set"
-  "static"
   "target"
   "var"
   "with"
 ] @keyword
+
+"debugger" @keyword.debug
+
+"static" @keyword.modifier
 
 "class" @keyword.type
 

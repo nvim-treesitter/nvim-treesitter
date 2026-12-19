@@ -103,7 +103,7 @@
 (field_expression
   argument: (identifier) @variable)
 
-(field_identifier) @property
+(field_identifier) @variable.member
 
 ; Literals
 (regex) @string.regexp
@@ -140,8 +140,6 @@
 
 (set_header
   value: (dstring) @string.special)
-
-(host_lang) @none
 
 ; Punctuation
 [

@@ -1,8 +1,9 @@
 [
   "replace"
   "go"
-  "use"
 ] @keyword
+
+"use" @keyword.import
 
 "=>" @operator
 

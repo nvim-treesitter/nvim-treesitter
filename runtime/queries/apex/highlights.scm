@@ -182,7 +182,7 @@
 [
   (line_comment)
   (block_comment)
-] @comment
+] @comment @spell
 
 (null_literal) @constant.builtin
 
@@ -200,6 +200,7 @@
   "if"
   "else"
   "switch"
+  "when"
 ] @keyword.conditional
 
 [
@@ -207,6 +208,7 @@
   "while"
   "do"
   "break"
+  "continue"
 ] @keyword.repeat
 
 "return" @keyword.return
@@ -223,7 +225,6 @@
 [
   (abstract)
   (all_rows_clause)
-  "continue"
   "extends"
   (final)
   "get"
@@ -242,7 +243,6 @@
   (transient)
   "trigger"
   (virtual)
-  "when"
   (with_sharing)
   (without_sharing)
   (inherited_sharing)

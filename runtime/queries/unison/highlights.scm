@@ -12,7 +12,10 @@
 (literal_boolean) @boolean
 
 ; Keywords
-"type" @keyword.type
+[
+  "type"
+  "namespace"
+] @keyword.type
 
 [
   "forall"
@@ -22,8 +25,6 @@
   "ability"
   "where"
   "handle"
-  "namespace"
-  "use"
 ] @keyword
 
 [
@@ -57,7 +58,10 @@
 
 (pattern) @variable
 
-(use_clause) @keyword.import
+[
+  (use_clause)
+  "use"
+] @keyword.import
 
 ; Types
 (record_field

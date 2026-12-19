@@ -42,7 +42,6 @@
   (else)
   (switch)
   (case)
-  (break)
 ] @keyword.conditional
 
 [
@@ -52,6 +51,7 @@
   (foreach_reverse)
   (while)
   (continue)
+  (break)
 ] @keyword.repeat
 
 (return) @keyword.return
@@ -343,10 +343,9 @@
 ; Literals
 (string_literal) @string
 
-[
-  (int_literal)
-  (float_literal)
-] @number
+(int_literal) @number
+
+(float_literal) @number.float
 
 (char_literal) @character
 

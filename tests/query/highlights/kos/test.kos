@@ -1,7 +1,7 @@
 #!/usr/bin/env kos
 # ^ keyword.directive
 public var item = 1;
-# ^ keyword
+# ^ keyword.modifier
 #      ^ keyword
 #          ^ variable
 #               ^ operator

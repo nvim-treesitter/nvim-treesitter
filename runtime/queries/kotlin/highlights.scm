@@ -176,11 +176,9 @@
   (unsigned_literal)
 ] @number
 
-[
-  (null_literal)
-  ; should be highlighted the same as booleans
-  (boolean_literal)
-] @boolean
+(boolean_literal) @boolean
+
+(null_literal) @constant.builtin
 
 (character_literal) @character
 
@@ -315,6 +313,13 @@
 
 ; Operators & Punctuation
 [
+  "is"
+  "in"
+  "as"
+  "as?"
+] @keyword.operator
+
+[
   "!"
   "!="
   "!=="
@@ -342,10 +347,6 @@
   "?."
   "?:"
   "!!"
-  "is"
-  "in"
-  "as"
-  "as?"
   ".."
   "..<"
   "->"
@@ -389,5 +390,5 @@
 ; NOTE: `interpolated_identifier`s can be highlighted in any way
 (string_literal
   (interpolation_expression_start) @punctuation.special
-  (interpolated_expression) @none
+  (interpolated_expression)
   (interpolation_expression_end) @punctuation.special)

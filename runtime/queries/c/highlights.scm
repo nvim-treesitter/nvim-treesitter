@@ -6,7 +6,6 @@
   (preproc_arg) @variable)
 
 [
-  "default"
   "goto"
   "asm"
   "__asm__"
@@ -43,6 +42,7 @@
   "else"
   "case"
   "switch"
+  "default"
 ] @keyword.conditional
 
 [
@@ -148,14 +148,14 @@
 (preproc_defined) @function.macro
 
 ((field_expression
-  (field_identifier) @property) @_parent
+  (field_identifier) @variable.member) @_parent
   (#not-has-parent? @_parent function_declarator call_expression))
 
-(field_designator) @property
+(field_designator) @variable.member
 
-((field_identifier) @property
-  (#has-ancestor? @property field_declaration)
-  (#not-has-ancestor? @property function_declarator))
+((field_identifier) @variable.member
+  (#has-ancestor? @variable.member field_declaration)
+  (#not-has-ancestor? @variable.member function_declarator))
 
 (statement_identifier) @label
 

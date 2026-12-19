@@ -55,7 +55,6 @@
   "for"
   "impl"
   "in"
-  "inline"
   "noinline"
   "let"
   "move"
@@ -88,6 +87,7 @@
   "extern"
   (modifier)
   (visibility)
+  "inline"
 ] @keyword.modifier
 
 [
@@ -137,7 +137,7 @@
 
 (interpolation
   "${" @punctuation.special
-  "}" @punctuation.special) @none
+  "}" @punctuation.special)
 
 (constant) @constant
 

@@ -45,6 +45,7 @@
 [
   "def"
   "let"
+  "defer"
 ] @keyword
 
 [
@@ -57,7 +58,6 @@
 "fn" @keyword.function
 
 [
-  "defer"
   "yield"
   "return"
 ] @keyword.return
@@ -155,13 +155,15 @@
   (identifier) @variable.member)
 
 ; Repeats
-"for" @keyword.repeat
+[
+  "for"
+  "break"
+] @keyword.repeat
 
 ; Conditionals
 [
   "if"
   "else"
-  "break"
   "switch"
   "match"
   "case"
@@ -226,8 +228,9 @@
 [
   ".."
   "..."
-  "_"
 ] @punctuation.special
+
+"_" @character.special
 
 (pointer_type
   "*" @punctuation.special)

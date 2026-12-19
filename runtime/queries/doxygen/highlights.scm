@@ -57,5 +57,3 @@
   "["
   "]"
 ] @punctuation.bracket
-
-(code_block_content) @none

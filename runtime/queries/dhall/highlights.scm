@@ -174,7 +174,10 @@
 ] @string
 
 (interpolation
-  "}" @string)
+  [
+    "${"
+    "}"
+  ] @punctuation.special)
 
 [
   (double_quote_escaped)

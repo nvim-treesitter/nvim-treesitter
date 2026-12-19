@@ -65,8 +65,6 @@
 
 (ocaml_type) @type
 
-(ocaml) @none
-
 [
   (comment)
   (line_comment)

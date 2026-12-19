@@ -38,14 +38,6 @@
 ] @markup.raw.block
   (#set! priority 90))
 
-; Remove @markup.raw for code with a language spec
-(code_block
-  .
-  (code_block_marker_begin)
-  (language)
-  (code) @none
-  (#set! priority 90))
-
 [
   (code_block_marker_begin)
   (code_block_marker_end)

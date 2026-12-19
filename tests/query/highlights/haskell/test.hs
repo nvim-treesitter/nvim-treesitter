@@ -33,7 +33,7 @@ x = mempty { field = 5 }
            -- ^ @variable.member
 
 data ADT
--- ^ @keyword
+-- ^ @keyword.type
   = A Int
  -- ^ @constructor
     -- ^ @type
@@ -59,7 +59,7 @@ instance Ord ADT where
           -- ^ @type
 
 newtype Rec
--- ^ @keyword
+-- ^ @keyword.type
      -- ^ @type
   = Rec
   -- ^ @constructor

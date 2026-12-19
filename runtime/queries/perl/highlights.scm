@@ -27,6 +27,9 @@
   "until"
   "for"
   "foreach"
+  "last"
+  "next"
+  "redo"
 ] @keyword.repeat
 
 ("continue" @keyword.repeat
@@ -64,7 +67,7 @@
   "package"
   "class"
   "role"
-] @keyword.import
+] @keyword.type
 
 [
   "defer"
@@ -76,9 +79,6 @@
   "dynamically"
   "state"
   "field"
-  "last"
-  "next"
-  "redo"
   "goto"
   "undef"
 ] @keyword
@@ -116,8 +116,6 @@
 (eof_marker) @keyword.directive
 
 (data_section) @comment
-
-(pod) @none
 
 [
   (number)

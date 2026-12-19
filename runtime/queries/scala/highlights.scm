@@ -24,12 +24,6 @@
 (self_type
   (identifier) @variable.parameter)
 
-(interpolation
-  (identifier) @none)
-
-(interpolation
-  (block) @none)
-
 ; types
 (type_definition
   name: (type_identifier) @type.definition)
@@ -174,11 +168,8 @@
   "extends"
   "derives"
   "uses"
-  "finally"
   "forSome"
   ; `macro` not implemented yet
-  "object"
-  "override"
   "val"
   "var"
   "with"
@@ -195,6 +186,7 @@
   "class"
   "trait"
   "type"
+  "object"
 ] @keyword.type
 
 [
@@ -204,6 +196,7 @@
   "sealed"
   "private"
   "protected"
+  "override"
 ] @keyword.modifier
 
 [
@@ -303,6 +296,7 @@
   "try"
   "catch"
   "throw"
+  "finally"
 ] @keyword.exception
 
 "return" @keyword.return

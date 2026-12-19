@@ -3,7 +3,7 @@
 [
   "virtual"
   "override"
-] @keyword
+] @keyword.modifier
 
 [
   "#import"
