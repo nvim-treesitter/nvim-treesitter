@@ -4,8 +4,9 @@
 [
   "rule"
   "checkpoint"
-  "module"
 ] @keyword
+
+"module" @keyword.import
 
 ; Top level directives (eg. configfile, include)
 (module

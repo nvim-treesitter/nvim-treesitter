@@ -189,6 +189,7 @@
   "class"
   "enum"
   "interface"
+  "module"
 ] @keyword.type
 
 (synchronized_statement
@@ -255,7 +256,6 @@
 [
   "exports"
   "import"
-  "module"
   "opens"
   "package"
   "provides"

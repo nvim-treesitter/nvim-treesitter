@@ -15,7 +15,6 @@
 
 [
   "as"
-  "module"
   "def"
   "attr_reader"
   "attr_writer"
@@ -30,6 +29,7 @@
   "interface"
   "type"
   "class"
+  "module"
 ] @keyword.type
 
 (class_decl

@@ -22,8 +22,9 @@
 [
   "export"
   "import"
-  "module"
 ] @keyword.import
+
+"module" @keyword.type
 
 (module_name
   (identifier) @module)

@@ -25,10 +25,9 @@
   "error"
 ] @keyword.exception
 
-[
-  "module"
-  "use"
-] @keyword.import
+"use" @keyword.import
+
+"module" @keyword.type
 
 [
   "alias"

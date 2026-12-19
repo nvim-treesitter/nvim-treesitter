@@ -163,7 +163,10 @@
   "rec"
 ] @keyword.modifier
 
-"type" @keyword.type
+[
+  "type"
+  "module"
+] @keyword.type
 
 [
   "and"
@@ -174,7 +177,6 @@
 [
   "external"
   "let"
-  "module"
   "await"
   "lazy"
   "constraint"

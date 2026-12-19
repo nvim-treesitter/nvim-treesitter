@@ -45,10 +45,7 @@
   "of"
 ] @keyword.conditional
 
-[
-  "import"
-  "module"
-] @keyword.import
+"import" @keyword.import
 
 [
   (operator)
@@ -108,6 +105,7 @@
   "type"
   "newtype"
   "class"
+  "module"
 ] @keyword.type
 
 (class_instance

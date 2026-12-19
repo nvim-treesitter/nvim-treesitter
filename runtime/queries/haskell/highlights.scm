@@ -70,7 +70,6 @@
 [
   "import"
   "qualified"
-  "module"
 ] @keyword.import
 
 [
@@ -121,6 +120,7 @@
   "data"
   "newtype"
   "type"
+  "module"
 ] @keyword.type
 
 ; ----------------------------------------------------------------------------

@@ -4,7 +4,7 @@
 {-| Main module -}
  -- ^ @comment.documentation
 module Main 
--- ^ @keyword.import
+-- ^ @keyword.type
      -- ^ @module
   ( main
    -- ^ @variable
