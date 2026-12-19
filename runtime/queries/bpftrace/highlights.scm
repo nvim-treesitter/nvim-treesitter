@@ -99,9 +99,12 @@
   "config"
   "let"
   "macro"
+] @keyword
+
+[
   "offsetof"
   "sizeof"
-] @keyword
+] @keyword.operator
 
 [
   "if"

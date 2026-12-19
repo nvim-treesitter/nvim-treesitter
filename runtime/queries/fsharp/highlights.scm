@@ -292,6 +292,7 @@
   "while"
   "downto"
   "to"
+  "done"
 ] @keyword.repeat
 
 [
@@ -341,7 +342,6 @@
   "assert"
   "begin"
   "end"
-  "done"
   "default"
   "in"
   "do"

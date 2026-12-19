@@ -134,14 +134,18 @@
 ; Reserved Keywords
 [
   "after"
-  "catch"
   "do"
   "end"
-  "fn"
-  "rescue"
   "when"
   "else"
 ] @keyword
+
+[
+  "catch"
+  "rescue"
+] @keyword.exception
+
+"fn" @keyword.function
 
 ; Operator Keywords
 [

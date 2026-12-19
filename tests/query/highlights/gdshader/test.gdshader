@@ -8,7 +8,7 @@ render_mode unshaded, wireframe;
 /** My Doc comment*/
 //^^^^^^^^^^^^^^^^^^ @comment.documentation
 uniform float MY_VALUE: interesting_hint = 1.0;
-//<- @keyword 
+//<- @keyword.modifier
 //      ^^^^^ type.builtin
 //            ^^^^^^^^ constant
 //                    ^ @punctuation.delimiter

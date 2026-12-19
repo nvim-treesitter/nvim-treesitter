@@ -224,7 +224,6 @@
   "abi"
   "impl"
   "where"
-  "trait"
   "for"
   "let"
   "contract"
@@ -239,6 +238,7 @@
   "storage"
   "configurable"
   "type"
+  "trait"
 ] @keyword.type
 
 [

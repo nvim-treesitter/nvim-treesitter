@@ -15,7 +15,6 @@
   "config"
   "endconfig"
   "pure"
-  "virtual"
   "extends"
   "implements"
   "super"
@@ -31,18 +30,14 @@
   "join_any"
   "default"
   "tagged"
-  "extern"
   "alias"
   "posedge"
   "negedge"
   "bind"
   "expect"
-  "type"
-  "void"
   "coverpoint"
   "cross"
   "nettype"
-  "export"
   "force"
   "release"
   "timeunit"
@@ -73,7 +68,6 @@
   "global"
   "ref"
   "initial"
-  "string"
   (unique_priority)
   (bins_keyword)
   (always_keyword)
@@ -88,6 +82,7 @@
   "struct"
   "union"
   "typedef"
+  "type"
 ] @keyword.type
 
 [
@@ -229,12 +224,15 @@
   "static"
   (dpi_function_import_property)
   (dpi_task_import_property)
+  "virtual"
+  "extern"
 ] @keyword.modifier
 
 [
   "include"
   "import"
   "`include"
+  "export"
 ] @keyword.import
 
 [
@@ -267,6 +265,8 @@
   (time_unit)
   (integer_atom_type)
   (non_integer_type)
+  "string"
+  "void"
 ] @type.builtin
 
 (data_type

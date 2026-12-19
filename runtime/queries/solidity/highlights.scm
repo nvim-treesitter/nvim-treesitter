@@ -141,20 +141,16 @@
 
 ; Keywords
 [
-  "abstract"
   "library"
   "is"
-  "event"
   "assembly"
   "emit"
-  "override"
   "modifier"
   "var"
   "let"
   "error"
   "fallback"
   "receive"
-  (virtual)
 ] @keyword
 
 [
@@ -162,6 +158,7 @@
   "struct"
   "contract"
   "interface"
+  "event"
 ] @keyword.type
 
 ; FIXME: update grammar
@@ -178,6 +175,9 @@
   "view"
   "payable"
   (immutable)
+  "abstract"
+  "override"
+  (virtual)
 ] @keyword.modifier
 
 [

@@ -6,7 +6,6 @@
 [
   "abort"
   "abs"
-  "abstract"
   "accept"
   "access"
   "all"
@@ -34,8 +33,6 @@
   "overriding"
   "package"
   "pragma"
-  "private"
-  "protected"
   "range"
   "separate"
   "synchronized"
@@ -43,7 +40,6 @@
   "task"
   "terminate"
   "until"
-  "when"
 ] @keyword
 
 [
@@ -57,6 +53,9 @@
   "aliased"
   "constant"
   "renames"
+  "abstract"
+  "private"
+  "protected"
 ] @keyword.modifier
 
 [
@@ -95,6 +94,7 @@
   "then"
   "elsif"
   "select"
+  "when"
 ] @keyword.conditional
 
 [

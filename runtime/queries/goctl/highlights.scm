@@ -21,7 +21,6 @@
 [
   "syntax"
   "info"
-  "service"
 ] @keyword
 
 "import" @keyword.import
@@ -31,6 +30,7 @@
 [
   "type"
   "struct"
+  "service"
 ] @keyword.type
 
 [

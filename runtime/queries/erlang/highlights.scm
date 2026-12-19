@@ -15,7 +15,7 @@
   (#lua-match? @comment.documentation "^[%%][%%]"))
 
 ; keyword
-"div" @keyword
+"div" @keyword.operator
 
 "fun" @keyword.function
 

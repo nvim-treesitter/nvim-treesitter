@@ -136,11 +136,12 @@
   "resource"
   "existing"
   "targetScope"
-  "type"
   "var"
   "using"
   "test"
 ] @keyword
+
+"type" @keyword.type
 
 "func" @keyword.function
 
