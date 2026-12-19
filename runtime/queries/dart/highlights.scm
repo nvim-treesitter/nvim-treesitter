@@ -219,16 +219,19 @@
   "on"
   "extends"
   "in"
-  "is"
   "new"
   "super"
   "with"
 ] @keyword
 
+"is" @keyword.operator
+
 [
   "class"
   "enum"
   "extension"
+  "interface"
+  "typedef"
 ] @keyword.type
 
 "return" @keyword.return
@@ -240,13 +243,11 @@
   "factory"
   "get"
   "implements"
-  "interface"
   "library"
   "operator"
   "mixin"
   "part"
   "set"
-  "typedef"
 ] @keyword
 
 [

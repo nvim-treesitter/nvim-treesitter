@@ -23,7 +23,6 @@
   "entry"
   "exit"
   "generic"
-  "interface"
   "is"
   "limited"
   "mod"
@@ -39,17 +38,20 @@
   "protected"
   "range"
   "separate"
-  "subtype"
   "synchronized"
   "tagged"
   "task"
   "terminate"
-  "type"
   "until"
   "when"
 ] @keyword
 
-"record" @keyword.type
+[
+  "record"
+  "interface"
+  "subtype"
+  "type"
+] @keyword.type
 
 [
   "aliased"

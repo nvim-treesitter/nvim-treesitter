@@ -33,14 +33,10 @@
 
 [
   "array"
-  "else"
   "end"
-  "if"
   "in"
   "let"
   "of"
-  "then"
-  "type"
   "var"
   "extends"
   "_cast"
@@ -50,7 +46,16 @@
   "_namety"
 ] @keyword
 
-"class" @keyword.type
+[
+  "if"
+  "then"
+  "else"
+] @keyword.conditional
+
+[
+  "class"
+  "type"
+] @keyword.type
 
 ; }}}
 ; Operators {{{

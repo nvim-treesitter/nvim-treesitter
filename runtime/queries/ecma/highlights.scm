@@ -345,16 +345,18 @@
 
 [
   "const"
-  "debugger"
   "extends"
   "get"
   "let"
   "set"
-  "static"
   "target"
   "var"
   "with"
 ] @keyword
+
+"debugger" @keyword.debug
+
+"static" @keyword.modifier
 
 "class" @keyword.type
 
