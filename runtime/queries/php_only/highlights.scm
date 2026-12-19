@@ -175,7 +175,7 @@
 
 ; Constants
 ((name) @constant
-  (#lua-match? @constant "^_?[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((name) @constant.builtin
   (#lua-match? @constant.builtin "^__[A-Z][A-Z%d_]+__$"))

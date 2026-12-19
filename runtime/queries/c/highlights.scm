@@ -190,11 +190,11 @@
   type: _?)
 
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z0-9_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (preproc_def
   (preproc_arg) @constant
-  (#lua-match? @constant "^[A-Z][A-Z0-9_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (enumerator
   name: (identifier) @constant)

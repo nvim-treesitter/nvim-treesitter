@@ -2,7 +2,7 @@
 
 ; Assume all-caps names are constants
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z0-9_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Function definitions/declarations
 (function_definition

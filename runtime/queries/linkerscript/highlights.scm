@@ -67,7 +67,7 @@
 
 ; Constants
 ((symbol) @constant
-  (#lua-match? @constant "^[%u_][%u%d_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Labels
 (entry_command

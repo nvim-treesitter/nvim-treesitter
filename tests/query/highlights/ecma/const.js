@@ -9,5 +9,5 @@ A_B_C = 4
 _1 = 1
 // <- @variable
 
-const A = 2
+const AB = 2
 //    ^ @constant
