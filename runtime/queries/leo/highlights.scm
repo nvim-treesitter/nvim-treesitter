@@ -1,5 +1,4 @@
 [
-  "assert"
   "assert_eq"
   "assert_neq"
   "block"
@@ -11,6 +10,8 @@
   "self"
   "then"
 ] @keyword
+
+"assert" @keyword.debug
 
 [
   "record"

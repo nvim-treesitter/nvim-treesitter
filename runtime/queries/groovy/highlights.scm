@@ -1,10 +1,11 @@
 [
   "!instanceof"
-  "assert"
   "extends"
   "instanceof"
   "package"
 ] @keyword
+
+"assert" @keyword.debug
 
 "class" @keyword.type
 

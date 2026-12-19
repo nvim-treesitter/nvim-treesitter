@@ -125,7 +125,6 @@
 [
   "and"
   "as"
-  "assert"
   "begin"
   "borrow_"
   "constraint"
@@ -147,6 +146,8 @@
   "val"
   "with"
 ] @keyword
+
+"assert" @keyword.debug
 
 "new" @keyword.operator
 

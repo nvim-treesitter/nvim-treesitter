@@ -65,8 +65,9 @@
 [
   "let"
   "in"
-  "assert"
 ] @keyword
+
+"assert" @keyword.debug
 
 [
   "using"

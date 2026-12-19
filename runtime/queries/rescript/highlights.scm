@@ -175,11 +175,12 @@
   "external"
   "let"
   "module"
-  "assert"
   "await"
   "lazy"
   "constraint"
 ] @keyword
+
+"assert" @keyword.debug
 
 "await" @keyword.coroutine
 

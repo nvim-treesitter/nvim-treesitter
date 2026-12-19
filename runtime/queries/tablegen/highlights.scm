@@ -6,7 +6,6 @@
 
 ; Keywords
 [
-  "assert"
   "field"
   "let"
   "def"
@@ -14,6 +13,8 @@
   "defset"
   "defvar"
 ] @keyword
+
+"assert" @keyword.debug
 
 [
   "multiclass"

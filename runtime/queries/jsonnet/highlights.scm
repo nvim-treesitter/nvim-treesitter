@@ -33,10 +33,9 @@
   "function"
 ] @keyword
 
-[
-  "assert"
-  "error"
-] @keyword.exception
+"error" @keyword.exception
+
+"assert" @keyword.debug
 
 [
   (dollar)
