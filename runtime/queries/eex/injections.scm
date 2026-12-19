@@ -6,3 +6,6 @@
 ((partial_expression) @injection.content
   (#set! injection.language "elixir")
   (#set! injection.combined))
+
+((comment) @injection.content
+  (#set! injection.language "comment"))
