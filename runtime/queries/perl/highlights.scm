@@ -222,10 +222,44 @@
 
 (function) @function
 
-(_
-  "{" @punctuation.special
-  (varname)
-  "}" @punctuation.special)
+[
+  (scalar
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (array
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (hash
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (arraylen
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (glob
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (function
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (container_variable
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (slice_container_variable
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+  (keyval_container_variable
+    "{" @punctuation.special
+    (varname)
+    "}" @punctuation.special)
+]
 
 (varname
   (block
@@ -319,15 +353,26 @@
 
 ; mark stringies on the LHS of a fat comma as a hash key, b/c that's usually what it
 ; denotes somewhat
-(_
-  [
-    (autoquoted_bareword)
-    (_
-      (string_content))
-  ] @variable.member
-  .
-  "=>"
-  (_))
+[
+  (list_expression
+    [
+      (autoquoted_bareword)
+      (_
+        (string_content))
+    ] @variable.member
+    .
+    "=>"
+    (_))
+  (map_grep_expression
+    [
+      (autoquoted_bareword)
+      (_
+        (string_content))
+    ] @variable.member
+    .
+    "=>"
+    (_))
+]
 
 (comment) @comment @spell
 
