@@ -92,7 +92,7 @@
 
 (string_literal) @string
 
-(regex_literal) @string
+(regex_literal) @string.regexp
 
 (annotation
   (id) @function.macro)
