@@ -5,8 +5,9 @@ local n = require('test.functional.testnvim')()
 local M = {}
 
 --- Start the Nvim under test before the first test of the current spec file.
-function M.setup()
-  t.setup(function()
+---@param each boolean? start a new one before each test
+function M.setup(each)
+  (each and t.before_each or t.setup)(function()
     n.clear({
       merge = false,
       args = { '--clean', '-u', 'tests/minimal_init.lua', '--embed', '--headless' },
