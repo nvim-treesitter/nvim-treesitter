@@ -13,51 +13,45 @@
   (foreach_statement)
   ; (try_statement)
   (catch_statement)
-] @indent.begin
+] @indent
 
 ((if_statement)
   (ERROR
-    "else") @indent.begin)
+    "else") @indent)
 
 (if_statement
-  condition: (_) @indent.begin)
+  condition: (_) @indent)
 
 (if_statement
   consequence: (_)
-  (else_statement) @indent.begin)
+  (else_statement) @indent)
 
 (do_while_statement
   "do"
-  (_) @indent.begin)
+  (_) @indent)
 
 (try_statement
-  (_) @indent.begin
-  (catch_statement) @indent.begin)
+  (_) @indent
+  (catch_statement) @indent)
 
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
 [
   "("
   ")"
-] @indent.branch
+] @outdent
 
 [
   "["
   "]"
-] @indent.branch
-
-[
-  "}"
-  ")"
-  "]"
-] @indent.end
+] @outdent
 
 [
   (ERROR)
   (comment)
   (string)
   (verbatim_string)
-] @indent.auto
+] @opaque

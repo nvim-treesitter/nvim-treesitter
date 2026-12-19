@@ -3,11 +3,11 @@
     (uni_record)) ; for {...}
   (atom
     terms: (term)) ; for [...]
-] @indent.begin
+] @indent
 
 [
   "]"
   "}"
-] @indent.end @indent.branch
+] @outdent
 
-(comment) @indent.auto
+(comment) @opaque

@@ -5,11 +5,11 @@
   (infoStatement)
   (serviceServerSpec)
   (serviceSpec)
-] @indent.begin
+] @indent
 
 [
   ")"
   "}"
-] @indent.branch @indent.end
+] @outdent
 
-(comment) @indent.ignore
+(comment) @opaque

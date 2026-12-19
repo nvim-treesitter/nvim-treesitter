@@ -1,44 +1,44 @@
-(keyword_definition) @indent.begin
+(keyword_definition) @indent
 
-(test_case_definition) @indent.begin
+(test_case_definition) @indent
 
-(for_statement) @indent.begin
+(for_statement) @indent
 
 (for_statement
-  "END" @indent.branch)
+  "END" @outdent)
 
 (for_statement
   right: (_
     (arguments
       (continuation
-        (ellipses) @indent.branch))))
+        (ellipses) @outdent))))
 
-(while_statement) @indent.begin
+(while_statement) @indent
 
 (while_statement
-  "END" @indent.branch)
+  "END" @outdent)
 
-(if_statement) @indent.begin
-
-(if_statement
-  (elseif_statement) @indent.branch)
+(if_statement) @indent
 
 (if_statement
-  (else_statement) @indent.branch)
+  (elseif_statement) @outdent)
 
 (if_statement
-  "END" @indent.branch)
+  (else_statement) @outdent)
 
-(try_statement) @indent.begin
+(if_statement
+  "END" @outdent)
 
-(try_statement
-  (except_statement) @indent.branch)
-
-(try_statement
-  (finally_statement) @indent.branch)
+(try_statement) @indent
 
 (try_statement
-  (else_statement) @indent.branch)
+  (except_statement) @outdent)
 
 (try_statement
-  "END" @indent.branch)
+  (finally_statement) @outdent)
+
+(try_statement
+  (else_statement) @outdent)
+
+(try_statement
+  "END" @outdent)

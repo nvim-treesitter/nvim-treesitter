@@ -9,20 +9,20 @@
   (function)
   (let)
   (list)
-  (type_definition)
-  (type_alias)
   (todo)
   (tuple)
+  (type_alias)
+  (type_definition)
   (unqualified_imports)
-] @indent.begin
+] @indent
 
 [
   ")"
   "]"
   "}"
-] @indent.end @indent.branch
+] @outdent
 
 ; Gleam pipelines are not indented, but other binary expression chains are
 ((binary_expression
-  operator: _ @_operator) @indent.begin
+  operator: _ @_operator) @indent
   (#not-eq? @_operator "|>"))

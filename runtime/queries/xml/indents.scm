@@ -1,16 +1,16 @@
-(element) @indent.begin
+(element) @indent
 
+; the lines of a declaration are aligned with its first line
 [
   (Attribute)
   (AttlistDecl)
   (contentspec)
-] @indent.align
+] @align @anchor
 
-(ETag) @indent.branch
-
-(doctypedecl) @indent.ignore
+(ETag) @outdent
 
 [
   (Comment)
+  (doctypedecl)
   (ERROR)
-] @indent.auto
+] @opaque

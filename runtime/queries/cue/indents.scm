@@ -1,30 +1,24 @@
 [
   (import_spec_list)
   (field)
-] @indent.begin
-
-[
-  "}"
-  "]"
-  ")"
-] @indent.end
+] @indent
 
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
 [
   "["
   "]"
-] @indent.branch
+] @outdent
 
 [
   "("
   ")"
-] @indent.branch
+] @outdent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque
