@@ -1,6 +1,5 @@
 local parsers = require('nvim-treesitter.parsers')
 local config = require('nvim-treesitter.config')
-local util = require('nvim-treesitter.util')
 local tsq = vim.treesitter.query
 local health = vim.health
 
@@ -157,7 +156,7 @@ function M.check()
       local files = tsq.get_files(lang, type)
       if #files > 0 then
         for _, file in ipairs(files) do
-          local query = util.read_file(file)
+          local query = vim.fn.readblob(file)
           local _, file_err = pcall(tsq.parse, lang, query)
           if file_err then
             table.insert(lines, file)

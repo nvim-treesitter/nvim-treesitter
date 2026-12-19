@@ -6,7 +6,6 @@ local async = vim.async
 local config = require('nvim-treesitter.config')
 local log = require('nvim-treesitter.log')
 local parsers = require('nvim-treesitter.parsers')
-local util = require('nvim-treesitter.util')
 
 ---@type fun(path: string, new_path: string, flags?: table): string?
 local uv_copyfile = async.wrap(4, uv.fs_copyfile)
@@ -142,7 +141,7 @@ end
 ---@return string?
 local function get_installed_revision(lang)
   local lang_file = fs.joinpath(config.get_install_dir('parser-info'), lang .. '.revision')
-  return util.read_file(lang_file)
+  return fn.filereadable(lang_file) == 1 and fn.readblob(lang_file) or nil
 end
 
 ---@param lang string
@@ -407,7 +406,7 @@ local function try_install_lang(lang, cache_dir, install_dir, generate)
       end
 
       local revfile = fs.joinpath(config.get_install_dir('parser-info') or '', lang .. '.revision')
-      util.write_file(revfile, revision or '')
+      fn.writefile(revision or '', revfile)
     end
   end
 
