@@ -226,6 +226,64 @@
   "exit"
 ] @keyword.repeat
 
+; "end" of spaced end statements (END IF, END DO, ...)
+[
+  (end_associate_statement
+    "end" @keyword)
+  (end_block_construct_statement
+    "end" @keyword)
+  (end_block_data_statement
+    "end" @keyword)
+  (end_coarray_critical_statement
+    "end" @keyword)
+  (end_coarray_team_statement
+    "end" @keyword)
+  (end_select_statement
+    "end" @keyword)
+]
+
+[
+  (end_enum_statement
+    "end" @keyword.type)
+  (end_enumeration_type_statement
+    "end" @keyword.type)
+  (end_interface_statement
+    "end" @keyword.type)
+  (end_module_statement
+    "end" @keyword.type)
+  (end_submodule_statement
+    "end" @keyword.type)
+  (end_type_statement
+    "end" @keyword.type)
+]
+
+[
+  (end_function_statement
+    "end" @keyword.function)
+  (end_module_procedure_statement
+    "end" @keyword.function)
+  (end_program_statement
+    "end" @keyword.function)
+  (end_subroutine_statement
+    "end" @keyword.function)
+]
+
+[
+  (end_if_statement
+    "end" @keyword.conditional)
+  (end_where_statement
+    "end" @keyword.conditional)
+]
+
+[
+  (end_do_label_loop_statement
+    "end" @keyword.repeat)
+  (end_do_loop_statement
+    "end" @keyword.repeat)
+  (end_forall_statement
+    "end" @keyword.repeat)
+]
+
 ; Variables
 (identifier) @variable
 
