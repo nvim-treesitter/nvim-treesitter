@@ -230,6 +230,7 @@
   "script"
   "predicate"
   "library"
+  "const"
 ] @keyword
 
 [
@@ -248,7 +249,6 @@
 
 [
   (mutable_specifier)
-  "const"
   "ref"
   "deref"
   "move"

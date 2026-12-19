@@ -281,6 +281,9 @@
   "extern"
 ] @keyword.modifier
 
+(const_item
+  "const" @keyword)
+
 (lifetime
   "'" @keyword.modifier)
 

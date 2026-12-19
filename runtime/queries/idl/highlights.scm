@@ -30,10 +30,10 @@
   "attribute"
   "factory"
   "manages"
+  "const"
 ] @keyword
 
 [
-  "const"
   "readonly"
   "abstract"
   "custom"
