@@ -20,7 +20,7 @@
 
 (aura) @constant.builtin
 
-(lineComment) @comment
+(lineComment) @comment @spell
 
 (boolean) @boolean
 

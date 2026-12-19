@@ -75,4 +75,4 @@
   ] @punctuation.special)
 
 ; Comments
-(comment) @comment
+(comment) @comment @spell

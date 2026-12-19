@@ -53,7 +53,7 @@
 [
   (block_comment)
   (line_comment)
-] @comment
+] @comment @spell
 
 ; Strings
 [
