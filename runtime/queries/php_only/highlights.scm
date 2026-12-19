@@ -106,6 +106,7 @@
   "->"
   "?->"
   "=>"
+  "::"
 ] @punctuation.delimiter
 
 [
@@ -167,7 +168,6 @@
   "--"
   "++"
   "@"
-  "::"
 ] @operator
 
 ; Variables
