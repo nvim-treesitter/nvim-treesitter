@@ -370,7 +370,7 @@ return {
   },
   earthfile = {
     install_info = {
-      revision = '5baef88717ad0156fd29a8b12d0d8245bb1096a8',
+      revision = '19724a996d344665aac0a3901badb2e278796bf7',
       url = 'https://github.com/glehmann/tree-sitter-earthfile',
     },
     tier = 2,
@@ -411,7 +411,7 @@ return {
   },
   elixir = {
     install_info = {
-      revision = '549a016863d32733e3ec0e6d47a05d8f8076d2d6',
+      revision = '2dbaf8faffd060ae5adf5d7bddcdcd66597b7093',
       url = 'https://github.com/elixir-lang/tree-sitter-elixir',
     },
     tier = 2,
@@ -636,7 +636,7 @@ return {
   },
   glimmer_typescript = {
     install_info = {
-      revision = '12d98944c1d5077b957cbdb90d663a7c4d50118c',
+      revision = 'd4485f6d69392428cd8bbb4cbc035ddea5520ad5',
       url = 'https://github.com/ember-tooling/tree-sitter-glimmer-typescript',
     },
     requires = { 'typescript' },
@@ -933,7 +933,7 @@ return {
   },
   javadoc = {
     install_info = {
-      revision = 'd2b4d375f354aa70cd61fad28c62e80dd84e3ad2',
+      revision = '13287f1ea408d1f3a7f88b7fcc72c2b4e64e3e0f',
       url = 'https://github.com/rmuir/tree-sitter-javadoc',
     },
     tier = 2,
@@ -1204,7 +1204,7 @@ return {
   },
   matlab = {
     install_info = {
-      revision = '1bdb8cf5e73620892a199f659ceb9c06d02e4b2f',
+      revision = '04fc94a9e317dc012e209b9370ec753e69c89834',
       url = 'https://github.com/acristoffers/tree-sitter-matlab',
     },
     tier = 2,
@@ -1233,7 +1233,7 @@ return {
   mlir = {
     install_info = {
       generate = true,
-      revision = 'e20d4161cf6bc4d5785226460b386c396b506161',
+      revision = '79ca0a377ddcdd48d512612e87ea6e654a74bf0c',
       url = 'https://github.com/artagnon/tree-sitter-mlir',
     },
     tier = 2,
@@ -1284,7 +1284,7 @@ return {
   },
   nix = {
     install_info = {
-      revision = '5c5a01a977ff641f8a239fa543a0e1ef2b0c5511',
+      revision = 'a122db16a4d7886c838f5ecc2183d38e35fdb921',
       url = 'https://github.com/nix-community/tree-sitter-nix',
     },
     tier = 2,
@@ -1298,7 +1298,7 @@ return {
   },
   nu = {
     install_info = {
-      revision = '5a5f9c25f9c356f703a637bb3658248a29713684',
+      revision = '99817023fe9be1c56d1723112b757a9aa6217f3c',
       url = 'https://github.com/nushell/tree-sitter-nu',
     },
     tier = 2,
@@ -1511,7 +1511,7 @@ return {
   },
   pug = {
     install_info = {
-      revision = '13e9195370172c86a8b88184cc358b23b677cc46',
+      revision = '27d9808b06cd63b3ec0f04aa4ea2e1932bd334aa',
       url = 'https://github.com/zealot128/tree-sitter-pug',
     },
     tier = 2,
@@ -1584,7 +1584,7 @@ return {
   },
   racket = {
     install_info = {
-      revision = 'b3cbbde75ce2de3079e33c7fe90bd41b1d45be48',
+      revision = '530640107e733f2fcac6ba63c505331d886b45d4',
       url = 'https://github.com/6cdh/tree-sitter-racket',
     },
     tier = 2,
@@ -1868,7 +1868,7 @@ return {
   sql = {
     install_info = {
       branch = 'gh-pages',
-      revision = '2d088525f3f986108d969dab526a0d7129281e24',
+      revision = 'df94628d6880d4850573bd8e632959b118c457de',
       url = 'https://github.com/derekstride/tree-sitter-sql',
     },
     tier = 2,
@@ -1971,7 +1971,7 @@ return {
   },
   systemverilog = {
     install_info = {
-      revision = 'ad3921ba232ba50cf95935bf07554b63b39a1e39',
+      revision = '2cb57bd63138f79f9c96ba59f7ac168c44550500',
       url = 'https://github.com/gmlarumbe/tree-sitter-systemverilog',
     },
     tier = 2,
@@ -2014,7 +2014,7 @@ return {
   },
   templ = {
     install_info = {
-      revision = '825362ec1c6974e5403bf1a9f8773a6ad1ecd492',
+      revision = '2121fb047a93c1778d5786a4bf4107780839e1c5',
       url = 'https://github.com/vrischmann/tree-sitter-templ',
     },
     tier = 2,
