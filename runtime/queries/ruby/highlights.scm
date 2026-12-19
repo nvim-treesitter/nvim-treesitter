@@ -254,7 +254,6 @@
   "=="
   "==="
   "<=>"
-  "=>"
   "->"
   ">>"
   "<<"
@@ -295,7 +294,18 @@
   "."
   "&."
   "::"
+  "=>"
 ] @punctuation.delimiter
+
+; pattern and rescue bindings
+[
+  (as_pattern
+    "=>" @operator)
+  (exception_variable
+    "=>" @operator)
+  (match_pattern
+    "=>" @operator)
+]
 
 (regex
   "/" @punctuation.bracket)

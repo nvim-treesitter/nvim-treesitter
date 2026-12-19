@@ -49,8 +49,6 @@
   ; "-"
   "+"
   "="
-  "->"
-  "=>"
   "|"
   "?="
 ] @operator
@@ -59,6 +57,8 @@
   ","
   "."
   ";"
+  "->"
+  "=>"
 ] @punctuation.delimiter
 
 ; conditional

@@ -40,7 +40,6 @@
 [
   (operator)
   "|"
-  "->"
   (or)
   "="
 ] @operator
@@ -115,7 +114,10 @@
   param: (regular_identifier) @variable.parameter)
 
 ; Punctuation
-":" @punctuation.delimiter
+[
+  ":"
+  "->"
+] @punctuation.delimiter
 
 [
   "("

@@ -269,7 +269,7 @@
   ":" @operator)
 
 (arrow_function_expression
-  "->" @operator)
+  "->" @punctuation.delimiter)
 
 [
   "."

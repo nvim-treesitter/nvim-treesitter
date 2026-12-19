@@ -284,13 +284,13 @@
   "!"
   ">"
   "&"
-  "->"
   ";;"
   ":>"
   "+="
   ":="
   ".."
   ".#"
+  "->"
 ] @punctuation.delimiter
 
 (range_pattern

@@ -18,7 +18,6 @@
   ">="
   ".."
   "..="
-  "->"
   (null_check)
 ] @operator
 
@@ -107,7 +106,10 @@
 
 (string) @string
 
-(fill_char) @punctuation.delimiter
+[
+  (fill_char)
+  "->"
+] @punctuation.delimiter
 
 (alignment) @operator
 

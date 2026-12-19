@@ -319,12 +319,10 @@
 [
   ":"
   ","
+  "->"
 ] @punctuation.delimiter
 
-[
-  "="
-  "->"
-] @operator
+"=" @operator
 
 (builtin_dialect
   name: (symbol_ref_id) @function)
