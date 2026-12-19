@@ -69,18 +69,14 @@
 ((sym_lit) @function.macro
   (#any-of? @function.macro
     ; special forms
-    "break" "def" "do" "fn" "if" "quasiquote" "quote" "set" "splice" "unquote" "upscope" "var"
-    "while"
+    "quasiquote" "quote" "splice" "unquote" "upscope"
     ; macros
-    "%=" "*=" "++" "+=" "--" "-=" "->" "->>" "-?>" "-?>>" "/=" "and" "as->" "as-macro" "as?->"
-    "assert" "case" "catseq" "chr" "comment" "compif" "comptime" "compwhen" "cond" "coro" "def-"
-    "default" "defdyn" "defer" "defmacro" "defmacro-" "defn" "defn-" "delay" "doc" "each" "eachk"
-    "eachp" "edefer" "ev/do-thread" "ev/gather" "ev/spawn" "ev/spawn-thread" "ev/with-deadline"
+    "%=" "*=" "++" "+=" "--" "-=" "->" "->>" "-?>" "-?>>" "/=" "as->" "as-macro" "as?->" "catseq"
+    "chr" "comment" "compif" "comptime" "compwhen" "coro" "default" "defdyn" "defer" "delay" "doc"
+    "edefer" "ev/do-thread" "ev/gather" "ev/spawn" "ev/spawn-thread" "ev/with-deadline"
     "ev/with-lock" "ev/with-rlock" "ev/with-wlock" "ffi/defbind" "ffi/defbind-alias" "fiber-fn"
-    "for" "forever" "forv" "generate" "if-let" "if-not" "if-with" "import" "juxt" "label" "let"
-    "loop" "match" "or" "prompt" "protect" "repeat" "seq" "short-fn" "tabseq" "toggle" "tracev"
-    "try" "unless" "use" "var-" "varfn" "when" "when-let" "when-with" "with" "with-dyns" "with-env"
-    "with-syms" "with-vars"
+    "generate" "juxt" "label" "prompt" "seq" "short-fn" "tabseq" "toggle" "tracev" "with"
+    "with-dyns" "with-env" "with-syms" "with-vars"
     ; obsolete builtin macros
     "eachy"))
 
@@ -176,3 +172,30 @@
     "tarray/buffer" "tarray/copy-bytes" "tarray/length" "tarray/new" "tarray/properties"
     "tarray/slice" "tarray/swap-bytes" "thread/close" "thread/current" "thread/exit" "thread/new"
     "thread/receive" "thread/send"))
+
+; Special forms
+((sym_lit) @keyword.conditional
+  (#any-of? @keyword.conditional
+    "case" "cond" "if" "if-let" "if-not" "if-with" "match" "unless" "when" "when-let" "when-with"))
+
+((sym_lit) @keyword.function
+  (#any-of? @keyword.function "defmacro" "defmacro-" "defn" "defn-" "fn" "varfn"))
+
+((sym_lit) @keyword.repeat
+  (#any-of? @keyword.repeat
+    "break" "each" "eachk" "eachp" "for" "forever" "forv" "loop" "repeat" "while"))
+
+((sym_lit) @keyword
+  (#any-of? @keyword "def" "def-" "let" "set" "var" "var-" "do"))
+
+((sym_lit) @keyword.exception
+  (#any-of? @keyword.exception "protect" "try"))
+
+((sym_lit) @keyword.import
+  (#any-of? @keyword.import "import" "use"))
+
+((sym_lit) @keyword.operator
+  (#any-of? @keyword.operator "and" "or"))
+
+((sym_lit) @keyword.debug
+  (#eq? @keyword.debug "assert"))
