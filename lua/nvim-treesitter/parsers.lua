@@ -636,11 +636,11 @@ return {
   },
   glimmer_typescript = {
     install_info = {
-      revision = 'd4485f6d69392428cd8bbb4cbc035ddea5520ad5',
+      revision = 'v0.3.1',
       url = 'https://github.com/ember-tooling/tree-sitter-glimmer-typescript',
     },
     requires = { 'typescript' },
-    tier = 2,
+    tier = 1,
   },
   glsl = {
     install_info = {
