@@ -1,6 +1,3 @@
-; Surface text is not highlighted
-(text) @none
-
 ; Surface has two types of comments, both are highlighted as such
 (comment) @comment @spell
 

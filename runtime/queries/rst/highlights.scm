@@ -11,9 +11,6 @@
 
 "bullet" @markup.list
 
-; Resets for injection
-(doctest_block) @none
-
 ; Directives
 (directive
   name: (type) @function)
@@ -100,11 +97,6 @@
   "interpreted_text" @markup.strong)
   (#eq? @_role ":strong:"))
 
-((interpreted_text
-  (role) @_role
-  "interpreted_text" @none)
-  (#eq? @_role ":math:"))
-
 ; Suffix role
 ((interpreted_text
   "interpreted_text" @markup.italic
@@ -115,11 +107,6 @@
   "interpreted_text" @markup.strong
   (role) @_role)
   (#eq? @_role ":strong:"))
-
-((interpreted_text
-  "interpreted_text" @none
-  (role) @_role)
-  (#eq? @_role ":math:"))
 
 [
   (inline_target)

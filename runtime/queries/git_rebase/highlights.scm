@@ -1,6 +1,6 @@
 ((command) @keyword
   (label)? @constant
-  (message)? @none @spell)
+  (message)? @spell)
 
 (option) @operator
 

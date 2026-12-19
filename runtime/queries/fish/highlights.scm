@@ -160,7 +160,7 @@
 (variable_expansion) @constant
 
 (variable_expansion
-  "$" @punctuation.special) @none
+  "$" @punctuation.special)
 
 ; Reference: https://fishshell.com/docs/current/language.html#special-variables
 ((variable_name) @variable.builtin

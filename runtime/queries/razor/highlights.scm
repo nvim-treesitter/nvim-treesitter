@@ -42,8 +42,6 @@
 (local_function_statement
   type: (identifier) @type)
 
-(interpolation) @none
-
 (member_access_expression
   name: (identifier) @variable.member)
 

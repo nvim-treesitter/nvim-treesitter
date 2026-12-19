@@ -132,27 +132,6 @@
   (generalized_string)
 ] @string
 
-; injections in generalized_strings
-(generalized_string
-  (string_content) @none)
-
-; format string injection in normal strings with & prefix
-(prefix_expression
-  operator: (operator) @_string_prefix
-  .
-  (_
-    (string_content) @none)
-  (#eq? @_string_prefix "&"))
-
-; emit pragma injection
-(pragma_statement
-  (pragma_list
-    (colon_expression
-      left: (identifier) @_emit_keyword
-      (#eq? @_emit_keyword "emit")
-      right: (_
-        (string_content) @none))))
-
 ; =============================================================================
 ; @string.escape        ; escape sequences
 (escape_sequence) @string.escape
@@ -892,16 +871,6 @@
 
 ; =============================================================================
 ; overrule things
-; left identifier in dot_expression
-(dot_expression
-  left: [
-    (identifier) @none
-    (accent_quoted
-      (identifier) @none)
-  ])
-
-; NOTE: we can't know what the left identifier is, so better leave it alone
-; for consistency
 ; discard literals is like a comment
 (discard_statement
   "discard" @comment

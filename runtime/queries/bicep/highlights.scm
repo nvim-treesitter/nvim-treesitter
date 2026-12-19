@@ -218,8 +218,6 @@
 ] @punctuation.delimiter
 
 ; Interpolation
-(interpolation) @none
-
 (interpolation
   "${" @punctuation.special
   "}" @punctuation.special)

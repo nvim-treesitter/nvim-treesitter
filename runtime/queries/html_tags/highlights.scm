@@ -11,7 +11,7 @@
   (quoted_attribute_value) @string)
   (#set! priority 99))
 
-(text) @none @spell
+(text) @spell
 
 ((element
   (start_tag

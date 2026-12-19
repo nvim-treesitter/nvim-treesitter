@@ -278,7 +278,7 @@
 
 (template_substitution
   "${" @punctuation.special
-  "}" @punctuation.special) @none
+  "}" @punctuation.special)
 
 (polyvar_type
   [

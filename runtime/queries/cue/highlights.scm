@@ -175,7 +175,7 @@
 (interpolation
   "\\(" @punctuation.special
   (_)
-  ")" @punctuation.special) @none
+  ")" @punctuation.special)
 
 (interpolation
   "\\("

@@ -94,8 +94,6 @@
 
 (interpreted_string_literal) @string
 
-(string_interpolation) @none
-
 ; Types
 (struct_declaration
   name: (identifier) @type)
@@ -270,7 +268,7 @@
 
 (string_interpolation
   (interpolation_opening) @punctuation.bracket
-  (interpolation_expression) @none
+  (interpolation_expression)
   (interpolation_closing) @punctuation.bracket)
 
 (escape_sequence) @string.escape
