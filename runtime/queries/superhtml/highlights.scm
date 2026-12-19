@@ -1,6 +1,6 @@
 (doctype) @constant
 
-(comment) @comment
+(comment) @comment @spell
 
 (tag_name) @tag
 

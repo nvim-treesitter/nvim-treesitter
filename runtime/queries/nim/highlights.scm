@@ -52,7 +52,7 @@
 [
   (comment)
   (block_comment)
-] @comment
+] @comment @spell
 
 ; =============================================================================
 ; @comment.documentation ; comments documenting code

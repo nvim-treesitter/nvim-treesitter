@@ -182,7 +182,7 @@
 [
   (line_comment)
   (block_comment)
-] @comment
+] @comment @spell
 
 (null_literal) @constant.builtin
 
