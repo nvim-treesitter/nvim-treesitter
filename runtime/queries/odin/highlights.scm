@@ -213,7 +213,7 @@
 
 ; Constants
 ((identifier) @constant
-  (#lua-match? @constant "^_*[A-Z][A-Z0-9_]*$")
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")
   (#not-has-parent? @constant type parameter))
 
 (member_expression

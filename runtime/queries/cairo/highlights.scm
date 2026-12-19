@@ -55,7 +55,7 @@
 
 ((scoped_identifier
   name: (identifier) @constant)
-  (#lua-match? @constant "^[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((scoped_identifier
   path: (identifier) @type
@@ -261,7 +261,7 @@
 
 ; Constants
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z_][A-Z0-9_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (enum_variant
   name: (identifier) @constant)

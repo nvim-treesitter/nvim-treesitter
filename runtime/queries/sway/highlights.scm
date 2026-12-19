@@ -265,7 +265,7 @@
 ; Guess Other Types
 ; -------
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; ---
 ; PascalCase identifiers in call_expressions (e.g. `Ok()`)

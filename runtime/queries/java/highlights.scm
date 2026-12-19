@@ -126,7 +126,7 @@
 
 ; Variables
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z_][A-Z%d_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (this) @variable.builtin
 

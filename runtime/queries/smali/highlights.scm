@@ -76,7 +76,7 @@
 (annotation_key) @variable.member
 
 ((field_identifier) @constant
-  (#lua-match? @constant "^[%u_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Variables
 (variable) @variable.builtin

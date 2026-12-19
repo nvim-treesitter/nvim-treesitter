@@ -5,7 +5,7 @@
 (word) @variable
 
 ((word) @constant
-  (#lua-match? @constant "^[A-Z_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (number) @number
 

@@ -13,7 +13,7 @@
 
 ; Constants
 ((symbol) @constant
-  (#lua-match? @constant "^_*[A-Z][A-Z0-9_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Functions
 (list
