@@ -8,12 +8,12 @@
 [
   "import"
   "package"
+  "using"
 ] @keyword.import
 
 ; Keywords
 [
   "foreign"
-  "using"
   "defer"
   "cast"
   "transmute"

@@ -1,5 +1,8 @@
 ; Imports
-(missing_import) @keyword.import
+[
+  (missing_import)
+  "using"
+] @keyword.import
 
 (local_import) @string.special.path
 
@@ -70,7 +73,6 @@
 "assert" @keyword.debug
 
 [
-  "using"
   "as"
   "with"
 ] @keyword.operator
