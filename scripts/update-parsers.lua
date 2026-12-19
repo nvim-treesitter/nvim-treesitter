@@ -6,101 +6,76 @@
 -- nvim -l update-parsers.lua --tier=1   # update stable parsers to latest version
 -- nvim -l update-parsers.lua --tier=2   # update unstable parsers to latest commit
 
-local tier = nil ---@type number?
-for i = 1, #_G.arg do
-  if _G.arg[i]:find('^%-%-tier=') then
-    tier = tonumber(_G.arg[i]:match('=(%d+)'))
-  end
-end
-
 vim.opt.rtp:append('.')
-local util = require('nvim-treesitter.util')
+local async = vim.async
 local parsers = require('nvim-treesitter.parsers')
 
-local jobs = {} ---@type table<string,vim.SystemObj>
-local updates = {} ---@type string[]
+local tier = tonumber(table.concat(_G.arg, ' '):match('%-%-tier=(%d+)'))
 
--- check for new revisions
-for k, p in pairs(parsers) do
-  if p.tier <= 2 and (tier == nil or p.tier == tier) and p.install_info then
-    print('Updating ' .. k)
-    local cmd = p.tier == 1
-        and {
-          'git',
-          '-c',
-          'versionsort.suffix=-',
-          'ls-remote',
-          '--tags',
-          '--refs',
-          '--sort=v:refname',
-          p.install_info.url,
-        }
-      or { 'git', 'ls-remote', p.install_info.url }
-    jobs[k] = vim.system(cmd)
+--- Latest revision of a parser: the highest semver release tag (with or without `v` prefix) for
+--- tier 1, the head of the (default) branch for tier 2.
+---@async
+---@param p ParserInfo
+---@return string? revision
+---@return string? err
+local function latest(p)
+  local info = assert(p.install_info)
+  local cmd = p.tier == 1 and { 'git', 'ls-remote', '--tags', '--refs', info.url }
+    or { 'git', 'ls-remote', info.url, info.branch and 'refs/heads/' .. info.branch or 'HEAD' }
+  local r = async.await(3, vim.system, cmd, { text = true, timeout = 60000 }) --[[@as vim.SystemCompleted]]
+  local stdout = r.stdout or ''
+  if r.code ~= 0 then
+    return nil, vim.trim(r.stderr or '')
+  elseif p.tier == 2 then
+    return stdout:match('^%x+')
   end
-
-  if #vim.tbl_keys(jobs) % 100 == 0 or next(parsers, k) == nil then
-    for name, job in pairs(jobs) do
-      local stdout = vim.split(job:wait().stdout or '', '\n')
-      jobs[name] = nil
-
-      assert(parsers[name])
-      local info = assert(parsers[name].install_info)
-
-      local sha ---@type string?
-      if parsers[name].tier == 1 then
-        -- pick the highest semver release tag (with or without `v` prefix), ignoring other tags
-        local latest ---@type vim.Version?
-        for _, l in ipairs(stdout) do
-          local tag = l:match('refs/tags/(v?%d+%.%d+%.%d+)$')
-          local version = tag and vim.version.parse(tag)
-          if version and (not latest or vim.version.gt(version, latest)) then
-            latest, sha = version, tag
-          end
-        end
-      else
-        local branch = info.branch
-        local line = 1
-        if branch then
-          for j, l in ipairs(stdout) do
-            if l:find(vim.pesc(branch)) then
-              line = j
-              break
-            end
-          end
-        end
-        sha = stdout[line] and vim.split(stdout[line], '\t')[1]
-      end
-
-      if sha and sha ~= '' and info.revision ~= sha then
-        info.revision = sha
-        updates[#updates + 1] = name
-      end
+  local version, tag ---@type vim.Version?, string?
+  for t in stdout:gmatch('refs/tags/(v?%d+%.%d+%.%d+)\n') do
+    local v = vim.version.parse(t)
+    if v and (not version or v > version) then
+      version, tag = v, t
     end
   end
+  return tag
 end
 
-assert(#vim.tbl_keys(jobs) == 0)
+local updates = {} ---@type string[]
+local limit = async.semaphore(100)
+async
+  .run(function()
+    for name, p in vim.spairs(parsers) do
+      if p.install_info and p.tier <= 2 and (not tier or p.tier == tier) then
+        async.run(function()
+          local revision, err = limit:with(function()
+            return latest(p)
+          end)
+          if err then
+            print(('::warning::%s: %s'):format(name, err))
+          elseif revision and revision ~= p.install_info.revision then
+            p.install_info.revision = revision
+            updates[#updates + 1] = name
+          end
+        end)
+      end
+    end
+  end)
+  :wait()
 
-if #updates > 0 then
-  -- write new parser file
-  local header = '---@type nvim-ts.parsers\nreturn '
-  local parser_file = header .. vim.inspect(parsers)
-  if vim.fn.executable('stylua') == 1 then
-    parser_file = vim.system({ 'stylua', '-' }, { stdin = parser_file }):wait().stdout --[[@as string]]
-  end
-  util.write_file('lua/nvim-treesitter/parsers.lua', parser_file)
+if #updates == 0 then
+  print('All parsers up to date!')
+  return
+end
 
-  table.sort(updates)
-  local update_list = table.concat(updates, ', ')
-  print(string.format('\nUpdated parsers: %s', update_list))
-  -- pass list to workflow
-  local gh_env = os.getenv('GITHUB_ENV')
-  if gh_env then
-    local env = assert(io.open(gh_env, 'a'))
-    env:write(string.format('UPDATED_PARSERS=%s\n', update_list))
-    env:close()
-  end
-else
-  print('\nAll parsers up to date!')
+local stylua = vim
+  .system({ 'stylua', '-' }, { stdin = '---@type nvim-ts.parsers\nreturn ' .. vim.inspect(parsers) })
+  :wait()
+assert(stylua.code == 0, stylua.stderr)
+vim.fn.writefile(assert(stylua.stdout), 'lua/nvim-treesitter/parsers.lua')
+
+table.sort(updates)
+local update_list = table.concat(updates, ', ')
+print('Updated parsers: ' .. update_list)
+-- pass list to workflow
+if vim.env.GITHUB_ENV then
+  vim.fn.writefile({ 'UPDATED_PARSERS=' .. update_list }, vim.env.GITHUB_ENV, 'a')
 end
