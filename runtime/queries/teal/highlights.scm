@@ -93,10 +93,9 @@
 (unary_op
   (op) @operator)
 
-[
-  "="
-  "as"
-] @operator
+"=" @operator
+
+"as" @keyword.operator
 
 ; Functions
 (function_statement

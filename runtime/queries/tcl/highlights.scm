@@ -72,16 +72,19 @@
   "<="
   "=="
   "!="
-  "eq"
-  "ne"
-  "in"
-  "ni"
   "&"
   "^"
   "|"
   "&&"
   "||"
 ] @operator
+
+[
+  "eq"
+  "ne"
+  "in"
+  "ni"
+] @keyword.operator
 
 (variable_substitution) @variable
 

@@ -156,10 +156,12 @@
     "!="
     "~"
     "!~"
-    "in"
     "&&"
     "||"
   ] @operator)
+
+(binary_exp
+  "in" @keyword.operator)
 
 (unary_exp
   [
