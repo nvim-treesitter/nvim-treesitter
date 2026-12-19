@@ -63,7 +63,6 @@
   ">>"
   ">>>"
   "<<"
-  "::"
 ] @operator
 
 ; Types
@@ -273,6 +272,7 @@
   "..."
   ","
   "->"
+  "::"
 ] @punctuation.delimiter
 
 [
