@@ -140,7 +140,6 @@
   "kind_of_"
   "let"
   "local_"
-  "match"
   "method"
   "module"
   "new"
@@ -148,7 +147,6 @@
   "sig"
   "stack_"
   "val"
-  "when"
   "with"
 ] @keyword
 
@@ -178,6 +176,8 @@
   "if"
   "then"
   "else"
+  "match"
+  "when"
 ] @keyword.conditional
 
 [
@@ -315,6 +315,12 @@
 
 (match_expression
   (match_operator) @keyword)
+
+(match_expression
+  "with" @keyword.conditional)
+
+(try_expression
+  "with" @keyword.exception)
 
 (value_definition
   [

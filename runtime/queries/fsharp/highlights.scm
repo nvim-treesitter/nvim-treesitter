@@ -318,6 +318,8 @@
   "use"
   "use!"
   "member"
+  "fun"
+  "function"
 ] @keyword.function
 
 [
@@ -328,6 +330,7 @@
   "and"
   "class"
   "struct"
+  "namespace"
 ] @keyword.type
 
 ((identifier) @keyword.exception
@@ -343,8 +346,6 @@
   "in"
   "do"
   "do!"
-  "fun"
-  "function"
   "get"
   "set"
   "lazy"
@@ -353,7 +354,6 @@
   "struct"
   "val"
   "module"
-  "namespace"
   "with"
 ] @keyword
 

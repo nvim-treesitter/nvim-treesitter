@@ -29,22 +29,35 @@
     "source"))
 
 (command
+  name: (simple_word) @keyword.return
+  (#eq? @keyword.return "return"))
+
+(command
+  name: (simple_word) @keyword.exception
+  (#any-of? @keyword.exception "catch" "error" "throw"))
+
+(command
+  name: (simple_word) @keyword.conditional
+  (#eq? @keyword.conditional "switch"))
+
+(command
   name: (simple_word) @keyword.repeat
   (#any-of? @keyword.repeat "break" "continue"))
 
 (command
   name: (simple_word) @keyword
   (#any-of? @keyword
-    "append" "catch" "default" "dict" "error" "eval" "global" "lappend" "lassign" "lindex" "linsert"
-    "list" "llength" "lmap" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch" "lset" "lsort"
-    "package" "return" "switch" "throw" "unset" "variable"))
+    "append" "default" "dict" "eval" "global" "lappend" "lassign" "lindex" "linsert" "list"
+    "llength" "lmap" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch" "lset" "lsort" "package"
+    "unset" "variable"))
 
 [
   "error"
   "on"
   "set"
-  "try"
 ] @keyword
+
+"try" @keyword.exception
 
 "namespace" @keyword.type
 

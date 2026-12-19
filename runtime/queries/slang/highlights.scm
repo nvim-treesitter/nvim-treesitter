@@ -216,6 +216,7 @@
   "template"
   "typename"
   "concept"
+  "interface"
 ] @keyword.type
 
 [
@@ -311,7 +312,6 @@
 ] @type.builtin
 
 [
-  "interface"
   "extension"
   "property"
   "associatedtype"
