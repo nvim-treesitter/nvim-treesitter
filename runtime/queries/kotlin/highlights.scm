@@ -315,6 +315,13 @@
 
 ; Operators & Punctuation
 [
+  "is"
+  "in"
+  "as"
+  "as?"
+] @keyword.operator
+
+[
   "!"
   "!="
   "!=="
@@ -342,10 +349,6 @@
   "?."
   "?:"
   "!!"
-  "is"
-  "in"
-  "as"
-  "as?"
   ".."
   "..<"
   "->"
