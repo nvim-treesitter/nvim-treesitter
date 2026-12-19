@@ -41,6 +41,11 @@ jobs:
       - name: Update parsers
         run: ./scripts/update-parsers.lua --tier=${{ matrix.tier }}
 
+      - name: Prepare Pull Request body
+        run: |
+          printf '[beep boop](https://github.com/peter-evans/create-pull-request)\n\n' > pr-body.md
+          if [ ${{ matrix.tier }} -eq 1 ]; then ./scripts/diff-node-types.lua >> pr-body.md; fi
+
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
         with:
@@ -49,7 +54,7 @@ jobs:
           sign-commits: true
           commit-message: "bot(parsers): update ${{ env.UPDATED_PARSERS }}"
           title: "Update parsers (tier ${{ matrix.tier }}): ${{ env.UPDATED_PARSERS }}"
-          body: "[beep boop](https://github.com/peter-evans/create-pull-request)"
+          body-path: pr-body.md
           branch: update-parsers-tier-${{ matrix.tier }}
           base: ${{ github.head_ref }}
 
