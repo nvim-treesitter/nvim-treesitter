@@ -188,10 +188,9 @@
     "SHLVL" "status" "status_generation" "TERM" "USER" "EUID" "version" "FISH_VERSION"))
 
 ; Nodes
-[
-  (integer)
-  (float)
-] @number
+(integer) @number
+
+(float) @number.float
 
 (comment) @comment
 

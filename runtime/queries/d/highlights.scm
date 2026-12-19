@@ -343,10 +343,9 @@
 ; Literals
 (string_literal) @string
 
-[
-  (int_literal)
-  (float_literal)
-] @number
+(int_literal) @number
+
+(float_literal) @number.float
 
 (char_literal) @character
 
