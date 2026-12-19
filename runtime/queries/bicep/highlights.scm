@@ -6,6 +6,7 @@
   "as"
   "from"
   "module"
+  "using"
 ] @keyword.import
 
 ; Namespaces
@@ -137,7 +138,6 @@
   "existing"
   "targetScope"
   "var"
-  "using"
   "test"
 ] @keyword
 

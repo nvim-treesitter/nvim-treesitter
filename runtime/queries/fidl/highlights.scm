@@ -15,8 +15,9 @@
   "protocol"
   "reserved"
   "strict"
-  "using"
 ] @keyword
+
+"using" @keyword.import
 
 [
   "enum"

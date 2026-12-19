@@ -215,6 +215,12 @@
   "constexpr"
 ] @keyword
 
+(using_declaration
+  "using" @keyword.import)
+
+(alias_declaration
+  "using" @keyword.type)
+
 [
   "class"
   "namespace"
