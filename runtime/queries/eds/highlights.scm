@@ -6,40 +6,46 @@
 ] @punctuation.bracket
 
 ((section_name) @variable.builtin
-  (#match? @variable.builtin
-    "\\c^(FileInfo|DeviceInfo|DummyUsage|MandatoryObjects|OptionalObjects)$"))
+  (#any-of? @variable.builtin
+    "FileInfo" "FILEINFO" "fileinfo" "DeviceInfo" "DEVICEINFO" "deviceinfo" "DummyUsage"
+    "DUMMYUSAGE" "dummyusage" "MandatoryObjects" "MANDATORYOBJECTS" "mandatoryobjects"
+    "OptionalObjects" "OPTIONALOBJECTS" "optionalobjects"))
 
 ((section_name) @variable.builtin
   (#lua-match? @variable.builtin "^1"))
 
 (section
   (section_name) @_name
-  (#match? @_name "\\c^Comments$")) @comment
+  (#any-of? @_name "Comments" "COMMENTS" "comments")) @comment
 
 (section
   (section_name) @_name
   (statement
     (key) @_key) @string
-  (#match? @_key "\\c^ParameterName$")
-  (#not-match? @_name "\\c^Comments$"))
+  (#any-of? @_key "ParameterName" "PARAMETERNAME" "parametername")
+  (#not-any-of? @_name "Comments" "COMMENTS" "comments"))
 
 (section
   (section_name) @_name
   (statement
     (key) @_key) @type
-  (#match? @_key "\\c^(ObjectType|DataType|AccessType)$")
-  (#not-match? @_name "\\c^Comments$"))
+  (#any-of? @_key
+    "ObjectType" "OBJECTTYPE" "objecttype" "DataType" "DATATYPE" "datatype" "AccessType"
+    "ACCESSTYPE" "accesstype")
+  (#not-any-of? @_name "Comments" "COMMENTS" "comments"))
 
 (section
   (section_name) @_name
   (statement
     (key) @_key) @attribute
-  (#match? @_key "\\c^PDOMapping$")
-  (#not-match? @_name "\\c^Comments$"))
+  (#any-of? @_key "PDOMapping" "PDOMAPPING" "pdomapping")
+  (#not-any-of? @_name "Comments" "COMMENTS" "comments"))
 
 (section
   (section_name) @_name
   (statement
     (key) @_key) @number
-  (#match? @_key "\\c^(DefaultValue|LowLimit|HighLimit|SubNumber)$")
-  (#not-match? @_name "\\c^Comments$"))
+  (#any-of? @_key
+    "DefaultValue" "DEFAULTVALUE" "defaultvalue" "LowLimit" "LOWLIMIT" "lowlimit" "HighLimit"
+    "HIGHLIMIT" "highlimit" "SubNumber" "SUBNUMBER" "subnumber")
+  (#not-any-of? @_name "Comments" "COMMENTS" "comments"))
