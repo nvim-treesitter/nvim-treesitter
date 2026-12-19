@@ -30,6 +30,7 @@
 [
   (builtin_type)
   (any_type)
+  "void"
 ] @type.builtin
 
 (type
@@ -281,10 +282,8 @@
   "methodmap"
   "new"
   "property"
-  "public"
   "set"
   "typeset"
-  "void"
 ] @keyword
 
 [
@@ -300,4 +299,5 @@
   "static"
   "stock"
   "forward"
+  "public"
 ] @keyword.modifier

@@ -204,7 +204,6 @@
   "decltype"
   "explicit"
   "friend"
-  "override"
   "using"
   "requires"
   "constexpr"
@@ -231,6 +230,7 @@
   "protected"
   "final"
   "virtual"
+  "override"
 ] @keyword.modifier
 
 [

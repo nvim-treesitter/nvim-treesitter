@@ -79,7 +79,6 @@
   "goto"
   "macro"
   "or"
-  "procedure"
   "process"
   (pcal_skip)
   "variable"
@@ -87,6 +86,8 @@
   "when"
   "with"
 ] @keyword
+
+"procedure" @keyword.function
 
 "await" @keyword.coroutine
 

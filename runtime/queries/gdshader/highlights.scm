@@ -1,12 +1,15 @@
 [
   "group_uniforms"
-  "uniform"
   "const"
-  "varying"
   "discard"
   "render_mode"
   "shader_type"
 ] @keyword
+
+[
+  "uniform"
+  "varying"
+] @keyword.modifier
 
 (scope) @keyword
 

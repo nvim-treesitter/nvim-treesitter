@@ -88,7 +88,6 @@
   "echoerr"
   "autocmd"
   "augroup"
-  "return"
   "syntax"
   "filetype"
   "source"
@@ -130,6 +129,8 @@
   "abort"
   "substitute"
 ] @keyword
+
+"return" @keyword.return
 
 (map_statement
   cmd: _ @keyword)

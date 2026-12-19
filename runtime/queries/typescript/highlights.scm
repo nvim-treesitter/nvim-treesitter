@@ -11,7 +11,6 @@
   "module"
   "asserts"
   "infer"
-  "is"
   "using"
 ] @keyword
 
@@ -25,6 +24,7 @@
 [
   "keyof"
   "satisfies"
+  "is"
 ] @keyword.operator
 
 (as_expression

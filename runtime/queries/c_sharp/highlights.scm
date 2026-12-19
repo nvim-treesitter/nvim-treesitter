@@ -349,7 +349,6 @@
   "for"
   "do"
   "continue"
-  "goto"
   "foreach"
   "break"
 ] @keyword.repeat
@@ -478,7 +477,6 @@
   "default"
   "implicit"
   "explicit"
-  "override"
   "get"
   "set"
   "init"
@@ -492,6 +490,7 @@
   "alias"
   "file"
   "unsafe"
+  "goto"
 ] @keyword
 
 (switch_section
@@ -539,6 +538,7 @@
   "global"
   "closed"
   "safe"
+  "override"
 ] @keyword.modifier
 
 (scoped_type

@@ -154,6 +154,7 @@
 [
   "include"
   "open"
+  "export"
 ] @keyword.import
 
 [
@@ -171,7 +172,6 @@
 ] @keyword.operator
 
 [
-  "export"
   "external"
   "let"
   "module"

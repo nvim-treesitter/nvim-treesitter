@@ -74,12 +74,13 @@
   (fallthrough_statement)
   ;"get"
   ;"match"
-  "public"
   ;"set"
   ;"static"
   "var"
   "with"
 ] @keyword
+
+"public" @keyword.modifier
 
 [
   (this)

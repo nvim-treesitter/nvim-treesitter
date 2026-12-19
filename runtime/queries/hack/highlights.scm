@@ -33,6 +33,7 @@
   "type"
   "interface"
   "namespace"
+  "newtype"
 ] @keyword.type
 
 [
@@ -52,7 +53,6 @@
   "new"
   "print"
   "echo"
-  "newtype"
   "clone"
   "as"
 ] @keyword.operator
