@@ -124,11 +124,11 @@ The valid captures are listed below.
 @variable                    ; various variable names
 @variable.builtin            ; built-in variable names (e.g. `this`)
 @variable.parameter          ; parameters of a function
-@variable.parameter.builtin  ; special parameters (e.g. `_`, `it`)
-@variable.member             ; object and struct fields
+@variable.parameter.builtin  ; special parameters (e.g. `_` as a parameter name, `it`)
+@variable.member             ; object and struct fields (declarations and accesses)
 
 @constant          ; constant identifiers
-@constant.builtin  ; built-in constant values
+@constant.builtin  ; built-in constant values (e.g. `nil` / `null` / `undefined`)
 @constant.macro    ; constants defined by the preprocessor
 
 @module            ; modules or namespaces
@@ -149,7 +149,7 @@ The valid captures are listed below.
 @string.special.path    ; filenames
 
 @character              ; character literals
-@character.special      ; special characters (e.g. wildcards)
+@character.special      ; special characters (e.g. wildcards, including `_` in patterns)
 
 @boolean                ; boolean literals
 @number                 ; numeric literals
@@ -165,7 +165,7 @@ The valid captures are listed below.
 
 @attribute          ; attribute annotations (e.g. Python decorators, Rust lifetimes)
 @attribute.builtin  ; builtin annotations (e.g. `@property` in Python)
-@property           ; the key in key/value pairs
+@property           ; the key in key/value pairs (e.g. in data formats or object literals; not struct fields)
 ```
 
 #### Functions
@@ -188,17 +188,17 @@ The valid captures are listed below.
 ```query
 @keyword                   ; keywords not fitting into specific categories
 @keyword.coroutine         ; keywords related to coroutines (e.g. `go` in Go, `async/await` in Python)
-@keyword.function          ; keywords that define a function (e.g. `func` in Go, `def` in Python)
+@keyword.function          ; keywords that define a function (e.g. `func` in Go, `def` in Python, `fun`, `lambda`)
 @keyword.operator          ; operators that are English words (e.g. `and` / `or`)
-@keyword.import            ; keywords for including or exporting modules (e.g. `import` / `from` in Python)
-@keyword.type              ; keywords describing namespaces and composite types (e.g. `struct`, `enum`)
+@keyword.import            ; keywords for including or exporting modules (e.g. `import` / `from` in Python, `use` in Rust)
+@keyword.type              ; keywords describing namespaces and composite types (e.g. `struct`, `enum`, `interface`, `type` / `typedef`)
 @keyword.modifier          ; keywords modifying other constructs (e.g. `const`, `static`, `public`)
-@keyword.repeat            ; keywords related to loops (e.g. `for` / `while`)
+@keyword.repeat            ; keywords related to loops (e.g. `for` / `while`), including `break` / `continue`
 @keyword.return            ; keywords like `return` and `yield`
 @keyword.debug             ; keywords related to debugging
 @keyword.exception         ; keywords related to exceptions (e.g. `throw` / `catch`)
 
-@keyword.conditional         ; keywords related to conditionals (e.g. `if` / `else`)
+@keyword.conditional         ; keywords related to conditionals (e.g. `if` / `else`, `switch` / `case` / `default`)
 @keyword.conditional.ternary ; ternary operator (e.g. `?` / `:`)
 
 @keyword.directive         ; various preprocessor directives & shebangs
@@ -290,7 +290,7 @@ Mainly for markup languages.
 
 >[!TIP]
 > The main types of nodes that should be spell checked are
-> - comments
+> - comments (except commented-out code, e.g. s-expression comments, and generated text, e.g. in git messages)
 > - strings; where it makes sense. Strings that have interpolation or are typically used for non text purposes are not spell checked (e.g. bash).
 
 #### Predicates
