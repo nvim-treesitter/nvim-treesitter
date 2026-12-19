@@ -64,7 +64,7 @@
   (identifier) @constant)
 
 ((identifier) @constant
-  (#lua-match? @constant "^[_A-Z][A-Z0-9_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (enum_definition
   type: (identifier) @type)

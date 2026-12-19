@@ -251,7 +251,7 @@
 
 ; assume all uppercase variables as constants
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z0-9_]+$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin

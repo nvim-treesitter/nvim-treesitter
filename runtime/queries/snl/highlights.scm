@@ -199,7 +199,7 @@
   name: (identifier) @constant)
 
 ((identifier) @constant
-  (#lua-match? @constant "^[A-Z][A-Z%d_]*$"))
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (preproc_def
   name: (_) @constant.macro)
