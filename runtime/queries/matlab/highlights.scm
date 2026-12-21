@@ -208,10 +208,7 @@
 (number) @number
 
 ((identifier) @boolean
-  (#eq? @boolean "true"))
-
-((identifier) @boolean
-  (#eq? @boolean "false"))
+  (#any-of? @boolean "true" "false"))
 
 ; Comments
 (comment) @comment @spell

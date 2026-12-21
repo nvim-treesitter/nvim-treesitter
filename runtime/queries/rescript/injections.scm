@@ -21,15 +21,7 @@
 
 (extension_expression
   (extension_identifier) @_name
-  (#eq? @_name "graphql")
-  (expression_statement
-    (_
-      (_) @injection.content
-      (#set! injection.language "graphql"))))
-
-(extension_expression
-  (extension_identifier) @_name
-  (#eq? @_name "relay")
+  (#any-of? @_name "graphql" "relay")
   (expression_statement
     (_
       (_) @injection.content

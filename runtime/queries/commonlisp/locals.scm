@@ -42,13 +42,6 @@
   (sym_lit) @local.definition.function
   (#eq? @_deftest "deftest")) @local.scope
 
-(list_lit
-  .
-  (sym_lit) @_deftest
-  .
-  (sym_lit) @local.definition.function
-  (#eq? @_deftest "deftest")) @local.scope
-
 (for_clause
   .
   (sym_lit) @local.definition.var)

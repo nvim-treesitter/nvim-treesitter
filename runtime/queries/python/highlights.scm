@@ -340,10 +340,7 @@
     (identifier) @variable.parameter))
 
 ((identifier) @variable.builtin
-  (#eq? @variable.builtin "self"))
-
-((identifier) @variable.builtin
-  (#eq? @variable.builtin "cls"))
+  (#any-of? @variable.builtin "self" "cls"))
 
 ; After @type.builtin bacause builtins (such as `type`) are valid as attribute name
 ((attribute
