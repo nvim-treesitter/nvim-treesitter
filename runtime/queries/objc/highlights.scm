@@ -189,19 +189,29 @@
 (class_declaration
   (identifier) @type)
 
+; A capture followed by an optional node keeps the match pending (and all later captures
+; waiting) until the parent ends, so the optional part is a separate pattern.
 (class_interface
   "@interface"
   .
-  (identifier) @type
-  superclass: _? @type
-  category: _? @module)
+  (identifier) @type)
+
+(class_interface
+  [
+    superclass: _ @type
+    category: _ @module
+  ])
 
 (class_implementation
   "@implementation"
   .
-  (identifier) @type
-  superclass: _? @type
-  category: _? @module)
+  (identifier) @type)
+
+(class_implementation
+  [
+    superclass: _ @type
+    category: _ @module
+  ])
 
 (protocol_forward_declaration
   (identifier) @type) ; @interface :(

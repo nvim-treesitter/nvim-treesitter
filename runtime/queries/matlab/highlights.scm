@@ -116,13 +116,17 @@
   (#lua-match? @type "^_*[A-Z][a-zA-Z0-9_]+$"))
 
 ; Functions
+; A capture followed by an optional node keeps the match pending (and all later captures
+; waiting) until the parent ends, so the optional part is a separate pattern.
 (function_definition
   "function" @keyword.function
-  name: (identifier) @function
+  name: (identifier) @function)
+
+(function_definition
   [
     "end"
     "endfunction"
-  ]? @keyword.function)
+  ] @keyword.function)
 
 (function_signature
   name: (identifier) @function)
