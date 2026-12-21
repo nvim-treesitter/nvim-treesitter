@@ -149,11 +149,10 @@
 (dot_index_expression
   field: (identifier) @variable.member)
 
-(table_constructor
-  [
-    "{"
-    "}"
-  ] @constructor)
+[
+  "{"
+  "}"
+] @constructor
 
 ; Functions
 (parameters
@@ -184,10 +183,9 @@
     .
     value: (function_definition)))
 
-(table_constructor
-  (field
-    name: (identifier) @function
-    value: (function_definition)))
+(field
+  name: (identifier) @function
+  value: (function_definition))
 
 (function_call
   name: [
