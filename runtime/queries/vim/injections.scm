@@ -1,44 +1,47 @@
-(lua_statement
-  (script
-    (body) @injection.content
-    (#set! injection.language "lua")))
-
-(lua_statement
-  (chunk) @injection.content
+; Embedded scripts, as a heredoc or on one line.
+; The commands (and their abbreviations) are a closed list.
+(command
+  name: (command_name) @_name
+  [
+    (heredoc
+      (body) @injection.content)
+    (arguments) @injection.content
+  ]
+  (#eq? @_name "lua")
   (#set! injection.language "lua"))
 
-(ruby_statement
-  (script
-    (body) @injection.content
-    (#set! injection.language "ruby")))
-
-(ruby_statement
-  (chunk) @injection.content
-  (#set! injection.language "ruby"))
-
-(python_statement
-  (script
-    (body) @injection.content
-    (#set! injection.language "python")))
-
-(python_statement
-  (chunk) @injection.content
+(command
+  name: (command_name) @_name
+  [
+    (heredoc
+      (body) @injection.content)
+    (arguments) @injection.content
+  ]
+  (#any-of? @_name "py" "pyt" "pyth" "pytho" "python" "py3" "python3" "pyx" "pythonx")
   (#set! injection.language "python"))
 
-; If we support perl at some point...
-; (perl_statement (script (body) @perl))
-; (perl_statement (chunk) @perl)
-(autocmd_statement
-  (pattern) @injection.content
-  (#set! injection.language "regex"))
+(command
+  name: (command_name) @_name
+  [
+    (heredoc
+      (body) @injection.content)
+    (arguments) @injection.content
+  ]
+  (#any-of? @_name "rub" "ruby")
+  (#set! injection.language "ruby"))
 
-((set_item
-  option: (option_name) @_option
-  value: (set_value) @injection.content)
-  (#any-of? @_option
-    "includeexpr" "inex" "printexpr" "pexpr" "formatexpr" "fex" "indentexpr" "inde" "foldtext" "fdt"
-    "foldexpr" "fde" "diffexpr" "dex" "patchexpr" "pex" "charconvert" "ccv")
-  (#set! injection.language "vim"))
+(command
+  name: (command_name) @_name
+  [
+    (heredoc
+      (body) @injection.content)
+    (arguments) @injection.content
+  ]
+  (#any-of? @_name "pe" "per" "perl")
+  (#set! injection.language "perl"))
 
 ((comment) @injection.content
+  (#set! injection.language "comment"))
+
+((line_continuation_comment) @injection.content
   (#set! injection.language "comment"))
