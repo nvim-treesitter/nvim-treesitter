@@ -304,12 +304,12 @@
   .
   (sym_lit) @keyword.conditional
   (#any-of? @keyword.conditional
-    "case" "ccase" "cond" "ctypecase" "ecase" "etypecase" "typecase" "unless" "when"))
+    "case" "ccase" "cond" "ctypecase" "ecase" "etypecase" "typecase" "unless" "when" "if"))
 
 (list_lit
   .
   (sym_lit) @keyword.function
-  (#any-of? @keyword.function "defgeneric" "defmacro" "defmethod" "defun" "lambda"))
+  (#any-of? @keyword.function "defgeneric" "defmacro" "defmethod" "defun" "lambda" "flet" "labels"))
 
 (list_lit
   .
@@ -320,12 +320,13 @@
 (list_lit
   .
   (sym_lit) @keyword
-  (#any-of? @keyword "defconstant" "defparameter" "defvar" "prog1" "prog2"))
+  (#any-of? @keyword
+    "defconstant" "defparameter" "defvar" "prog1" "prog2" "let" "let*" "progn" "block"))
 
 (list_lit
   .
   (sym_lit) @keyword.exception
-  (#any-of? @keyword.exception "handler-bind" "handler-case" "ignore-errors"))
+  (#any-of? @keyword.exception "handler-bind" "handler-case" "ignore-errors" "unwind-protect"))
 
 (list_lit
   .
@@ -340,7 +341,7 @@
 (list_lit
   .
   (sym_lit) @keyword.return
-  (#eq? @keyword.return "return"))
+  (#any-of? @keyword.return "return" "return-from"))
 
 [
   "when"
@@ -359,28 +360,3 @@
 ] @keyword.repeat
 
 "return" @keyword.return
-
-(list_lit
-  .
-  (sym_lit) @keyword.conditional
-  (#eq? @keyword.conditional "if"))
-
-(list_lit
-  .
-  (sym_lit) @keyword
-  (#any-of? @keyword "let" "let*" "progn" "block"))
-
-(list_lit
-  .
-  (sym_lit) @keyword.function
-  (#any-of? @keyword.function "flet" "labels"))
-
-(list_lit
-  .
-  (sym_lit) @keyword.return
-  (#eq? @keyword.return "return-from"))
-
-(list_lit
-  .
-  (sym_lit) @keyword.exception
-  (#eq? @keyword.exception "unwind-protect"))

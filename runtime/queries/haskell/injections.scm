@@ -24,10 +24,10 @@
   (quasiquote_body) @injection.content
   (#set! injection.language "css"))
 
-; HTML: Text.Hamlet
+; HTML: Text.Hamlet, HSX
 (quasiquote
   (quoter) @_name
-  (#any-of? @_name "shamlet" "xshamlet" "hamlet" "xhamlet" "ihamlet")
+  (#any-of? @_name "shamlet" "xshamlet" "hamlet" "xhamlet" "ihamlet" "hsx")
   (quasiquote_body) @injection.content
   (#set! injection.language "html"))
 
@@ -44,14 +44,6 @@
   (#any-of? @_name "tsc" "tscJSX")
   (quasiquote_body) @injection.content
   (#set! injection.language "typescript"))
-
-; -----------------------------------------------------------------------------
-; HSX
-(quasiquote
-  (quoter) @_name
-  (#eq? @_name "hsx")
-  (quasiquote_body) @injection.content
-  (#set! injection.language "html"))
 
 ; -----------------------------------------------------------------------------
 ; Inline JSON from aeson
