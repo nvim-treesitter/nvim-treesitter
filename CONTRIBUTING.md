@@ -314,12 +314,14 @@ Mainly for markup languages.
 Captures can be restricted according to node contents using [predicates](https://neovim.io/doc/user/treesitter.html#treesitter-predicates).
 
 >[!IMPORTANT]
-> For performance reasons, prefer earlier predicates in this list:
+> Prefer the simplest predicate that works, i.e., earlier predicates in this list:
 >
 > 1. `#eq?` (literal match)
 > 2. `#any-of?` (one of several literal matches)
 > 3. `#lua-match?` (match against a [Lua pattern](https://neovim.io/doc/user/luaref.html#lua-pattern))
 > 4. `#match?`/`#vim-match?` (match against a [Vim regular expression](https://neovim.io/doc/user/pattern.html#regexp)
+>
+> Every pattern with a predicate costs one call per matching node, so the number of such patterns for a frequent node (e.g. `identifier`) matters more than the kind of predicate; see [Performance](#performance).
 
 Besides those provided by Neovim, nvim-treesitter also implements
 
@@ -343,6 +345,36 @@ set priorities between `90` and `120`, to avoid conflict with other sources of h
 
 >[!TIP]
 > Precedence is also influenced by pattern order in a query file. If possible, try to achieve the correct result by reordering patterns before resorting to explicit priorities.
+
+#### Performance
+
+Neovim returns captures in document order, so a pattern that has captured a node but is not complete yet holds back all later captures. Some pattern shapes make this last until the parent node ends, which delays highlighting and makes it quadratic for large nodes:
+
+* Do not follow a capture with an optional or repeated node in the same parent. Use a separate pattern instead:
+  ```query
+  ; bad: waits for `toc:` until the section ends
+  (section
+    command: _ @module
+    toc: (brack_group
+      (_) @markup.heading.3)?
+    text: (curly_group
+      (_) @markup.heading.3))
+
+  ; good
+  (section
+    command: _ @module
+    text: (curly_group
+      (_) @markup.heading.3))
+
+  (section
+    toc: (brack_group
+      (_) @markup.heading.3))
+  ```
+* Anchor later siblings with `.` where possible, and use field names for them.
+* If a predicate needs a node from the start of a large parent (e.g. a tag name), take it from the end instead (e.g. the end tag).
+* Do not use a wildcard as parent (`(_ "{" (varname) "}")`); list the possible parent nodes. Leave out a parent that is not needed to identify the child.
+* Avoid repeated captures (`(comment)+ @comment.documentation`) for nodes that can occur in long runs.
+* Merge patterns that differ only in the words of an `#eq?` or `#any-of?` predicate, unless another pattern for the same node lies between them.
 
 ### Injections
 
