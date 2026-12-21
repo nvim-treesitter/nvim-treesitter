@@ -210,8 +210,8 @@ return {
   },
   comment = {
     install_info = {
-      revision = '66272d2b6c73fb61157541b69dd0a7ce7b42a5ad',
-      url = 'https://github.com/stsewd/tree-sitter-comment',
+      revision = '8694b207ae3beffbb56b41d476396112551505f4',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-comment',
     },
     tier = 2,
   },
