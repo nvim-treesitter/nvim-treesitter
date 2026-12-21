@@ -1,5 +1,3 @@
-(comment)+ @fold
-
 (pod) @fold
 
 ; fold the block-typed package and class statements only
