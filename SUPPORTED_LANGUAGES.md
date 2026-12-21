@@ -39,7 +39,7 @@ Language | Tier | Queries
 [circom](https://github.com/Decurity/tree-sitter-circom) | unstable | `HF JL`
 [clojure](https://github.com/clj-commons/tree-sitter-clojure) | unstable | `HF JL`
 [cmake](https://github.com/uyha/tree-sitter-cmake) | stable | `HFIJ `
-[comment](https://github.com/stsewd/tree-sitter-comment) | unstable | `H    `
+[comment](https://github.com/tree-sitter-grammars/tree-sitter-comment) | unstable | `H    `
 [commonlisp](https://github.com/tree-sitter-grammars/tree-sitter-commonlisp) | unstable | `HF JL`
 [cooklang](https://github.com/addcninblue/tree-sitter-cooklang) | unstable | `H  J `
 [corn](https://github.com/corn-config/tree-sitter-corn) | unstable | `HFIJL`

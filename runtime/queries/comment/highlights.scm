@@ -1,49 +1,25 @@
-((tag
-  (name) @comment.todo @nospell
-  ("(" @punctuation.bracket
-    (user) @constant
-    ")" @punctuation.bracket)?
-  ":" @punctuation.delimiter)
+((name) @comment.todo @nospell
   (#any-of? @comment.todo "TODO" "WIP"))
 
-("text" @comment.todo @nospell
-  (#any-of? @comment.todo "TODO" "WIP"))
-
-((tag
-  (name) @comment.note @nospell
-  ("(" @punctuation.bracket
-    (user) @constant
-    ")" @punctuation.bracket)?
-  ":" @punctuation.delimiter)
+((name) @comment.note @nospell
   (#any-of? @comment.note "NOTE" "XXX" "INFO" "DOCS" "PERF" "TEST"))
 
-("text" @comment.note @nospell
-  (#any-of? @comment.note "NOTE" "XXX" "INFO" "DOCS" "PERF" "TEST"))
+((name) @comment.warning @nospell
+  (#any-of? @comment.warning "HACK" "WARNING" "WARN" "FIX"))
+
+((name) @comment.error @nospell
+  (#any-of? @comment.error "FIXME" "BUG" "ERROR"))
 
 ((tag
-  (name) @comment.warning @nospell
+  (name) @_name
   ("(" @punctuation.bracket
     (user) @constant
     ")" @punctuation.bracket)?
   ":" @punctuation.delimiter)
-  (#any-of? @comment.warning "HACK" "WARNING" "WARN" "FIX"))
+  (#any-of? @_name
+    "TODO" "WIP" "NOTE" "XXX" "INFO" "DOCS" "PERF" "TEST" "HACK" "WARNING" "WARN" "FIX" "FIXME"
+    "BUG" "ERROR"))
 
-("text" @comment.warning @nospell
-  (#any-of? @comment.warning "HACK" "WARNING" "WARN" "FIX"))
-
-((tag
-  (name) @comment.error @nospell
-  ("(" @punctuation.bracket
-    (user) @constant
-    ")" @punctuation.bracket)?
-  ":" @punctuation.delimiter)
-  (#any-of? @comment.error "FIXME" "BUG" "ERROR"))
-
-("text" @comment.error @nospell
-  (#any-of? @comment.error "FIXME" "BUG" "ERROR"))
-
-; Issue number (#123)
-("text" @number
-  (#lua-match? @number "^#[0-9]+$"))
+(issue) @number
 
 (uri) @string.special.url @nospell
