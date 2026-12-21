@@ -13,82 +13,84 @@
 
 (text) @spell
 
+; Take the tag name from the end tag: a match that has captured the start tag
+; blocks all later captures until its element ends.
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.heading)
+  (text) @markup.heading
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "title"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.heading.1)
+  (text) @markup.heading.1
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "h1"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.heading.2)
+  (text) @markup.heading.2
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "h2"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.heading.3)
+  (text) @markup.heading.3
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "h3"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.heading.4)
+  (text) @markup.heading.4
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "h4"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.heading.5)
+  (text) @markup.heading.5
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "h5"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.heading.6)
+  (text) @markup.heading.6
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "h6"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.strong)
+  (text) @markup.strong
+  (end_tag
+    (tag_name) @_tag))
   (#any-of? @_tag "strong" "b"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.italic)
+  (text) @markup.italic
+  (end_tag
+    (tag_name) @_tag))
   (#any-of? @_tag "em" "i"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.strikethrough)
+  (text) @markup.strikethrough
+  (end_tag
+    (tag_name) @_tag))
   (#any-of? @_tag "s" "del"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.underline)
+  (text) @markup.underline
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "u"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.raw)
+  (text) @markup.raw
+  (end_tag
+    (tag_name) @_tag))
   (#any-of? @_tag "code" "kbd"))
 
 ((element
-  (start_tag
-    (tag_name) @_tag)
-  (text) @markup.link.label)
+  (text) @markup.link.label
+  (end_tag
+    (tag_name) @_tag))
   (#eq? @_tag "a"))
 
 ((attribute
