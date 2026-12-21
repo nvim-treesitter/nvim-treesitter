@@ -234,13 +234,23 @@
   (comment)+ @comment.documentation
   .
   (body_statement
-    (class)))
+    .
+    [
+      (class)
+      (method)
+      (module)
+    ]))
 
 (class
   (comment)+ @comment.documentation
   .
   (body_statement
-    (method)))
+    .
+    [
+      (class)
+      (method)
+      (module)
+    ]))
 
 (body_statement
   (comment)+ @comment.documentation
