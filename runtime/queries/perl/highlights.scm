@@ -188,6 +188,8 @@
   operator: "isa"
   right: (bareword) @type)
 
+(function) @function
+
 (function_call_expression
   (function) @function.call)
 
@@ -219,8 +221,6 @@
     "shmread" "shmwrite" "shutdown" "socket" "socketpair" "split" "sprintf" "splice" "substr"
     "system" "symlink" "syscall" "sysopen" "sysseek" "sysread" "syswrite" "tie" "truncate" "unlink"
     "unpack" "utime" "unshift" "vec" "warn" "waitpid"))
-
-(function) @function
 
 [
   (scalar
