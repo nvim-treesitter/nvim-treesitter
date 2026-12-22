@@ -7,11 +7,6 @@
 
 ; Types
 ;------
-((type_constructor) @type.builtin
-  (#any-of? @type.builtin
-    "int" "char" "bytes" "string" "float" "bool" "unit" "exn" "array" "list" "option" "int32"
-    "int64" "nativeint" "format6" "lazy_t"))
-
 [
   (class_name)
   (class_type_name)
@@ -21,6 +16,11 @@
   (modality)
   (kind_name)
 ] @type
+
+((type_constructor) @type.builtin
+  (#any-of? @type.builtin
+    "int" "char" "bytes" "string" "float" "bool" "unit" "exn" "array" "list" "option" "int32"
+    "int64" "nativeint" "format6" "lazy_t"))
 
 [
   (constructor_name)
