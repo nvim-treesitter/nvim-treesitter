@@ -1,0 +1,6 @@
+//! \brief Adds a number.
+//  ^^^^^^ @doxygen
+class Animal
+//    ^^^^^^ !@doxygen
+{
+}

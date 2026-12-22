@@ -1,0 +1,48 @@
+namespace App;
+// <- @keyword.type
+//        ^^^ @module
+
+use App\Base;
+// <- @keyword.import
+
+final class Point extends Base
+// <- @keyword.modifier
+//    ^^^^^ @keyword.type
+//          ^^^^^ @type
+//                ^^^^^^^ @keyword
+//                        ^^^^ @type
+{
+    private int $x = 1;
+//  ^^^^^^^ @keyword.modifier
+//          ^^^ @type.builtin
+//               ^ @property
+//                   ^ @number
+
+    public function add(int $n): ?string
+//         ^^^^^^^^ @keyword.function
+//                  ^^^ @function.method
+//                           ^ @variable.parameter
+//                                ^^^^^^ @type.builtin
+    {
+        foreach ($this->items as $item) {
+//      ^^^^^^^ @keyword.repeat
+//                ^^^^ @variable.builtin
+//                      ^^^^^ @variable.member
+//                            ^^ @keyword.operator
+            if ($item === null && true) {
+//          ^^ @keyword.conditional
+//                    ^^^ @operator
+//                        ^^^^ @constant.builtin
+//                                ^^^^ @boolean
+                echo strlen("a\n"), 1.5;
+//              ^^^^ @keyword
+//                   ^^^^^^ @function.call
+//                            ^^ @string.escape
+//                                  ^^^ @number.float
+            }
+        }
+        return new static();
+//      ^^^^^^ @keyword.return
+//             ^^^ @keyword.operator
+    }
+}

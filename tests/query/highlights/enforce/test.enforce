@@ -1,0 +1,45 @@
+class Animal : Managed
+// <- @keyword.type
+//    ^^^^^^ @type
+//             ^^^^^^^ @type
+{
+	protected int m_Age = 3;
+ // <- @keyword.modifier
+//         ^^^ @type.builtin
+//             ^^^^^ @variable
+//                     ^ @number
+	private ref array<string> m_Names;
+ // <- @keyword.modifier
+//       ^^^ @keyword.modifier
+//                 ^^^^^^ @type.builtin
+
+	override void Speak(string text, float volume = 0.5)
+ // <- @keyword.modifier
+//        ^^^^ @type.builtin
+//             ^^^^^ @function.method
+//                          ^^^^ @variable.parameter
+//                                               ^^^ @number.float
+	{
+		if (text != "" && m_Age > 1)
+//^^ @keyword.conditional
+//         ^^ @operator
+//            ^^ @string
+		{
+			Print(text);
+// ^^^^^ @function.method.call
+//       ^^^^ @variable
+		}
+		for (int i = 0; i < 3; i++)
+//^^^ @keyword.repeat
+//         ^ @variable
+		{
+			this.Run(null, true);
+// ^^^^ @variable.builtin
+//      ^^^ @function.method.call
+//          ^^^^ @constant.builtin
+//                ^^^^ @boolean
+		}
+		return;
+//^^^^^^ @keyword.return
+	}
+}

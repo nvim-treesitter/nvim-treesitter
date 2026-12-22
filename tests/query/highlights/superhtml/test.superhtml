@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<extend template="base.shtml">
+ <!-- <- @string.special -->
+<!--    ^^^^^^^^ @attribute -->
+<!--             ^^^^^^^^^^^^ @string -->
+<!-- <- @punctuation.bracket -->
+<div class="a" :if="$page.x">
+ <!-- <- @tag -->
+<!-- ^^^^^ @attribute -->
+<!--      ^ @punctuation.delimiter -->
+<!--       ^^^ @string -->
+  <p>Text</p>
+   <!-- <- @tag -->
+  <!-- <- @punctuation.bracket -->
+  <img src="a.png">
+   <!-- <- @tag -->
+<!--   ^^^ @attribute -->
+</div>
