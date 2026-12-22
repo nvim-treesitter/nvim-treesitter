@@ -276,16 +276,16 @@
   (identifier) @function)
 
 (call_expression
-  (identifier) @function)
+  (identifier) @function.call)
 
 (call_expression
   (type
-    (identifier) @function .))
+    (identifier) @function.call .))
 
 (call_expression
   (property_expression
     (call_expression)
-    (identifier) @function .))
+    (identifier) @function.call .))
 
 ; Parameters
 (parameter
