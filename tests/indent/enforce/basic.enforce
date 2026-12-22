@@ -1,0 +1,20 @@
+class Animal : Managed
+{
+	protected int m_Age;
+
+	void Speak(string text)
+	{
+		if (text != "")
+		{
+			Print(text);
+		}
+		else
+		{
+			Print("a");
+		}
+		for (int i = 0; i < 3; i++)
+		{
+			Print("b");
+		}
+	}
+}

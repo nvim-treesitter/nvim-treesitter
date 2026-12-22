@@ -3,22 +3,13 @@
     "{")
   (object)
   (array)
-] @indent.begin
+] @indent
 
 (assign_block
-  "}" @indent.branch)
-
-(assign_block
-  "}" @indent.end)
+  "}" @outdent)
 
 (object
-  "}" @indent.branch)
-
-(object
-  "}" @indent.end)
+  "}" @outdent)
 
 (array
-  "]" @indent.branch)
-
-(array
-  "]" @indent.end)
+  "]" @outdent)

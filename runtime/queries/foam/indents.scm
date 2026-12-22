@@ -1,11 +1,11 @@
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
 [
   (dict)
   (key_value)
-] @indent.begin
+] @indent
 
-(comment) @indent.ignore
+(comment) @opaque

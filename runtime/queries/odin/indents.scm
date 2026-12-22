@@ -9,38 +9,38 @@
   (tuple_type)
   (call_expression)
   (switch_case)
-] @indent.begin
+] @indent
 
 ; hello(
 ((identifier)
   .
   (ERROR
-    "(" @indent.begin))
+    "(" @indent))
 
 [
   ")"
   "]"
-] @indent.branch @indent.end
+] @outdent
 
 ; Have to do all closing brackets separately because the one for switch statements shouldn't end.
 (block
-  "}" @indent.branch @indent.end)
+  "}" @outdent)
 
 (enum_declaration
-  "}" @indent.branch @indent.end)
+  "}" @outdent)
 
 (union_declaration
-  "}" @indent.branch @indent.end)
+  "}" @outdent)
 
 (struct_declaration
-  "}" @indent.branch @indent.end)
+  "}" @outdent)
 
 (struct
-  "}" @indent.branch @indent.end)
+  "}" @outdent)
 
 [
   (comment)
   (block_comment)
   (string)
   (ERROR)
-] @indent.auto
+] @opaque

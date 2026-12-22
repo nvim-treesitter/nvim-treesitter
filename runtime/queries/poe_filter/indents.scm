@@ -1,5 +1,5 @@
-(block) @indent.begin
+(block) @indent
 
-(ERROR) @indent.auto
+(ERROR) @opaque
 
-(comment) @indent.ignore
+(comment) @opaque

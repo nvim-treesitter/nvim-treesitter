@@ -10,9 +10,7 @@ local runner = Runner:new('tests/indent/nix', {
 
 t.describe('indent Nix:', function()
   t.describe('whole file:', function()
-    runner:whole_file('.', {
-      expected_failures = {},
-    })
+    runner:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()

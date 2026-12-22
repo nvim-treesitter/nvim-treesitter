@@ -1,40 +1,35 @@
-; format-ignore
 [
-  ; ... refers to the portion that this indent query will have effects on
-  (class_body)                        ; { ... } of `class X`
-  (enum_body)                         ; { ... } of `enum X`
-  (interface_body)                    ; { ... } of `interface X`
-  (constructor_body)                  ; { `modifier` X() {...} } inside `class X`
-  (annotation_type_body)              ; { ... } of `@interface X`
-  (block)                             ; { ... } that's not mentioned in this scope
-  (switch_block)                      ; { ... } in `switch X`
-  (array_initializer)                 ; [1, 2]
-  (argument_list)                     ; foo(...)
-  (formal_parameters)                 ; method foo(...)
-  (annotation_argument_list)          ; @Annotation(...)
-  (element_value_array_initializer)   ; { a, b } inside @Annotation()
-] @indent.begin
+  (annotation_argument_list)
+  (annotation_type_body)
+  (argument_list)
+  (array_initializer)
+  (block)
+  (class_body)
+  (constructor_body)
+  (element_value_array_initializer)
+  (enum_body)
+  (formal_parameters)
+  (interface_body)
+  (switch_block)
+] @indent
 
+; method chains (the statement is captured, so that this also applies before the `;` is typed)
 (expression_statement
-  (method_invocation) @indent.begin)
+  (method_invocation)) @indent
 
 [
-  "("
   ")"
-  "{"
-  "}"
-  "["
   "]"
-] @indent.branch
-
-(annotation_argument_list
-  ")" @indent.end) ; This should be a special cased as `()` here doesn't have ending `;`
-
-"}" @indent.end
-
-(line_comment) @indent.ignore
+  "}"
+] @outdent
 
 [
-  (ERROR)
+  (line_comment)
   (block_comment)
-] @indent.auto
+] @opaque
+
+(ERROR
+  [
+    "("
+    "{"
+  ] @indent @extend)

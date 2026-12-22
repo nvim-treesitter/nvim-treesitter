@@ -10,18 +10,19 @@
   (try)
   (procedure)
   (command_substitution)
-] @indent.begin
+] @indent
 
-(quoted_word) @indent.align
+(quoted_word) @align @anchor
 
 ([
   (expr)
   (arguments)
-] @indent.align
-  (#set! indent.open_delimiter "{")
-  (#set! indent.close_delimiter "}"))
+]
+  "{"
+  .
+  (_) @anchor) @align
 
 [
   "}"
   "]"
-] @indent.branch @indent.end
+] @outdent

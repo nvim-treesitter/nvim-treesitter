@@ -1,10 +1,8 @@
-";" @indent.end
+"}" @outdent
 
-"}" @indent.branch
-
-(definition) @indent.begin
+(definition) @indent
 
 [
   (preproc_define)
   (preproc_include)
-] @indent.ignore
+] @opaque

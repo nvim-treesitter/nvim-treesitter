@@ -2,11 +2,11 @@
   (node)
   (property)
   (integer_cells)
-] @indent.begin
+] @indent
 
 [
   "}"
   ">"
-] @indent.branch
+] @outdent
 
-(comment) @indent.ignore
+(comment) @opaque

@@ -1,5 +1,3 @@
-"end" @indent.end @indent.branch
-
 [
   (arguments_statement)
   (if_statement)
@@ -13,28 +11,34 @@
   (events)
   (methods)
   (properties)
-] @indent.begin
+] @indent
 
 [
+  "end"
   "elseif"
   "else"
   "case"
   "otherwise"
   "catch"
-] @indent.branch
+] @outdent
 
-((matrix
-  (row) @indent.align)
-  (#set! indent.open_delimiter "[")
-  (#set! indent.close_delimiter "]"))
+; the rows of a matrix or cell are aligned with the first row
+(matrix
+  .
+  "["
+  .
+  (row) @anchor) @align
 
-((cell
-  (row) @indent.align)
-  (#set! indent.open_delimiter "{")
-  (#set! indent.close_delimiter "}"))
+(cell
+  .
+  "{"
+  .
+  (row) @anchor) @align
 
-((parenthesis) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+(parenthesis
+  .
+  "("
+  .
+  (_) @anchor) @align
 
-(comment) @indent.auto
+(comment) @opaque

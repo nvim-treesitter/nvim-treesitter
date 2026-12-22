@@ -1,0 +1,15 @@
+if exists(.level) {
+  .size = 1
+  if .size == 1 {
+    .a = "b"
+  } else {
+    .a = "c"
+  }
+}
+.tags = {
+  "a": 1,
+  "b": [
+    1,
+    2
+  ]
+}

@@ -1,41 +1,35 @@
 (function_statement
-  "}" @indent.branch) @indent.begin
+  "}" @outdent) @indent
 
 (param_block
   [
-    "param"
     "("
     ")"
-  ] @indent.branch) @indent.begin
+  ] @outdent) @indent
 
 (script_block_expression
-  "}" @indent.branch) @indent.begin
+  "}" @outdent) @indent
 
 (statement_block
-  "}" @indent.branch) @indent.begin
+  "}" @outdent) @indent
 
 (switch_body
-  "}" @indent.branch) @indent.begin
+  "}" @outdent) @indent
 
 (array_expression
-  ")" @indent.branch) @indent.begin
+  ")" @outdent) @indent
 
 (hash_literal_expression
-  "}" @indent.branch) @indent.begin
+  "}" @outdent) @indent
 
 (class_statement
-  "}" @indent.branch) @indent.begin
+  "}" @outdent) @indent
 
 (class_method_definition
-  "}" @indent.branch) @indent.begin
-
-[
-  "}"
-  ")"
-] @indent.end
+  "}" @outdent) @indent
 
 [
   (comment)
   (string_literal)
   (ERROR)
-] @indent.auto
+] @opaque

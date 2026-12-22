@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+message Person {
+  oneof id {
+    int32 num = 2;
+    string text = 3;
+  }
+  int32 id = 1 [
+    deprecated = true
+  ];
+}
+
+service Search {
+  rpc Find(Person) returns (Person) {
+    option deprecated = true;
+  }
+}

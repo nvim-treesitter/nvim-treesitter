@@ -1,43 +1,66 @@
 [
-  (class)
-  (singleton_class)
-  (method)
-  (singleton_method)
-  (module)
-  (call)
-  (if)
-  (block)
-  (do_block)
-  (hash)
-  (array)
   (argument_list)
-  (case)
-  (while)
-  (until)
-  (for)
-  (begin)
-  (unless)
+  (array)
   (assignment)
+  (begin)
+  (block)
+  (call)
+  (case)
+  (class)
+  (do_block)
+  (for)
+  (hash)
+  (if)
+  (method)
+  (module)
   (parenthesized_statements)
-] @indent.begin
+  (singleton_class)
+  (singleton_method)
+  (unless)
+  (until)
+  (while)
+] @indent
 
 [
   "end"
   ")"
-  "}"
   "]"
-] @indent.end
-
-[
-  "end"
-  ")"
   "}"
-  "]"
-  (when)
-  (elsif)
   (else)
-  (rescue)
+  (elsif)
   (ensure)
-] @indent.branch
+  (rescue)
+  (when)
+] @outdent
 
-(comment) @indent.ignore
+(comment) @opaque
+
+; unfinished code
+(ERROR
+  [
+    "do"
+    "begin"
+    "{"
+    "("
+    "["
+    (method_parameters)
+  ] @indent @extend)
+
+(ERROR
+  [
+    "def"
+    "class"
+    "module"
+    "if"
+    "unless"
+    "while"
+    "until"
+    "elsif"
+    "case"
+    "when"
+  ]
+  .
+  (_) @indent @extend)
+
+(ERROR
+  "else" @indent @outdent @extend)

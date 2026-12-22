@@ -1,11 +1,11 @@
 [
   (array)
   (inline_table)
-] @indent.begin
+] @indent
 
 [
   "["
   "]"
   "{"
   "}"
-] @indent.branch
+] @outdent

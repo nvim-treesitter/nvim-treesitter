@@ -2,9 +2,9 @@
   (struct)
   (dict)
   (array)
-] @indent.begin
+] @indent
 
 [
-  "]"
   "}"
-] @indent.end
+  "]"
+] @outdent

@@ -1,12 +1,12 @@
 [
   (block)
   (parenthesized_expression)
-] @indent.begin
+] @indent
 
 [
   "}"
   ")"
   "]"
-] @indent.end @indent.branch
+] @outdent
 
-(comment) @indent.auto
+(comment) @opaque

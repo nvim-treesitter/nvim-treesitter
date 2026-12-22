@@ -1,8 +1,9 @@
 ; inherits: c
 
-(condition_clause) @indent.begin
+(condition_clause) @indent
 
-((field_initializer_list) @indent.begin
-  (#set! indent.start_at_same_line 1))
+; also indented when it starts on its own line
+((field_initializer_list) @indent
+  (#set! scope "header"))
 
-(access_specifier) @indent.branch
+(access_specifier) @outdent

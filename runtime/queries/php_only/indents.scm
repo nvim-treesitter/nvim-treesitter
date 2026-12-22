@@ -1,68 +1,48 @@
 [
+  (arguments)
   (array_creation_expression)
-  (parenthesized_expression)
+  (binary_expression)
+  (case_statement)
   (compound_statement)
   (declaration_list)
-  (member_call_expression)
-  (binary_expression)
-  (return_statement)
-  (arguments)
-  (formal_parameters)
-  (enum_declaration_list)
-  (switch_block)
-  (match_block)
-  (case_statement)
   (default_statement)
+  (enum_declaration_list)
+  (formal_parameters)
+  (match_block)
+  (member_call_expression)
+  (parenthesized_expression)
   (property_hook_list)
-] @indent.begin
-
-(return_statement
-  [
-    (object_creation_expression)
-    (anonymous_function)
-    (arrow_function)
-    (match_expression)
-  ]) @indent.dedent
+  (return_statement)
+  (switch_block)
+] @indent
 
 [
   ")"
-  "}"
   "]"
-] @indent.branch
+  "}"
+] @outdent
 
-(comment) @indent.auto
-
-(arguments
-  ")" @indent.end)
-
-(formal_parameters
-  ")" @indent.end)
-
-(compound_statement
-  "}" @indent.end)
-
-(declaration_list
-  "}" @indent.end)
-
-(enum_declaration_list
-  "}" @indent.end)
-
+; (but not the brace on its own line in `return new class`)
 (return_statement
-  ";" @indent.end)
+  (object_creation_expression
+    (anonymous_class
+      (declaration_list
+        .
+        "{" @outdent))))
 
-(property_hook_list
-  "}" @indent.end)
-
-(ERROR
-  "(" @indent.align
-  .
-  (_)
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+(comment) @opaque
 
 (ERROR
-  "[" @indent.align
+  [
+    "("
+    "["
+    "{"
+  ] @indent @extend)
+
+(ERROR
+  [
+    "("
+    "["
+  ]
   .
-  (_)
-  (#set! indent.open_delimiter "[")
-  (#set! indent.close_delimiter "]"))
+  (_) @anchor) @align

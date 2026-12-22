@@ -1,4 +1,3 @@
-; (value_declaration(expr_body(anon_fun_expr)))@indent.ignore
 [
   (match_expr)
   (match_branch)
@@ -23,34 +22,20 @@
   "{"
   "("
   "["
-] @indent.begin
+] @indent
 
-;  ((record_type)
-;   @indent.align
-;   (#set! indent.open_delimiter "{")
-;   (#set! indent.close_delimiter "}"))
-;  ((record_expr)
-;   @indent.align
-;   (#set! indent.open_delimiter "{")
-;   (#set! indent.close_delimiter "}"))
-; ((tags_type) @indent.align
-;   (#set! indent.open_delimiter "[")
-;   (#set! indent.close_delimiter "]"))
-; ((implements_implementation) @indent.align
-;   (#set! indent.open_delimiter "[")
-;   (#set! indent.close_delimiter "]"))
-(expr_body) @indent.begin
+(expr_body) @indent
 
 (ERROR
-  "=") @indent.begin
+  "=") @indent
 
-(then) @indent.begin
+(then) @indent
 
-(else) @indent.begin
+(else) @indent
 
 [
   ; result:(_)
   "]"
   "}"
   ")"
-] @indent.branch
+] @outdent

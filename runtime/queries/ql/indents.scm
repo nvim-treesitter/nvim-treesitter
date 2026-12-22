@@ -1,23 +1,18 @@
 [
-  (module)
-  (dataclass)
-  (classMember)
   (classlessPredicate)
+  (classMember)
+  (dataclass)
+  (module)
   (quantified)
-] @indent.begin
+] @indent
 
 [
   ")"
   "}"
-] @indent.end
-
-[
-  ")"
-  "}"
-] @indent.branch
+] @outdent
 
 [
   (block_comment)
   (line_comment)
   (qldoc)
-] @indent.ignore
+] @opaque

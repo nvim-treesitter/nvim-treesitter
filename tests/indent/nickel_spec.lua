@@ -8,9 +8,7 @@ local run = Runner:new('tests/indent/nickel', {
 
 t.describe('indent Nickel:', function()
   t.describe('whole file:', function()
-    run:whole_file('.', {
-      expected_failures = {},
-    })
+    run:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()

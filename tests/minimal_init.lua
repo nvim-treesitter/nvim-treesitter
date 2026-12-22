@@ -10,6 +10,10 @@ vim.cmd.syntax('off')
 vim.filetype.add({
   extension = {
     conf = 'hocon',
+    enforce = 'enforce',
+    mli = 'ocaml_interface',
+    php_only = 'php_only',
+    vrl = 'vrl',
     w = 'wing',
   },
 })
