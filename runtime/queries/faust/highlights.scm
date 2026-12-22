@@ -5,7 +5,11 @@
   (#any-of? @variable.builtin "process" "effect"))
 
 (parameters
-  (identifier)) @variable.parameter
+  (identifier) @variable.parameter)
+
+(function_definition
+  (arguments
+    (identifier) @variable.parameter))
 
 (access
   definition: (identifier) @variable.member)
@@ -17,15 +21,15 @@
   function_name: (identifier) @variable.member)
 
 ; Literals
-(_
-  filename: (string)) @string.special.path
-
 (documentation) @string.documentation @spell
 
 [
   (string)
   (fstring)
 ] @string
+
+(_
+  filename: (string) @string.special.path)
 
 (int) @number
 
