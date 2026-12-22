@@ -120,6 +120,38 @@ function M.parse()
   return vim.treesitter.get_string_parser('a b', LANG):parse()[1]:root():sexpr()
 end
 
+--- Replace the installed highlight query.
+---@param query string
+function M.write_query(query)
+  vim.fn.writefile({ query }, site .. '/queries/' .. LANG .. '/highlights.scm')
+end
+
+--- Let the parser require another language.
+---@param lang string
+function M.require(lang)
+  vim.api.nvim_create_autocmd('User', {
+    pattern = 'TSUpdate',
+    callback = function()
+      require('nvim-treesitter.parsers')[LANG].requires = { lang }
+    end,
+  })
+  vim.api.nvim_exec_autocmds('User', { pattern = 'TSUpdate' })
+end
+
+--- Run the health check.
+---@return string[] problems
+function M.health()
+  local problems = {} ---@type string[]
+  for _, kind in ipairs({ 'warn', 'error' }) do
+    ---@param msg string
+    vim.health[kind] = function(msg)
+      problems[#problems + 1] = kind .. ': ' .. msg
+    end
+  end
+  require('nvim-treesitter.health').check()
+  return problems
+end
+
 --- Create what installs by a process that no longer runs, by another running process (the parent
 --- of this Nvim), and by this Nvim would leave or use.
 function M.leftovers()
