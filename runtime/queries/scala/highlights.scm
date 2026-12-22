@@ -43,12 +43,33 @@
 (var_declaration
   name: (identifier) @variable)
 
-; method definition
+; function definitions
 (function_declaration
-  name: (identifier) @function.method)
+  name: (identifier) @function)
 
 (function_definition
-  name: (identifier) @function.method)
+  name: (identifier) @function)
+
+; method definitions
+[
+  (template_body
+    [
+      (function_declaration
+        name: (identifier) @function.method)
+      (function_definition
+        name: (identifier) @function.method)
+    ])
+  (enum_body
+    [
+      (function_declaration
+        name: (identifier) @function.method)
+      (function_definition
+        name: (identifier) @function.method)
+    ])
+  (extension_definition
+    (function_definition
+      name: (identifier) @function.method))
+]
 
 ; imports/exports
 (import_declaration
@@ -103,10 +124,6 @@
 
 (interpolated_string_expression
   interpolator: (identifier) @function.call)
-
-; function definitions
-(function_definition
-  name: (identifier) @function)
 
 (parameter
   name: (identifier) @variable.parameter)
