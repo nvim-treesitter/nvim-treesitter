@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+message Person {
+  string name = 1;
+  enum Kind {
+    A = 0;
+    B = 1;
+  }
+}

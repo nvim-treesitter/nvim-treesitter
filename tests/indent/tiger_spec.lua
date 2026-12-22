@@ -10,7 +10,7 @@ local runner = Runner:new('tests/indent/tiger', {
 
 t.describe('indent Tiger:', function()
   t.describe('whole file:', function()
-    runner:whole_file('.')
+    runner:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()
@@ -177,8 +177,8 @@ t.describe('indent Tiger:', function()
     )
     runner:new_line(
       'values-and-expressions.tig',
-      { on_line = 11, text = '+ a', indent = 4 },
-      'variable declaration init follow-up'
+      { on_line = 11, text = 'var b := 0', indent = 2 },
+      'after variable declaration'
     )
     runner:new_line(
       'values-and-expressions.tig',

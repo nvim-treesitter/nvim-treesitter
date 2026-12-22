@@ -1,11 +1,9 @@
 [
   (object)
   (projection)
-] @indent.begin
+] @indent
 
 [
   "{"
   "}"
-] @indent.branch
-
-"}" @indent.end
+] @outdent

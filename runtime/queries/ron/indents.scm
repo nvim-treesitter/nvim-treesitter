@@ -3,19 +3,10 @@
   (map)
   (tuple)
   (struct)
-] @indent.begin
+] @indent
 
-[
-  "{"
-  "}"
-] @indent.branch
+"}" @outdent
 
-[
-  "("
-  ")"
-] @indent.branch
+")" @outdent
 
-[
-  "["
-  "]"
-] @indent.branch
+"]" @outdent

@@ -1,13 +1,11 @@
-(block) @indent.begin
-
-"}" @indent.end
+(block) @indent
 
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
 [
   (comment)
   (multiline_value)
-] @indent.ignore
+] @opaque

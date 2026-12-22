@@ -1,38 +1,38 @@
-(list_expression) @indent.begin
+(list_expression) @indent
 
 (list_expression
-  "]" @indent.branch)
+  "]" @outdent)
 
-(map_expression) @indent.begin
+(map_expression) @indent
 
 (map_expression
-  "}" @indent.branch)
+  "}" @outdent)
 
-(select_expression) @indent.begin
+(select_expression) @indent
 
 (select_expression
-  ")" @indent.branch)
+  ")" @outdent)
 
-(select_value) @indent.begin
+(select_value) @indent
 
 (select_value
-  ")" @indent.branch)
+  ")" @outdent)
 
 (select_pattern
-  "(" @indent.begin)
+  "(" @indent)
 
 (select_pattern
-  ")" @indent.branch)
+  ")" @outdent)
 
-(select_cases) @indent.begin
+(select_cases) @indent
 
 (select_cases
-  "}" @indent.branch)
+  "}" @outdent)
 
-(module) @indent.begin
-
-(module
-  ")" @indent.branch)
+(module) @indent
 
 (module
-  "}" @indent.branch)
+  ")" @outdent)
+
+(module
+  "}" @outdent)

@@ -5,78 +5,62 @@
   (class_body)
   (export_clause)
   (formal_parameters)
+  (member_expression)
   (named_imports)
   (object)
   (object_pattern)
   (parenthesized_expression)
-  (return_statement)
   (statement_block)
+  (switch_body)
   (switch_case)
   (switch_default)
-  (switch_statement)
   (template_substitution)
   (ternary_expression)
-] @indent.begin
+] @indent
 
-(arguments
-  (call_expression) @indent.begin)
-
-(binary_expression
-  (call_expression) @indent.begin)
-
-(expression_statement
-  (call_expression) @indent.begin)
-
-(arrow_function
-  body: (_) @_body
-  (#not-kind-eq? @_body "statement_block")) @indent.begin
-
-(assignment_expression
-  right: (_) @_right
-  (#not-kind-eq? @_right "arrow_function")) @indent.begin
-
-(variable_declarator
-  value: (_) @_value
-  (#not-kind-eq? @_value "arrow_function" "call_expression")) @indent.begin
-
-(arguments
-  ")" @indent.end)
-
-(object
-  "}" @indent.end)
-
-(statement_block
-  "}" @indent.end)
+; method chains: the call includes the arguments of the last method
+(call_expression
+  function: (member_expression)) @indent
 
 [
-  (arguments
-    (object))
   ")"
   "}"
   "]"
-] @indent.branch
+] @outdent
 
-(statement_block
-  "{" @indent.branch)
+; bodies and values on the line after their header
+(if_statement
+  consequence: (_) @indent
+  (#not-kind-eq? @indent "statement_block")
+  (#set! scope "header"))
 
-((parenthesized_expression
-  "("
-  (_)
-  ")" @indent.end) @_outer
-  (#not-has-parent? @_outer if_statement))
+(else_clause
+  (_) @indent
+  (#not-kind-eq? @indent "statement_block" "if_statement")
+  (#set! scope "header"))
 
-[
-  "}"
-  "]"
-] @indent.end
+(arrow_function
+  body: (_) @indent
+  (#not-kind-eq? @indent "statement_block")
+  (#set! scope "header"))
 
-(template_string) @indent.ignore
+(variable_declarator
+  value: (_) @indent
+  (#set! scope "header"))
+
+(assignment_expression
+  right: (_) @indent
+  (#set! scope "header"))
 
 [
   (comment)
-  (ERROR)
-] @indent.auto
+  (template_string)
+] @opaque
 
-(if_statement
-  consequence: (_) @indent.dedent
-  (#not-kind-eq? @indent.dedent statement_block)) @indent.begin
+; unfinished code
+(ERROR
+  [
+    "{"
+    "("
+    "["
+  ] @indent @extend)

@@ -1,23 +1,21 @@
-(definition) @indent.begin
+[
+  (definition)
+  (parameters)
+] @indent
 
-((parameters
-  (parameter)) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-"}" @indent.end
+(parameters
+  "("
+  .
+  (parameter) @anchor) @align
 
 [
   "{"
   "}"
-] @indent.branch
-
-[
   "("
   ")"
-] @indent.branch
+] @outdent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

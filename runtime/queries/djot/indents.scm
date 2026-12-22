@@ -2,9 +2,8 @@
 ; This allows us to not indent after just a single list item
 ; so we can create narrow lists quickly, but indent blocks inside list items
 ; to the previous paragraph.
-(list_item_content) @indent.auto
+(list_item_content) @opaque
 
-(footnote_content) @indent.align
+(footnote_content) @align @anchor
 
-((table_caption) @indent.begin
-  (#set! indent.immediate 1))
+(table_caption) @indent @extend

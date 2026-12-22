@@ -1,6 +1,6 @@
-(node) @indent.begin
+(node) @indent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

@@ -1,5 +1,5 @@
 ; inherits: ecma
 
-(glimmer_opening_tag) @indent.begin
+(glimmer_template) @indent
 
-(glimmer_closing_tag) @indent.end
+(glimmer_closing_tag) @outdent

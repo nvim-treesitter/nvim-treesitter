@@ -1,0 +1,9 @@
+package {
+    name "test"
+    dependencies {
+        a "1.0"
+        b "2.0" optional=true
+    }
+    version "1.0"
+}
+other 1

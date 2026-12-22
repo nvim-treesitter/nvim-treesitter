@@ -3,41 +3,28 @@
   (loop_statement)
   (struct_declaration)
   (type_constructor_or_function_call_expression)
-] @indent.begin
+] @indent
 
-((parameter_list) @indent.begin
-  (#set! indent.immediate)
-  (#set! indent.start_at_same_line))
-
-(function_declaration
-  "(" @indent.begin
-  (#set! indent.immediate))
-
-(ERROR
-  "fn"
-  (identifier)
-  "(" @indent.begin
-  (#set! indent.immediate))
-
-(compound_statement
-  "}" @indent.end)
-
-(loop_statement
-  "}" @indent.end)
+; the parameter list does not include the parentheses
+((parameter_list) @indent @extend
+  (#set! scope "header"))
 
 (function_declaration
-  ")" @indent.end)
-
-(struct_declaration
-  "}" @indent.end)
+  "(" @indent @extend)
 
 [
-  "else"
   ")"
   "}"
-] @indent.branch
+  "else"
+] @outdent
 
 [
   (line_comment)
   (block_comment)
-] @indent.auto
+] @opaque
+
+(ERROR
+  [
+    "("
+    "{"
+  ] @indent @extend)

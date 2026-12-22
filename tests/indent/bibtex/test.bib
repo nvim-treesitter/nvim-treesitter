@@ -1,0 +1,49 @@
+Text between entries
+  keeps its indentation.
+@string{a = "b"}
+@string{jan = "January
+               first"}
+@preamble{"\newcommand{\x}{y}"
+  # "z"}
+
+@article{key,
+  author = {M{\"u}ller, A. and
+            B, C.},
+  title = {The {Long}
+
+           "title" on $L^p$ and
+           $L^q$ spaces},
+  note = "one
+          {"}two",
+  month = jan # "~1" #
+  " and later",
+  % a comment
+  year = 2020,
+  abstract = {
+    Some $x$
+    text \emph{with
+    more} LaTeX
+  },
+}
+
+@Book(key,
+  title = {{A (b}
+           c},
+  journal =
+  {Journal},
+)
+
+@comment{x
+      y
+}
+@misc{
+  other,
+  note = "
+    quoted
+  "
+}
+
+@preamble{
+  "\providecommand{\noopsort}[1]{}"
+  # "\newcommand{\x}{y}"
+}

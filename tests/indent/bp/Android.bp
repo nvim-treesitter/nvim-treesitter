@@ -1,0 +1,16 @@
+cflags = [
+    "-Wall",
+]
+
+cc_library {
+    name: "libfoo",
+    srcs: [
+        "a.c",
+        "b.c",
+    ],
+    target: {
+        android: {
+            enabled: true,
+        },
+    },
+}

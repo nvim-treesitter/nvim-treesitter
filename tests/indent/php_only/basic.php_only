@@ -1,0 +1,22 @@
+namespace App;
+
+class Point extends Base
+{
+    private int $x = 1;
+
+    public function add(int $n): int
+    {
+        foreach ($this->items as $item) {
+            if ($item === $n) {
+                echo 'a';
+            } else {
+                echo 'b';
+            }
+        }
+        $list = [
+            1,
+            2,
+        ];
+        return $n;
+    }
+}

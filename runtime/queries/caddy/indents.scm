@@ -1,8 +1,8 @@
-(block) @indent.begin
+(block) @indent
 
 (block
-  "}" @indent.branch)
+  "}" @outdent)
 
-(comment) @indent.auto
+(comment) @opaque
 
-(ERROR) @indent.auto
+(ERROR) @opaque

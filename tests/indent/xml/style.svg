@@ -1,0 +1,18 @@
+<svg>
+  <style>
+    a {
+      b: c;
+    }
+    d {
+      e: f;
+    }
+  </style>
+  <g>
+    <path/>
+  </g>
+  <style>
+    a {
+      b: c;
+    }
+  </style>
+</svg>

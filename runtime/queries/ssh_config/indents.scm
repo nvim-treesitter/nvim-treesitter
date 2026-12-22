@@ -1,7 +1,7 @@
 [
   (host_declaration)
   (match_declaration)
-] @indent.begin
+] @indent
 
 ; incomplete declarations
 (ERROR
@@ -9,4 +9,4 @@
   [
     "Host"
     "Match"
-  ]) @indent.begin
+  ]) @indent

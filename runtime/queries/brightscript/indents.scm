@@ -11,7 +11,7 @@
   (try_statement)
   (array)
   (assoc_array)
-] @indent.begin
+] @indent
 
 ; End indentation for all end statements
 [
@@ -24,7 +24,7 @@
   (conditional_compl_end_if)
   "]"
   "}"
-] @indent.branch @indent.end
+] @outdent
 
 ; Handle branching constructs
 [
@@ -33,7 +33,7 @@
   (conditional_compl_else_if_clause)
   (conditional_compl_else_clause)
   (catch_clause)
-] @indent.branch
+] @outdent
 
 ; Ignore comments for indentation
-(comment) @indent.ignore
+(comment) @opaque

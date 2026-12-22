@@ -1,22 +1,24 @@
+(block) @indent
+
 (block
-  ")" @indent.branch .) @indent.begin
+  ")" @outdent .)
 
-(if_block) @indent.begin
+; a condition is followed by a block (which is not indented) or by a single command
+([
+  (if_block
+    (_) @indent)
+  (elif_block
+    (_) @indent)
+  (else_block
+    (_) @indent)
+]
+  (#not-kind-eq? @indent "block" "elif_block" "else_block" "comment")
+  (#set! scope "header"))
 
-(if_block
-  (block)) @indent.dedent
-
-(elif_block) @indent.branch
-
-(else_block) @indent.branch
-
-(else_block
-  (if_block) @indent.dedent)
-
-(while_block
-  (command_expression)) @indent.auto
-
-(repeat_block
-  (command_expression)) @indent.auto
-
-(comment) @indent.auto
+[
+  (while_block
+    (command_expression))
+  (repeat_block
+    (command_expression))
+  (comment)
+] @opaque

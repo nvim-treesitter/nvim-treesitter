@@ -8,7 +8,7 @@ local runner = Runner:new('tests/indent/html', {
 
 t.describe('indent HTML:', function()
   t.describe('whole file:', function()
-    runner:whole_file('.')
+    runner:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()
@@ -29,5 +29,6 @@ t.describe('indent HTML:', function()
     runner:new_line('optional_end_tags.html', { on_line = 12, text = '<p>', indent = 2 })
     runner:new_line('optional_end_tags.html', { on_line = 25, text = '<td>', indent = 8 })
     runner:new_line('svg_image.html', { on_line = 2, text = '<desc></desc>', indent = 4 })
+    runner:new_line('script_in_open_element.html', { on_line = 7, text = 'Text', indent = 2 })
   end)
 end)

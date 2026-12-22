@@ -11,9 +11,7 @@ local run = Runner:new('tests/indent', {
 
 t.describe('indent JavaScript:', function()
   t.describe('whole file:', function()
-    run:whole_file({ 'ecma/' }, {
-      expected_failures = {},
-    })
+    run:whole_file({ 'ecma/' }, { scratch = true })
   end)
 
   t.describe('new line:', function()

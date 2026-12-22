@@ -8,11 +8,15 @@
   (data_block)
   (blank_node_property_list)
   (collection)
-] @indent.begin
+] @indent
 
 [
   "}"
   "]"
   ")"
+] @outdent
+
+; the lines of a triple are indented, but the triples after the first are not
+(_
   (triples_same_subject)
-] @indent.branch
+  (triples_same_subject) @outdent)

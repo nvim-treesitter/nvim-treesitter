@@ -3,9 +3,9 @@
   (output_section)
   (memory_command)
   (phdrs_command)
-] @indent.begin
+] @indent
 
 [
   "}"
   ")"
-] @indent.branch @indent.end
+] @outdent

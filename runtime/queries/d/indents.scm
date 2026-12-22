@@ -7,16 +7,16 @@
   (scope_statement)
   (block_statement)
   (case_statement)
-] @indent.begin
+] @indent
 
-(comment) @indent.auto
+(comment) @opaque
 
 [
   (case)
   (default)
   "}"
   "]"
-] @indent.branch
+] @outdent
 
 [
   (directive)

@@ -1,39 +1,34 @@
 [
   (block)
-  (record_type)
-  (record)
-  (parenthesized_expression)
   (call_expression)
-  (function_type_parameters)
   (function)
-  (switch_match)
-  (let_declaration)
+  (function_type_parameters)
   (jsx_element)
   (jsx_fragment)
   (jsx_self_closing_element)
+  (let_declaration)
   (object_type)
-] @indent.begin
+  (parenthesized_expression)
+  (record)
+  (record_type)
+  (switch_match)
+] @indent
 
 [
-  "}"
   ")"
+  "}"
   (jsx_closing_element)
-] @indent.branch @indent.end
+] @outdent
 
 (jsx_self_closing_element
-  "/" @indent.branch
-  ">"? @indent.end)
+  "/" @outdent)
 
-; </> is captured as 3 different anonymous nodes
+; </> is three tokens
 (jsx_fragment
   "<"
-  "<" @indent.branch)
-
-(jsx_fragment
-  ">"
-  ">" @indent.end)
+  "<" @outdent)
 
 [
   (line_comment)
   (block_comment)
-] @indent.auto
+] @opaque

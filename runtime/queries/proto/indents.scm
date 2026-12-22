@@ -1,11 +1,23 @@
 [
   (message_body)
   (enum_body)
-] @indent.begin
+  (oneof)
+  (service)
+  (rpc)
+  (block_lit)
+  (array_lit)
+  (field)
+  (map_field)
+  (oneof_field)
+  (enum_field)
+] @indent
 
-"}" @indent.end @indent.branch
+[
+  "}"
+  "]"
+] @outdent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

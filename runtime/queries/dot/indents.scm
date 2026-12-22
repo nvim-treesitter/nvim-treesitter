@@ -1,9 +1,9 @@
 [
-  (block)
   (attr_list)
-] @indent.begin
+  (block)
+] @indent
 
 [
-  "}"
   "]"
-] @indent.branch @indent.end
+  "}"
+] @outdent

@@ -1,0 +1,11 @@
+module App
+  class Point
+    attr_reader name: String
+
+    def add: (Integer) -> Integer
+  end
+
+  interface _Each
+    def each: () -> void
+  end
+end
