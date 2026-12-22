@@ -25,7 +25,7 @@ function M.update(...)
 end
 
 function M.indentexpr()
-  return require('nvim-treesitter.indent').get_indent(vim.v.lnum)
+  return require('nvim-treesitter.indent').indentexpr()
 end
 
 return M

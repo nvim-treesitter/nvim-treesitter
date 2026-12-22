@@ -276,6 +276,9 @@ Check for `ERROR` nodes as above, and make sure that 'indentexpr' is the one
 from nvim-treesitter with >vim
     :verbose set indentexpr?
 <
+If it is, include the explanation for the current line in your report: >vim
+    :lua =require('nvim-treesitter.indent').inspect()
+<
 Starting over ~
 
 To remove everything that nvim-treesitter has installed, quit Neovim and

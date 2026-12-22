@@ -428,97 +428,93 @@ As a rule of thumb, these highlight captures usually reside in or around objects
 >[!WARNING]
 > Treesitter-based indentation is still experimental and likely to have breaking changes in the future.
 
-Indentation for a language is controlled by `indents.scm` queries. The following captures can be used to set the indentation for nodes, either relative or absolute
+Indentation for a language is controlled by `indents.scm` queries.
 
-* `@indent.begin` specifies that the next line should be indented.  Multiple
-indents on the same line get collapsed, e.g.,
+#### Captures
+
+A node captured `@indent` opens a _scope_: the lines after its first line, through its last line, are indented one level more than the line on which the scope opens. Scopes that open on the same line count once. A line that begins with a node captured `@outdent` is indented one level less.
+
 ```query
-  (
-   (if_statement)
-   (ERROR "else") @indent.begin
-  )
+[
+  (block)
+  (arguments)
+] @indent
+
+[
+  "}"
+  ")"
+  "else"
+] @outdent
 ```
-You can also `#set! indent.immediate` to permit the next line to indent even when the block intended to be indented has no content yet. (This can improve interactive typing.)
-For example for Python,
+
+* `@indent`: the lines after the first line of this node, through its last line, are indented one level. With `(#set! scope "header")`, these lines start after the first line of the node's _parent_; use this for a body without delimiters, whose own first line must be indented:
 ```query
- ((if_statement) @indent.begin
-   (#set! indent.immediate 1))
+(if_statement
+  consequence: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))
 ```
-will allow
-```python
-  if True:<CR>
-      # Auto indent to here
-```
-
-* `@indent.end` is used to specify that the indented region ends and any text subsequent to the capture should be dedented.
-
-* `@indent.branch` is used to specify that a dedented region starts at the line _including_ the captured nodes.
-
-* `@indent.dedent` specifies dedenting starting on the _next_ line.
-
-* `@indent.auto` behaves like Vim's [`autoindent`](https://neovim.io/doc/user/options.html#'autoindent') buffer option (copy whatever the indentation of previous line is when opening a new line after it).
-
-* `@indent.ignore` specifies that no indent should be added to this node.
-
-* `@indent.zero` sets the indentation of this node to 0 (i.e., removes _all_ indentation).
-
-* `@indent.align` can be used to specify blocks that should have the same indentation.
-This allows
-```
-  foo(a,
-      b,
-      c)
-```
-as well as
-```
-  foo(
-    a,
-    b,
-    c)
-```
-and
-```
-  foo(
-    a,
-    b,
-    c
-  )
-```
-To specify the delimiters to align at, `#set! indent.open_delimiter` and
-`indent.close_delimiter`, e.g.,
+A node can have both forms of `@indent`; it then opens two scopes.
+* `@indent.always`: like `@indent`, but counts even if another scope opens on the same line.
+* `@outdent`: a line that begins with this node is indented one level less.
+* `@indent.zero`: a line that begins with this node is not indented.
+* `@align`: the lines inside this node are aligned with the `@anchor` node of the same pattern. This applies if the anchor is on the first line of the node (`foo(a,`); otherwise the content hangs below the first line and is indented by `@indent`. Only the lines directly in the node are aligned: a line in a scope inside the node (`foo(a, {`), or in a node inside it whose content hangs, is indented relative to the line on which that scope opens.
 ```query
- ((argument_list) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+(argument_list
+  .
+  "("
+  .
+  (_) @anchor) @align
 ```
-For some languages, the last line of an `indent.align` block must not be
-the same indent as the natural next line.
-For example in Python,
+* `@extend`: for languages that end blocks by indentation. The node also covers a new line directly after it. `@extend.prevent-once` on a node inside it (e.g., `(return_statement)`) ends this once.
+* `@opaque`: lines that begin inside this node (multi-line strings, comments) keep their indentation.
 
-```python
-  if (a > b and
-      c < d):
-      pass
-```
-is not correct, whereas
-```python
-  if (a > b and
-	c < d):
-      pass
-```
-would be correctly indented.  This behavior may be selected by setting
-`indent.avoid_last_matching_next`. For example,
+Code that is being typed is often incomplete. A node that the parser closed with a `MISSING` token counts as still open. An opening token without its closing token usually ends up in an `ERROR` node, which a query can match:
 ```query
- (if_statement
-  condition: (parenthesized_expression) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")")
-  (#set! indent.avoid_last_matching_next 1)
- )
+(ERROR
+  [
+    "{"
+    "("
+  ] @indent @extend)
 ```
-specifies that the last line of an `@indent.align` capture
-should be additionally indented to avoid clashing with the indent of the first
-line of the block inside an `if`.
+This works if the token is the last one before the new line. If more text follows on the line, capture the `ERROR` node instead (`(ERROR "function") @indent @extend`).
+
+#### How a line is indented
+
+- The captures are looked up for the first token of the line and its ancestors only. A capture on a node that is not an ancestor of that token has no effect on the line.
+- A blank line is indented like a new line after the previous non-blank line (this is the case for `o`, `O` and `<CR>`; `=` does not indent blank lines).
+- Only the innermost scope around a line counts: the line is indented one level more than the line on which that scope opens (or like the previous line, if that is in the same scope). The scopes further out have already determined the indent of that line. Outside of any scope, a line is indented relative to the previous line.
+- If the line on which the scope opens is itself indented by a scope that ends on it (`b) {` after `function f(a,`), the line on which that scope opens is used instead.
+- Outside of any scope, a line that begins with an `@outdent` node is indented one level less than the previous line. (This is the case in unfinished code, where the block that a typed `else` or `end` belongs to is not a node yet.)
+- A line in an `ERROR` node keeps its indent, unless a capture on a node inside the `ERROR` node applies to it: the `ERROR` node hides the structure between the line and the nodes around it. (This does not affect new lines.)
+- A node can have both `@indent` and `@outdent`: its first line is outdented, and the lines after it are indented relative to that line (for example an `else` clause that includes its body).
+- In an injected language, the query of that language is used, except for the first line of the injected text, which is indented by the language around it.
+- Typing a key in `'indentkeys'` indents the current line again. These keys are set by the filetype plugin (if any), not by the query.
+
+#### Debugging
+
+To see which captures affect a line, and how, use
+```vim
+:lua =require('nvim-treesitter.indent').inspect()
+```
+on that line (or pass a line number). For example,
+```
+"}" [23:5 - 23:5] @outdent: -1
+(compound_statement) [21:10 - 23:5] @indent: +1 (opens on line 21)
+(compound_statement) [18:15 - 30:1] @indent: further out (opens on line 18)
+relative to line 22 (indent 8, level 1) in the same scope: level 0
+line 23: indent 4
+```
+Use `:InspectTree` to find the nodes to capture, in particular for incomplete code.
+
+#### Tests
+
+Indent tests are in `tests/indent/{lang}_spec.lua`, with the files to indent in `tests/indent/{lang}/`; run them with `make tests TESTS=indent/{lang}_spec.lua`. The test files must be indented as expected.
+
+- `run:whole_file(dir)` checks that reindenting a file (`gg=G`) does not change it. With `{ scratch = true }`, it also removes all indentation first; use this unless the indentation is part of the syntax (as in Python or YAML).
+- `run:new_line(file, { on_line = 3, text = 'x', indent = 4 })` checks the indent of a line with the given text that is typed after line 3 (with `o` and with `<CR>`).
+
+The indent module itself is tested with inline queries in `tests/indent/engine_spec.lua`.
 
 ### Locals
 

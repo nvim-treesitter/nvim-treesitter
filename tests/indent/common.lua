@@ -61,10 +61,12 @@ local function compare_indent(before, after, xfail)
 end
 
 --- Reindent the whole file in the Nvim under test and compare with the original.
-local function indent_whole_file(file, opts, xfail)
-  local before, after = sut.exec_lua(function(...)
-    return require('tests.indent.run').whole_file(...)
-  end, file, opts)
+--- @param scratch boolean? remove the indentation before
+local function indent_whole_file(file, opts, xfail, scratch)
+  local before, after = sut.exec_lua(function(scratch_, ...)
+    local run = require('tests.indent.run')
+    return (scratch_ and run.from_scratch or run.whole_file)(...)
+  end, scratch or false, file, opts)
 
   compare_indent(before, after, xfail)
 end
@@ -103,6 +105,10 @@ function Runner:new(base_dir, buf_opts)
   return setmetatable(runner, self)
 end
 
+--- Reindent all files in `dirs` and compare with the original.
+--- @param dirs string|string[]
+--- @param opts { expected_failures: string[]?, scratch: boolean? }?
+---   scratch: also reindent from unindented text (not for languages where indentation is syntax)
 function Runner:whole_file(dirs, opts)
   opts = opts or {}
   local expected_failures = opts.expected_failures or {}
@@ -122,9 +128,15 @@ function Runner:whole_file(dirs, opts)
   end
   local files = vim.iter(dirs):map(scandir):flatten()
   for _, file in files:enumerate() do
+    local xfail = vim.tbl_contains(expected_failures, file)
     t.it(file, function()
-      indent_whole_file(file, self.buf_opts, vim.tbl_contains(expected_failures, file))
+      indent_whole_file(file, self.buf_opts, xfail)
     end)
+    if opts.scratch then
+      t.it(file .. ' (from scratch)', function()
+        indent_whole_file(file, self.buf_opts, xfail, true)
+      end)
+    end
   end
 end
 
