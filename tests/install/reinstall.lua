@@ -7,7 +7,6 @@ vim.opt.rtp:append('.')
 local LANG = 'ini'
 local ts = require('nvim-treesitter')
 assert(ts.install({ LANG }):wait(300000), 'install failed')
-vim.o.rtp = vim.o.rtp -- (find the install directory if it did not exist at startup)
 assert(vim.treesitter.language.add(LANG), 'installed parser cannot be loaded')
 assert(ts.install({ LANG }, { force = true }):wait(300000), 'reinstall failed')
 

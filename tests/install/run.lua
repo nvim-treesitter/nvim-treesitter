@@ -18,9 +18,9 @@ function M.reset()
     vim.fs.mkdir(vim.fs.dirname(vim.fs.joinpath(grammar, file)), { parents = true })
     assert(uv.fs_copyfile('tests/install/grammar/' .. file, vim.fs.joinpath(grammar, file)))
   end
-  vim.fs.mkdir(site, { parents = true }) -- (a directory added to 'runtimepath' has to exist)
   vim.env.XDG_CACHE_HOME = root .. '/cache' -- (builds)
   require('nvim-treesitter').setup({ install_dir = site })
+  vim.api.nvim_get_runtime_file('parser/*', true) -- (reads 'runtimepath' before `site` exists)
   M.revision('r1')
 end
 
@@ -123,7 +123,7 @@ end
 --- Create what installs by a process that no longer runs, by another running process (the parent
 --- of this Nvim), and by this Nvim would leave or use.
 function M.leftovers()
-  vim.fs.mkdir(site .. '/parser')
+  vim.fs.mkdir(site .. '/parser', { parents = true })
   for _, pid in ipairs({ DEAD_PID, uv.os_getppid(), uv.os_getpid() }) do
     vim.fn.writefile({}, ('%s/parser/.%s.so.%d.1'):format(site, LANG, pid))
     vim.fs.mkdir(('%s/queries/.%s.%d.1'):format(site, LANG, pid), { parents = true })
