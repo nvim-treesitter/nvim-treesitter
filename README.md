@@ -183,3 +183,7 @@ end})
 ## Adding queries
 
 Queries can be placed anywhere in your `runtimepath` under `queries/<language>`, with earlier directories taking precedence unless the queries are marked with `; extends`; see [`:h treesitter-query-modelines`](https://neovim.io/doc/user/treesitter.html#treesitter-query-modeline).
+
+# Troubleshooting
+
+If something does not work, follow the steps in [`:h nvim-treesitter-troubleshooting`](doc/nvim-treesitter.txt) before opening an issue.
