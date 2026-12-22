@@ -1,0 +1,14 @@
+Add a feature
+
+This explains why.
+
+JJ: This commit contains the following changes:
+JJ: <- @comment
+JJ:     A src/new.c
+JJ:     ^ @diff.plus
+JJ:       ^^^^^^^^^ @string.special.path
+JJ:     M src/old.c
+JJ:     ^ @diff.delta
+JJ:       ^^^^^^^^^ @string.special.path
+JJ:     D src/gone.c
+JJ:     ^ @diff.minus

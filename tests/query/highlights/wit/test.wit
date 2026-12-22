@@ -1,0 +1,45 @@
+package local:demo@1.0.0;
+// <- @keyword.type
+//      ^^^^^ @module
+//            ^^^^ @module
+
+interface types {
+// <- @keyword.type
+//        ^^^^^ @module
+  use wasi:io/streams.{input-stream};
+//^^^ @keyword.import
+
+  record point {
+//^^^^^^ @keyword.type
+//       ^^^^^ @type
+    x: f32,
+//  ^ @variable.member
+//     ^^^ @type.builtin
+//        ^ @punctuation.delimiter
+    names: list<string>,
+//              ^^^^^^ @type.builtin
+//             ^ @punctuation.bracket
+  }
+
+  enum color { red, green }
+//^^^^ @keyword.type
+//     ^^^^^ @type
+//             ^^^ @constant
+
+  add: func(a: u32, b: option<point>) -> result<u32>;
+//^^^ @function.method
+//     ^^^^ @keyword.function
+//          ^ @variable.parameter
+//             ^^^ @type.builtin
+//                                    ^^ @punctuation.delimiter
+}
+
+world app {
+// <- @keyword.type
+//    ^^^ @module
+  import types;
+//^^^^^^ @keyword.import
+  export run: async func();
+//^^^^^^ @keyword.import
+//       ^^^ @function
+}

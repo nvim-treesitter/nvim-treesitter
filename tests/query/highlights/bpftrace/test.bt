@@ -1,0 +1,32 @@
+#include <linux/sched.h>
+// <- @keyword.import
+
+BEGIN
+// <- @type.builtin
+{
+  printf("Tracing %s\n", "x");
+//^^^^^^ @function.call
+//       ^^^^^^^^ @string
+//                  ^^ @string.escape
+}
+
+kprobe:do_nanosleep
+// <- @type.builtin
+//    ^ @punctuation.delimiter
+//     ^^^^^^^^^^^^ @property
+/pid > 1/
+//   ^ @operator
+//     ^ @number
+{
+  $start = nsecs;
+//^^^^^^ @variable
+//       ^ @operator
+  @count[comm] = count();
+//               ^^^^^ @function.call
+  if ($start == 0) {
+//^^ @keyword.conditional
+//              ^ @number
+    return;
+//  ^^^^^^ @keyword.return
+  }
+}

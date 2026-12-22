@@ -1,0 +1,13 @@
+# A desktop entry
+[Desktop Entry]
+#^^^^^^^ @markup.heading
+Type=Application
+# <- @property
+#   ^ @operator
+Name[de]=Beispiel
+# <- @property
+#    ^^ @string.special
+Exec=sh -c "echo %f"
+# <- @property
+Terminal=false
+#        ^^^^^ @boolean

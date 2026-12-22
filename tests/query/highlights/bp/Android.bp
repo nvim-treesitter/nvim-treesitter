@@ -1,0 +1,21 @@
+// Build rules
+cflags = ["-Wall"]
+// <- @variable
+//     ^ @operator
+//        ^^^^^^^ @string
+
+cc_library {
+// <- @function.call
+//         ^ @punctuation.bracket
+    name: "libfoo",
+//  ^^^^ @variable.parameter
+//      ^ @punctuation.delimiter
+//        ^^^^^^^^ @string
+    enabled: true,
+//  ^^^^^^^ @variable.parameter
+//           ^^^^ @boolean
+    min_sdk: 30,
+//           ^^ @number
+    cflags: cflags + ["-Werror"],
+//                 ^ @operator
+}
