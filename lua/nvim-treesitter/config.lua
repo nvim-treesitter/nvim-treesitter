@@ -30,10 +30,14 @@ function M.get_install_dir(dir_name)
   local dir = vim.fs.joinpath(config.install_dir, dir_name)
 
   if not vim.uv.fs_stat(dir) then
+    local is_new = not vim.uv.fs_stat(config.install_dir)
     local ok, err = pcall(vim.fs.mkdir, dir, { parents = true })
     if not ok then
       local log = require('nvim-treesitter.log')
       log.error(err --[[@as string]])
+    elseif is_new then
+      -- Nvim skips directories that did not exist when it last read 'runtimepath'
+      vim.o.rtp = vim.o.rtp
     end
   end
   return dir
