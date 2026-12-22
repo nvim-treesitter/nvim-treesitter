@@ -381,6 +381,62 @@ t.describe('indent module:', function()
     })
   end)
 
+  t.it('outside of a scope, a line after literal text is relative to the line before', function()
+    check({
+      lang = 'c',
+      query = [[
+        (comment) @opaque
+      ]],
+      text = [[
+        a();
+        /* b
+         * c
+         */
+        d();
+      ]],
+      base = 4,
+      scratch = false,
+      direct = { [5] = 4 },
+      new = { [4] = 4 },
+    })
+  end)
+
+  t.it('outside of a scope, a line is not relative to an @indent.zero line', function()
+    check({
+      lang = 'c',
+      query = [[
+        [
+          "#if"
+          "#endif"
+        ] @indent.zero
+      ]],
+      text = [[
+        #if 1
+            a();
+        #endif
+            b();
+      ]],
+      scratch = false,
+      direct = { [4] = 4 },
+      new = { [3] = 4 },
+    })
+  end)
+
+  t.it('a line after nested scopes does not depend on their width', function()
+    check({
+      lang = 'python',
+      query = '(if_statement) @indent',
+      text = [[
+        if a:
+                if b:
+                        c()
+        d()
+      ]],
+      scratch = false,
+      direct = { [4] = 0 },
+    })
+  end)
+
   t.it('@indent.zero removes the indent', function()
     check({
       lang = 'c',
@@ -534,6 +590,29 @@ t.describe('indent module:', function()
       'relative to line 2 (indent 4, level 1) in the same scope: level 0',
       'line 3: indent 0',
     }, lines[2])
+  end)
+
+  t.it('reports an invalid query once', function()
+    local result = sut.exec_lua(function()
+      local dir = vim.fn.tempname()
+      vim.fn.mkdir(dir .. '/queries/vimdoc', 'p')
+      vim.fn.writefile({ '(no_such_node) @indent' }, dir .. '/queries/vimdoc/indents.scm')
+      vim.opt.rtp:prepend(dir)
+      vim.cmd.enew({ bang = true })
+      vim.bo.filetype = 'help'
+      vim.api.nvim_buf_set_lines(0, 0, -1, true, { 'a', '  b' })
+      local indent = require('nvim-treesitter.indent')
+      local indents = { indent.indentexpr(2), indent.indentexpr(2) }
+      vim.opt.rtp:remove(dir)
+      vim.bo.modified = false
+      return {
+        indents = indents,
+        messages = vim.api.nvim_exec2('messages', { output = true }).output,
+      }
+    end)
+    t.eq({ -1, -1 }, result.indents)
+    local _, count = result.messages:gsub('invalid indent query for "vimdoc"', '')
+    t.eq(1, count)
   end)
 
   t.it('warns once about the previous captures, which have no effect', function()

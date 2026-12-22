@@ -466,7 +466,7 @@ A node can have both forms of `@indent`; it then opens two scopes.
   .
   (_) @anchor) @align
 ```
-* `@extend`: for languages that end blocks by indentation. The node also covers a new line directly after it, and following lines that are indented more than its first line. `@extend.prevent-once` on a node inside it (e.g., `(return_statement)`) ends this once.
+* `@extend`: for languages that end blocks by indentation. The node also covers a new line directly after it. `@extend.prevent-once` on a node inside it (e.g., `(return_statement)`) ends this once.
 * `@opaque`: lines that begin inside this node (multi-line strings, comments) keep their indentation.
 
 Code that is being typed is often incomplete. A node that the parser closed with a `MISSING` token counts as still open. An opening token without its closing token usually ends up in an `ERROR` node, which a query can match:

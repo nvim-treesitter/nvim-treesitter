@@ -10,9 +10,6 @@ local api = vim.api
 
 local M = {}
 
--- Number of times the reference line is replaced by the line on which a scope that ends on it opens.
-local MAX_OUTER = 4
-
 ---@type table<string, string>
 local KINDS = {
   ['indent'] = 'indent',
@@ -44,8 +41,7 @@ local PREVIOUS = {
 ---@field extend? boolean
 ---@field prevent? boolean
 ---@field opaque? boolean
----@field header_indent? boolean `@indent` with scope "header": opens at the first line of the parent
----@field header_always? boolean `@indent.always` with scope "header"
+---@field header? boolean `@indent` with scope "header": opens at the first line of the parent
 ---@field align? TSNode the anchor
 
 --- The position that determines the indent of a line: its first non-blank character, or the end
@@ -59,25 +55,16 @@ local PREVIOUS = {
 ---@class nvim-treesitter.indent.Level
 ---@field root TSNode root of the tree whose query indents the line
 ---@field injected boolean
----@field opaque? boolean the line begins inside literal text
+---@field opaque? integer first row of the literal text inside which the line begins
 ---@field zero? boolean
 ---@field unknown? boolean no capture applies to a line in an ERROR node
----@field opener? integer row on which the innermost scope around the line opens
----@field opener_net? integer indent levels relative to the line `opener`
----@field net integer indent levels relative to a line outside of any scope (0 if aligned)
+---@field opener integer row on which the innermost scope around the line opens (-1 if there is none)
+---@field net integer indent levels relative to the line `opener`
 ---@field scopes table<integer, true> first rows of the scopes around the line
 ---@field exits integer `@outdent` nodes the line begins with
 ---@field align? integer column of the anchor
----@field align_key? string identifies the anchor
 ---@field align_first? integer first row of the node in which the line is aligned
 ---@field aligned table<integer, true> first rows of the aligned nodes around the line
-
----@class nvim-treesitter.indent.Context
----@field buf integer
----@field parser vim.treesitter.LanguageTree
----@field prev integer row of the previous non-blank line (-1 if there is none)
----@field shiftwidth integer
----@field trace string[]? collects the output of `M.inspect()`
 
 ---@type table<vim.treesitter.Query, true>
 local checked = setmetatable({}, { __mode = 'k' })
@@ -119,7 +106,13 @@ end
 ---@return vim.treesitter.Query?
 local function get_query(lang)
   local ok, query = pcall(ts.query.get, lang, 'indents')
-  if not ok or not query then
+  if not ok then
+    vim.notify_once(
+      ('nvim-treesitter: invalid indent query for "%s":\n%s'):format(lang, query),
+      vim.log.levels.ERROR
+    )
+    return
+  elseif not query then
     return
   end
   if not checked[query] then
@@ -130,11 +123,10 @@ local function get_query(lang)
 end
 
 --- Gets the text of a line.
----@param buf integer
 ---@param row integer
 ---@return string
-local function getline(buf, row)
-  return api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ''
+local function getline(row)
+  return api.nvim_buf_get_lines(0, row, row + 1, false)[1] or ''
 end
 
 --- Formats `node` for the output of `M.inspect()`.
@@ -250,11 +242,10 @@ local function candidate_body(node, row, col)
 end
 
 --- Gets the position that determines the indent of the line `row`.
----@param buf integer
 ---@param row integer
 ---@return nvim-treesitter.indent.Position?
-local function position(buf, row)
-  local line = getline(buf, row)
+local function position(row)
+  local line = getline(row)
   if line:find('%S') then
     return { row = row, new = false, prow = row, pcol = #line:match('^%s*') }
   end
@@ -262,7 +253,7 @@ local function position(buf, row)
   if prow < 0 then
     return
   end
-  local text = getline(buf, prow):gsub('%s+$', '')
+  local text = getline(prow):gsub('%s+$', '')
   return { row = row, new = true, prow = prow, pcol = #text }
 end
 
@@ -323,15 +314,14 @@ end
 --- Runs the query on the given rows and returns the captures by node.
 ---@param query vim.treesitter.Query
 ---@param root TSNode
----@param buf integer
 ---@param first integer
 ---@param last integer
 ---@return table<string, nvim-treesitter.indent.Captures> captures
 ---@return TSNode[] opaque
-local function collect(query, root, buf, first, last)
+local function collect(query, root, first, last)
   local captures = {} ---@type table<string, nvim-treesitter.indent.Captures>
   local opaque = {} ---@type TSNode[]
-  for _, match, metadata in query:iter_matches(root, buf, first, last + 1) do
+  for _, match, metadata in query:iter_matches(root, 0, first, last + 1) do
     local header = metadata.scope == 'header'
     local anchor ---@type TSNode?
     for id, nodes in pairs(match) do
@@ -351,9 +341,7 @@ local function collect(query, root, buf, first, last)
           if kind == 'align' then
             c.align = c.align or anchor
           elseif header and kind == 'indent' then
-            c.header_indent = true
-          elseif header and kind == 'indent_always' then
-            c.header_always = true
+            c.header = true
           else
             c[kind] = true
           end
@@ -456,7 +444,7 @@ local function open_node(node, preceding, body, captures, trace)
     return node, false
   end
   local c = body and captures[body:id()]
-  if body and c and (c.header_indent or c.header_always) then
+  if body and c and c.header then
     -- the new line is the first line of a body
     note(trace, 'first line of the body %s', body)
     return body, false
@@ -492,15 +480,14 @@ end
 
 --- Collects the scopes and the alignment around the line from `node` and its ancestors.
 ---@param level nvim-treesitter.indent.Level
----@param buf integer
 ---@param pos nvim-treesitter.indent.Position
 ---@param node TSNode
 ---@param open_ended boolean whether the nodes that end before a new line reach it
 ---@param captures table<string, nvim-treesitter.indent.Captures>
 ---@param trace string[]?
-local function walk(level, buf, pos, node, open_ended, captures, trace)
+local function walk(level, pos, node, open_ended, captures, trace)
   local row = pos.row
-  local starts = {} ---@type integer[] first rows of the counted scopes
+  local starts = {} ---@type integer[] first rows of the counted scopes, innermost first
   local always_starts = {} ---@type integer[] first rows of the `@indent.always` scopes
   local outdent = 0
   local hanging = false
@@ -513,7 +500,7 @@ local function walk(level, buf, pos, node, open_ended, captures, trace)
   ---@param first integer
   local function add_scope(current, name, first)
     level.scopes[first] = true
-    if vim.list_contains(starts, first) then
+    if starts[#starts] == first then
       note(trace, '%s %s: not counted (another scope opens on line %d)', current, name, first + 1)
     else
       -- (the scopes further out determine the indent of the line where this one opens)
@@ -569,8 +556,7 @@ local function walk(level, buf, pos, node, open_ended, captures, trace)
         else
           level.aligned[nstart] = true
           if not level.align and not hanging and #starts + #always_starts == 0 then
-            level.align = vim.fn.strdisplaywidth(getline(buf, arow):sub(1, acol))
-            level.align_key = ('%d:%d'):format(arow, acol)
+            level.align = vim.fn.strdisplaywidth(getline(arow):sub(1, acol))
             level.align_first = nstart
             note(trace, '%s @align: column %d of %s', current, level.align, c.align)
           end
@@ -582,20 +568,15 @@ local function walk(level, buf, pos, node, open_ended, captures, trace)
       elseif c.indent then
         note(trace, '%s @indent: does not contain the line', current)
       end
-      if c.header_indent and hcontains then
+      if c.header and hcontains then
         add_scope(current, '@indent (scope "header")', hstart)
-      elseif c.header_indent then
+      elseif c.header then
         note(trace, '%s @indent (scope "header"): does not contain the line', current)
       end
       if c.indent_always and contains then
         always_starts[#always_starts + 1] = nstart
         level.scopes[nstart] = true
         note(trace, '%s @indent.always: +1', current)
-      end
-      if c.header_always and hcontains then
-        always_starts[#always_starts + 1] = hstart
-        level.scopes[hstart] = true
-        note(trace, '%s @indent.always (scope "header"): +1', current)
       end
       if c.outdent and opens then
         outdent = outdent + 1
@@ -612,36 +593,26 @@ local function walk(level, buf, pos, node, open_ended, captures, trace)
     level.unknown = true
   end
 
-  if level.align then
-    -- (an aligned line stays in the column of the anchor, also if it begins with a closing
-    -- delimiter)
-    return
-  end
-  level.net = #starts + #always_starts - outdent
-
-  -- The line on which the innermost scope opens, and the levels relative to that line: one for
-  -- the scopes opening there, and one for each `@indent.always` among them.
+  -- the line on which the innermost scope opens, and the levels relative to that line: one for the
+  -- scopes opening there, and one for each `@indent.always` among them
   local opener = math.max(starts[1] or -1, always_starts[1] or -1)
-  if opener >= 0 then
-    local opener_net = (starts[1] == opener and 1 or 0) - outdent
-    for _, start in ipairs(always_starts) do
-      if start == opener then
-        opener_net = opener_net + 1
-      end
+  level.opener = opener
+  level.net = (starts[1] == opener and 1 or 0) - outdent
+  for _, start in ipairs(always_starts) do
+    if start == opener then
+      level.net = level.net + 1
     end
-    level.opener, level.opener_net = opener, opener_net
   end
 end
 
 --- Finds the scopes and the alignment around a line. For a blank line, these are the ones around
 --- a new line after the previous non-blank line.
----@param buf integer
 ---@param parser vim.treesitter.LanguageTree
 ---@param row integer
 ---@param trace string[]? collects the output of `M.inspect()`
 ---@return nvim-treesitter.indent.Level?
-local function get_level(buf, parser, row, trace)
-  local pos = position(buf, row)
+local function get_level(parser, row, trace)
+  local pos = position(row)
   if not pos then
     return
   end
@@ -656,47 +627,80 @@ local function get_level(buf, parser, row, trace)
   end
   note(trace, 'language: %s%s', query.lang, injected and ' (injected)' or '')
   ---@type nvim-treesitter.indent.Level
-  local level =
-    { root = root, injected = injected or false, net = 0, exits = 0, scopes = {}, aligned = {} }
+  local level = {
+    root = root,
+    injected = injected or false,
+    opener = -1,
+    net = 0,
+    scopes = {},
+    exits = 0,
+    aligned = {},
+  }
 
   local node, preceding, body = nodes_at(root, pos)
   local last_row = body and math.max(row, (body:start())) or row
-  local captures, opaque = collect(query, root, buf, pos.prow, last_row)
+  local captures, opaque = collect(query, root, pos.prow, last_row)
 
   local text = opaque_at(opaque, pos, preceding)
   if text then
     note(trace, '%s @opaque: keep the indent', text)
-    level.opaque = true
+    level.opaque = (text:start())
     return level
   end
 
   local open_ended ---@type boolean
   node, open_ended = open_node(node, preceding, body, captures, trace)
-  walk(level, buf, pos, node, open_ended, captures, trace)
+  walk(level, pos, node, open_ended, captures, trace)
   return level
 end
 
---- Checks whether the line of `other` can be used as reference for the line of `level`.
----@param other nvim-treesitter.indent.Level?
+--- Finds the line relative to which a line is indented: the previous line if it is in the same scope
+--- (changes made by hand are kept), else the line on which the innermost scope opens. If that line is
+--- itself indented by a scope (or aligned in a node) that is not around this line (`b) {` after
+--- `function f(a,`), it is the line on which that scope opens.
+---@param parser vim.treesitter.LanguageTree
 ---@param level nvim-treesitter.indent.Level
----@return boolean
-local function comparable(other, level)
-  return other ~= nil and not other.opaque and not other.zero and other.root:equal(level.root)
-end
+---@param prev integer row of the previous non-blank line (-1 if there is none)
+---@param trace string[]?
+---@return integer? row
+---@return nvim-treesitter.indent.Level?
+local function reference(parser, level, prev, trace)
+  --- Gets the level of a line, if its indent can be compared to this line.
+  ---@param row integer
+  local function comparable(row)
+    local other = get_level(parser, row)
+    return other and other.root:equal(level.root) and other or nil
+  end
 
---- Gets the row relative to which a line in a scope is indented: the row on which the innermost
---- scope opens. If that line is itself indented by a scope (or aligned in a node) that is not around
---- this line (`b) {` after `function f(a,`), the row on which that scope opens.
----@param ctx nvim-treesitter.indent.Context
----@param level nvim-treesitter.indent.Level
----@return integer
-local function reference_row(ctx, level)
-  local opener = assert(level.opener)
-  for _ = 1, MAX_OUTER do
-    local other = get_level(ctx.buf, ctx.parser, opener)
-    if not other or not comparable(other, level) then
+  local row = prev
+  local other ---@type nvim-treesitter.indent.Level?
+  while row > level.opener do
+    other = comparable(row)
+    if other and other.opaque then
+      -- the line on which the literal text starts (for a heredoc, the line before the text)
+      row = other.opaque < row and other.opaque or vim.fn.prevnonblank(row) - 1
+    elseif other and other.zero and level.opener < 0 then
+      row = vim.fn.prevnonblank(row) - 1
+    else
       break
     end
+  end
+
+  local in_scope = row > level.opener
+    and other
+    and not other.zero
+    and other.opener == level.opener
+    and other.align == level.align
+  if not in_scope then
+    if level.opener >= 0 then
+      row = level.opener
+      other = comparable(row)
+    elseif row < 0 or not other then
+      return
+    end
+  end
+
+  while other and not other.opaque and not other.zero do
     local outer ---@type integer?
     if other.align then
       outer = not level.aligned[other.align_first] and other.align_first or nil
@@ -714,78 +718,15 @@ local function reference_row(ctx, level)
       break
     end
     note(
-      ctx.trace,
+      trace,
       'line %d is indented by a scope that ends on it: relative to line %d instead',
-      opener + 1,
+      row + 1,
       outer + 1
     )
-    opener = outer
+    row = outer
+    other = comparable(row)
   end
-  return opener
-end
-
---- Computes the indent of a line in a scope: relative to the line on which the innermost scope
---- opens, or to the previous line if that is in the same scope (changes made by hand are kept).
----@param ctx nvim-treesitter.indent.Context
----@param level nvim-treesitter.indent.Level
----@return integer
-local function indent_in_scope(ctx, level)
-  local net = assert(level.opener_net)
-  local prev = ctx.prev
-  local other = prev > level.opener and get_level(ctx.buf, ctx.parser, prev) or nil
-  if other and comparable(other, level) and other.opener == level.opener then
-    local indent = vim.fn.indent(prev + 1)
-    note(
-      ctx.trace,
-      'relative to line %d (indent %d, level %d) in the same scope: level %d',
-      prev + 1,
-      indent,
-      other.opener_net,
-      net
-    )
-    return math.max(0, indent + ctx.shiftwidth * (net - assert(other.opener_net)))
-  end
-
-  local row = reference_row(ctx, level)
-  local indent = vim.fn.indent(row + 1)
-  note(
-    ctx.trace,
-    'relative to line %d (indent %d), where the innermost scope opens: level %d',
-    row + 1,
-    indent,
-    net
-  )
-  return math.max(0, indent + ctx.shiftwidth * net)
-end
-
---- Computes the indent of a line outside of any scope: relative to the previous line if it has
---- the same alignment, else from the column of the anchor or the start of the injected text.
----@param ctx nvim-treesitter.indent.Context
----@param level nvim-treesitter.indent.Level
----@return integer
-local function indent_outside(ctx, level)
-  local prev = ctx.prev
-  local other = prev >= 0 and get_level(ctx.buf, ctx.parser, prev) or nil
-  if other and comparable(other, level) and other.align_key == level.align_key then
-    local indent = vim.fn.indent(prev + 1)
-    note(
-      ctx.trace,
-      'relative to line %d (indent %d, level %d): level %d',
-      prev + 1,
-      indent,
-      other.net,
-      level.net
-    )
-    -- (an `@outdent` without a scope around the reference line has changed its own indent only)
-    return math.max(0, indent + ctx.shiftwidth * (level.net - math.max(0, other.net)))
-  end
-
-  local base = level.align or 0
-  if not level.align and level.injected then
-    base = vim.fn.indent(level.root:start() + 1)
-  end
-  note(ctx.trace, 'no reference line: level %d from column %d', level.net, base)
-  return math.max(0, base + ctx.shiftwidth * level.net)
+  return row, other
 end
 
 --- Computes the indent for a line in the current buffer.
@@ -793,18 +734,16 @@ end
 ---@param trace string[]? collects the output of `M.inspect()`
 ---@return integer
 local function compute(lnum, trace)
-  local buf = api.nvim_get_current_buf()
-  local parser = ts.get_parser(buf, nil, { error = false })
+  local parser = ts.get_parser(0, nil, { error = false })
   if not parser then
     return -1
   end
   local row = lnum - 1
-  -- the previous non-blank line, as reference for the relative indent
   local prev = vim.fn.prevnonblank(lnum - 1) - 1
 
   parser:parse({ math.max(prev, 0), row + 1 })
 
-  local level = get_level(buf, parser, row, trace)
+  local level = get_level(parser, row, trace)
   if not level or level.opaque or level.unknown then
     -- (as a reference for other lines, an unknown line still counts with its level)
     return -1
@@ -812,13 +751,52 @@ local function compute(lnum, trace)
     return 0
   end
 
-  ---@type nvim-treesitter.indent.Context
-  local ctx =
-    { buf = buf, parser = parser, prev = prev, shiftwidth = vim.fn.shiftwidth(), trace = trace }
-  if level.opener then
-    return indent_in_scope(ctx, level)
+  local ref, other = reference(parser, level, prev, trace)
+  local base = 0 ---@type integer
+  local net = level.net
+  local column = level.align
+  if column then
+    -- (an aligned line stays in the column of the anchor, also if it begins with a closing
+    -- delimiter)
+    net = 0
+    if ref == prev and other and other.align == column then
+      base = vim.fn.indent(prev + 1)
+      note(trace, 'relative to line %d (indent %d), which is aligned as well', prev + 1, base)
+    else
+      base = column
+      note(trace, 'aligned with column %d', base)
+    end
+  elseif not ref then
+    if level.injected then
+      base = vim.fn.indent(level.root:start() + 1)
+    end
+    note(trace, 'no reference line: level %d from column %d', net, base)
+  else
+    base = vim.fn.indent(ref + 1)
+    if ref == level.opener then
+      note(
+        trace,
+        'relative to line %d (indent %d), where the innermost scope opens: level %d',
+        ref + 1,
+        base,
+        net
+      )
+    elseif other and level.opener >= 0 and ref > level.opener then
+      note(
+        trace,
+        'relative to line %d (indent %d, level %d) in the same scope: level %d',
+        ref + 1,
+        base,
+        other.net,
+        net
+      )
+      net = net - other.net
+    else
+      -- (an `@outdent` without a scope around the reference line has changed its own indent only)
+      note(trace, 'relative to line %d (indent %d): level %d', ref + 1, base, net)
+    end
   end
-  return indent_outside(ctx, level)
+  return math.max(0, base + vim.fn.shiftwidth() * net)
 end
 
 --- Returns the indent for {lnum} in the current buffer. Can be set directly to 'indentexpr'.

@@ -8,7 +8,7 @@ local run = Runner:new('tests/indent/dart', {
   expandtab = true,
 })
 
-t.describe('indent Lua:', function()
+t.describe('indent Dart:', function()
   t.describe('whole file:', function()
     run:whole_file('.', { scratch = true })
   end)
