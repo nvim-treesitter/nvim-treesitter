@@ -134,11 +134,6 @@
 ] @punctuation.bracket
 
 [
-  "<"
-  ">"
-] @punctuation.bracket
-
-[
   (ellipsis)
   "?"
 ] @punctuation.special
