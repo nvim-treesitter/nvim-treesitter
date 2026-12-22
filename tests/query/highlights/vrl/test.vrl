@@ -1,0 +1,30 @@
+.message = "a\n"
+#^^^^^^^ @variable
+#        ^ @operator
+#          ^^ @string
+#            ^^ @string.escape
+count = 10
+# <- @variable
+#       ^^ @number
+. = parse_json!(string!(.message))
+#   ^^^^^^^^^^ @function.call
+if exists(.level) && true {
+# <- @keyword.conditional
+#  ^^^^^^ @function.call
+#          ^^^^^ @variable
+#                 ^^ @operator
+#                    ^^^^ @boolean
+  .size = 1.5
+#  ^^^^ @variable
+#         ^^^ @number.float
+} else {
+# ^^^^ @keyword.conditional
+  abort
+# ^^^^^ @keyword.exception
+}
+.x = null ?? "b"
+#    ^^^^ @constant.builtin
+#         ^^ @operator
+matched = match(.message, r'^a+$')
+# <- @variable
+#         ^^^^^ @function.call

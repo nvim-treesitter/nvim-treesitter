@@ -1,0 +1,18 @@
+/**
+ * @param int $n
+// ^^^^^^ @phpdoc
+ */
+function add(int $n) {}
+//       ^^^ !@phpdoc
+
+preg_match('/^a+$/', $x);
+//            ^^^ @regex
+shell_exec('ls -l');
+//          ^^ @bash
+// <- !@bash
+`mkdir out`;
+ // <- @bash
+$a = <<<HTML
+<p>Text</p>
+HTML;
+//      ^ @html

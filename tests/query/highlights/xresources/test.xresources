@@ -1,0 +1,16 @@
+! Settings
+#define BLUE #0000ff
+! <- @keyword.directive.define
+!       ^^^^ @constant.macro
+#include "colors"
+! <- @keyword.import
+!        ^^^^^^^^ @string
+
+XTerm*font: fixed
+! <- @variable.member
+!    ^ @character.special
+!     ^^^^ @property
+!         ^ @punctuation.delimiter
+URxvt.scrollBar: false
+!    ^ @punctuation.delimiter
+!     ^^^^^^^^^ @property
