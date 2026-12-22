@@ -38,6 +38,9 @@
   (register)
 ] @variable.builtin
 
+(field_expression
+  field: (identifier) @variable.member)
+
 ; Functions
 (function_declaration
   name: (identifier) @function)
@@ -68,10 +71,9 @@
   function: (scoped_identifier
     (identifier) @function.method.call))
 
-(field_expression
-  field: (identifier) @variable.member)
-
 ; Commands
+(command_name) @keyword
+
 ; Arguments of some commands
 ((command
   name: (command_name) @keyword
@@ -91,11 +93,10 @@
     "scripte" "scripten" "scriptenc" "scriptenco" "scriptencod" "scriptencodi" "scriptencodin"
     "scriptencoding"))
 
-(command
-  name: (command_name) @keyword)
-
-(let_statement
-  name: (command_name) @keyword)
+((command
+  name: (command_name) @keyword
+  arguments: (arguments) @type)
+  (#any-of? @keyword "echoh" "echohl"))
 
 ; Commands that are keywords in other languages, with their abbreviations
 ((command
@@ -110,27 +111,6 @@
   name: (command_name) @keyword.repeat)
   (#any-of? @keyword.repeat "brea" "break" "con" "cont" "conti" "contin" "continu" "continue"))
 
-(highlight_statement
-  name: (command_name) @keyword)
-
-(set_statement
-  name: (command_name) @keyword)
-
-(syntax_statement
-  name: (command_name) @keyword)
-
-(map_statement
-  name: (command_name) @keyword)
-
-(menu_statement
-  name: (command_name) @keyword)
-
-(autocmd_statement
-  name: (command_name) @keyword)
-
-(command_statement
-  name: (command_name) @keyword)
-
 (command_statement
   defined: (command_name) @function.macro)
 
@@ -139,9 +119,6 @@
 
 (command_modifier
   name: (command_name) @keyword.modifier)
-
-(unknown_command
-  name: (command_name) @keyword)
 
 (user_command
   name: (command_name) @function.macro)
@@ -270,9 +247,6 @@
 ; Options
 (option_name) @variable.builtin
 
-(set_item
-  operator: _ @operator)
-
 (set_value) @string
 
 ((set_value) @number
@@ -280,7 +254,13 @@
 
 ((set_item
   option: (option_name) @variable.builtin
-  value: (set_value) @function)
+  value: [
+    (identifier) @function
+    (scoped_identifier
+      (identifier) @function)
+    (field_expression
+      field: (identifier) @function)
+  ])
   (#any-of? @variable.builtin
     "tagfunc" "tfu" "completefunc" "cfu" "omnifunc" "ofu" "operatorfunc" "opfunc" "findfunc" "ffu"
     "thesaurusfunc" "tsrfu" "quickfixtextfunc" "qftf"))
@@ -290,11 +270,18 @@
   (endmarker)
 ] @label
 
-(bang) @punctuation.special
+[
+  (bang)
+  "%!"
+] @punctuation.special
 
 (range) @constant
 
 (pattern) @string.regexp
+
+(replacement) @string
+
+(flags) @character.special
 
 ; Literals
 [
@@ -316,24 +303,70 @@
 (spread) @punctuation.special
 
 ; Operators
-(binary_operation
-  operator: _ @operator)
+; Without their parents: chains like `a .. b .. c` nest deeply, which makes
+; patterns for `binary_operation` slow.
+[
+  "="
+  "+="
+  "-="
+  "*="
+  "/="
+  "%="
+  ".="
+  "..="
+  "^="
+  "+"
+  "-"
+  "*"
+  "/"
+  "%"
+  "."
+  ".."
+  "&&"
+  "||"
+  "??"
+  "!"
+  "?"
+  "&"
+  "&vi"
+  "&vim"
+  "=="
+  "==#"
+  "==?"
+  "!="
+  "!=#"
+  "!=?"
+  ">"
+  ">#"
+  ">?"
+  ">="
+  ">=#"
+  ">=?"
+  "<"
+  "<#"
+  "<?"
+  "<="
+  "<=#"
+  "<=?"
+  "=~"
+  "=~#"
+  "=~?"
+  "!~"
+  "!~#"
+  "!~?"
+] @operator
 
-(unary_operation
-  operator: _ @operator)
+(set_item
+  ":" @operator)
 
-(binary_operation
-  operator: [
-    "is"
-    "is#"
-    "is?"
-    "isnot"
-    "isnot#"
-    "isnot?"
-  ] @keyword.operator)
-
-(let_statement
-  operator: _ @operator)
+[
+  "is"
+  "is#"
+  "is?"
+  "isnot"
+  "isnot#"
+  "isnot?"
+] @keyword.operator
 
 (ternary_expression
   [
@@ -355,7 +388,9 @@
 (interpolation
   [
     "{"
+    "%{"
     "}"
+    "%}"
   ] @punctuation.special)
 
 [
