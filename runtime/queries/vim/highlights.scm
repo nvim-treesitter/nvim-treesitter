@@ -105,24 +105,15 @@
     "e" "ed" "edi" "edit" "ex" "fin" "find" "vi" "vis" "visu" "visua" "visual" "vie" "view" "so"
     "sou" "sour" "sourc" "source" "ru" "run" "runt" "runti" "runtim" "runtime"))
 
-; Outside of a block: `:augroup! name`, `:augroup END`
+; `:filetype plugin on`, and `:augroup END` outside of a block. The argument has a
+; capture of its own, since tools disagree on whether `#any-of?` checks all nodes.
 ((command
   name: (command_name) @keyword
-  arguments: (arguments) @module)
-  (#any-of? @keyword "aug" "augr" "augro" "augrou" "augroup"))
-
-; The name and the argument are both in the list, since both are keywords.
-((command
-  name: (command_name) @keyword
-  arguments: (arguments) @keyword)
-  (#any-of? @keyword "aug" "augr" "augro" "augrou" "augroup" "END" "End" "end"))
-
-((command
-  name: (command_name) @keyword
-  arguments: (arguments) @keyword)
-  (#any-of? @keyword
-    "filet" "filety" "filetyp" "filetype" "on" "off" "detect" "plugin on" "plugin off" "indent on"
-    "indent off" "plugin indent on" "plugin indent off" "indent plugin on" "indent plugin off"))
+  arguments: (arguments) @keyword.modifier)
+  (#any-of? @keyword "filet" "filety" "filetyp" "filetype" "aug" "augr" "augro" "augrou" "augroup")
+  (#any-of? @keyword.modifier
+    "on" "off" "detect" "plugin on" "plugin off" "indent on" "indent off" "plugin indent on"
+    "plugin indent off" "indent plugin on" "indent plugin off" "END" "End" "end"))
 
 ; Commands that are keywords in other languages, with their abbreviations
 ((command
@@ -141,7 +132,7 @@
   defined: (command_name) @function.macro)
 
 (command_statement
-  replacement: (_) @string)
+  replacement: (arguments) @string)
 
 (command_attribute
   name: (attribute_name) @property)
