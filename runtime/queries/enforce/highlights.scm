@@ -147,7 +147,7 @@
   (formal_parameter_modifier)
 ] @keyword.modifier
 
-"ref" @type
+"ref" @keyword.modifier
 
 (decl_class
   typename: (identifier) @type)
