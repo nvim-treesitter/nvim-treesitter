@@ -40,8 +40,8 @@
   (#any-of? @_name "pe" "per" "perl")
   (#set! injection.language "perl"))
 
-((comment) @injection.content
-  (#set! injection.language "comment"))
-
-((line_continuation_comment) @injection.content
+([
+  (comment)
+  (line_continuation_comment)
+] @injection.content
   (#set! injection.language "comment"))
