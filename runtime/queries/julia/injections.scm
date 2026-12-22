@@ -10,9 +10,60 @@
     (macro_definition)
     (assignment)
     (const_statement)
-    (call_expression)
-    (identifier)
+    (open_tuple)
   ]
+  (#set! injection.language "markdown"))
+
+; Other expressions are only documented at statement level (not in, e.g., `f("a", x)`)...
+([
+  (source_file
+    (string_literal
+      (content) @injection.content)
+    .
+    [
+      (call_expression)
+      (identifier)
+      (unary_expression)
+    ])
+  (block
+    (string_literal
+      (content) @injection.content)
+    .
+    [
+      (call_expression)
+      (identifier)
+      (unary_expression)
+    ])
+]
+  (#set! injection.language "markdown"))
+
+; ...or as arguments of `@doc`
+(macrocall_expression
+  (macro_identifier
+    (identifier) @_macro)
+  [
+    (macro_argument_list
+      .
+      (string_literal
+        (content) @injection.content)
+      .
+      [
+        (call_expression)
+        (identifier)
+        (unary_expression)
+      ])
+    (argument_list
+      .
+      (string_literal
+        (content) @injection.content)
+      .
+      [
+        (call_expression)
+        (identifier)
+        (unary_expression)
+      ])
+  ]
+  (#eq? @_macro "doc")
   (#set! injection.language "markdown"))
 
 ; Inject comments

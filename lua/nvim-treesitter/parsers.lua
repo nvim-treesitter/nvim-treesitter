@@ -1013,7 +1013,8 @@ return {
   },
   julia = {
     install_info = {
-      revision = '9b92fddcedb55003b32601238653b121bc46f544',
+      generate = true,
+      revision = '8471574fe9e6d6c0e5015c86a742ed3bfd6a44d6',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-julia',
     },
     tier = 2,
