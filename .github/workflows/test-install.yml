@@ -10,6 +10,7 @@ on:
     paths:
       - "lua/nvim-treesitter/install.lua"
       - "lua/nvim-treesitter/config.lua"
+      - "lua/nvim-treesitter/health.lua"
       - "tests/install/**"
       - "tests/*.lua"
       - "scripts/ci-install.sh"
