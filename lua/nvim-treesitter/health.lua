@@ -1,4 +1,3 @@
-local parsers = require('nvim-treesitter.parsers')
 local config = require('nvim-treesitter.config')
 local tsq = vim.treesitter.query
 local health = vim.health
@@ -88,6 +87,24 @@ local function install_health()
   end
 end
 
+--- Checks whether the installed parser and queries are up to date and the ones that are used.
+---@param lang string
+---@param info InstallInfo?
+local function check_installed(lang, info)
+  local queries = vim.fs.joinpath(config.get_install_dir('queries'), lang)
+  if vim.uv.fs_lstat(queries) and not vim.uv.fs_stat(queries) then
+    health.warn(('%s: broken link to queries, run `:TSInstall! %s`'):format(lang, lang))
+  elseif info and info.revision and require('nvim-treesitter.install').needs_update(lang) then
+    health.warn(lang .. ': not up to date, run `:TSUpdate`')
+  end
+
+  local used = vim.api.nvim_get_runtime_file('parser/' .. lang .. '.*', false)[1]
+  local dir = config.get_install_dir('parser')
+  if used and vim.uv.fs_realpath(vim.fs.dirname(used)) ~= vim.uv.fs_realpath(dir) then
+    health.warn(('%s: parser from another source is used: %s'):format(lang, used), TROUBLESHOOTING)
+  end
+end
+
 local function query_status(lang, query_group)
   local ok, err = pcall(tsq.get, lang, query_group)
   if not ok then
@@ -107,6 +124,8 @@ function M.check()
 
   -- Parser installation checks
   health.start('Installed languages' .. string.rep(' ', 5) .. 'H L F I J')
+  vim.api.nvim_exec_autocmds('User', { pattern = 'TSUpdate' }) -- (user modifications)
+  local parsers = require('nvim-treesitter.parsers')
   local languages = config.get_installed()
   table.sort(languages)
   for _, lang in ipairs(languages) do
@@ -131,6 +150,9 @@ function M.check()
     health.info(vim.trim(out))
   end
   health.start('  Legend: [H]ighlights, [L]ocals, [F]olds, [I]ndents, In[J]ections')
+  for _, lang in ipairs(languages) do
+    check_installed(lang, parsers[lang] and parsers[lang].install_info)
+  end
 
   if #error_collection > 0 then
     health.start('The following errors have been detected in query files:')
