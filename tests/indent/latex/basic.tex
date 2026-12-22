@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage{amsmath}
+
+\newcommand{\norm}[1]{%
+  \left\lVert #1 \right\rVert%
+}
+
+\begin{document}
+
+\section{Introduction}
+
+Some text with inline math $a + b$ and a
+continued paragraph.
+
+\begin{itemize}
+  \item first item
+    with a continuation line
+  \item second item
+    \begin{enumerate}
+      \item nested
+      \item list
+    \end{enumerate}
+\end{itemize}
+
+\begin{equation}
+  \begin{aligned}
+    a &= b + c \\
+    d &= e
+  \end{aligned}
+\end{equation}
+
+\[
+  \int_0^1 f(x) \, dx
+\]
+
+\begin{equation*}
+  \left\{\begin{aligned}
+      x &= 1, \\
+      y &= 2
+  \end{aligned}\right.
+\end{equation*}
+
+\begin{equation*}
+  \Bigl(
+    a + b
+  \Bigr)
+\end{equation*}
+
+\begin{figure}
+  \centering
+  \includegraphics[
+    width=\textwidth,
+    height=3cm
+  ]{figure}
+  \caption{A caption that is long enough
+    to be continued.}
+\end{figure}
+
+\begin{verbatim}
+  not touched
+      at all
+\end{verbatim}
+
+\end{document}
