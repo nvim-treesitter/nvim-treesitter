@@ -516,6 +516,36 @@ Indent tests are in `tests/indent/{lang}_spec.lua`, with the files to indent in 
 
 The indent module itself is tested with inline queries in `tests/indent/engine_spec.lua`.
 
+#### Migrating indent queries
+
+The captures of the previous indent module are no longer supported. A query that still uses them has no effect for these captures, and a warning is shown once. To migrate a query, run
+
+```sh
+nvim -l scripts/migrate-indents.lua path/to/indents.scm
+```
+
+which changes the file in place:
+
+| Previous | Now |
+|---|---|
+| `@indent.begin` | `@indent` |
+| `@indent.branch` | `@outdent` |
+| `@indent.auto`, `@indent.ignore` | `@opaque` |
+| `@indent.end` | removed: a scope ends with its node |
+
+The following have no direct counterpart; the script reports them, and they have to be migrated by hand:
+
+| Previous | Now |
+|---|---|
+| `@indent.align` with `indent.open_delimiter` | `@align` on the node, with the node after the opening delimiter as `@anchor`; add `@indent` for the node, so that its content is indented if it starts on the next line |
+| `@indent.align` without delimiters | `@align @anchor` on the node |
+| `@indent.dedent` | usually not needed, since only the innermost scope counts; otherwise `@outdent` on the token that starts the line |
+| `(#set! indent.immediate)` | `@extend` (the scope reaches a new line after the node) |
+| `(#set! indent.start_at_same_line)` | `(#set! scope "header")` on the body, or `@extend` on a token in an `ERROR` node |
+| `(#set! indent.avoid_last_matching_next)` | `@indent.always` with a `#lua-match?` on the closing delimiter (see the Python query) |
+
+Afterwards, check the result with the tests of the language, or with `:lua =require('nvim-treesitter.indent').inspect()` on a few lines; in particular, an opening bracket captured `@outdent` (previously `@indent.branch`) is usually no longer wanted.
+
 ### Locals
 
 Locals are used to keep track of definitions and references in local or global
