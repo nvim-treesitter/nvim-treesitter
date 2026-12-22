@@ -24,3 +24,9 @@ function load_data(::Symbol; ::Int) :: Tuple
 #   ^^^^^^ @keyword.return
 end
 # <- @keyword.function
+
+g(x::T where T, ::S where S) = x
+#    ^ @type
+#            ^ @type
+#                 ^ @type
+#                         ^ @type

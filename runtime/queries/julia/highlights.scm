@@ -73,6 +73,16 @@
 (unary_typed_expression
   (identifier) @type .)
 
+(typed_expression
+  (where_expression
+    .
+    (identifier) @type))
+
+(unary_typed_expression
+  (where_expression
+    .
+    (identifier) @type))
+
 (where_expression
   [
     (curly_expression
@@ -356,6 +366,7 @@
     (function_definition)
     (macro_definition)
     (module_definition)
+    (open_tuple)
     (struct_definition)
   ])
 
@@ -365,6 +376,7 @@
   [
     (identifier)
     (call_expression)
+    (unary_expression)
   ])
 
 [
