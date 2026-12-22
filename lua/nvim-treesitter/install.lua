@@ -191,7 +191,7 @@ end
 
 ---@param lang string
 ---@return boolean
-local function needs_update(lang)
+function M.needs_update(lang)
   local info = get_parser_install_info(lang)
   if info and info.revision then
     return info.revision ~= get_installed_revision(lang)
@@ -556,7 +556,7 @@ function M.update(languages, options)
       languages = 'all'
     end
     languages = config.norm_languages(languages, { missing = true, unsupported = true })
-    languages = vim.tbl_filter(needs_update, languages) ---@type string[]
+    languages = vim.tbl_filter(M.needs_update, languages) ---@type string[]
 
     local summary = options and options.summary
     if #languages > 0 then

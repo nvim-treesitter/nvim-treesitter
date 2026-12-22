@@ -138,6 +138,19 @@ function M.require(lang)
   vim.api.nvim_exec_autocmds('User', { pattern = 'TSUpdate' })
 end
 
+--- Let the link to the installed queries point to a directory that does not exist.
+function M.break_link()
+  assert(uv.fs_rename(grammar, grammar .. '.moved'))
+end
+
+--- Put a copy of the parser first in 'runtimepath'.
+function M.shadow_parser()
+  local other = vim.fs.dirname(site) .. '/other'
+  vim.fs.mkdir(other .. '/parser', { parents = true })
+  assert(uv.fs_copyfile(site .. '/parser/tstest.so', other .. '/parser/tstest.so'))
+  vim.opt.rtp:prepend(other)
+end
+
 --- Run the health check.
 ---@return string[] problems
 function M.health()
