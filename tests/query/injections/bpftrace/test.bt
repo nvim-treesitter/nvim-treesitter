@@ -1,0 +1,8 @@
+struct event {
+//     ^^^^^ @c
+  int pid;
+//^^^ @c
+};
+
+BEGIN { exit(); }
+//      ^^^^ !@c

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Test
+#    ^^^^ !@bash
+Exec=sh -c "echo %f"
+#    ^^ @bash
+#           ^^^^ @bash

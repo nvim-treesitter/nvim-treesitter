@@ -1,0 +1,36 @@
+module App
+# <- @keyword.type
+#      ^^^ @type
+  LIMIT: Integer
+# ^^^^^ @constant
+#        ^^^^^^^ @type
+
+  class Point[T] < Base
+# ^^^^^ @keyword.type
+#       ^^^^^ @type
+#                  ^^^^ @type
+    include Enumerable
+#   ^^^^^^^ @function.method
+#           ^^^^^^^^^^ @type
+    attr_reader name: String
+#   ^^^^^^^^^^^ @keyword
+#               ^^^^ @function.method
+#                     ^^^^^^ @type
+    @x: Integer?
+#   ^^ @variable.member
+
+    def add: (Integer n, ?by: "a") -> bool
+#   ^^^ @keyword.function
+#       ^^^ @function.method
+#                     ^ @variable.parameter
+#                             ^^^ @string
+#                                  ^^ @punctuation.delimiter
+#                                     ^^^^ @type.builtin
+    def self.build: () { (untyped) -> void } -> nil
+#       ^^^^ @variable.builtin
+#            ^^^^^ @function.method
+#                         ^^^^^^^ @type.builtin
+#                                     ^^^^ @type.builtin
+  end
+# ^^^ @keyword.type
+end

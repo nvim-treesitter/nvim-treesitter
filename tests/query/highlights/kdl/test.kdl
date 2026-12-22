@@ -1,0 +1,18 @@
+node "arg" key="value\n" 10 1.5
+// <- @tag
+//   ^^^^^ @string
+//         ^^^ @property
+//            ^ @operator
+//                   ^^ @string.escape
+//                       ^^ @number
+//                          ^^^ @number
+(type)package enabled=true {
+ // <- @type
+// <- @punctuation.bracket
+//            ^^^^^^^ @property
+//                    ^^^^ @boolean
+    child null; other
+//  ^^^^^ @tag
+//        ^^^^ @constant.builtin
+//            ^ @punctuation.delimiter
+}
