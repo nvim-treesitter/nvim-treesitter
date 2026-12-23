@@ -162,6 +162,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [kusto](https://github.com/Willem-J-an/tree-sitter-kusto) | unstable | `H  J `
 [lalrpop](https://github.com/traxys/tree-sitter-lalrpop) | unstable | `HF JL`
 [latex](https://github.com/latex-lsp/tree-sitter-latex) | unstable | `HF J `
+[lean](https://github.com/tree-sitter-grammars/tree-sitter-lean) | unstable | `HF JL`
 [ledger](https://github.com/cbarrete/tree-sitter-ledger) | unstable | `HFIJ `
 [leo](https://github.com/r001/tree-sitter-leo) | unstable | `H IJ `
 [linkerscript](https://github.com/tree-sitter-grammars/tree-sitter-linkerscript) | unstable | `HFIJL`

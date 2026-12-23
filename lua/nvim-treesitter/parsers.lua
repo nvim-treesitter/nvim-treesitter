@@ -1097,6 +1097,14 @@ return {
     },
     tier = 2,
   },
+  lean = {
+    install_info = {
+      branch = 'rewrite',
+      revision = '06f4927650edd3e0794fda28f659537fdfd3a2b5',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-lean',
+    },
+    tier = 2,
+  },
   ledger = {
     install_info = {
       revision = 'd5f3973cfe2d42f98819336ce6334ada75b7696f',
