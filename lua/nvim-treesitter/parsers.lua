@@ -2226,7 +2226,7 @@ return {
   },
   vimdoc = {
     install_info = {
-      revision = 'cf5f03718e699c0e37e4f26a4417fb744c714ba2',
+      revision = 'b2d85c1f9d6a756d1d594c49f20cf1a6ee0da03a',
       url = 'https://github.com/neovim/tree-sitter-vimdoc',
     },
     tier = 2,
