@@ -9,6 +9,9 @@
 (h3
   (heading) @markup.heading.3)
 
+(h4
+  (heading) @markup.heading.4)
+
 (column_heading
   (heading) @markup.heading.4)
 
@@ -70,6 +73,8 @@
   (#set! conceal ""))
 
 (argument) @variable.parameter
+
+(optional) @variable.parameter
 
 (keycode) @string.special
 

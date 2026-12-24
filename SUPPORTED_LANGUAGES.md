@@ -315,7 +315,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [vhdl](https://github.com/jpt13653903/tree-sitter-vhdl) | stable | `HFIJ `
 [vhs](https://github.com/charmbracelet/tree-sitter-vhs) | unstable | `H  J `
 [vim](https://github.com/tree-sitter-grammars/tree-sitter-vim) | unstable | `HF JL`
-[vimdoc](https://github.com/neovim/tree-sitter-vimdoc) | unstable | `H  J `
+[vimdoc](https://github.com/neovim/tree-sitter-vimdoc) | unstable | `HF J `
 [vrl](https://github.com/belltoy/tree-sitter-vrl) | stable | `HFIJL`
 [vue](https://github.com/tree-sitter-grammars/tree-sitter-vue) | unstable | `HFIJ `
 [wgsl](https://github.com/szebniok/tree-sitter-wgsl) | unstable | `HFIJ `
