@@ -24,3 +24,5 @@
   (data_block)
   (blank_node_property_list)
 ] @fold
+
+(comment)+ @fold

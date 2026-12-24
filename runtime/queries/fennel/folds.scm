@@ -49,3 +49,5 @@
 
 (quasi_quote_reader_macro
   expression: (_) @fold)
+
+(comment)+ @fold

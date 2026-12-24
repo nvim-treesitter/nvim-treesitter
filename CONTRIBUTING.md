@@ -410,6 +410,17 @@ Folds should be given to nodes with defined start and end delimiters/patterns, o
 - Array/object/string expressions
 - Consecutive import statements, consecutive line comments
 
+Fold comments, including commented-out code (e.g. `#;` in Scheme), as groups of consecutive comment nodes, with one entry per comment node type:
+
+```query
+[
+  (line_comment)+
+  (block_comment)+
+] @fold
+```
+
+Note that such groups are not split at blank lines, and a group that starts with a comment after code on the same line begins on that line.
+
 The following items would *not* be valid fold candidates:
 
 - Multiline assignment statements

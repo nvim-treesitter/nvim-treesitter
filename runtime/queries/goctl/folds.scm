@@ -9,3 +9,5 @@
   (infoStatement)
   (structType)
 ] @fold
+
+(comment)+ @fold

@@ -22,3 +22,5 @@
   (string)
   (python_string)
 ] @fold
+
+(comment)+ @fold

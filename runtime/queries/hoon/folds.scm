@@ -4,3 +4,5 @@
   (lusbucTall)
   (barcenTall)
 ] @fold
+
+(lineComment)+ @fold

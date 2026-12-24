@@ -9,5 +9,6 @@
   (case_statement)
   (hash)
   (array)
-  (comment)
 ] @fold
+
+(comment)+ @fold

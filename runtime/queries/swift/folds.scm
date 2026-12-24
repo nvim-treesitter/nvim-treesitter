@@ -33,3 +33,8 @@
 
   (import_declaration)+
 ] @fold
+
+[
+  (comment)+
+  (multiline_comment)+
+] @fold

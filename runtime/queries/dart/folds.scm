@@ -11,3 +11,8 @@
   (string_literal)
   (import_or_export)+
 ] @fold
+
+[
+  (comment)+
+  (documentation_comment)+
+] @fold

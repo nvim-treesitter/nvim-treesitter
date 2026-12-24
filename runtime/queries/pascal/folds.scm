@@ -23,8 +23,9 @@
   (defProc)
   (declField)
   (declProp)
-  (comment)
 ] @fold
 
 (interface
   (declProc) @fold)
+
+(comment)+ @fold

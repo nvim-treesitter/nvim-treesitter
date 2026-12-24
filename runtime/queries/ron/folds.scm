@@ -3,5 +3,9 @@
   (map)
   (tuple)
   (struct)
-  (block_comment)
+] @fold
+
+[
+  (block_comment)+
+  (line_comment)+
 ] @fold

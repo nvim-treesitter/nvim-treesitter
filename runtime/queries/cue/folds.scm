@@ -3,3 +3,5 @@
   (field)
   (string)
 ] @fold
+
+(comment)+ @fold

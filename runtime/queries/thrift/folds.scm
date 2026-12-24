@@ -7,6 +7,7 @@
   (service_definition)
   (struct_definition)
   (union_definition)
-  (comment)
   (include_statement)+
 ] @fold
+
+(comment)+ @fold

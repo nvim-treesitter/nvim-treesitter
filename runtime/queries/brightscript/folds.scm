@@ -6,3 +6,5 @@
   (if_statement)
   (try_statement)
 ] @fold
+
+(comment)+ @fold

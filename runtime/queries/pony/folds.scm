@@ -29,5 +29,9 @@
   (array_literal)
   (object_literal)
   (string)
-  (block_comment)
+] @fold
+
+[
+  (block_comment)+
+  (line_comment)+
 ] @fold

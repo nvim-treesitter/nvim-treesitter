@@ -4,3 +4,5 @@
   (memory_command)
   (phdrs_command)
 ] @fold
+
+(comment)+ @fold

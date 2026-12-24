@@ -9,3 +9,5 @@
   (imperative_block)
   (struct_block)
 ] @fold
+
+(comment)+ @fold

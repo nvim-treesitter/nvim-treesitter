@@ -1,1 +1,3 @@
 (binding) @fold
+
+(comment)+ @fold

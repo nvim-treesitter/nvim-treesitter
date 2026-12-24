@@ -26,5 +26,6 @@
   (item_extension)
   (quoted_extension)
   (quoted_item_extension)
-  (comment)
 ] @fold
+
+(comment)+ @fold

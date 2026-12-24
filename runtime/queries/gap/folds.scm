@@ -10,3 +10,5 @@
   (function)
   (atomic_function)
 ] @fold
+
+(comment)+ @fold

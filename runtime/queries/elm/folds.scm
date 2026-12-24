@@ -12,3 +12,8 @@
   (parenthesized_expr)
   (import_clause)+
 ] @fold
+
+[
+  (block_comment)+
+  (line_comment)+
+] @fold

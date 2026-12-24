@@ -10,3 +10,5 @@
   (arguments)
   (table_constructor)
 ] @fold
+
+(comment)+ @fold
