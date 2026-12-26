@@ -245,7 +245,7 @@ return {
   },
   cpp = {
     install_info = {
-      revision = 'c009222808634c1014f82438d4883753516a2c24',
+      revision = '70095df84e82f9d022ed884aaf6d002dca0cc11d',
       url = 'https://github.com/tree-sitter/tree-sitter-cpp',
     },
     requires = { 'c' },
@@ -370,7 +370,7 @@ return {
   },
   earthfile = {
     install_info = {
-      revision = '19724a996d344665aac0a3901badb2e278796bf7',
+      revision = '64ab242bda32567a0107ecce6408eab0f77718fb',
       url = 'https://github.com/glehmann/tree-sitter-earthfile',
     },
     tier = 2,
@@ -725,7 +725,7 @@ return {
   },
   graphql = {
     install_info = {
-      revision = 'b1d368c339806d971818a4ca2099763a6c561f56',
+      revision = '53ca05c707af1d1d01185452378006881815a203',
       url = 'https://github.com/joowani/tree-sitter-graphql',
     },
     tier = 2,
@@ -1014,7 +1014,7 @@ return {
   julia = {
     install_info = {
       generate = true,
-      revision = '31529b006385d81b3860c342cfee39764d7d0be1',
+      revision = '6a23d82eed30a608be3092a3097f0cb9ea7c8ffb',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-julia',
     },
     tier = 2,
@@ -1100,7 +1100,7 @@ return {
   lean = {
     install_info = {
       branch = 'rewrite',
-      revision = '06f4927650edd3e0794fda28f659537fdfd3a2b5',
+      revision = '17e58e074025be2404e262a3cc83964f446955a2',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-lean',
     },
     tier = 2,
@@ -1212,7 +1212,7 @@ return {
   },
   matlab = {
     install_info = {
-      revision = '04fc94a9e317dc012e209b9370ec753e69c89834',
+      revision = '057bdcc339a102c17e6fe33573e098fa46ffd49e',
       url = 'https://github.com/acristoffers/tree-sitter-matlab',
     },
     tier = 2,
@@ -1663,7 +1663,7 @@ return {
   },
   rescript = {
     install_info = {
-      revision = 'd93f5cb4187bc233e8d76d2b19f4a2fe3084bce7',
+      revision = 'd23cd687d509a5f8adeda8207bae71f704da7c5b',
       url = 'https://github.com/rescript-lang/tree-sitter-rescript',
     },
     tier = 2,
