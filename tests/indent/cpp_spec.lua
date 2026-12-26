@@ -1,6 +1,5 @@
 local t = require('test.testutil')
 local Runner = require('tests.indent.common').Runner
-local XFAIL = require('tests.indent.common').XFAIL
 
 -- will use both c/ and cpp/
 local run = Runner:new('tests/indent', {
@@ -13,10 +12,10 @@ local run = Runner:new('tests/indent', {
 t.describe('indent C++:', function()
   t.describe('whole file:', function()
     run:whole_file({ 'c/', 'cpp/' }, {
+      scratch = true,
       expected_failures = {
         -- C
         'c/preproc_func.c',
-        'c/unfinished_comment.c',
       },
     })
   end)
@@ -37,12 +36,7 @@ t.describe('indent C++:', function()
     run:new_line('c/label.c', { on_line = 3, text = 'normal:', indent = 0 })
     run:new_line('c/loop.c', { on_line = 3, text = 'x++;', indent = 8 })
     run:new_line('c/preproc_cond.c', { on_line = 5, text = 'x++;', indent = 4 })
-    run:new_line(
-      'c/preproc_func.c',
-      { on_line = 3, text = 'x++; \\', indent = 8 },
-      'expected failure',
-      XFAIL
-    )
+    run:new_line('c/preproc_func.c', { on_line = 3, text = 'x++; \\', indent = 8 })
     run:new_line('c/string.c', { on_line = 1, text = 'brave new \\', indent = 0 })
     run:new_line('c/string.c', { on_line = 4, text = '"brave new "', indent = 4 })
     run:new_line('c/struct.c', { on_line = 4, text = 'int y;', indent = 8 })

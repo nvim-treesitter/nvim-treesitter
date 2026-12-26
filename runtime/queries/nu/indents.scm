@@ -2,26 +2,20 @@
 ; Copyright (c) 2019 - 2022 The Nushell Project Developers
 ; Licensed under the MIT license.
 [
+  (block)
   (ctrl_match)
   (expr_parenthesized)
   (parameter_bracks)
-  (val_record)
-  (val_list)
   (val_closure)
+  (val_list)
+  (val_record)
   (val_table)
-  (block)
-] @indent.begin
+] @indent
 
 [
-  "}"
-  "]"
   ")"
-] @indent.end
-
-[
-  "}"
   "]"
-  ")"
-] @indent.branch
+  "}"
+] @outdent
 
-(comment) @indent.auto
+(comment) @opaque

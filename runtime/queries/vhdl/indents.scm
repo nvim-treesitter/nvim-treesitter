@@ -7,8 +7,8 @@
 ;
 ; Head and body nodes (entity_head, concurrent_block, sequential_block, ...)
 ; are deliberately not captured.  Anchoring on the wrapper covers both the
-; declarative and the statement region with a single capture, and "begin"
-; branches back to the wrapper's own level.  process_head and generate_body
+; declarative and the statement region with a single capture, and "begin" is
+; outdented to the wrapper's own level.  process_head and generate_body
 ; each have an optional-"is"/optional-"begin" form whose node starts on a
 ; different line in each case, so neither can be anchored directly.
 [
@@ -39,7 +39,7 @@
   ; Subprogram and types
   (subprogram_definition)
   (record_type_definition)
-] @indent.begin
+] @indent
 
 [
   "begin"
@@ -58,16 +58,16 @@
   (end_loop)
   (end_record)
   (subprogram_end)
-] @indent.branch
+] @outdent
 
 (port_clause
-  ")" @indent.branch)
+  ")" @outdent)
 
 (generic_clause
-  ")" @indent.branch)
+  ")" @outdent)
 
 (association_list
-  ")" @indent.branch)
+  ")" @outdent)
 
 (parenthesis_group
-  ")" @indent.branch)
+  ")" @outdent)

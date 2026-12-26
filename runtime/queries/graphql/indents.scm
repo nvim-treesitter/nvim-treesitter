@@ -1,11 +1,9 @@
 [
   (definition)
   (selection)
-] @indent.begin
+] @indent
 
 [
   "{"
   "}"
-] @indent.branch
-
-"}" @indent.end
+] @outdent

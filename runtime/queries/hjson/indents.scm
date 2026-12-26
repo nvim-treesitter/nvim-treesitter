@@ -1,3 +1,3 @@
 ; inherits: json
 
-(comment) @indent.ignore
+(comment) @opaque

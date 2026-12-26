@@ -1,0 +1,1 @@
+theorem a (p : Prop)

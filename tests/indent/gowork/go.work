@@ -1,0 +1,10 @@
+go 1.22
+
+use (
+	./app
+	./lib
+)
+
+replace (
+	example.com/a => ../a
+)

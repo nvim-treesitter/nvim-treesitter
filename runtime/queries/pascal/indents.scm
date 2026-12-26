@@ -7,17 +7,45 @@
   (declArgs)
   (declUses)
   (declClass)
-  (exprArgs)
+  (exprCall)
   (exprSubscript)
   (exprBrackets)
   (exprParens)
   (recInitializer)
   (arrInitializer)
   (defaultValue)
-] @indent.begin
+] @indent
 
-(defProc
-  (block) @indent.begin)
+[
+  (block)
+  (try)
+  (repeat)
+  (case)
+] @indent
+
+; a single statement on the line after "then", "else" or "do"
+([
+  (if
+    then: (_) @indent)
+  (ifElse
+    then: (_) @indent)
+  (while
+    body: (_) @indent)
+  (for
+    body: (_) @indent)
+  (foreach
+    body: (_) @indent)
+  (with
+    body: (_) @indent)
+]
+  (#not-kind-eq? @indent "block")
+  (#set! scope "header"))
+
+; not for "else if"
+((ifElse
+  else: (_) @indent)
+  (#not-kind-eq? @indent "block" "if" "ifElse")
+  (#set! scope "header"))
 
 [
   (kEnd)
@@ -25,9 +53,11 @@
   (kDo)
   (kUntil)
   (kExcept)
-  (kElse)
   (kThen)
   (declSection)
   "]"
   ")"
-] @indent.branch
+] @outdent
+
+(case
+  (kElse) @outdent)

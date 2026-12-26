@@ -9,31 +9,12 @@
   (if)
   (let)
   (value_suffix)
-] @indent.begin
+] @indent
 
-[
-  "}"
-  "]"
-  ")"
-  ">"
-] @indent.end
+"}" @outdent
 
-[
-  "{"
-  "}"
-] @indent.branch
+"]" @outdent
 
-[
-  "["
-  "]"
-] @indent.branch
+")" @outdent
 
-[
-  "("
-  ")"
-] @indent.branch
-
-[
-  "<"
-  ">"
-] @indent.branch
+">" @outdent

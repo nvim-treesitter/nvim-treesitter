@@ -1,28 +1,35 @@
 [
+  (arguments)
+  (binary_expression)
   (block)
-  (struct_declaration)
   (enum_declaration)
-  (union_declaration)
-  (switch_expression)
-  (if_expression)
-  (while_expression)
   (for_expression)
+  (for_statement)
+  (if_expression)
+  (if_statement)
   (initializer_list)
-] @indent.begin
-
-(block
-  "}" @indent.end)
+  (parameters)
+  (struct_declaration)
+  (switch_expression)
+  (union_declaration)
+  (while_expression)
+  (while_statement)
+] @indent
 
 [
-  "("
   ")"
-  "["
   "]"
-  "{"
   "}"
-] @indent.branch
+  "else"
+] @outdent
 
 [
   (comment)
   (multiline_string)
-] @indent.ignore
+] @opaque
+
+(ERROR
+  [
+    "("
+    "{"
+  ] @indent @extend)

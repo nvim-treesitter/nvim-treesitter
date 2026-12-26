@@ -1,48 +1,35 @@
 [
-  (import_declaration)
-  (const_declaration)
-  (var_declaration)
-  (type_declaration)
-  (func_literal)
-  (literal_value)
-  (expression_case)
-  (communication_case)
-  (type_case)
-  (default_case)
+  (argument_list)
   (block)
-  (call_expression)
-  (parameter_list)
+  (communication_case)
+  (const_declaration)
+  (default_case)
+  (expression_case)
   (field_declaration_list)
+  (import_spec_list)
   (interface_type)
-] @indent.begin
+  (literal_value)
+  (parameter_list)
+  (type_case)
+  (type_declaration)
+  (var_spec_list)
+] @indent
 
-(literal_value
-  "}" @indent.branch)
-
-(block
-  "}" @indent.branch)
-
-(field_declaration_list
-  "}" @indent.branch)
-
-(interface_type
-  "}" @indent.branch)
-
-(const_declaration
-  ")" @indent.branch)
-
-(import_spec_list
-  ")" @indent.branch)
-
-(var_spec_list
-  ")" @indent.branch)
+; (the cases of a switch are not indented, so its closing brace is not outdented)
+([
+  ")"
+  "]"
+  "}"
+] @outdent
+  (#not-has-parent? @outdent expression_switch_statement type_switch_statement select_statement))
 
 [
-  "}"
-  ")"
-] @indent.end
+  (comment)
+  (raw_string_literal)
+] @opaque
 
-(parameter_list
-  ")" @indent.branch)
-
-(comment) @indent.ignore
+(ERROR
+  [
+    "("
+    "{"
+  ] @indent @extend)

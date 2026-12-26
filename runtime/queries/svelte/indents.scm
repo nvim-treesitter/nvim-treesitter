@@ -6,22 +6,7 @@
   (await_statement)
   (key_statement)
   (snippet_statement)
-] @indent.begin
-
-(if_end
-  "}" @indent.end)
-
-(each_end
-  "}" @indent.end)
-
-(await_end
-  "}" @indent.end)
-
-(key_end
-  "}" @indent.end)
-
-(snippet_end
-  "}" @indent.end)
+] @indent
 
 [
   (if_end)
@@ -31,4 +16,4 @@
   (await_end)
   (key_end)
   (snippet_end)
-] @indent.branch
+] @outdent

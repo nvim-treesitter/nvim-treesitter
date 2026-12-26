@@ -1,16 +1,16 @@
 [
   (json_object)
   (json_array)
-] @indent.begin
+] @indent
 
 [
   "}"
   "]"
-] @indent.branch
+] @outdent
 
-(xml_tag) @indent.begin
+(xml_tag) @indent
 
-(xml_close_tag) @indent.branch
+(xml_close_tag) @outdent
 
 ; Preserve payload whitespace when no injected-language indenter takes over.
-(multiline_string) @indent.auto
+(multiline_string) @opaque

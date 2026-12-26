@@ -11,9 +11,7 @@ local run = Runner:new('tests/indent/zig', {
 
 t.describe('indent Zig:', function()
   t.describe('whole file:', function()
-    run:whole_file('.', {
-      expected_failures = {},
-    })
+    run:whole_file('.', { scratch = true })
   end)
 
   t.describe('new lines:', function()

@@ -3,8 +3,8 @@
   (protocol_definition)
   (request_block)
   (response_block)
-] @indent.begin
+] @indent
 
-"}" @indent.end @indent.branch
+"}" @outdent
 
-(comment) @indent.auto
+(comment) @opaque

@@ -6,7 +6,7 @@
   (stab_clause)
   (tuple)
   (arguments)
-] @indent.begin
+] @indent
 
 [
   ")"
@@ -17,9 +17,9 @@
   "rescue"
   "}"
   "end"
-] @indent.end @indent.branch
+] @outdent
 
 ; Elixir pipelines are not indented, but other binary operator chains are
 ((binary_operator
-  operator: _ @_operator) @indent.begin
+  operator: _ @_operator) @indent
   (#not-eq? @_operator "|>"))

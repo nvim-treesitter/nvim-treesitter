@@ -5,20 +5,13 @@
   (parameters)
   (tuple_type)
   (record_type)
-] @indent.begin
-
-[
-  "end"
-  ")"
-  "]"
-  "}"
-] @indent.end
+] @indent
 
 [
   "end"
   ")"
   "}"
   "]"
-] @indent.branch
+] @outdent
 
-(comment) @indent.auto
+(comment) @opaque

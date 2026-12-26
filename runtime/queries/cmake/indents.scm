@@ -6,7 +6,7 @@
   (function_def)
   (macro_def)
   (block_def)
-] @indent.begin
+] @indent
 
 [
   (elseif_command)
@@ -17,10 +17,8 @@
   (endfunction_command)
   (endmacro_command)
   (endblock_command)
-] @indent.branch
+] @outdent
 
-")" @indent.branch
+")" @outdent
 
-")" @indent.end
-
-(argument_list) @indent.auto
+(argument_list) @opaque
