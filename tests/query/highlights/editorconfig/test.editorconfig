@@ -1,0 +1,13 @@
+# EditorConfig
+root = true
+# <- @property
+#    ^ @operator
+#      ^^^^ @string
+
+[*.{js,py}]
+#^ @character.special
+#  ^ @punctuation.bracket
+indent_style = space
+# <- @property
+indent_size = 4
+#             ^ @string

@@ -1,0 +1,35 @@
+module test.app
+// <- @keyword.type
+
+import "pkl:json"
+// <- @keyword.import
+
+abstract class Bird {
+// <- @keyword.modifier
+//       ^^^^^ @keyword.type
+//             ^^^^ @type
+  name: String = "x\n"
+//^^^^ @property
+//      ^^^^^^ @type
+//                 ^^ @string.escape
+  hidden age: Int? = null
+//^^^^^^ @keyword.modifier
+//                   ^^^^ @constant.builtin
+}
+
+function add(a: Int, b: Float): Int = a + 1
+// <- @keyword.function
+//       ^^^ @function.method
+//           ^ @variable.parameter
+//                                      ^ @operator
+//                                        ^ @number
+
+pigeon: Bird = new {
+// <- @property
+//             ^^^ @keyword.operator
+  name = if (true) "a" else add(1, 2.5)
+//       ^^ @keyword.conditional
+//           ^^^^ @boolean
+//                     ^^^^ @keyword.conditional
+//                                 ^^^ @number.float
+}
