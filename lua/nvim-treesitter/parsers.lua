@@ -154,7 +154,7 @@ return {
   },
   c_sharp = {
     install_info = {
-      revision = 'v0.25.0',
+      revision = 'v0.25.1',
       url = 'https://github.com/tree-sitter/tree-sitter-c-sharp',
     },
     tier = 1,
@@ -1390,7 +1390,7 @@ return {
   php = {
     install_info = {
       location = 'php',
-      revision = 'v0.25.2',
+      revision = 'v0.26.0',
       url = 'https://github.com/tree-sitter/tree-sitter-php',
     },
     readme_note = 'PHP with embedded HTML',
@@ -1400,7 +1400,7 @@ return {
   php_only = {
     install_info = {
       location = 'php_only',
-      revision = 'v0.25.2',
+      revision = 'v0.26.0',
       url = 'https://github.com/tree-sitter/tree-sitter-php',
     },
     readme_note = 'PHP without embedded HTML',
