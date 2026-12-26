@@ -28,7 +28,7 @@ local function fetch(info)
   local repo = info.url:gsub('^https://github%.com/', ''):gsub('%.git$', '')
   local path = (info.location and info.location .. '/' or '') .. 'src/node-types.json'
   local url = ('https://raw.githubusercontent.com/%s/%s/%s'):format(repo, info.revision, path)
-  return vim.system({ 'curl', '--silent', '--fail', '--location', url })
+  return vim.system({ 'curl', '-sSfL', '--retry', '3', url })
 end
 
 --- Visible named node types, anonymous nodes (quoted as in queries), and fields (`type.field`)
@@ -96,8 +96,9 @@ for _, lang in ipairs(langs) do
     )
     local before, after = fetch(o), fetch(n)
     local b, a = before:wait(), after:wait()
-    if b.code ~= 0 or a.code ~= 0 then
-      lines[#lines + 1] = 'Node types unavailable (no `src/node-types.json`).'
+    if b.stdout == '' or a.stdout == '' then -- (curl 8.14 can exit with 0 if `--retry` is used)
+      local err = vim.trim(assert(b.stdout == '' and b.stderr or a.stderr)):match('[^\n]*$')
+      lines[#lines + 1] = ('Node types unavailable (%s).'):format(err)
     else
       local old_types, new_types = collect(assert(b.stdout)), collect(assert(a.stdout))
       local count = #lines
