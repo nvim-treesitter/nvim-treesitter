@@ -44,10 +44,10 @@ Treesitter features for installed languages need to be enabled manually in a
       -- syntax highlighting, provided by Neovim
       vim.treesitter.start()
       -- folds, provided by Neovim
-      vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+      vim.wo.foldexpr = vim.treesitter.foldexpr
       vim.wo.foldmethod = 'expr'
       -- indentation, provided by nvim-treesitter
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo.indentexpr = require('nvim-treesitter').indentexpr
     end,
   })
 <
@@ -162,7 +162,7 @@ update([{languages}, {opts}])                         *nvim-treesitter.update()*
 indentexpr()                                      *nvim-treesitter.indentexpr()*
 
     Used to enable treesitter indentation for a language via >lua
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.bo.indentexpr = require('nvim-treesitter').indentexpr
 <
 get_available([{tier}])                        *nvim-treesitter.get_available()*
 
@@ -185,5 +185,123 @@ get_installed([{type}])                        *nvim-treesitter.get_installed()*
     Parameters: ~
     • {type}  `('queries'|parsers'?)` If specified, only show languages with
               installed queries or parsers, respectively.
+
+==============================================================================
+TROUBLESHOOTING                              *nvim-treesitter-troubleshooting*
+
+If something does not work, go through the following steps in order.
+
+1. Make sure Neovim and nvim-treesitter are up to date, restart Neovim, and
+   run |:TSUpdate|.
+2. Run `:checkhealth nvim-treesitter` and fix every reported error.
+3. Look for the problem below.
+4. Try to reproduce the problem without the rest of your configuration, see
+   |nvim-treesitter-minimal|. If it is gone, the cause is in your
+   configuration or in another plugin.
+
+Module 'nvim-treesitter.configs' not found ~
+
+Your configuration is for the `master` branch, which is a different plugin
+with a different API. Options like `ensure_installed`, `auto_install`, or
+`highlight = { enable = true }` have no effect here. Set up the plugin from
+scratch, see |nvim-treesitter-quickstart|, or specify the `master` branch in
+your plugin manager.
+
+No highlighting, folds, or indentation ~
+
+These are not enabled automatically. If a buffer has no highlighting, run >vim
+    :lua vim.treesitter.start()
+<
+- If this works, the call is missing for this filetype: check that your
+  |FileType| autocommand has the correct `pattern` (the value of 'filetype',
+  which can differ from the name of the parser) and is created before the file
+  is opened.
+- `No parser for language "xyz"`: the parser is not installed; run
+  `:TSInstall xyz`. If nvim-treesitter has no parser of that name, the
+  filetype has to be mapped to the correct one with
+  |vim.treesitter.language.register()|.
+- `Query error`: see the next section.
+- If there is no error, but still no highlighting, the queries may be missing.
+  They are links to the plugin directory and break if it is moved. Reinstall
+  the parser with, e.g., `:TSInstall! rust`; |:TSUpdate| is not enough.
+
+Query error: Invalid node type, field name, or structure ~
+
+The query does not match the parser. Both have to come from the same version
+of nvim-treesitter; parsers from other sources (such as the packages of a
+Linux distribution) are not supported. Another common cause is leftover files
+from a previous installation. `:checkhealth vim.treesitter` lists all parsers
+and queries with their location; if there are several parsers for a language,
+only the first one is used. It should be in the installation directory (by
+default, `stdpath('data')/site`), or in Neovim's own directory if it is
+bundled with Neovim and you have not installed it. For queries,
+nvim-treesitter's own should come first, except for those you have added
+yourself. Remove the files that do not belong there, reinstall the language
+with, e.g., `:TSInstall! lua`, and restart Neovim.
+
+A parser cannot be installed ~
+
+|:TSLog| shows the full error message.
+
+- Error during download: `curl` cannot reach the repository of the parser.
+  Check your connection and proxy settings.
+- Error during "tree-sitter build": the tree-sitter CLI has found no working C
+  compiler, or the wrong one. To test this without Neovim, clone the
+  repository of the parser and run `tree-sitter build` in it. For the
+  supported compilers, see
+  https://docs.rs/cc/latest/cc/#compile-time-requirements
+  Install the tree-sitter CLI with your package manager, not npm, or download
+  the `tree-sitter-cli-*.zip` for your platform from
+  https://github.com/tree-sitter/tree-sitter/releases
+  and put the executable in your `$PATH`.
+- Skipping unsupported language: there is no parser of this name. Note that
+  |nvim-treesitter.install()| expects languages, not filetypes.
+
+Wrong highlighting ~
+
+1. Put the cursor on the text and run |:Inspect|. Only groups listed under
+   "Treesitter" come from this plugin's queries. "Semantic Tokens" come from
+   a language server and take precedence; "Syntax" is Vim's regex
+   highlighting.
+2. Run |:InspectTree|. If there is an `ERROR` node at or before this place,
+   the parser does not understand the code. This cannot be fixed by queries;
+   report it to the repository of the parser, which is linked in
+   `SUPPORTED_LANGUAGES.md`.
+3. Otherwise, the query can be improved. If the highlight group is correct but
+   has the wrong color, change your colorscheme instead.
+
+Wrong indentation ~
+
+Check for `ERROR` nodes as above, and make sure that 'indentexpr' is the one
+from nvim-treesitter with >vim
+    :verbose set indentexpr?
+<
+Starting over ~
+
+To remove everything that nvim-treesitter has installed, quit Neovim and
+delete the directories `parser`, `parser-info`, and `queries` in the
+installation directory, including any files that you have put there yourself.
+Then start Neovim and install the languages again.
+
+                                                     *nvim-treesitter-minimal*
+Minimal configuration ~
+
+Save the following as `minimal.lua`, adapt the path, the language, and the
+filetype, and open a file with `nvim --clean -u minimal.lua`. The parser is
+installed to a separate directory, so that your own files are not used. >lua
+    vim.opt.runtimepath:prepend('/path/to/nvim-treesitter')
+    require('nvim-treesitter').setup({
+      install_dir = vim.fn.stdpath('cache') .. '/nvim-treesitter-minimal',
+    })
+    require('nvim-treesitter').install({ 'rust' }):wait(300000)
+    vim.api.nvim_create_autocmd('FileType', {
+      pattern = { 'rust' },
+      callback = function()
+        vim.treesitter.start()
+      end,
+    })
+<
+When you report a problem, include this file, an example, and the output of
+`:checkhealth nvim-treesitter`.
 
 vim:tw=78:ts=8:expandtab:noet:ft=help:norl:

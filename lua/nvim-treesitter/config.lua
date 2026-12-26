@@ -16,7 +16,7 @@ function M.setup(user_data)
   if user_data then
     if user_data.install_dir then
       user_data.install_dir = vim.fs.normalize(user_data.install_dir)
-      vim.o.rtp = user_data.install_dir .. ',' .. vim.o.rtp
+      vim.opt.rtp:prepend(user_data.install_dir)
     end
     config = vim.tbl_deep_extend('force', config, user_data)
   end
@@ -30,10 +30,14 @@ function M.get_install_dir(dir_name)
   local dir = vim.fs.joinpath(config.install_dir, dir_name)
 
   if not vim.uv.fs_stat(dir) then
-    local ok, err = pcall(vim.fn.mkdir, dir, 'p', '0755')
+    local is_new = not vim.uv.fs_stat(config.install_dir)
+    local ok, err = pcall(vim.fs.mkdir, dir, { parents = true })
     if not ok then
       local log = require('nvim-treesitter.log')
       log.error(err --[[@as string]])
+    elseif is_new then
+      -- Nvim skips directories that did not exist when it last read 'runtimepath'
+      vim.o.rtp = vim.o.rtp
     end
   end
   return dir
@@ -45,12 +49,14 @@ function M.get_installed(type)
   local installed = {} --- @type table<string, boolean>
   if not (type and type == 'parsers') then
     for f in vim.fs.dir(M.get_install_dir('queries')) do
-      installed[f] = true
+      installed[f] = f:sub(1, 1) ~= '.' or nil -- (hidden: being installed or removed)
     end
   end
   if not (type and type == 'queries') then
     for f in vim.fs.dir(M.get_install_dir('parser')) do
-      installed[vim.fn.fnamemodify(f, ':r')] = true
+      if f:sub(1, 1) ~= '.' then
+        installed[vim.fn.fnamemodify(f, ':r')] = true
+      end
     end
   end
   return vim.tbl_keys(installed)

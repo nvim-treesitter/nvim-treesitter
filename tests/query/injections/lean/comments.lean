@@ -9,6 +9,6 @@
 
 /-- Some *documentation* -/
 --    ^ @markdown
---                       ^ @!markdown
+--                       ^ !@markdown
 def a := "text"
---         ^ @!markdown
+--         ^ !@markdown

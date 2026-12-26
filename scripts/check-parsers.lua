@@ -1,13 +1,12 @@
 #!/usr/bin/env -S nvim -l
-vim.o.rtp = vim.o.rtp .. ',.'
+vim.opt.rtp:append('.')
 
 local configs = require('nvim-treesitter.parsers')
-local parsers = #_G.arg > 0 and { unpack(_G.arg) }
-  or require('nvim-treesitter.config').get_installed('parsers')
+local parsers = #_G.arg > 0 and _G.arg or require('nvim-treesitter.config').get_installed('parsers')
 
 local data = {} ---@type table[]
 local errors = {} ---@type string[]
-for _, lang in pairs(parsers) do
+for _, lang in ipairs(parsers) do
   if configs[lang] and configs[lang].install_info then
     local ok, info = pcall(vim.treesitter.language.inspect, lang)
     if not ok then
@@ -24,7 +23,7 @@ if #errors > 0 then
     print(err)
   end
   print('::endgroup::')
-  print('Check failed!\n')
+  print('Check failed!')
   vim.cmd.cq()
 else
   print('::group::State counts')
