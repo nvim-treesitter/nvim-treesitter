@@ -9,16 +9,12 @@
   (identifier) @variable.parameter)
 
 ; Types
-(parameter
-  type: (identifier) @type)
-
 ((identifier) @type
-  (#lua-match? @type "^[A-Z_][a-zA-Z0-9_]*"))
+  (#lua-match? @type "^_*[A-Z]"))
 
 (variable_declaration
-  (identifier) @type
-  "="
-  [
+  name: (identifier) @type
+  value: [
     (struct_declaration)
     (enum_declaration)
     (union_declaration)
@@ -44,10 +40,6 @@
   .
   member: (identifier) @constant)
 
-(enum_declaration
-  (container_field
-    type: (identifier) @constant))
-
 ; Labels
 (block_label
   (identifier) @label)
@@ -57,8 +49,7 @@
 
 ; Fields
 (field_initializer
-  .
-  (identifier) @variable.member)
+  name: (identifier) @variable.member)
 
 (field_expression
   (_)
@@ -67,11 +58,94 @@
 (container_field
   name: (identifier) @variable.member)
 
-(initializer_list
-  (assignment_expression
-    left: (field_expression
-      .
-      member: (identifier) @variable.member)))
+(enum_declaration
+  (container_field
+    name: (identifier) @constant))
+
+; Names in type positions
+(variable_declaration
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(container_field
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(parameter
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(function_declaration
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(function_signature
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(pointer_type
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(slice_type
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(array_type
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(error_union_type
+  error: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(error_union_type
+  ok: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(struct_initializer
+  type: [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
+
+(nullable_type
+  [
+    (identifier) @type
+    (field_expression
+      member: (identifier) @type)
+  ])
 
 ; Functions
 (builtin_identifier) @function.builtin
@@ -87,9 +161,12 @@
   name: (identifier) @function)
 
 ; Modules
+((builtin_identifier) @keyword.import
+  (#any-of? @keyword.import "@import" "@cImport"))
+
 (variable_declaration
-  (identifier) @module
-  (builtin_function
+  name: (identifier) @module
+  value: (builtin_function
     (builtin_identifier) @keyword.import
     (#any-of? @keyword.import "@import" "@cImport")))
 
@@ -178,6 +255,7 @@
   "extern"
   "comptime"
   "packed"
+  "bitpack"
   "threadlocal"
 ] @keyword.modifier
 
@@ -244,6 +322,9 @@
 ] @string
   (#set! "priority" 95))
 
+(multiline_string
+  "\\\\" @punctuation.special)
+
 (integer) @number
 
 (float) @number.float
@@ -278,4 +359,5 @@
 (comment) @comment @spell
 
 ((comment) @comment.documentation
-  (#lua-match? @comment.documentation "^//!"))
+  (#lua-match? @comment.documentation "^//[!/]")
+  (#not-lua-match? @comment.documentation "^////"))

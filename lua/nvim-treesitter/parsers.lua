@@ -2329,7 +2329,7 @@ return {
   },
   zig = {
     install_info = {
-      revision = '3de9d9f3419c7cf3d95551039f46c81255b17adc',
+      revision = '1cd0cd79b3a55404850df13f1f21ef7b304da95f',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-zig',
     },
     tier = 2,
