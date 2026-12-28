@@ -182,7 +182,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [mermaid](https://github.com/monaqa/tree-sitter-mermaid) | unstable | `HFIJ `
 [meson](https://github.com/tree-sitter-grammars/tree-sitter-meson) | unstable | `HFIJ `
 [mlir](https://github.com/artagnon/tree-sitter-mlir) | unstable | `H  JL`
-[nasm](https://github.com/naclsn/tree-sitter-nasm) | unstable | `H  J `
+[nasm](https://github.com/naclsn/tree-sitter-nasm) | unmaintained | `H  J `
 [nginx](https://github.com/opa-oz/tree-sitter-nginx) | unstable | `HF J `
 [nickel](https://github.com/nickel-lang/tree-sitter-nickel) | unstable | `H IJ `
 [nim](https://github.com/alaviss/tree-sitter-nim) | unstable | `HF JL`
