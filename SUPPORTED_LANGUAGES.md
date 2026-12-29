@@ -290,6 +290,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [templ](https://github.com/vrischmann/tree-sitter-templ) | unstable | `HF J `
 [tera](https://github.com/uncenter/tree-sitter-tera) | stable | `H  J `
 [terraform](https://github.com/tree-sitter-grammars/tree-sitter-hcl) | unstable | `HFIJ `
+[test](https://github.com/tree-sitter-grammars/tree-sitter-test)[^test] | unstable | `HF J `
 [textproto](https://github.com/PorterAtGoogle/tree-sitter-textproto) | unstable | `HFIJ `
 [thrift](https://github.com/tree-sitter-grammars/tree-sitter-thrift) | unstable | `HFIJL`
 [tiger](https://github.com/ambroisie/tree-sitter-tiger) | unstable | `HFIJL`
@@ -355,4 +356,5 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [^sflog]: Salesforce debug log
 [^slang]: Shader Slang
 [^snl]: EPICS Sequencer's SNL files
+[^test]: Tree-sitter corpus tests
 <!--parserinfo-->
