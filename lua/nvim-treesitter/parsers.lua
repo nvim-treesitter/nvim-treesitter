@@ -258,6 +258,14 @@ return {
     },
     tier = 2,
   },
+  cst = {
+    install_info = {
+      revision = 'd0c89f7b10f31b9fcc017634882379232a489fe7',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-cst',
+    },
+    readme_note = 'Tree-sitter CST output',
+    tier = 2,
+  },
   csv = {
     install_info = {
       location = 'csv',
