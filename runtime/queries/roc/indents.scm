@@ -10,7 +10,7 @@
   (tuple_expr)
   "import"
   (module_exposes)
-  (exposing)
+  (exposes_list)
   ;patterns
   (record_pattern)
   (tuple_pattern)
@@ -40,6 +40,30 @@
 ;   (#set! indent.open_delimiter "[")
 ;   (#set! indent.close_delimiter "]"))
 (expr_body) @indent.begin
+
+(anon_fun_expr
+  body: (_) @indent.begin)
+
+(match_branch
+  expr: (_) @indent.begin)
+
+(parenthesized_expr
+  expression: (_) @indent.begin)
+
+(value_declaration
+  body: (_) @indent.begin)
+
+(var_declaration
+  body: (_) @indent.begin)
+
+(expect
+  body: (_) @indent.begin)
+
+(crash_expr
+  message: (_) @indent.begin)
+
+(early_return_expr
+  body: (_) @indent.begin)
 
 (ERROR
   "=") @indent.begin

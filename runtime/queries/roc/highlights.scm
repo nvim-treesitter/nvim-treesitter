@@ -3,30 +3,61 @@
 
 (identifier) @variable
 
-(concrete_type) @type
+[
+  (concrete_type)
+  (bound_variable)
+  (literal_type_suffix)
+  (record_builder_suffix)
+] @type
+
+((concrete_type) @type.builtin
+  (#any-of? @type.builtin
+    "Bool" "Box" "Dec" "Dict" "F32" "F64" "Hasher" "I8" "I16" "I32" "I64" "I128" "Iter" "List" "Set"
+    "Str" "Stream" "Try" "U8" "U16" "U32" "U64" "U128"))
+
+(alias_type_def
+  name: [
+    (apply_type
+      (concrete_type) @type.definition)
+    (where_alias_name
+      (concrete_type) @type.definition)
+  ])
+
+(opaque_type_def
+  name: (apply_type
+    (concrete_type) @type.definition))
+
+(nominal_type_def
+  name: (apply_type
+    (concrete_type) @type.definition))
 
 ;---annotations----
 (annotation_type_def
-  (annotation_pre_colon
-    (identifier) @type))
-
-(annotation_type_def
-  (annotation_pre_colon
+  name: (annotation_pre_colon
     (identifier) @function)
+  ":"
+  .
   (function_type))
 
-;----decleration types----
-(value_declaration
-  (decl_left
-    (identifier_pattern
-      (identifier) @variable.parameter)))
+(annotation_type_def
+  name: (annotation_pre_colon
+    (identifier) @function)
+  ":"
+  .
+  (where_implements
+    type: (function_type)))
+
+(static_dispatch_target
+  (identifier) @function.method)
+
+; methods that are derived by the compiler
+(inferred_associated_annotation
+  name: (annotation_pre_colon
+    (identifier) @function.method)
+  (#any-of? @function.method "is_eq" "to_hash" "parser_for" "encoder_for" "map" "map!"))
 
 ;---records----
 (field_name) @variable.member
-
-(record_field_pattern
-  (_
-    (identifier) @variable))
 
 ;matches the second identifier and all subsequent ones
 (field_access_expr
@@ -45,12 +76,13 @@
 
 ;-----Punctuation----
 [
-  "?"
   (arrow)
   (fat_arrow)
-  "|"
   ","
   ":"
+  "."
+  (optional_access)
+  (optional_field)
 ] @punctuation.delimiter
 
 [
@@ -60,22 +92,56 @@
   "}"
   "["
   "]"
+  ".("
+  ".{"
 ] @punctuation.bracket
 
+(anon_fun_expr
+  "|" @punctuation.bracket)
+
 [
-  "|"
+  "="
   "&"
   ".."
+  (colon_equals)
+  (double_colon)
+  (default_value)
   (operator)
+  (operator_identifier)
+  (try_operator)
 ] @operator
 
-(wildcard_pattern) @character.special
+(disjunct_pattern
+  "|" @operator)
+
+(prefixed_expression
+  [
+    "!"
+    "*"
+    "-"
+    "^"
+  ] @operator)
+
+(operator
+  [
+    "and"
+    "or"
+  ] @keyword.operator)
+
+[
+  (wildcard_pattern)
+  (inferred)
+  ".*"
+] @character.special
+
+(platform_exposed_item
+  "*" @character.special)
 
 [
   "if"
   "else"
   "else if"
-  (match)
+  "match"
 ] @keyword.conditional
 
 [
@@ -85,50 +151,103 @@
   (break_expr)
 ] @keyword.repeat
 
+; `requires { [Model : model] for main : ... }` is not a loop
+(requires_for_clause
+  "for" @keyword)
+
 "return" @keyword.return
 
 "crash" @keyword.exception
 
 [
-  (as)
   "as"
-  (to)
+  "to"
   "var"
+  "where"
 ] @keyword
 
 ;----headers-----
 [
-  "app"
-  "expect"
   "hosted"
-  "package"
+  "packages"
+  "platform"
+  "requires"
+  "targets"
 ] @keyword
 
-"module" @keyword.type
+[
+  "app"
+  "module"
+  "package"
+] @keyword.type
 
-"import" @keyword.import
+(platform_header
+  "platform" @keyword.type)
+
+[
+  "import"
+  "exposes"
+  "exposing"
+  "provides"
+] @keyword.import
+
+(import_expr
+  "as" @keyword.import)
+
+(import_file_expr
+  "as" @keyword.import)
+
+(renamed_exposed_item
+  "as" @keyword.import)
+
+(import_ident
+  (identifier) @module)
 
 (value_declaration
-  (decl_left
+  pattern: (decl_left
     (identifier_pattern
       (identifier) @function))
-  (expr_body
-    (anon_fun_expr)))
+  body: (anon_fun_expr))
 
 ;----tags----
-(tags_type
-  (tag_type) @constructor)
+(tag_name) @constructor
 
-(tag) @constructor
+(tag
+  (identifier) @constructor)
+
+; the name in `Type.(value)` and `Type.{ field: value }` is a type
+(nominal_constructor_expr
+  (tag
+    (identifier) @type))
+
+(nominal_constructor_pattern
+  (tag
+    (identifier) @type))
+
+(nominal_record_expr
+  (tag
+    (identifier) @type))
+
+(nominal_record_pattern
+  (tag
+    (identifier) @type))
 
 ;-----builtins----
-(variable_expr
-  (module) @module
-  (identifier) @boolean
-  (#any-of? @boolean "true" "false")
-  (#eq? @module "Bool"))
+[
+  "true"
+  "false"
+] @boolean
 
-"dbg" @keyword.debug
+(tag
+  (module) @_module
+  (identifier) @boolean
+  (#eq? @_module "Bool")
+  (#any-of? @boolean "True" "False"))
+
+[
+  "dbg"
+  "expect"
+] @keyword.debug
 
 ;----function invocations ----
 (function_call_pnc_expr
@@ -137,13 +256,17 @@
 
 (function_call_pnc_expr
   caller: (field_access_expr
-    (identifier) @function.call .))
+    (identifier) @function.method.call .))
 
 (bin_op_expr
   (operator
-    "|>") @operator
+    [
+      "|>"
+      "->"
+    ])
+  .
   (variable_expr
-    (identifier) @function))
+    (identifier) @function.call))
 
 ;----function arguments----
 (argument_patterns
@@ -161,6 +284,14 @@
       (identifier_pattern
         (identifier) @variable.parameter))))
 
+(argument_patterns
+  (_
+    (spread_pattern
+      (identifier) @variable.parameter)))
+
+(argument_patterns
+  (wildcard_pattern) @variable.parameter.builtin)
+
 ;-----consts-----
 [
   (int)
@@ -173,6 +304,32 @@
 [
   (string)
   (multiline_string)
+  (name)
 ] @string
 
+(package_uri) @string.special.url
+
+(package_ref
+  (string) @string.special.url)
+
+(import_file_expr
+  (string) @string.special.path)
+
+(const_pattern
+  (string_pattern_capture)) @string
+
 (char) @character
+
+(escape_char) @string.escape
+
+(interpolation_char
+  [
+    "${"
+    "}"
+  ] @punctuation.special)
+
+(string_pattern_capture
+  [
+    "${"
+    "}"
+  ] @punctuation.special)
