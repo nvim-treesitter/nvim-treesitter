@@ -1,0 +1,8 @@
+% vim:ft=expl3
+% TODO: use the other backend
+% ^ @comment
+\lua_now:e { tex.print("\int_use:N \l_module_count_int") }
+% ^ !@lua
+%             ^ @lua
+\tl_set:Nn \l_module_name_tl { name }
+%                               ^ !@lua

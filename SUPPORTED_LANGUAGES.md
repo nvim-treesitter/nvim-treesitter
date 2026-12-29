@@ -75,6 +75,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [embedded_template](https://github.com/tree-sitter/tree-sitter-embedded-template) | unstable | `H  J `
 [enforce](https://github.com/simonvic/tree-sitter-enforce) | stable | `HFIJL`
 [erlang](https://github.com/WhatsApp/tree-sitter-erlang) | stable | `HF J `
+[expl3](https://github.com/NvimTeX/tree-sitter-expl3)[^expl3] | unstable | `HF J `
 [facility](https://github.com/FacilityApi/tree-sitter-facility) | unstable | `HFIJ `
 [faust](https://github.com/khiner/tree-sitter-faust) | stable | `H  J `
 [fennel](https://github.com/alexmozaidze/tree-sitter-fennel) | unstable | `HF JL`
@@ -338,6 +339,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [^bp]: Android Blueprint
 [^cst]: Tree-sitter CST output
 [^ecma]: queries required by javascript, typescript, tsx, qmljs
+[^expl3]: LaTeX3 programming layer
 [^gap]: GAP system
 [^gaptst]: GAP system test files
 [^gdscript]: Godot
