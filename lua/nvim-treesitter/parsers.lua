@@ -458,6 +458,14 @@ return {
     },
     tier = 1,
   },
+  expl3 = {
+    install_info = {
+      revision = '60b4297ba0289dfd20945d21b579e90b491b6355',
+      url = 'https://github.com/NvimTeX/tree-sitter-expl3',
+    },
+    readme_note = 'LaTeX3 programming layer',
+    tier = 2,
+  },
   facility = {
     install_info = {
       revision = 'e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb',

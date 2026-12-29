@@ -1,0 +1,55 @@
+% vim:ft=expl3
+\tl_new:N \l_module_name_tl
+% <- @function.call
+%          ^ @variable
+\tl_const:Nn \c_module_version_tl { 1.0 }
+%             ^ @constant
+%                                    ^ @number
+
+\cs_new_protected:Npn \module_greet:nn #1#2 % TODO: greet everyone
+% <- @keyword.function
+%                      ^ @function
+%                                      ^ @variable.parameter
+%                                           ^ @comment
+  {
+% ^ @punctuation.bracket
+    \bool_if:NTF \c_true_bool
+%    ^ @keyword.conditional
+%                 ^ @boolean
+      { \tl_set:Nn \l_module_name_tl { #1 ~ #2 } }
+%        ^ @function.call
+%        ^ !@keyword.conditional
+%                                         ^ @character.special
+      { \tex_hbox:D { \textbf { #1 } } }
+%        ^ @function.builtin
+%                      ^ @function.macro
+    \clist_map_inline:nn { a , b } { \module_item:n {##1} }
+%    ^ @keyword.repeat
+%                            ^ @punctuation.delimiter
+%                                                    ^ @variable.parameter
+  }
+
+\prg_new_conditional:Npnn \module_if_odd:n #1 { T , F , TF }
+%^ @keyword.function
+%                          ^ @function
+  {
+    \int_compare:nNnTF { \int_mod:nn { #1 } { 2 } } = { 1 }
+%    ^ @keyword.conditional
+%                                                   ^ @operator
+      { \prg_return_true: }
+%        ^ @keyword.return
+      { \prg_return_false: }
+%        ^ @keyword.return
+  }
+
+\keys_define:nn { module }
+% ^ @function.call
+  {
+    name .tl_set:N = \l_module_name_tl ,
+%   ^ @property
+%         ^ @attribute
+%                  ^ @operator
+    name .initial:n = World ,
+%   ^ @property
+%         ^ @attribute
+  }
