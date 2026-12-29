@@ -1,4 +1,4 @@
-local query = vim.treesitter.query
+local query = require('vim.treesitter.query')
 
 local predicates = {
   ---@param match table<integer,TSNode[]>
