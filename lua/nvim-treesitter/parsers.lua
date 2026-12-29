@@ -2041,6 +2041,14 @@ return {
     requires = { 'hcl' },
     tier = 2,
   },
+  test = {
+    install_info = {
+      revision = '718f1a453ee8aa0067b2e0fd311a7a1897200408',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-test',
+    },
+    readme_note = 'Tree-sitter corpus tests',
+    tier = 2,
+  },
   textproto = {
     install_info = {
       revision = '568471b80fd8793d37ed01865d8c2208a9fefd1b',
