@@ -1099,8 +1099,8 @@ return {
   },
   lean = {
     install_info = {
-      branch = 'rewrite',
-      revision = '6f4ce06431950cbc75b1f85c946ec2aab876381e',
+      generate = true,
+      revision = 'edb715897117c2d57e4e55e40d7bc588e20bb1d7',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-lean',
     },
     tier = 2,
