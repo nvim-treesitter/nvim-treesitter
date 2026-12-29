@@ -46,6 +46,7 @@ Language | Tier | Queries
 [cpon](https://github.com/tree-sitter-grammars/tree-sitter-cpon) | unstable | `HFIJL`
 [cpp](https://github.com/tree-sitter/tree-sitter-cpp) | unstable | `HFIJL`
 [css](https://github.com/tree-sitter/tree-sitter-css) | unstable | `HFIJ `
+[cst](https://github.com/tree-sitter-grammars/tree-sitter-cst)[^cst] | unstable | `H    `
 [csv](https://github.com/tree-sitter-grammars/tree-sitter-csv) | unstable | `H    `
 [cuda](https://github.com/tree-sitter-grammars/tree-sitter-cuda) | stable | `HFIJL`
 [cue](https://github.com/cue-lang/tree-sitter-cue) | stable | `HFIJL`
@@ -335,6 +336,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [ziggy_schema](https://github.com/kristoff-it/ziggy) | unstable | `H IJ `
 [zsh](https://github.com/georgeharker/tree-sitter-zsh) | stable | `HF JL`
 [^bp]: Android Blueprint
+[^cst]: Tree-sitter CST output
 [^ecma]: queries required by javascript, typescript, tsx, qmljs
 [^gap]: GAP system
 [^gaptst]: GAP system test files
