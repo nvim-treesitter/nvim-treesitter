@@ -217,7 +217,8 @@ return {
   },
   commonlisp = {
     install_info = {
-      revision = '5d54a8acf5917fda6457dc563c5d06eb1945e9db',
+      generate = true,
+      revision = '78bc7494c66c03b2f394758231b4afdda2199ccd',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-commonlisp',
     },
     tier = 2,
@@ -783,7 +784,8 @@ return {
   },
   haskell = {
     install_info = {
-      revision = '35084cef23f7e25869b3650b36937dbd4c1f59f6',
+      generate = true,
+      revision = '93a66d79eb90c5e81bd4a2d71694c749bdf69c95',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-haskell',
     },
     tier = 2,
@@ -1022,7 +1024,7 @@ return {
   julia = {
     install_info = {
       generate = true,
-      revision = '6a23d82eed30a608be3092a3097f0cb9ea7c8ffb',
+      revision = '8417f730c0604d6ddf6e7fb90fb76d1c54453a37',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-julia',
     },
     tier = 2,
@@ -1108,7 +1110,7 @@ return {
   lean = {
     install_info = {
       generate = true,
-      revision = 'edb715897117c2d57e4e55e40d7bc588e20bb1d7',
+      revision = 'abde1ba2c73f701451975e009a08d3d283555632',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-lean',
     },
     tier = 2,
@@ -1321,7 +1323,8 @@ return {
   },
   objc = {
     install_info = {
-      revision = '5d70a4c66f220c4ed49f4a74aad13252174b76c3',
+      generate = true,
+      revision = 'fbf8cb254f5ef8c7686f9881807f08d42d262074',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-objc',
     },
     requires = { 'c' },
