@@ -4,7 +4,7 @@
 %          ^ @variable
 \tl_const:Nn \c_module_version_tl { 1.0 }
 %             ^ @constant
-%                                    ^ @number
+%                                    ^ @number.float
 
 \cs_new_protected:Npn \module_greet:nn #1#2 % TODO: greet everyone
 % <- @keyword.function
@@ -40,7 +40,23 @@
 %        ^ @keyword.return
       { \prg_return_false: }
 %        ^ @keyword.return
+    \if_int_compare:w 1 < 2 \else: \fi:
+%    ^ @keyword.conditional
+%                     ^ @number
+%                     ^ !@number.float
+%                            ^ @keyword.conditional
+%                                   ^ @keyword.conditional
   }
+
+\prg_gset_protected_conditional:Npnn \module_if_even:n #1 { TF }
+% <- @keyword.function
+%                                     ^ @function
+\str_case:nn { a } { { a } { \str_lower_case:n { B } } }
+% <- @keyword.conditional
+%                             ^ @function.call
+%                             ^ !@keyword.conditional
+\token_case_meaning:Nn \l_tmpa_token { }
+% <- @keyword.conditional
 
 \keys_define:nn { module }
 % ^ @function.call
