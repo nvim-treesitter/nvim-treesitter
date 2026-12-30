@@ -203,7 +203,7 @@ return {
   },
   cmake = {
     install_info = {
-      revision = 'v0.7.6',
+      revision = 'v0.7.7',
       url = 'https://github.com/uyha/tree-sitter-cmake',
     },
     tier = 1,
