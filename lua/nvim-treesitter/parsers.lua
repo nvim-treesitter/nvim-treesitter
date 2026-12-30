@@ -90,7 +90,7 @@ return {
   },
   bibtex = {
     install_info = {
-      revision = 'f4228a7c684fd1efb0dd49690880921fb1564caf',
+      revision = 'cd1821a85065d19c8511a19792ba7de034747fe7',
       url = 'https://github.com/NvimTeX/tree-sitter-bibtex',
     },
     tier = 2,
@@ -261,7 +261,7 @@ return {
   },
   cst = {
     install_info = {
-      revision = 'd0c89f7b10f31b9fcc017634882379232a489fe7',
+      revision = '7cf90ba553bd22f9ade01d88315798d3daf2e42c',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-cst',
     },
     readme_note = 'Tree-sitter CST output',
@@ -807,7 +807,7 @@ return {
   },
   hcl = {
     install_info = {
-      revision = '1f2253a17b5038763b11e9b4160373486600a945',
+      revision = 'ab500d33245a48ddd76a95e75877c26711d31120',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-hcl',
     },
     tier = 2,
@@ -1259,7 +1259,7 @@ return {
   mlir = {
     install_info = {
       generate = true,
-      revision = '1750e08d16bade35bae71d980abb8c21e8244b83',
+      revision = '1f9d500117b15d8ef0cc80991225f89daed96c29',
       url = 'https://github.com/artagnon/tree-sitter-mlir',
     },
     tier = 2,
@@ -1372,7 +1372,7 @@ return {
   },
   odin = {
     install_info = {
-      revision = '54fe83bd6a255604c020183ea0b3a1703878a23c',
+      revision = '5137c097d4817df3117165d8691eef81ad7b4bcd',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-odin',
     },
     tier = 2,
@@ -1893,7 +1893,7 @@ return {
   sql = {
     install_info = {
       branch = 'gh-pages',
-      revision = 'df94628d6880d4850573bd8e632959b118c457de',
+      revision = '3330a4b0ae331221b0ff9264224e8310acddc384',
       url = 'https://github.com/derekstride/tree-sitter-sql',
     },
     tier = 2,
@@ -1974,7 +1974,7 @@ return {
   swift = {
     install_info = {
       generate = true,
-      revision = 'c4456e1a75ec9654396105144a0ba289a0ccd473',
+      revision = 'cfa327833a465b80e38add31f0bfe5764d0dc01d',
       url = 'https://github.com/alex-pinkus/tree-sitter-swift',
     },
     tier = 2,
@@ -2024,7 +2024,7 @@ return {
   },
   tcl = {
     install_info = {
-      revision = '180bdc9db551fe28403c378629776de4582f57f1',
+      revision = 'f63a8c2dcc79ace3bfaf5cf72a4d0f87773606e4',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-tcl',
     },
     tier = 2,
@@ -2054,7 +2054,7 @@ return {
   terraform = {
     install_info = {
       location = 'dialects/terraform',
-      revision = '1f2253a17b5038763b11e9b4160373486600a945',
+      revision = 'ab500d33245a48ddd76a95e75877c26711d31120',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-hcl',
     },
     requires = { 'hcl' },
@@ -2062,7 +2062,7 @@ return {
   },
   test = {
     install_info = {
-      revision = '718f1a453ee8aa0067b2e0fd311a7a1897200408',
+      revision = '81ebbc669edb0f95c53fa924c7d6d75ff0b985fe',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-test',
     },
     readme_note = 'Tree-sitter corpus tests',
@@ -2334,7 +2334,7 @@ return {
   },
   yaml = {
     install_info = {
-      revision = 'aac6d687dae4391131dfb1cc5eb002c21bb34a44',
+      revision = '53883504a69172b4d9e94684ebeacf0b53dc1d83',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-yaml',
     },
     tier = 2,
@@ -2356,7 +2356,7 @@ return {
   },
   zig = {
     install_info = {
-      revision = '1cd0cd79b3a55404850df13f1f21ef7b304da95f',
+      revision = '6cf5c45cdfeaf7cb2691fb35927b4794380ae1f6',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-zig',
     },
     tier = 2,
