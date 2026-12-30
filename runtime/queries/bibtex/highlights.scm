@@ -28,20 +28,25 @@
 (field
   name: (identifier) @property)
 
+; The name of a string, as in `month = jan`
 (token
-  (identifier) @variable.parameter)
+  (identifier) @constant)
 
 [
   (brace_word)
   (quote_word)
 ] @string
 
+; The names of fields are case-insensitive
 ((field
   name: (identifier) @_url
   value: (value
     (token
-      (brace_word) @string.special.url)))
-  (#any-of? @_url "url" "doi"))
+      [
+        (brace_word)
+        (quote_word)
+      ] @string.special.url)))
+  (#any-of? @_url "url" "Url" "URL" "doi" "Doi" "DOI"))
 
 [
   (key_brace)
