@@ -22,7 +22,7 @@ Language | Tier | Queries
 [bash](https://github.com/tree-sitter/tree-sitter-bash) | unstable | `HFIJL`
 [bass](https://github.com/vito/tree-sitter-bass) | unstable | `HFIJL`
 [beancount](https://github.com/polarmutex/tree-sitter-beancount) | unstable | `HF J `
-[bibtex](https://github.com/latex-lsp/tree-sitter-bibtex) | unstable | `HFIJ `
+[bibtex](https://github.com/NvimTeX/tree-sitter-bibtex) | unstable | `HFIJ `
 [bicep](https://github.com/tree-sitter-grammars/tree-sitter-bicep) | unstable | `HFIJL`
 [bitbake](https://github.com/tree-sitter-grammars/tree-sitter-bitbake) | unstable | `HFIJL`
 [blade](https://github.com/EmranMR/tree-sitter-blade) | unstable | `HFIJ `
