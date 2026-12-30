@@ -22,6 +22,9 @@ local KINDS = {
   ['opaque'] = 'opaque',
 }
 
+-- A node inside which injected languages do not indent lines.
+local NO_INJECTION = 'indent.no-injection'
+
 -- Captures of the previous indent module, which are no longer supported.
 local PREVIOUS = {
   'indent.begin',
@@ -314,6 +317,22 @@ local function layer_at(parser, pos)
       or (erow == row and ecol <= to)
   end
 
+  --- Checks whether the position is in a node whose lines are not indented by an injected language.
+  ---@param query vim.treesitter.Query
+  ---@param root TSNode
+  ---@return boolean
+  local function prevents_injection(query, root)
+    if not vim.list_contains(query.captures, NO_INJECTION) then
+      return false
+    end
+    for id, node in query:iter_captures(root, 0, row, row + 1) do
+      if query.captures[id] == NO_INJECTION and not outside(node:range()) then
+        return true
+      end
+    end
+    return false
+  end
+
   local best_root, best_query, best_injected ---@type TSNode?, vim.treesitter.Query?, boolean?
 
   ---@param ltree vim.treesitter.LanguageTree
@@ -336,6 +355,9 @@ local function layer_at(parser, pos)
         end
         if candidate then
           best_root, best_query, best_injected = root, query, injected
+          if prevents_injection(query, root) then
+            return
+          end
         end
       end
     end

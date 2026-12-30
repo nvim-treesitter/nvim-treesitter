@@ -468,6 +468,7 @@ A node can have both forms of `@indent`; it then opens two scopes.
 ```
 * `@extend`: for languages that end blocks by indentation. The node also covers a new line directly after it. `@extend.prevent-once` on a node inside it (e.g., `(return_statement)`) ends this once.
 * `@opaque`: lines that begin inside this node (multi-line strings, comments) keep their indentation.
+* `@indent.no-injection`: the lines inside this node are indented by this query, even if they are in an injected language that has its own (e.g., LaTeX in a BibTeX value, which is aligned like any other text).
 
 Code that is being typed is often incomplete. A node that the parser closed with a `MISSING` token counts as still open. An opening token without its closing token usually ends up in an `ERROR` node, which a query can match:
 ```query
@@ -488,7 +489,7 @@ This works if the token is the last one before the new line. If more text follow
 - Outside of any scope, a line that begins with an `@outdent` node is indented one level less than the previous line. (This is the case in unfinished code, where the block that a typed `else` or `end` belongs to is not a node yet.)
 - A line in an `ERROR` node keeps its indent, unless a capture on a node inside the `ERROR` node applies to it: the `ERROR` node hides the structure between the line and the nodes around it. (This does not affect new lines.)
 - A node can have both `@indent` and `@outdent`: its first line is outdented, and the lines after it are indented relative to that line (for example an `else` clause that includes its body).
-- In an injected language, the query of that language is used, except for the first line of the injected text, which is indented by the language around it.
+- In an injected language, the query of that language is used, except for the first line of the injected text, which is indented by the language around it, and for lines in a node captured `@indent.no-injection` by the language around it.
 - Typing a key in `'indentkeys'` indents the current line again. These keys are set by the filetype plugin (if any), not by the query.
 
 #### Debugging

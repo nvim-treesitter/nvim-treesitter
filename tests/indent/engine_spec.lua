@@ -704,6 +704,28 @@ t.describe('indent module:', function()
     }, lines[2])
   end)
 
+  t.it('@indent.no-injection indents injected text with the query around it', function()
+    local query = [=[
+      (arguments) @indent
+      (string "]]" @outdent)
+    ]=]
+    local text = [=[
+      vim.cmd([[
+          if a
+              echo b
+          endif
+      ]])
+    ]=]
+    -- by default, the block is indented by the Vim query
+    check({ lang = 'lua', query = query, text = text, scratch = false, new = { [2] = 8 } })
+    check({
+      lang = 'lua',
+      query = query .. '(string) @indent.no-injection',
+      text = text:gsub('    echo', 'echo'),
+      new = { [2] = 4, [3] = 4 },
+    })
+  end)
+
   t.it('reports an invalid query once', function()
     local result = sut.exec_lua(function()
       local dir = vim.fn.tempname()

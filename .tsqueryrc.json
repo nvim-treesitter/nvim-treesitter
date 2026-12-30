@@ -136,6 +136,7 @@
 
       "indent": "The lines after the first line of this node, through its last line, are indented one level. Nodes that open on the same line count once. With `(#set! scope \"header\")`, the indented lines start after the first line of the node's parent.",
       "indent.always": "Like `@indent`, but always counts.",
+      "indent.no-injection": "The lines inside this node are not indented by the query of an injected language.",
       "outdent": "A line that begins with this node is indented one level less.",
       "align": "The lines inside this node are aligned with the `@anchor` node of the same pattern, if that is on the first line of this node.",
       "anchor": "The node that an `@align` node is aligned with.",
