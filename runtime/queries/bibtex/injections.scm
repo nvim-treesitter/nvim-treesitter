@@ -9,7 +9,8 @@
   name: (identifier) @_name
   value: (value
     (token) @injection.content))
-  (#not-any-of? @_name "doi" "DOI" "eprint" "file" "url" "URL")
+  (#not-any-of? @_name
+    "doi" "Doi" "DOI" "eprint" "Eprint" "EPRINT" "file" "File" "FILE" "url" "Url" "URL")
   (#lua-match? @injection.content "[\\$]")
   (#set! injection.include-children)
   (#set! injection.language "tex"))

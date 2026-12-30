@@ -1,0 +1,27 @@
+@STRING{jan = "January"}
+% <- @keyword
+@Article{lower,
+% <- @keyword
+  url = {https://example.org},
+%        ^ @string.special.url
+  doi = {10.1000/182},
+%        ^ @string.special.url
+}
+@ARTICLE{other,
+% <- @keyword
+  Url = {https://example.org},
+%        ^ @string.special.url
+  URL = {https://example.org},
+%        ^ @string.special.url
+  Doi = {10.1000/182},
+%        ^ @string.special.url
+  DOI = {10.1000/182},
+%        ^ @string.special.url
+  url = "https://example.org",
+%        ^ @string.special.url
+  month = jan # "~1",
+%         ^ @constant
+%                ^ @string
+  Title = {Title},
+%          ^ !@string.special.url
+}
