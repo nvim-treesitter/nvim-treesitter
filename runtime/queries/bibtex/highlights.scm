@@ -8,9 +8,13 @@
 [
   (junk)
   (comment)
+  (line_comment)
 ] @comment
 
-(comment) @spell
+[
+  (comment)
+  (line_comment)
+] @spell
 
 [
   "="

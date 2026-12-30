@@ -90,8 +90,8 @@ return {
   },
   bibtex = {
     install_info = {
-      revision = '8d04ed27b3bc7929f14b7df9236797dab9f3fa66',
-      url = 'https://github.com/latex-lsp/tree-sitter-bibtex',
+      revision = 'f4228a7c684fd1efb0dd49690880921fb1564caf',
+      url = 'https://github.com/NvimTeX/tree-sitter-bibtex',
     },
     tier = 2,
   },
