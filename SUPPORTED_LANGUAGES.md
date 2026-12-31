@@ -128,7 +128,7 @@ ecma (queries only)[^ecma] | unstable | `HFIJL`
 [hlsl](https://github.com/tree-sitter-grammars/tree-sitter-hlsl) | unstable | `HFIJL`
 [hocon](https://github.com/antosha417/tree-sitter-hocon) | unmaintained | `HF J `
 [hoon](https://github.com/urbit-pilled/tree-sitter-hoon) | unstable | `HF JL`
-[html](https://github.com/tree-sitter/tree-sitter-html) | unstable | `HFIJL`
+[html](https://github.com/tree-sitter-grammars/tree-sitter-html) | unstable | `HFIJL`
 html_tags (queries only)[^html_tags] | unstable | `H IJ `
 [htmldjango](https://github.com/interdependence/tree-sitter-htmldjango) | unstable | `HFIJ `
 [http](https://github.com/rest-nvim/tree-sitter-http) | unstable | `HF J `
