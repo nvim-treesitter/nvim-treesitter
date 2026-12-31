@@ -24,4 +24,4 @@
 
 ((output) @injection.content
   (#not-lua-match? @injection.content "^%d")
-  (#set! injection.language "query"))
+  (#set! injection.language "tssexp"))
