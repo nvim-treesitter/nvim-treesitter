@@ -299,6 +299,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [tlaplus](https://github.com/tlaplus-community/tree-sitter-tlaplus) | unstable | `HF JL`
 [todotxt](https://github.com/arnarg/tree-sitter-todotxt) | unstable | `H    `
 [toml](https://github.com/tree-sitter-grammars/tree-sitter-toml) | unstable | `HFIJL`
+[tssexp](https://github.com/tree-sitter-grammars/tree-sitter-tssexp)[^tssexp] | unstable | `HF   `
 [tsv](https://github.com/tree-sitter-grammars/tree-sitter-csv) | unstable | `H    `
 [tsx](https://github.com/tree-sitter/tree-sitter-typescript) | unstable | `HFIJL`
 [turtle](https://github.com/GordianDziwis/tree-sitter-turtle) | unstable | `HFIJL`
@@ -361,4 +362,5 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [^slang]: Shader Slang
 [^snl]: EPICS Sequencer's SNL files
 [^test]: Tree-sitter corpus tests
+[^tssexp]: Tree-sitter S-expression output
 <!--parserinfo-->

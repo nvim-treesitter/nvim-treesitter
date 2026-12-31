@@ -2111,6 +2111,14 @@ return {
     },
     tier = 2,
   },
+  tssexp = {
+    install_info = {
+      revision = '57b6d2d015cec88af8a288fc78d0b6c6dbee8426',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-tssexp',
+    },
+    readme_note = 'Tree-sitter S-expression output',
+    tier = 2,
+  },
   tsv = {
     install_info = {
       location = 'tsv',
