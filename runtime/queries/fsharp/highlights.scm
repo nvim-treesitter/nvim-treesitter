@@ -3,8 +3,7 @@
   (block_comment)
 ] @comment @spell
 
-((line_comment) @comment.documentation @spell
-  (#lua-match? @comment.documentation "^///"))
+(xml_doc) @comment.documentation @spell
 
 (const
   [
