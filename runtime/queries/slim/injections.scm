@@ -2,32 +2,22 @@
   (#set! injection.language "ruby"))
 
 ((ruby_lang) @injection.content
-  (#set! injection.language "ruby")
-  (#set! injection.combined))
+  (#set! injection.language "ruby"))
 
 ((javascript_lang) @injection.content
-  (#set! injection.language "javascript")
-  (#set! injection.combined))
+  (#set! injection.language "javascript"))
 
 ((css_lang) @injection.content
-  (#set! injection.language "css")
-  (#set! injection.combined))
+  (#set! injection.language "css"))
 
 ((sass_lang) @injection.content
-  (#set! injection.language "sass")
-  (#set! injection.combined))
+  (#set! injection.language "sass"))
 
 ((scss_lang) @injection.content
-  (#set! injection.language "scss")
-  (#set! injection.combined))
+  (#set! injection.language "scss"))
 
 ((less_lang) @injection.content
-  (#set! injection.language "less")
-  (#set! injection.combined))
-
-((scss_lang) @injection.content
-  (#set! injection.language "scss")
-  (#set! injection.combined))
+  (#set! injection.language "less"))
 
 ((markdown_lang) @injection.content
   (#set! injection.language "markdown"))

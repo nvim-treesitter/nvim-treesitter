@@ -7,7 +7,6 @@
     (Name) @_name)
   (content) @injection.content)
   (#eq? @_name "style")
-  (#set! injection.combined)
   (#set! injection.include-children)
   (#set! injection.language "css"))
 
@@ -17,7 +16,6 @@
     (Name) @_name)
   (content) @injection.content)
   (#eq? @_name "script")
-  (#set! injection.combined)
   (#set! injection.include-children)
   (#set! injection.language "javascript"))
 
@@ -27,6 +25,5 @@
     (Name) @_name)
   (content) @injection.content)
   (#eq? @_name "pma:table")
-  (#set! injection.combined)
   (#set! injection.include-children)
   (#set! injection.language "sql"))
