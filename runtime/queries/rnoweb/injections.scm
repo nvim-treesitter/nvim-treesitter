@@ -4,8 +4,7 @@
 
 (rchunk
   (renv_content) @injection.content
-  (#set! injection.language "r")
-  (#set! injection.combined))
+  (#set! injection.language "r"))
 
 (rinline
   (renv_content) @injection.content

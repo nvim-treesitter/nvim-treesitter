@@ -26,3 +26,9 @@
 <!--                            ^ @markup.link.label                            -->
 <!-- <- @markup.link                                               -->
 <!--       ^ @markup.link                                          -->
+
+<p title="unclosed>
+
+<pre>separate</pre>
+<!-- <- @tag.delimiter -->
+<!--            ^ @tag -->

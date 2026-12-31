@@ -4,6 +4,10 @@
 ((gap_expression) @injection.content
   (#set! injection.language "gap"))
 
-((input_line) @injection.content
-  (#set! injection.language "gap")
-  (#set! injection.combined))
+(test_case
+  [
+    (input_line) @injection.content
+    "> "
+    (output_line)
+  ]+
+  (#set! injection.language "gap"))

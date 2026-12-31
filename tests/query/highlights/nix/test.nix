@@ -18,4 +18,10 @@
                                   # ^ @string
                                              # ^ @variable
                                                      # ^ @string
+  unclosed = /* bash */ "echo 'open ${x}";
+  separate = /* bash */ "ls ${y}";
+                       # ^ @function.call
+  joined = /* bash */ "echo 'one ${z} two'; ls";
+                                    # ^ @string
+                                          # ^ @function.call
 }
