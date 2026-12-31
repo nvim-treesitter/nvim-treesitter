@@ -860,8 +860,8 @@ return {
   },
   html = {
     install_info = {
-      revision = '73a3947324f6efddf9e17c0ea58d454843590cc0',
-      url = 'https://github.com/tree-sitter/tree-sitter-html',
+      revision = '7112154f8297daeacebb8b87e4487362ce35bb0c',
+      url = 'https://github.com/tree-sitter-grammars/tree-sitter-html',
     },
     requires = { 'html_tags' },
     tier = 2,
@@ -1958,7 +1958,7 @@ return {
   },
   svelte = {
     install_info = {
-      revision = '15fc6d113b0ce365275981502b5b360aeb96eb9e',
+      revision = '0dd632e59615fdd912c80aab8c98d0f11361a68f',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-svelte',
     },
     requires = { 'html_tags' },
@@ -2275,7 +2275,7 @@ return {
   },
   vue = {
     install_info = {
-      revision = '8b28a02df3165b67723067d744b0c8987a6335ea',
+      revision = '35c8ebdd9a206da9030c7d275a6c4c69e5e3056d',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-vue',
     },
     requires = { 'html_tags' },

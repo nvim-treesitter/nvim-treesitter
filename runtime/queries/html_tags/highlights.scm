@@ -1,6 +1,8 @@
-(tag_name) @tag @nospell
+[
+  (tag_name)
+  (erroneous_end_tag_name) ; we do not lint syntax errors
+] @tag @nospell
 
-; (erroneous_end_tag_name) @error ; we do not lint syntax errors
 (comment) @comment @spell
 
 (attribute_name) @tag.attribute @nospell
