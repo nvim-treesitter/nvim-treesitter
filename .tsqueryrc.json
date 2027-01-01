@@ -131,6 +131,16 @@
     "folds": {
       "fold": "fold this node"
     },
+    "match": {
+      "match": "keywords (or delimiters) that have matching ones (e.g. `if` / `else` / `end`)",
+      "match.function": "keywords that leave a function (e.g. `return`)",
+      "match.loop": "keywords inside a loop (e.g. `break` / `continue`, or `do` after the condition)",
+      "match.case": "keywords for alternatives between delimiters (e.g. `case` / `default` in C, `\\item` in LaTeX)",
+      "match.scope": "nodes that contain matching keywords",
+      "match.scope.function": "nodes that contain matching keywords, for both `@match` and `@match.function`",
+      "match.scope.loop": "nodes that contain matching keywords, for both `@match` and `@match.loop`",
+      "match.scope.case": "nodes that contain matching keywords, for both `@match` and `@match.case`"
+    },
     "indents": {
       "indent.begin": "Specifies that the next line should be indented.  Multiple indents on the same line get collapsed. Indent can also have `indent.immediate` set using a `#set!` directive, which permits the next line to indent even when the block intended to be indented has no content yet, improving interactive typing.",
       "indent.end": "Used to specify that the indented region ends and any text subsequent to the capture should be dedented.",
