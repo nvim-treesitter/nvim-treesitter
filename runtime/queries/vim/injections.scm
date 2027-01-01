@@ -7,7 +7,7 @@
       (body) @injection.content)
     (arguments) @injection.content
   ]
-  (#eq? @_name "lua")
+  (#any-of? @_name "lua" "=")
   (#set! injection.language "lua"))
 
 (command
