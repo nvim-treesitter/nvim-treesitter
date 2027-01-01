@@ -376,6 +376,8 @@
   "!~?"
 ] @operator
 
+":" @punctuation.delimiter
+
 (set_item
   ":" @operator)
 
@@ -418,12 +420,6 @@
   ";"
   "|"
 ] @punctuation.delimiter
-
-(dictionary_entry
-  ":" @punctuation.delimiter)
-
-(slice_expression
-  ":" @punctuation.delimiter)
 
 (field_expression
   "." @punctuation.delimiter)

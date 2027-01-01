@@ -2254,7 +2254,7 @@ return {
   },
   vim = {
     install_info = {
-      revision = 'ba41904fb44cf53e4ca8bc0ea93715c55ad02b74',
+      revision = 'b2c1be06818564dd1131b66df982ae90df945725',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-vim',
     },
     tier = 2,
