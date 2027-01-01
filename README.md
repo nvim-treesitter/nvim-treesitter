@@ -100,6 +100,10 @@ vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 vim.wo[0][0].foldmethod = 'expr'
 ```
 
+## Matching keywords
+
+Matching keywords such as `if`, `else`, and `end` with `%` is provided by Neovim 0.13 or later through the matchit plugin, see `:h treesitter-match`. No setup is needed besides treesitter highlighting.
+
 ## Indentation
 
 Treesitter-based indentation is provided by this plugin but considered **experimental**. To enable it, put the following in your `ftplugin` or `FileType` autocommand:

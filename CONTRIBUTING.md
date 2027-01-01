@@ -72,6 +72,7 @@ To add (or edit existing) queries, create a corresponding `runtime/queries/zimbu
 - `highlights.scm` used for syntax highlighting,
 - `injections.scm` used to specify nodes whose content should be parsed as a different language;
 - `folds.scm`; used to define folds;
+- `match.scm`: used to specify matching keywords for `%`;
 - `locals.scm`: used to extract keyword definitions, scopes, references, etc. (not used in this plugin).
 - `indents.scm`; used to control indentation.
 
@@ -422,6 +423,51 @@ As a rule of thumb, these highlight captures usually reside in or around objects
 - `@comment`, `@comment.documentation`
 - `@string`, `@string.documentation`
 - `@markup.heading.x`, `@markup.list`
+
+### Matching keywords
+
+Matching keywords (e.g. `if` / `else` / `end`) are specified in a `match.scm` query, which is used for `%` and the other mappings of the matchit plugin. This feature is implemented in Neovim and documented at [`:h treesitter-match`](https://neovim.io/doc/user/treesitter.html#treesitter-match). Brackets are matched without a query, so languages that only have these do not need one.
+
+The valid captures are:
+
+```query
+@match                ; keywords (or delimiters) that have matching ones (e.g. `if` / `else` / `end`)
+@match.function       ; keywords that leave a function (e.g. `return`)
+@match.loop           ; keywords inside a loop (e.g. `break` / `continue`, or `do` after the condition)
+@match.case           ; keywords for alternatives between delimiters (e.g. `case` / `default` in C, `\item` in LaTeX)
+
+@match.scope          ; nodes that contain matching keywords
+@match.scope.function ; same, for both `@match` and `@match.function`
+@match.scope.loop     ; same, for both `@match` and `@match.loop`
+@match.scope.case     ; same, for both `@match` and `@match.case`
+```
+
+A `@match` only matches those with the same innermost scope (of any kind), and a `@match.loop` only those with the same name and the same innermost `@match.scope.loop` (similarly for the others). If a keyword has both captures, `@match` takes precedence. For example, for loops in Lua:
+
+```query
+(while_statement) @match.scope.loop
+
+(while_statement
+  [
+    "while"
+    "end"
+  ] @match @match.loop)
+
+(while_statement
+  "do" @match.loop)
+
+(break_statement) @match.loop
+```
+
+Here, `%` goes from `while` to `end` and back; from `do`, it goes to each `break` and then to `end`.
+
+#### Conventions
+
+* Use `@match` for all keywords that divide a node into parts (e.g. `else`, `catch`), and the captures with a name for those that should be skipped when going from one part to the next.
+* Also add the name to the keywords at the beginning and end of its scope, so that, e.g., `%` goes from the last `break` to the end of the loop. Leave this out if `%` should only go from one keyword with the name to another (e.g. `\item` in LaTeX).
+* Use `@match.case` only if the alternatives are between brackets or other delimiters. If the statement begins and ends with a keyword (e.g. `case` / `esac` in Bash) or has no end (e.g. `match` in Python), use `@match`.
+* If a keyword is also used in nodes that are not a scope, include its parent in the pattern. Otherwise, e.g., `%` would go from `if` to the `end` of a loop inside it.
+* Every `@match` needs a scope around it. Keywords that are siblings without a common parent of their own (e.g. `{% if %}` / `{% endif %}` in Twig) cannot be matched.
 
 ### Indents
 
