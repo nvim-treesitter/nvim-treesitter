@@ -13,7 +13,7 @@
   (heading) @markup.heading.4)
 
 (column_heading
-  (heading) @markup.heading.4)
+  (heading) @markup.heading.5)
 
 ; Table header: block starting with a tab-separated column_heading (see tree-sitter-vimdoc README).
 (block
