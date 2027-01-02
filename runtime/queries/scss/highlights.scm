@@ -300,6 +300,9 @@
   "through" @keyword.repeat)
 
 (for_statement
+  "to" @keyword.repeat)
+
+(for_statement
   "from" @keyword.repeat)
 
 (each_statement

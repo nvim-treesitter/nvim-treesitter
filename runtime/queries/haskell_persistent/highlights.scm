@@ -21,6 +21,7 @@
   "Primary"
   "Foreign"
   "deriving"
+  "References"
 ] @keyword
 
 "=" @operator

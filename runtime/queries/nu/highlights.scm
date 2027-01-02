@@ -25,11 +25,15 @@
 [
   "try"
   "catch"
+  "finally"
 ] @keyword.exception
 
 "use" @keyword.import
 
-"module" @keyword.type
+[
+  "module"
+  "type"
+] @keyword.type
 
 [
   "export"
@@ -138,6 +142,8 @@ file_path: (val_string) @string.special.path
   "err+out>|"
   "o+e>|"
   "out+err>|"
+  "o>|"
+  "out>|"
 ] @operator
 
 [
@@ -157,6 +163,10 @@ file_path: (val_string) @string.special.path
   "starts-with"
   "ends-with"
   "not"
+  "not-starts-with"
+  "not-ends-with"
+  "like"
+  "not-like"
 ] @keyword.operator
 
 (ctrl_for

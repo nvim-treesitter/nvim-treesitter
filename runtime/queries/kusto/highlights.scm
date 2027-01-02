@@ -31,6 +31,7 @@
   (sort_keyword)
   (between_function)
   (type_cast_function)
+  "not"
 ] @keyword.operator
 
 (string) @string
