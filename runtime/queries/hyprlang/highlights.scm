@@ -20,7 +20,7 @@
   (name) @markup.heading)
 
 (window_rule
-  (name) @function.call)
+  (name) @property)
 
 (section
   device: (device_name) @string.special)

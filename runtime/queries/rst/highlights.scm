@@ -76,7 +76,7 @@
 
 (strong) @markup.strong
 
-(standalone_hyperlink) @string.special.url @nospell
+(standalone_hyperlink) @markup.link.url @nospell
 
 (role) @function
 

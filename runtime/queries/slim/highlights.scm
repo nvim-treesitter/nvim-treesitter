@@ -24,9 +24,10 @@
 
 (parameter_name) @tag.attribute
 
-(text_inline) @spell
-
-(text_block) @markup.raw.block
+[
+  (text_inline)
+  (text_block)
+] @spell
 
 ; Markup tags
 ; https://developer.mozilla.org/en-US/docs/Web/HTML/Element

@@ -12,7 +12,7 @@
 (struct_name
   (identifier)) @type
 
-(unit_struct) @type.builtin
+(unit_struct) @constant.builtin
 
 ; Literals
 ;------------

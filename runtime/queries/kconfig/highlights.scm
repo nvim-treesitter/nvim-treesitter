@@ -18,6 +18,8 @@
   "default"
   "range"
   "help"
+  "select"
+  "imply"
 ] @keyword
 
 [
@@ -29,8 +31,6 @@
   "if"
   "endif"
   "depends on"
-  "select"
-  "imply"
   "visible if"
 ] @keyword.conditional
 
@@ -79,6 +79,9 @@
   (macro_content)
   (text)
 ] @string
+
+(help_text
+  (text) @string.documentation)
 
 (config
   name: (name

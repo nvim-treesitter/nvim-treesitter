@@ -5,18 +5,9 @@
 
 (hex_blob) @string
 
-(hex_blob
-  "x" @character.special)
-
 (esc_blob) @string
 
-(esc_blob
-  "b" @character.special)
-
 (datetime) @string.special
-
-(datetime
-  "d" @character.special)
 
 (_
   key: (_) @property)

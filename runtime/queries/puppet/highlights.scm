@@ -166,11 +166,6 @@
   "+="
   "->"
   "~>"
-  "<<|"
-  "<|"
-  "|>"
-  "|>>"
-  "?"
   ">"
   ">="
   "<="
@@ -199,9 +194,15 @@
   "=>"
 ] @punctuation.delimiter
 
+"?" @keyword.conditional.ternary
+
 [
   "{"
   "}"
+  "<|"
+  "|>"
+  "<<|"
+  "|>>"
 ] @punctuation.bracket
 
 [

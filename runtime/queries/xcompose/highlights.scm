@@ -21,7 +21,7 @@
   "%L"
   "%H"
   "%S"
-] @string.special
+] @character.special
 
 [
   "!"

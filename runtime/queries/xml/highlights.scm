@@ -33,18 +33,11 @@
   (_
     (Name) @tag))
 
-"#PCDATA" @type.builtin
-
 [
+  "#PCDATA"
   "EMPTY"
   "ANY"
-] @keyword.modifier
-
-[
-  "*"
-  "?"
-  "+"
-] @character.special
+] @type.builtin
 
 ; Entity declaration
 (GEDecl
@@ -137,7 +130,7 @@
   "DOCTYPE" @keyword.directive)
 
 (doctypedecl
-  (Name) @type.definition)
+  (Name) @tag)
 
 ; Tags
 (STag
@@ -178,12 +171,15 @@
 [
   "\""
   "'"
+  ","
 ] @punctuation.delimiter
 
 [
-  ","
   "|"
   "="
+  "*"
+  "?"
+  "+"
 ] @operator
 
 ; Text

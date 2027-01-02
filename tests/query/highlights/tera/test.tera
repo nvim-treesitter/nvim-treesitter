@@ -7,7 +7,7 @@
 {#     ^^^^ @variable #}
 {#          ^^ @keyword.repeat #}
 {#                   ^ @operator #}
-{#                     ^^^^ @function.method.call #}
+{#                     ^^^^ @function.call #}
   {% if item.size > 1.5 and true %}
 {#   ^^ @keyword.conditional #}
 {#           ^^^^ @variable.member #}

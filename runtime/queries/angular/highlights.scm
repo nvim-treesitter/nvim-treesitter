@@ -21,7 +21,7 @@
 
 (structural_directive
   "*" @punctuation.special
-  (identifier) @keyword)
+  (identifier) @tag.attribute)
 
 (attribute
   (attribute_name) @variable

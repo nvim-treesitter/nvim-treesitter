@@ -26,18 +26,11 @@
   (_
     (Name) @tag))
 
-"#PCDATA" @type.builtin
-
 [
+  "#PCDATA"
   "EMPTY"
   "ANY"
-] @keyword.modifier
-
-[
-  "*"
-  "?"
-  "+"
-] @character.special
+] @type.builtin
 
 ; Entity declaration
 (GEDecl
@@ -131,12 +124,15 @@
 [
   "\""
   "'"
+  ","
 ] @punctuation.delimiter
 
 [
-  ","
   "|"
   "="
+  "*"
+  "?"
+  "+"
 ] @operator
 
 ; Conditional sections

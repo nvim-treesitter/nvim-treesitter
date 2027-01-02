@@ -77,12 +77,9 @@
   ","
   ";"
   ":"
-] @punctuation.delimiter
-
-[
   "::"
   ":::"
-] @punctuation.special
+] @punctuation.delimiter
 
 (field
   (fieldname)

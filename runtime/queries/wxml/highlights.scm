@@ -27,18 +27,6 @@
 ((attribute_name) @keyword.repeat
   (#any-of? @keyword.repeat "wx:for" "wx:for-index" "wx:for-item"))
 
-((attribute_name) @keyword
-  (#lua-match? @keyword "^bind"))
-
-((attribute_name) @keyword
-  (#lua-match? @keyword "^catch"))
-
-((attribute_name) @keyword
-  (#lua-match? @keyword "^mut%-bind"))
-
-((attribute_name) @keyword
-  (#lua-match? @keyword "^model:"))
-
 ((attribute
   (attribute_name) @_attr
   (quoted_attribute_value) @string.special.url)

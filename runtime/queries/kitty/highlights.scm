@@ -119,7 +119,7 @@
 ] @constant.builtin
 
 (kitten
-  target: (string) @type)
+  target: (string) @function.call)
 
 [
   (color_option_name)

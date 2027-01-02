@@ -1,5 +1,5 @@
 (match
-  key: _ @keyword)
+  key: _ @property)
 
 (assignment
   key: _ @property)
@@ -61,9 +61,8 @@
 ] @punctuation.bracket
   (#set! priority 101))
 
-[
-  ","
-  (linebreak)
-] @punctuation.delimiter
+"," @punctuation.delimiter
+
+(linebreak) @punctuation.special
 
 (comment) @comment @spell

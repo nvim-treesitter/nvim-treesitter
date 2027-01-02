@@ -158,12 +158,10 @@
   [
     "boolean"
     "even"
-    "in"
     "mapping"
     "sequence"
     "callable"
     "integer"
-    "ne"
     "string"
     "defined"
     "filter"
@@ -172,16 +170,22 @@
     "test"
     "divisibleby"
     "float"
-    "le"
     "number"
-    "eq"
-    "ge"
     "lower"
     "odd"
     "undefined"
     "escaped"
-    "gt"
-    "lt"
     "sameas"
     "upper"
+  ] @function.builtin)
+
+(builtin_test
+  [
+    "in"
+    "ne"
+    "le"
+    "eq"
+    "ge"
+    "gt"
+    "lt"
   ] @keyword.operator)

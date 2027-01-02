@@ -1,1 +1,1 @@
-(format) @character
+(format) @string.special

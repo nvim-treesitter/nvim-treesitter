@@ -16,7 +16,7 @@ eq: _ @operator
 ([
   "\""
   "'"
-] @punctuation.special
+] @string
   (#set! conceal ""))
 
 "%" @number
