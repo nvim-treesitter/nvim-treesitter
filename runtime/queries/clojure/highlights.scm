@@ -104,7 +104,12 @@
 (sym_lit
   !namespace
   name: (sym_name) @_name
-  (#lua-match? @_name "^[^.]+[.]")) @type
+  (#lua-match? @_name "^[^.]+[.]")) @module
+
+(sym_lit
+  !namespace
+  name: (sym_name) @_name
+  (#lua-match? @_name "^[^.].*[.]%u[^.]*$")) @type
 
 ; (Classname. args*)
 ((sym_lit

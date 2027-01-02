@@ -105,7 +105,6 @@
 ] @variable
 
 [
-  "noexec"
   "OVERRIDES"
   "$BB_ENV_PASSTHROUGH"
   "$BB_ENV_PASSTHROUGH_ADDITIONS"
@@ -179,7 +178,10 @@
     "set" "frozenset" "dict" "type" "object"))
 
 ; Fields
-(flag) @variable.member
+[
+  (flag)
+  "noexec"
+] @variable.member
 
 ((attribute
   attribute: (python_identifier) @variable.member)
@@ -352,6 +354,14 @@
 
 (for_in_clause
   "in" @keyword.repeat)
+
+(for_statement
+  (else_clause
+    "else" @keyword.repeat))
+
+(while_statement
+  (else_clause
+    "else" @keyword.repeat))
 
 ; Literals
 [

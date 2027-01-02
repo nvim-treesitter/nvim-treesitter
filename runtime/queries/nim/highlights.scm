@@ -13,16 +13,7 @@
 
 ; NOTE: has to be after
 ; ((identifier) @variable (#set! priority 99))
-; overrule identifiers in pragmas in (proc_type)s and (pragma_expression)s
-(proc_type
-  pragmas: (pragma_list) @variable)
-
-(iterator_type
-  pragmas: (pragma_list) @variable)
-
-(type_expression
-  (pragma_expression
-    right: (pragma_list) @variable))
+(pragma_list) @attribute
 
 ; NOTE: has to be after
 ; (type_expression) @type
@@ -553,15 +544,6 @@
           (identifier) @variable)
       ])))
 
-; for inline tuple types
-; `type a = tuple[a: int]`
-(tuple_type
-  "tuple" @type
-  (field_declaration_list))
-
-; NOTE: this is consistent with other generic types like `seq[int]`
-; but inconsistent with multiline tuple declaration,
-; where `tuple` is captured as @keyword.type
 ; generic types when declaring
 (generic_parameter_list
   (parameter_declaration

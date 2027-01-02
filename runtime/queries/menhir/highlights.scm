@@ -9,14 +9,13 @@
   "%nonassoc"
   "%prec"
   "%merge"
+  "%on_error_reduce"
 ] @keyword
 
 [
   "%public"
   "%inline"
 ] @keyword.modifier
-
-"%on_error_reduce" @keyword.exception
 
 "let" @keyword.function
 
@@ -68,7 +67,7 @@
   (symbol) @variable.parameter)
 
 (precedence
-  (symbol) @variable.parameter)
+  (symbol) @constant)
 
 (funcall) @function.call
 

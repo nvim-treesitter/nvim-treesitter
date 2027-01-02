@@ -64,6 +64,7 @@
   "namelist"
   "quiet"
   "rank"
+  "result"
   "sequence"
   "stop"
   (none)
@@ -186,10 +187,7 @@
       "assignment" @keyword.import)
   ])
 
-[
-  "result"
-  "return"
-] @keyword.return
+"return" @keyword.return
 
 ; Functions
 (function_statement

@@ -40,13 +40,12 @@
 [
   "${"
   "}"
+  (linebreak)
 ] @punctuation.special
 
 ; misc
 (env_var) @constant
 
 (quoted_string) @string
-
-(linebreak) @character.special
 
 (comment) @comment @spell

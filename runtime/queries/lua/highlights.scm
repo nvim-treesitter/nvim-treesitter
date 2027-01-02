@@ -158,11 +158,6 @@
 (dot_index_expression
   field: (identifier) @variable.member)
 
-[
-  "{"
-  "}"
-] @constructor
-
 ; Functions
 (parameters
   (identifier) @variable.parameter)

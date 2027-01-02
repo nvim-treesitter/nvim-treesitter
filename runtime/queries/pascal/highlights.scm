@@ -369,9 +369,8 @@
   name: (genericTpl
     entity: (identifier) @function))
 
-; Treat property declarations like functions
 (declProp
-  name: (identifier) @function)
+  name: (identifier) @variable.member)
 
 (declProp
   getter: (identifier) @variable.member)

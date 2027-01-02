@@ -63,6 +63,9 @@
   (line_comment)
 ] @comment @spell
 
+((block_comment) @comment.documentation
+  (#lua-match? @comment.documentation "^{%-|"))
+
 ; Strings
 [
   (close_quote)

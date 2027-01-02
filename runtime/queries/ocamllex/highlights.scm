@@ -12,7 +12,7 @@
 (escape_sequence) @string.escape
 
 (character_set
-  "^" @punctuation.special)
+  "^" @operator)
 
 (character_range
   "-" @operator)

@@ -43,6 +43,8 @@
   "}"
   "["
   "]"
+  "<<"
+  ">>"
 ] @punctuation.bracket
 
 "#" @punctuation.special
@@ -60,7 +62,6 @@
 
 ; operator
 [
-  ":="
   "!"
   ; "-"
   "+"
@@ -76,6 +77,7 @@
   ";"
   "->"
   "=>"
+  ":="
 ] @punctuation.delimiter
 
 ; conditional
@@ -300,10 +302,13 @@
 (ann_var
   "::" @punctuation.delimiter)
 
-[
-  (string)
-  (binary)
-] @string
+(string) @string
+
+(bit_type_list
+  (atom) @type.builtin)
+
+(bit_type_unit
+  "unit" @type.builtin)
 
 ; expr_function_call
 (call

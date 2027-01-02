@@ -32,7 +32,10 @@
 (comment) @comment @spell
 
 ; Strings
-(string) @string
+[
+  (string)
+  (charlist)
+] @string
 
 ; Modules
 (alias) @module
@@ -62,10 +65,7 @@
 (float) @number.float
 
 ; Characters
-[
-  (char)
-  (charlist)
-] @character
+(char) @character
 
 ; Booleans
 (boolean) @boolean
@@ -83,7 +83,10 @@
   operator: _ @operator)
 
 (binary_operator
-  operator: "=>" @punctuation.delimiter)
+  operator: [
+    "=>"
+    "::"
+  ] @punctuation.delimiter)
 
 ; Pipe Operator
 (binary_operator
@@ -208,7 +211,7 @@
       (identifier) @function
     ]
     operator: "/"
-    right: (integer) @operator))
+    right: (integer)))
 
 ; Capture Argument (e.g. `&1`)
 (unary_operator
@@ -222,7 +225,13 @@
   quoted_start: _ @string.special
   quoted_end: _ @string.special
   ((sigil_modifiers) @string.special)?
-  (#not-any-of? @_sigil_name "s" "S"))
+  (#not-any-of? @_sigil_name "s" "S" "r" "R"))
+
+((sigil
+  (sigil_name) @_sigil_name
+  quoted_start: _ @string.regexp
+  quoted_end: _ @string.regexp) @string.regexp
+  (#any-of? @_sigil_name "r" "R"))
 
 ; String Sigils
 (sigil
