@@ -213,36 +213,21 @@
 ; ------------------------------------------------------------------------------
 ; Functions and variables
 ; Applications are flat (`f x y`): a name is called if it is followed by an argument, ...
+; (alternatives instead of `#kind-eq?` would make this query take half a second to load)
 ((exp_name
   (loname) @function.call)
   .
-  [
-    "("
-    (exp_name)
-    (literal)
-    (string)
-    (triple_quote_string)
-    (unit)
-    (wildcard)
-    (hole)
-    (exp_list)
-    (exp_list_comprehension)
-    (exp_tuple)
-    (exp_braces)
-    (exp_explicit_impl)
-    (exp_quasiquotation)
-    (type_braces)
-    (record_update)
-    (exp_do)
-    (exp_lambda)
-    (exp_case)
-  ])
+  _ @_next
+  (#kind-eq? @_next
+    "exp_name" "literal" "string" "triple_quote_string" "unit" "wildcard" "hole" "exp_list"
+    "exp_list_comprehension" "exp_tuple" "exp_braces" "exp_explicit_impl" "exp_quasiquotation"
+    "type_braces" "record_update" "exp_do" "exp_lambda" "exp_case"))
 
 ((exp_name
   (loname) @function.call)
   .
-  (operator) @_op
-  (#any-of? @_op "$" "!" "?"))
+  _ @_next
+  (#any-of? @_next "(" "$" "!" "?"))
 
 (exp_ticked
   (exp_name
@@ -344,9 +329,8 @@
 (data
   name: (data_name) @type)
 
-(record
-  name: (record_name
-    (caname) @type))
+(record_name
+  (caname) @type)
 
 (interface_head
   name: (interface_name) @type)

@@ -389,6 +389,28 @@ Neovim returns captures in document order, so a pattern that has captured a node
 * Avoid repeated captures (`(comment)+ @comment.documentation`) for nodes that can occur in long runs.
 * Merge patterns that differ only in the words of an `#eq?` or `#any-of?` predicate, unless another pattern for the same node lies between them.
 
+Loading a query takes time as well, which delays opening the first file of a language. Lists of sibling nodes are expensive for nodes that occur in many places, such as expressions; use a wildcard with `#kind-eq?` instead:
+```query
+; bad: takes 600 ms to load in Idris
+((exp_name) @function.call
+  .
+  [
+    (exp_name)
+    (literal)
+    ; ... 16 more
+  ])
+
+; good: 20 ms
+((exp_name) @function.call
+  .
+  _ @_next
+  (#kind-eq? @_next "exp_name" "literal"))
+```
+Also leave out parents that are not needed to identify the child. To measure the time, run this in a new session:
+```vim
+:lua local t = vim.uv.hrtime(); vim.treesitter.query.get('idris', 'highlights'); print((vim.uv.hrtime() - t) / 1e6)
+```
+
 ### Injections
 
 Language injections are controlled by `injections.scm` queries, which specify nodes that should be parsed as a different language. This feature is implemented in Neovim and documented at
