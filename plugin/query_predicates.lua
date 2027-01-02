@@ -11,9 +11,16 @@ local predicates = {
       return true
     end
 
-    local types = { unpack(pred, 3) }
+    -- plain loop, since this is called for every match
     for _, node in ipairs(nodes) do
-      local res = vim.list_contains(types, node:type())
+      local node_type = node:type()
+      local res = false
+      for i = 3, #pred do
+        if pred[i] == node_type then
+          res = true
+          break
+        end
+      end
       if any and res then
         return true
       elseif not any and not res then
