@@ -627,6 +627,7 @@
 (preproc_if
   condition: (identifier) @constant)
 
+; Razor
 [
   (razor_comment)
   (html_comment)
@@ -634,55 +635,90 @@
 
 [
   "at_page"
-  "at_using"
   "at_model"
   "at_rendermode"
-  "at_inject"
-  "at_implements"
   "at_layout"
-  "at_inherits"
   "at_attribute"
-  "at_typeparam"
-  "at_namespace"
   "at_preservewhitespace"
-  "at_block"
-  "at_at_escape"
-  "at_colon_transition"
-] @constant.macro
+  "at_taghelperprefix"
+] @keyword.directive
 
 [
+  "at_using"
+  "at_addtaghelper"
+  "at_removetaghelper"
+] @keyword.import
+
+"at_namespace" @keyword.type
+
+[
+  "at_implements"
+  "at_inherits"
+  "at_inject"
   "at_lock"
   "at_section"
+  "at_typeparam"
 ] @keyword
+
+; resource declaration
+(razor_compound_using
+  "at_using" @keyword)
 
 [
   "at_if"
   "at_switch"
 ] @keyword.conditional
 
+(razor_switch_default
+  "default" @keyword.conditional)
+
 [
   "at_for"
   "at_foreach"
   "at_while"
   "at_do"
+  "break;"
 ] @keyword.repeat
 
-[
-  "at_try"
-  "catch"
-  "finally"
-] @keyword.exception
+"at_try" @keyword.exception
 
 [
+  "at_block"
   "at_implicit"
   "at_explicit"
-] @variable
+  "at_colon_transition"
+] @punctuation.special
 
-(razor_implicit_expression
-  "at_implicit" @keyword.coroutine
-  (await_expression
-    "await" @keyword.coroutine))
+; `@code` and `@functions` (two tokens), but not the `@` of `@{`
+(razor_block
+  .
+  "at_block" @keyword
+  .
+  "at_block" @keyword)
 
-(razor_rendermode) @property
+"at_at_escape" @string.escape
 
-(razor_attribute_name) @function
+(taghelper_wildcard) @character.special
+
+(razor_rendermode) @constant.builtin
+
+(razor_attribute_name) @tag.attribute
+
+(razor_model_directive
+  name: (identifier) @type)
+
+(razor_implements_directive
+  name: (identifier) @type)
+
+(razor_inherits_directive
+  name: (identifier) @type)
+
+(razor_layout_directive
+  name: (identifier) @type)
+
+(razor_typeparam_directive
+  name: (identifier) @type)
+
+((qualified_name
+  (identifier) @module)
+  (#has-ancestor? @module razor_namespace_directive))
