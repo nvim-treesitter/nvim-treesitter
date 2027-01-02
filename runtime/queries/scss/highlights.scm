@@ -326,15 +326,10 @@
 
 (string_value) @string
 
-(color_value
-  "#" @punctuation.special)
-
-(color_value
-  (hex_color) @number)
-
 [
   (integer_value)
   (unit)
+  (color_value)
 ] @number
 
 (float_value) @number.float

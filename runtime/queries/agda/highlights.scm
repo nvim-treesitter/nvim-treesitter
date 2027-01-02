@@ -223,3 +223,9 @@
 ] @punctuation.bracket
 
 "=" @operator
+
+(lambda
+  [
+    "λ"
+    "\\"
+  ] @keyword.function)

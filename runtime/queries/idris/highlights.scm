@@ -91,9 +91,10 @@
   "⇐"
   "<-"
   "←"
-  "\\"
   "`"
 ] @operator
+
+"\\" @keyword.function
 
 (qualified_loname
   (caname) @module)

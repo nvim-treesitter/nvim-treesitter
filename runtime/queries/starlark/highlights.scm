@@ -345,7 +345,7 @@
     "**" @punctuation.special)
 ]
 
-(type_conversion) @function.macro
+(type_conversion) @character.special
 
 [
   ","

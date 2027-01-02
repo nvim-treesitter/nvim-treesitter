@@ -117,7 +117,7 @@ function: (extract_operator
   name: "function" @keyword.function)
 
 (function_definition
-  name: "\\" @operator)
+  name: "\\" @keyword.function)
 
 ((identifier) @keyword.return
   (#eq? @keyword.return "return"))

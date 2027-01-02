@@ -36,7 +36,10 @@
   "defined?"
 ] @keyword.operator
 
-"def" @keyword.function
+[
+  "def"
+  "->"
+] @keyword.function
 
 (method
   "end" @keyword.function)
@@ -291,7 +294,6 @@
   "=="
   "==="
   "<=>"
-  "->"
   ">>"
   "<<"
   ">"

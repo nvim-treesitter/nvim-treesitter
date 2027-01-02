@@ -31,7 +31,7 @@ match command.split():
     case ["drop", *objects]: pass
     case _:
         print(f"Sorry, I couldn't understand {command!r}")
-                                                   # ^^ @@function.macro
+                                                   # ^^ @character.special
 
 match command.split():
 # ^ @keyword.conditional

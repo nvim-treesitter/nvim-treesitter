@@ -82,9 +82,10 @@
   "="
   "|"
   "<-"
-  "\\"
   "`"
 ] @operator
+
+"\\" @keyword.function
 
 (negation
   "-" @operator)

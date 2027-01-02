@@ -1,5 +1,5 @@
 ; Methods
-(method) @function.method
+(method) @keyword
 
 ; Headers
 (header

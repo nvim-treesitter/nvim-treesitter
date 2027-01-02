@@ -5,8 +5,6 @@
 
 (escape_sequence) @string.escape
 
-(color_value) @constant
-
 [
   (children_identifier)
   (easing_kind_identifier)
@@ -17,6 +15,7 @@
 [
   (int_value)
   (physical_length_value)
+  (color_value)
 ] @number
 
 [

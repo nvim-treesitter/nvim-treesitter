@@ -35,7 +35,7 @@
     ":"
     "::"
     "|"
-  ] @operator)
+  ] @punctuation.delimiter)
 
 [
   "export"

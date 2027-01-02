@@ -84,14 +84,12 @@
 ((plain_value) @variable
   (#lua-match? @variable "^[-][-]"))
 
-[
-  (string_value)
-  (color_value)
-] @string
+(string_value) @string
 
 [
   (integer_value)
   (unit)
+  (color_value)
 ] @number
 
 (float_value) @number.float
@@ -104,6 +102,9 @@
   "::"
   ";"
 ] @punctuation.delimiter
+
+(color_value
+  "#" @number)
 
 [
   "{"

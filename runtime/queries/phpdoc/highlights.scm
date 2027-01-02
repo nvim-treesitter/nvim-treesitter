@@ -1,4 +1,4 @@
-(tag_name) @attribute @nospell
+(tag_name) @keyword @nospell
 
 (tag
   (tag_name) @_tag

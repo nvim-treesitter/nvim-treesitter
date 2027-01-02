@@ -83,6 +83,8 @@
   (forall_operator)
 ] @keyword
 
+(lambda_operator) @keyword.function
+
 "assert" @keyword.debug
 
 "with" @keyword.operator
@@ -90,7 +92,6 @@
 ; Operators
 [
   (assign_operator)
-  (lambda_operator)
   (infix_operator)
   (completion_operator)
   (empty_record_literal)

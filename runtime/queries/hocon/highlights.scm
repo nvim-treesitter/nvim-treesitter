@@ -48,10 +48,12 @@
 
 (value
   [
-    ":"
     "="
     "+="
   ] @operator)
+
+(value
+  ":" @punctuation.delimiter)
 
 [
   "("

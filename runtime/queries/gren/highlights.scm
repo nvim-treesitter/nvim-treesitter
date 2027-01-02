@@ -34,10 +34,11 @@
 
 ; Operators
 [
-  (backslash)
   (operator_identifier)
   (eq)
 ] @operator
+
+(backslash) @keyword.function
 
 ; Punctuation
 [

@@ -104,9 +104,6 @@
 
 (hex_color) @number
 
-(hex_color
-  "#" @punctuation.special)
-
 (named_color
   (identifier) @constant.builtin)
 

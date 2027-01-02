@@ -104,7 +104,6 @@
   "defer"
   "goto"
   "var"
-  "fallthrough"
 ] @keyword
 
 [
@@ -138,6 +137,7 @@
   "select"
   "if"
   "default"
+  "fallthrough"
 ] @keyword.conditional
 
 ; Builtin types

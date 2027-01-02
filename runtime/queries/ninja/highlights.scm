@@ -10,14 +10,14 @@
   "subninja"
 ] @keyword.import
 
-":" @punctuation.delimiter
-
 [
-  "="
+  ":"
   "|"
   "||"
   "|@"
-] @operator
+] @punctuation.delimiter
+
+"=" @operator
 
 [
   "$"

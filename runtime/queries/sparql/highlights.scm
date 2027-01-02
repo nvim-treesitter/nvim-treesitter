@@ -199,7 +199,7 @@
     ">"
   ] @string.special.url) @string.special.url
 
-(lang_tag) @type
+(lang_tag) @label
 
 (rdf_literal
   "^^" @punctuation.delimiter

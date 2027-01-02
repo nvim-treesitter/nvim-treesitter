@@ -5,13 +5,13 @@
 
 (format_specifiers
   colon: (colon) @punctuation.delimiter
-  fill_align: (fill_align)? @keyword.conditional.ternary
+  fill_align: (fill_align)? @character.special
   sign: (sign)? @operator
   hash: (hash)? @punctuation.special
-  zero: (zero)? @variable.member
+  zero: (zero)? @character.special
   min_width: (min_width)? @number
   precision: (precision)? @number
-  type: (type)? @type)
+  type: (type)? @character.special)
 
 (matching_curlies
   nim_expression: (nim_expression
