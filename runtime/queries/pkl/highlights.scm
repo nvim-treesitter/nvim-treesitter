@@ -11,7 +11,6 @@
 ; Operators
 [
   "??"
-  "@"
   "="
   "<"
   ">"
@@ -74,6 +73,19 @@
     "<"
     ">"
   ] @punctuation.bracket)
+
+(typeParameterList
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+; Annotations
+"@" @attribute
+
+(annotation
+  (qualifiedIdentifier
+    (identifier) @attribute .))
 
 ; Method definitions
 (classMethod
@@ -142,10 +154,7 @@
 (shebangComment) @keyword.directive
 
 ; Keywords
-[
-  "let"
-  "out"
-] @keyword
+"let" @keyword
 
 "for" @keyword.repeat
 
@@ -171,6 +180,15 @@
   "extends"
 ] @keyword.import
 
+(importClause
+  "as" @keyword.import)
+
+(importGlobClause
+  "as" @keyword.import)
+
+(classExtendsClause
+  "extends" @keyword)
+
 [
   "when"
   "if"
@@ -181,16 +199,16 @@
   (modifier)
   "abstract"
   "external"
+  "out"
 ] @keyword.modifier
 
-(importExpr
-  [
-    "import"
-    "import*"
-  ] @function.builtin)
+(typeParameter
+  "in" @keyword.modifier)
+
+"throw" @keyword.exception
 
 (moduleExpr
-  "module" @type.builtin)
+  "module" @variable.builtin)
 
 [
   (outerExpr)
@@ -202,7 +220,6 @@
   "read"
   "read?"
   "read*"
-  "throw"
   "trace"
 ] @function.builtin
 

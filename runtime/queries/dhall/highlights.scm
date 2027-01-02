@@ -1,6 +1,7 @@
 ; Imports
 [
   (missing_import)
+  "as"
   "using"
 ] @keyword.import
 
@@ -53,7 +54,7 @@
 
 ; Fields
 (record_literal_entry
-  (label) @variable.member)
+  (label) @property)
 
 (record_type_entry
   (label) @variable.member)
@@ -72,20 +73,14 @@
 
 "assert" @keyword.debug
 
-[
-  "as"
-  "with"
-] @keyword.operator
+"with" @keyword.operator
 
 ; Operators
 [
-  (type_operator)
   (assign_operator)
   (lambda_operator)
-  (arrow_operator)
   (infix_operator)
   (completion_operator)
-  (assert_operator)
   (forall_operator)
   (empty_record_literal)
 ] @operator
@@ -95,8 +90,6 @@
 
 (builtin
   [
-    "Bool"
-    "Natural"
     "Natural/build"
     "Natural/fold"
     "Natural/isZero"
@@ -105,14 +98,11 @@
     "Natural/subtract"
     "Natural/toInteger"
     "Natural/show"
-    "Integer"
     "Integer/toDouble"
     "Integer/show"
     "Integer/negate"
     "Integer/clamp"
-    "Double"
     "Double/show"
-    "List"
     "List/build"
     "List/fold"
     "List/length"
@@ -120,16 +110,25 @@
     "List/last"
     "List/indexed"
     "List/reverse"
-    "Text"
     "Text/show"
     "Text/replace"
+    "Date/show"
+    "Time/show"
+    "TimeZone/show"
+  ] @function.builtin)
+
+(builtin
+  [
+    "Bool"
+    "Natural"
+    "Integer"
+    "Double"
+    "List"
+    "Text"
     "Optional"
     "Date"
-    "Date/show"
     "Time"
-    "Time/show"
     "TimeZone"
-    "TimeZone/show"
     "Type"
     "Kind"
     "Sort"
@@ -141,7 +140,12 @@
   "|"
 ] @punctuation.delimiter
 
-(selector_dot) @punctuation.delimiter
+[
+  (selector_dot)
+  (type_operator)
+  (assert_operator)
+  (arrow_operator)
+] @punctuation.delimiter
 
 [
   "{"

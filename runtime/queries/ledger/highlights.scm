@@ -21,8 +21,6 @@
   (commodity)
   (option)
   (option_value)
-  (check_in)
-  (check_out)
 ] @markup.raw
 
 (account) @variable.member
@@ -51,5 +49,17 @@
   "C"
   "P"
 ] @keyword
+
+(check_in
+  [
+    "i"
+    "I"
+  ] @keyword)
+
+(check_out
+  [
+    "o"
+    "O"
+  ] @keyword)
 
 "assert" @keyword.debug

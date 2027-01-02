@@ -1,4 +1,4 @@
-(date) @variable.member
+(date) @string.special
 
 (txn) @attribute
 
@@ -14,7 +14,7 @@
 
 (currency) @property
 
-(key) @label
+(key) @property
 
 (string) @string
 
@@ -52,6 +52,7 @@
   (pushmeta)
   (popmeta)
   (option)
-  (include)
   (plugin)
 ] @keyword
+
+(include) @keyword.import

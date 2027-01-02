@@ -15,7 +15,7 @@
 (subject) @markup.heading @spell
 
 (subject
-  (subject_prefix) @function @nospell)
+  (subject_prefix) @keyword @nospell)
 
 (prefix
   (type) @keyword @nospell)
@@ -27,8 +27,10 @@
   [
     "("
     ")"
-    ":"
-  ] @punctuation.delimiter)
+  ] @punctuation.bracket)
+
+(prefix
+  ":" @punctuation.delimiter)
 
 (prefix
   "!" @punctuation.special)

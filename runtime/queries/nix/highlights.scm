@@ -70,10 +70,8 @@
 (ellipses) @variable.parameter.builtin
 
 ; universal is the parameter of the function expression
-; `:` in `x: y`, used to separate function argument from body (see above)
 (function_expression
-  universal: (identifier) @variable.parameter
-  ":" @punctuation.special)
+  universal: (identifier) @variable.parameter)
 
 ; function calls
 (apply_expression
@@ -108,14 +106,14 @@
     (binding
       .
       (attrpath
-        (identifier) @variable.member))))
+        (identifier) @property))))
 
 (rec_attrset_expression
   (binding_set
     (binding
       .
       (attrpath
-        (identifier) @variable.member))))
+        (identifier) @property))))
 
 function: (select_expression
   attrpath: (attrpath

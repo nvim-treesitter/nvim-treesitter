@@ -11,6 +11,7 @@
 
 [
   (value)
+  (iso_time)
   "clear"
 ] @string.special
 
@@ -21,7 +22,6 @@
 [
   (number)
   (expire_time)
-  (iso_time)
 ] @number
 
 (format) @character.special

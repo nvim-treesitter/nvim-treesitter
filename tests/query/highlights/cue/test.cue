@@ -14,7 +14,7 @@ let limit = 10
 // <- @type
 //     ^ @punctuation.delimiter
 	name:  string & strings.MinRunes(1)
- // <- @variable.member
+ // <- @property
 //      ^^^^^^ @type.builtin
 //             ^ @operator
 //                       ^^^^^^^^ @function.call

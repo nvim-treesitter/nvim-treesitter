@@ -1,33 +1,38 @@
 [
-  "ajar"
-  "alias"
-  "as"
-  "bits"
-  "closed"
   "compose"
   "const"
   "error"
-  "flexible"
   "library"
-  "open"
   ; "optional" we did not specify a node for optional yet
-  "overlay"
-  "protocol"
   "reserved"
-  "strict"
 ] @keyword
 
-"using" @keyword.import
+[
+  "as"
+  "using"
+] @keyword.import
 
 [
+  "alias"
+  "bits"
   "enum"
+  "overlay"
+  "protocol"
   "struct"
   "table"
   "union"
-  "resource"
   "service"
   "type"
 ] @keyword.type
+
+[
+  "ajar"
+  "closed"
+  "flexible"
+  "open"
+  "resource"
+  "strict"
+] @keyword.modifier
 
 (primitives_type) @type.builtin
 

@@ -50,14 +50,14 @@
 ; Properties
 ;-----------
 (field
-  (name) @property)
+  (name) @variable.member)
 
 (field
   (alias
-    (name) @property))
+    (name) @variable.member))
 
 (field_definition
-  (name) @property)
+  (name) @variable.member)
 
 (object_value
   (object_field
@@ -76,7 +76,7 @@
 
 (input_fields_definition
   (input_value_definition
-    (name) @variable.parameter))
+    (name) @variable.member))
 
 (argument
   (name) @variable.parameter)
@@ -122,8 +122,6 @@
   "mutation"
   "subscription"
   "fragment"
-  "scalar"
-  "input"
   "extend"
   "directive"
   "schema"
@@ -137,6 +135,8 @@
   "union"
   "type"
   "interface"
+  "scalar"
+  "input"
 ] @keyword.type
 
 ; Punctuation

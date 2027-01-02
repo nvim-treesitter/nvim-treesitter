@@ -54,7 +54,7 @@ struct TestAllTypes {
 # <- @keyword.type
   voidField      @0  : Void;
 # ^^^^^^^^^ @variable.member
-#                    ^ @punctuation.special
+#                    ^ @punctuation.delimiter
 #                      ^^^^ @type.builtin
   boolField      @1  : Bool;
   int8Field      @2  : Int8;
@@ -231,7 +231,7 @@ struct TestGenerics(Foo, Bar) {
 
   annotation ann(struct) :Foo;
 # ^^^^^^^^^^ @keyword.type
-#            ^^^ @function.method
+#            ^^^ @attribute
 #                ^^^^^^ @variable.parameter.builtin
 
   using AliasFoo = Foo;

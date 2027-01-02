@@ -27,11 +27,6 @@
 ] @keyword.conditional
 
 [
-  "def_bool"
-  "def_tristate"
-] @keyword.function
-
-[
   "||"
   "&&"
   "="
@@ -52,6 +47,8 @@
   "int"
   "hex"
   "string"
+  "def_bool"
+  "def_tristate"
 ] @type.builtin
 
 [
@@ -100,6 +97,6 @@
   name: (string) @markup.heading)
 
 (source
-  (string) @string.special.url)
+  (string) @string.special.path)
 
 (comment) @comment @spell

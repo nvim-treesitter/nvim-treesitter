@@ -5,8 +5,12 @@
   (identifier)
   (identifier) @variable.member)
 
+(package
+  (full_ident
+    (identifier) @module))
+
 (field
-  (identifier) @property)
+  (identifier) @variable.member)
 
 (field_option
   (identifier) @property)
@@ -34,7 +38,6 @@
   "group"
   "service"
   "message"
-  "map"
 ] @keyword.type
 
 "rpc" @keyword.function
@@ -60,12 +63,17 @@
 [
   (key_type)
   (type)
+  "map"
+] @type.builtin
+
+[
   (message_name)
   (enum_name)
   (service_name)
-  (rpc_name)
   (message_or_enum_type)
 ] @type
+
+(rpc_name) @function.method
 
 (enum_field
   (identifier) @constant)

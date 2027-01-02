@@ -23,6 +23,7 @@
   "$"
   "{"
   "}"
+  (split)
 ] @punctuation.special
 
 ;
@@ -35,13 +36,13 @@
   name: (identifier) @function)
 
 (let
-  name: (identifier) @constant)
+  name: (identifier) @variable)
 
 (expansion
-  (identifier) @constant)
+  (identifier) @variable)
 
 (build
-  rule: (identifier) @function)
+  rule: (identifier) @function.call)
 
 ;
 ; Paths and Text
@@ -65,8 +66,8 @@
 ; ------------------
 (manifest
   (let
-    name: ((identifier) @constant.builtin
-      (#any-of? @constant.builtin "builddir" "ninja_required_version"))))
+    name: ((identifier) @variable.builtin
+      (#any-of? @variable.builtin "builddir" "ninja_required_version"))))
 
 ; Rules bindings
 ; -----------------
@@ -82,8 +83,8 @@
 ; Expansion
 ; ---------
 (expansion
-  (identifier) @constant.macro
-  (#any-of? @constant.macro "in" "out"))
+  (identifier) @variable.builtin
+  (#any-of? @variable.builtin "in" "out"))
 
 ;
 ; Escape sequences
@@ -93,9 +94,4 @@
 ;
 ; Others
 ; ======
-[
-  (split)
-  (comment)
-] @comment
-
-(comment) @spell
+(comment) @comment @spell

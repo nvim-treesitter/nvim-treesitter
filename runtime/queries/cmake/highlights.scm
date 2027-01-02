@@ -18,7 +18,7 @@
 ] @comment @spell
 
 (normal_command
-  (identifier) @function)
+  (identifier) @function.call)
 
 [
   "ENV"

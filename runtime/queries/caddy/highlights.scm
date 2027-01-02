@@ -26,7 +26,7 @@
     "}"
   ] @punctuation.special)
 
-(auto) @variable.builtin
+(auto) @constant.builtin
 
 [
   (string_literal)

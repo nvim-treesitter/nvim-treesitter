@@ -1,15 +1,14 @@
+(module_path) @string.special.url
+
 [
+  (module_version)
   "alpha"
   "beta"
   "dev"
   "pre"
   "rc"
   "+incompatible"
-] @keyword
-
-(module_path) @string.special.url
-
-(module_version) @string.special
+] @string.special
 
 (hash_version) @attribute
 

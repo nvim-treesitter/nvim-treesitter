@@ -66,7 +66,7 @@
 "@" @punctuation.special
 
 (normal_command
-  command: (identifier) @function)
+  command: (identifier) @function.call)
 
 (pair
   key: (identifier) @property)

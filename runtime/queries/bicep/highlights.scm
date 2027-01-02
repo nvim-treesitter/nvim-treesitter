@@ -17,12 +17,19 @@
 (primitive_type) @type.builtin
 
 ((member_expression
-  object: (identifier) @type.builtin)
-  (#eq? @type.builtin "sys"))
+  object: (identifier) @module.builtin)
+  (#eq? @module.builtin "sys"))
+
+; Members
+(property_identifier) @variable.member
 
 ; Functions
 (call_expression
   function: (identifier) @function.call)
+
+(call_expression
+  function: (member_expression
+    property: (property_identifier) @function.call))
 
 (user_defined_function
   name: (identifier) @function)
@@ -37,8 +44,6 @@
   (compatible_identifier) @property
   ":" @punctuation.delimiter
   (_))
-
-(property_identifier) @property
 
 ; Attributes
 (decorator
@@ -66,33 +71,33 @@
 (type
   (identifier) @type)
 
-(resource_declaration
-  (identifier) @type)
-
-(resource_expression
-  (identifier) @type)
-
 ; Parameters
 (parameter_declaration
   (identifier) @variable.parameter
   (_))
-
-(call_expression
-  function: (_)
-  (arguments
-    (identifier) @variable.parameter))
-
-(call_expression
-  function: (_)
-  (arguments
-    (member_expression
-      object: (identifier) @variable.parameter)))
 
 (parameter
   .
   (identifier) @variable.parameter)
 
 ; Variables
+(resource_declaration
+  (identifier) @variable)
+
+(resource_expression
+  (identifier) @variable)
+
+(call_expression
+  function: (_)
+  (arguments
+    (identifier) @variable))
+
+(call_expression
+  function: (_)
+  (arguments
+    (member_expression
+      object: (identifier) @variable)))
+
 (variable_declaration
   (identifier) @variable
   (_))
@@ -168,7 +173,6 @@
   "??"
   "="
   "!"
-  ".?"
 ] @operator
 
 (subscript_expression
@@ -213,6 +217,7 @@
 
 [
   "."
+  ".?"
   ":"
   "::"
   "=>"

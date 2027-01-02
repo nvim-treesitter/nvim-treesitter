@@ -33,7 +33,7 @@
 "for" @keyword.repeat
 
 (for_clause
-  "_" @punctuation.special)
+  "_" @character.special)
 
 ; Keywords
 "let" @keyword
@@ -73,11 +73,11 @@
 ; Fields & Properties
 (field
   (label
-    (identifier) @variable.member))
+    (identifier) @property))
 
 (selector_expression
   (_)
-  (identifier) @property)
+  (identifier) @variable.member)
 
 ; Functions
 (call_expression

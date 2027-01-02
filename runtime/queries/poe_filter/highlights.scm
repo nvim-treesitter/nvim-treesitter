@@ -2,7 +2,8 @@
   "Show"
   "Hide"
   "Minimal"
-] @module
+  (continue)
+] @keyword
 
 [
   "Import"
@@ -14,8 +15,6 @@
 
 (action
   (name) @keyword)
-
-(continue) @label
 
 (operator) @operator
 

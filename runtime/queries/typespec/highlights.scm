@@ -1,8 +1,9 @@
 (identifier_or_member_expression) @type
 
+"extends" @keyword
+
 [
   "is"
-  "extends"
   "valueof"
 ] @keyword.operator
 

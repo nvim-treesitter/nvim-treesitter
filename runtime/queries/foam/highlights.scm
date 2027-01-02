@@ -3,23 +3,35 @@
 
 ; Generic Key-value pairs and dictionary keywords
 (key_value
-  keyword: (identifier) @function)
+  keyword: (identifier) @property)
 
 (dict
   key: (identifier) @type)
 
 ; Macros
 (macro
-  "$" @keyword.conditional
-  (prev_scope)* @keyword.conditional
-  (identifier)* @module)
+  [
+    "$"
+    (prev_scope)
+  ] @punctuation.special)
+
+(macro
+  (identifier) @variable)
 
 ; Directives
-"#" @keyword.conditional
+"#" @keyword.directive
 
 (preproc_call
-  directive: (identifier)* @keyword.conditional
-  argument: (identifier)* @module)
+  directive: (identifier) @keyword.directive)
+
+(preproc_call
+  "#" @keyword.import
+  .
+  directive: (identifier) @keyword.import @_directive
+  (#lua-match? @_directive "^include"))
+
+(preproc_call
+  argument: (identifier) @module)
 
 ((preproc_call
   argument: (identifier)* @module) @keyword.conditional

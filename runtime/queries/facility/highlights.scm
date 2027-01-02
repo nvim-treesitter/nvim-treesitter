@@ -32,7 +32,12 @@
 
 "extern" @keyword.modifier
 
-(type) @type.builtin
+[
+  (type)
+  "map"
+  "nullable"
+  "result"
+] @type.builtin
 
 (service
   service_name: (identifier) @type)
@@ -63,9 +68,6 @@
   name: (identifier) @type)
 
 [
-  "map"
-  "nullable"
-  "result"
   "required"
   "http"
   "csharp"

@@ -41,7 +41,11 @@
   (_) @variable.member)
 
 (path
-  (_) @variable.member)
+  (_) @property)
+
+(substitution
+  (path
+    (_) @variable.member))
 
 (value
   [

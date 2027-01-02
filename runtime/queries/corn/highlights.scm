@@ -17,7 +17,7 @@
   "="
 ] @operator
 
-(input) @constant
+(input) @variable
 
 (null) @constant.builtin
 
