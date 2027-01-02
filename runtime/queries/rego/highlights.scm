@@ -7,15 +7,21 @@
 [
   (with)
   (as)
-  (every)
   (some)
-  (in)
   (contains)
   (default)
 ] @keyword
 
 (module
   (as) @keyword.import)
+
+[
+  (every)
+  (in)
+] @keyword.repeat
+
+(membership
+  (in) @keyword.operator)
 
 (not) @keyword.operator
 

@@ -97,7 +97,6 @@
   "rule"
   "schema"
   "type"
-  "mixin"
 ] @keyword.type
 
 "assert" @keyword.debug
@@ -107,7 +106,10 @@
   "import"
 ] @keyword.import
 
-"check" @keyword
+[
+  "check"
+  "mixin"
+] @keyword
 
 [
   "("
@@ -180,6 +182,12 @@
 
 (as_expr
   "as" @keyword.operator)
+
+(for_in_clause
+  "in" @keyword.repeat)
+
+(quant_expr
+  "in" @keyword.repeat)
 
 ; second argument is a regex in all regex functions with at least two arguments
 (call_expr

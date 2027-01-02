@@ -58,6 +58,9 @@
 [
   "#include"
   "#tryinclude"
+  ; the whole statement: `using __intrinsics__.Handle;`
+  ; https://github.com/alliedmodders/sourcemod/blob/5c0ae11a4619e9cba93478683c7737253ea93ba6/plugins/include/handles.inc#L78
+  (hardcoded_symbol)
 ] @keyword.import
 
 [
@@ -89,13 +92,7 @@
   name: (identifier) @constant)
 
 ; Expressions
-(view_as) @function.builtin
-
-[
-  (this)
-  ; https://github.com/alliedmodders/sourcemod/blob/5c0ae11a4619e9cba93478683c7737253ea93ba6/plugins/include/handles.inc#L78
-  (hardcoded_symbol)
-] @variable.builtin
+(this) @variable.builtin
 
 ; Comments
 (comment) @comment @spell
@@ -155,11 +152,16 @@
   "static_assert"
 ] @keyword.debug
 
-(function_declaration_kind) @keyword.function
+[
+  (function_declaration_kind)
+  "operator"
+] @keyword.function
 
 [
+  "defined"
   "delete"
   "sizeof"
+  "view_as"
 ] @keyword.operator
 
 [
@@ -213,6 +215,8 @@
   [
     "<"
     ">"
+    "("
+    ")"
   ] @punctuation.bracket)
 
 ; public Plugin myinfo
@@ -283,13 +287,11 @@
 ] @keyword.repeat
 
 [
-  "defined"
   "get"
   "new"
   "property"
   "set"
   "decl"
-  "operator"
 ] @keyword
 
 (new_expression

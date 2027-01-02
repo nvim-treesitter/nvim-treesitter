@@ -77,13 +77,13 @@ def "foo" (
 
 def "foo" (
     add references = @foo.usda@
-    # <- @function.call
+    # <- @keyword.modifier
     append references = @foo.usda@
-    # <- @function.call
+    # <- @keyword.modifier
     delete references = @foo.usda@
-    # <- @function.call
+    # <- @keyword.modifier
     reorder references = [@foo.usda@]
-    # <- @function.call
+    # <- @keyword.modifier
 
     references = [@foo.usda@]  # explicit
 )
@@ -92,7 +92,7 @@ def "foo" (
 
 over "Parent" (
     prepend references = [</InternalRef>, @./ref.usda@</RefParent>]
-    # <- @function.call
+    # <- @keyword.modifier
     #       ^ @keyword
     #                     ^ @string.special
     #                                     ^ @string.special.url

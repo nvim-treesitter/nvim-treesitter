@@ -19,7 +19,7 @@
 
 ; Scripts
 (script
-  trigger: (identifier) @keyword.directive
+  trigger: (identifier) @keyword.function
   subject: (identifier) @function)
 
 ; Calls
@@ -111,4 +111,4 @@
   (switch_type_keyword)
 ] @keyword.conditional
 
-"calc" @keyword
+"calc" @keyword.operator

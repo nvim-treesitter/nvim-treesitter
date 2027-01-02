@@ -46,7 +46,7 @@
 (_
   predicate_name: _ @keyword.operator)
 
-"redact" @keyword
+"redact" @keyword.modifier
 
 [
   "=="

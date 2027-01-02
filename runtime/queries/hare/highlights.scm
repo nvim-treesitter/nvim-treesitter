@@ -20,10 +20,7 @@
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Includes
-[
-  "use"
-  "export"
-] @keyword.import
+"use" @keyword.import
 
 (use_statement
   (scoped_type_identifier
@@ -79,6 +76,7 @@
   "const"
   "static"
   "nullable"
+  "export"
 ] @keyword.modifier
 
 [

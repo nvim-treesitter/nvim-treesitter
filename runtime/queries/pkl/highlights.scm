@@ -156,13 +156,15 @@
 ; Keywords
 "let" @keyword
 
-"for" @keyword.repeat
+[
+  "for"
+  "in"
+] @keyword.repeat
 
 "function" @keyword.function
 
 [
   "as"
-  "in"
   "is"
   "new"
 ] @keyword.operator

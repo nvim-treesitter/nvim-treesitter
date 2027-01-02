@@ -40,6 +40,12 @@
   (dictionary_variable)
 ] @variable
 
+; Imports
+((setting_name) @keyword.import
+  (#any-of? @keyword.import
+    "Library" "library" "LIBRARY" "Resource" "resource" "RESOURCE" "Variables" "variables"
+    "VARIABLES"))
+
 ; Control structures
 [
   "FOR"

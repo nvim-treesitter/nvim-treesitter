@@ -35,8 +35,6 @@
   "bsr"
 ] @keyword.operator
 
-"fun" @keyword.function
-
 ; bracket
 [
   "("
@@ -99,6 +97,11 @@
 
 (try_after
   "after" @keyword.exception)
+
+"fun" @keyword.function
+
+(anonymous_fun
+  "end" @keyword.function)
 
 "begin" @keyword
 
@@ -276,7 +279,7 @@
   [
     "-"
     "compile"
-  ] @keyword)
+  ] @keyword.directive)
 
 (deprecated_attribute
   [
@@ -310,8 +313,8 @@
   ] @function.call)
 
 (call
-  (atom) @keyword.exception
-  (#any-of? @keyword.exception "error" "throw" "exit"))
+  (atom) @function.builtin
+  (#any-of? @function.builtin "error" "throw" "exit"))
 
 ; Types, e.g. `integer()` in `-spec`
 ((call

@@ -94,11 +94,6 @@
 
 ; =============================================================================
 ; @keyword.directive               ; various preprocessor directives & shebangs
-[
-  "macro"
-  "template"
-] @keyword.directive
-
 (pragma_list
   [
     "{."
@@ -381,15 +376,15 @@
 ; end
 ; interface
 ; static expression
-; addr operator
 ((call
   function: (identifier) @keyword)
-  (#any-of? @keyword "static" "addr"))
+  (#eq? @keyword "static"))
 
 [
   "const"
   "let"
   "var"
+  "as"
   "asm"
   "bind"
   "defer"
@@ -417,6 +412,8 @@
   "method"
   "converter"
   "iterator"
+  "macro"
+  "template"
 ] @keyword.function
 
 ; =============================================================================
@@ -431,7 +428,6 @@
   "shl"
   "shr"
   "from"
-  "as"
   "of"
   "in"
   "notin"
@@ -439,6 +435,14 @@
   "isnot"
   "cast"
 ] @keyword.operator
+
+((call
+  function: (identifier) @keyword.operator)
+  (#eq? @keyword.operator "addr"))
+
+; base type, `object of RootObj`
+(object_declaration
+  "of" @keyword)
 
 ; =============================================================================
 ; @keyword.return      ; keywords like `return` and `yield`

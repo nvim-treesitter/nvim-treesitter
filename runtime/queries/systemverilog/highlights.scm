@@ -4,12 +4,6 @@
   "end"
   "generate"
   "endgenerate"
-  "program"
-  "endprogram"
-  "package"
-  "endpackage"
-  "checker"
-  "endchecker"
   "config"
   "endconfig"
   "extends"
@@ -19,12 +13,7 @@
   "defparam"
   "assign"
   "modport"
-  "fork"
-  "join"
-  "join_none"
-  "join_any"
   "default"
-  "tagged"
   "alias"
   "posedge"
   "negedge"
@@ -32,7 +21,6 @@
   "expect"
   "coverpoint"
   "cross"
-  "nettype"
   "force"
   "release"
   "timeunit"
@@ -43,19 +31,12 @@
   "endproperty"
   "clocking"
   "endclocking"
-  "covergroup"
-  "endgroup"
   "specify"
   "endspecify"
-  "primitive"
-  "endprimitive"
-  "wait"
-  "wait_order"
   "constraint"
   "unique"
   "disable"
   "genvar"
-  "global"
   "initial"
   "final"
   (bins_keyword)
@@ -74,6 +55,17 @@
   "union"
   "typedef"
   "type"
+  "program"
+  "endprogram"
+  "package"
+  "endpackage"
+  "checker"
+  "endchecker"
+  "nettype"
+  "covergroup"
+  "endgroup"
+  "primitive"
+  "endprimitive"
 ] @keyword.type
 
 [
@@ -82,6 +74,15 @@
   "task"
   "endtask"
 ] @keyword.function
+
+[
+  "fork"
+  "join"
+  "join_none"
+  "join_any"
+  "wait"
+  "wait_order"
+] @keyword.coroutine
 
 "return" @keyword.return
 
@@ -241,7 +242,15 @@
   (dpi_task_import_property)
   "virtual"
   "extern"
+  "tagged"
+  "global"
 ] @keyword.modifier
+
+(tagged_union_expression
+  "tagged" @keyword.operator)
+
+(pattern
+  "tagged" @keyword)
 
 ; "unique" is also a constraint
 (unique_priority

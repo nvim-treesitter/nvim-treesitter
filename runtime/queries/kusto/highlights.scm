@@ -9,6 +9,10 @@
   (let_keyword)
   (sub_operator)
   (to_operator)
+  (operator)
+  (range_operator)
+  (join_operator)
+  (mv_apply_operator)
 ] @keyword
 
 (function_call
@@ -24,11 +28,6 @@
 [
   (binary_operator)
   (compound_keywords)
-  (operator)
-  (range_operator)
-  (join_operator)
-  (mv_apply_operator)
-  (sort_keyword)
   (between_function)
   (type_cast_function)
   "not"
@@ -46,7 +45,10 @@
 
 (type) @type.builtin
 
-(join_types) @keyword.modifier
+[
+  (join_types)
+  (sort_keyword)
+] @keyword.modifier
 
 [
   "("

@@ -3,7 +3,6 @@
   "inherit"
   "include"
   "require"
-  "export"
   "import"
   "INHERIT"
 ] @keyword.import
@@ -12,7 +11,10 @@
 [
   "unset"
   "EXPORT_FUNCTIONS"
-  "python"
+  "addtask"
+  "deltask"
+  "addhandler"
+  "del"
   "exec"
   "global"
   "nonlocal"
@@ -78,17 +80,16 @@
     "else" @keyword.exception))
 
 [
-  "addtask"
-  "deltask"
-  "addhandler"
   "def"
   "lambda"
+  "python"
 ] @keyword.function
 
 [
   "before"
   "after"
   "fakeroot"
+  "export"
 ] @keyword.modifier
 
 [
@@ -344,8 +345,13 @@
   "or"
   "is not"
   "not in"
-  "del"
 ] @keyword.operator
+
+(for_statement
+  "in" @keyword.repeat)
+
+(for_in_clause
+  "in" @keyword.repeat)
 
 ; Literals
 [

@@ -142,7 +142,6 @@
   "or"
   "is not"
   "not in"
-  "del"
 ] @keyword.operator
 
 [
@@ -151,6 +150,7 @@
 ] @keyword.function
 
 [
+  "del"
   "exec"
   "global"
   "nonlocal"
@@ -228,6 +228,13 @@
   "break"
   "continue"
 ] @keyword.repeat
+
+; `in` is also the membership test
+(for_statement
+  "in" @keyword.repeat)
+
+(for_in_clause
+  "in" @keyword.repeat)
 
 [
   "try"

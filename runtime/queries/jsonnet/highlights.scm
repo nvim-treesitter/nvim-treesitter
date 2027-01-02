@@ -19,6 +19,9 @@
 
 "in" @keyword.operator
 
+(forspec
+  "in" @keyword.repeat)
+
 "function" @keyword.function
 
 [
@@ -27,10 +30,9 @@
   "else"
 ] @keyword.conditional
 
-[
-  (local)
-  (tailstrict)
-] @keyword
+(local) @keyword
+
+(tailstrict) @keyword.modifier
 
 "error" @keyword.exception
 

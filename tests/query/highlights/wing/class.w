@@ -11,7 +11,7 @@ class Foo {
 //      ^   @type.builtin
 //         ^ @punctuation.delimiter
   new(name:  str) {
-//^    @keyword
+//^    @keyword.function
 //    ^    @variable
     this.name = name;
 //      ^ @punctuation.delimiter

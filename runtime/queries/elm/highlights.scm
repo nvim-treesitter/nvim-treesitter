@@ -35,6 +35,15 @@
   (exposing)
 ] @keyword.import
 
+(as_clause
+  (as) @keyword.import)
+
+(module_declaration
+  (port) @keyword.modifier)
+
+(port_annotation
+  (port) @keyword.function)
+
 ; Punctuation
 ;------------
 (double_dot) @punctuation.special

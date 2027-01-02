@@ -9,6 +9,7 @@
 [
   "class"
   "interface"
+  "@interface"
 ] @keyword.type
 
 [
@@ -44,6 +45,9 @@
 
 (groovy_import
   "as" @keyword.import)
+
+(for_in_loop
+  "in" @keyword.repeat)
 
 [
   "for"
@@ -83,6 +87,17 @@
   "static"
   "synchronized"
 ] @keyword.modifier
+
+; `final x = 1`, but not `final int x = 1`
+(declaration
+  (modifier
+    "final" @keyword)
+  .
+  name: (identifier))
+
+(groovy_import
+  (modifier
+    "static" @keyword.import))
 
 (comment) @comment @spell
 
@@ -295,8 +310,6 @@
 
 (annotation
   (identifier) @attribute)
-
-"@interface" @keyword
 
 (groovy_doc) @comment.documentation @spell
 

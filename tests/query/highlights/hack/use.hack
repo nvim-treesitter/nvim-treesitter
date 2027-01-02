@@ -1,13 +1,13 @@
 use const Space\Const\C;
-//  ^ @keyword
+//  ^ @keyword.import
 //                    ^ @constant
 use function Space\Func\F as E;
 //                           ^ @function
 //                      ^ @function
 use type Space\Type\T;
-//  ^ @keyword.type
+//  ^ @keyword.import
 use namespace Space\Name\N as M;
-//  ^ @keyword.type
+//  ^ @keyword.import
 //             ^ @module
 
 use namespace Space\Name2\N2, Space\Nothing\N3 as N8, type Space\Type2\N4,;

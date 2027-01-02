@@ -18,6 +18,12 @@
 (statement_keyword
   "typedef") @keyword.type
 
+(statement_keyword
+  [
+    "action"
+    "rpc"
+  ]) @keyword.function
+
 (extension_keyword) @function
 
 ; Arguments

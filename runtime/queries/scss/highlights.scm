@@ -213,13 +213,13 @@
 ; parentheses) to avoid highlighting the entire parent clause.
 [
   (as_clause
-    "as" @keyword)
+    "as" @keyword.import)
   (with_clause
-    "with" @keyword)
+    "with" @keyword.import)
   (visibility_clause
-    "hide" @keyword)
+    "hide" @keyword.import)
   (visibility_clause
-    "show" @keyword)
+    "show" @keyword.import)
 ]
 
 [

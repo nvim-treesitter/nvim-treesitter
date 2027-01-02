@@ -54,6 +54,7 @@
 (for_statement
   [
     "for"
+    "in"
     "end"
   ] @keyword.repeat)
 
@@ -63,8 +64,6 @@
     "begin"
     "end"
   ] @keyword)
-
-"in" @keyword
 
 [
   (break)
@@ -104,12 +103,16 @@
   name: [
     (word) @function.builtin
     (#any-of? @function.builtin
-      "." ":" "_" "abbr" "alias" "argparse" "bg" "bind" "block" "breakpoint" "builtin" "cd"
-      "command" "commandline" "complete" "contains" "count" "disown" "echo" "emit" "eval" "exec"
-      "exit" "fg" "fish_indent" "fish_key_reader" "functions" "history" "isatty" "jobs" "math"
-      "path" "printf" "pwd" "random" "read" "realpath" "set" "set_color" "source" "status" "string"
-      "test" "time" "type" "ulimit" "wait")
+      ":" "_" "abbr" "alias" "argparse" "bg" "bind" "block" "breakpoint" "builtin" "cd" "command"
+      "commandline" "complete" "contains" "count" "disown" "echo" "emit" "eval" "exec" "exit" "fg"
+      "fish_indent" "fish_key_reader" "functions" "history" "isatty" "jobs" "math" "path" "printf"
+      "pwd" "random" "read" "realpath" "set" "set_color" "status" "string" "test" "time" "type"
+      "ulimit" "wait")
   ])
+
+(command
+  name: (word) @keyword.import
+  (#any-of? @keyword.import "." "source"))
 
 ; test and [ commands (after the general patterns for command names and options)
 ((command
@@ -124,9 +127,9 @@
 
 (command
   name: (word) @_name
-  argument: (word) @operator
+  argument: (word) @keyword.operator
   (#any-of? @_name "test" "[")
-  (#lua-match? @operator "^%-%a+$"))
+  (#lua-match? @keyword.operator "^%-%a+$"))
 
 ; Functions
 (function_definition

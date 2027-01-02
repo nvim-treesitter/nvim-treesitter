@@ -95,6 +95,9 @@
   "include"
 ] @keyword.import
 
+(import_
+  "as" @keyword.import)
+
 [
   "if"
   "then"

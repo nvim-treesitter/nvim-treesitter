@@ -25,7 +25,7 @@
 "=" @operator
 
 ; HEEx inherits the DOCTYPE tag from HTML
-(doctype) @constant
+(doctype) @keyword.directive
 
 ; HEEx comments are highlighted as such
 (comment) @comment @spell

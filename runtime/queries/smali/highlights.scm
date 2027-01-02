@@ -153,13 +153,6 @@
   ".end param"
   ".parameter"
   ".end parameter"
-  ".source"
-  ".line"
-  ".locals"
-  ".local"
-  ".end local"
-  ".restart local"
-  ".registers"
   ".packed-switch"
   ".end packed-switch"
   ".sparse-switch"
@@ -167,9 +160,20 @@
   ".array-data"
   ".end array-data"
   ".enum"
+] @keyword
+
+; information for the assembler and the debugger
+[
+  ".source"
+  ".line"
+  ".locals"
+  ".local"
+  ".end local"
+  ".restart local"
+  ".registers"
   (prologue_directive)
   (epilogue_directive)
-] @keyword
+] @keyword.directive
 
 [
   ".method"

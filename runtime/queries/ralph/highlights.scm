@@ -8,7 +8,10 @@
 
 (identifier) @variable
 
-(primitive_type) @type.builtin
+[
+  (primitive_type)
+  "mapping"
+] @type.builtin
 
 (alph_token_id) @constant.builtin
 
@@ -81,8 +84,6 @@
   "AssetScript"
   "struct"
   "enum"
-  "event"
-  "mapping"
 ] @keyword.type
 
 [
@@ -106,6 +107,7 @@
 [
   "const"
   "let"
+  "event"
   "emit"
   "extends"
   "embeds"

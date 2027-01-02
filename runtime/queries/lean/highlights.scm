@@ -413,6 +413,9 @@
   "where"
   "with"
   (mutual)
+  "alias"
+  "axiom"
+  "instance"
 ] @keyword
 
 [
@@ -424,10 +427,6 @@
   "notation"
   "notation3"
   "syntax"
-  "macro"
-  "macro_rules"
-  "elab"
-  "elab_rules"
   "declare_syntax_cat"
   "unif_hint"
   "grind_pattern"
@@ -458,12 +457,9 @@
 ]
 
 ((keyword_application
-  name: (identifier) @keyword.exception)
-  (#any-of? @keyword.exception "throwError" "throwErrorAt" "panic!"))
-
-((keyword_application
-  name: (identifier) @keyword.debug)
-  (#any-of? @keyword.debug "assert!" "debug_assert!" "dbg_trace" "trace["))
+  name: (identifier) @function.macro)
+  (#any-of? @function.macro
+    "throwError" "throwErrorAt" "panic!" "assert!" "debug_assert!" "dbg_trace" "trace["))
 
 ((keyword_application
   name: (identifier) @keyword.modifier)
@@ -475,14 +471,15 @@
   "lemma"
   "example"
   "abbrev"
-  "instance"
-  "axiom"
   "opaque"
-  "alias"
   "fun"
   "λ"
   "⇓"
   "⇓?"
+  "macro"
+  "macro_rules"
+  "elab"
+  "elab_rules"
 ] @keyword.function
 
 [
@@ -495,12 +492,8 @@
   "namespace"
 ] @keyword.type
 
-; (`deriving instance`)
 (deriving_command
-  [
-    "instance"
-    "for"
-  ] @keyword)
+  "for" @keyword)
 
 (custom_command
   "for" @keyword)
@@ -552,7 +545,13 @@
 ] @keyword.repeat
 
 (for
-  "for" @keyword.repeat)
+  [
+    "for"
+    "do"
+  ] @keyword.repeat)
+
+(while
+  "do" @keyword.repeat)
 
 (for_range
   "in" @keyword.repeat)

@@ -7,7 +7,7 @@ import gleam/io
 import cat as kitten
 // <- @keyword.import
 //     ^ @module
-//         ^ @keyword
+//         ^ @keyword.import
 //            ^ @module
 
 import animal/cat.{Cat, stroke}

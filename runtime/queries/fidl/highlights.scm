@@ -2,7 +2,6 @@
   "compose"
   "const"
   "error"
-  "library"
   ; "optional" we did not specify a node for optional yet
   "reserved"
 ] @keyword
@@ -16,6 +15,7 @@
   "alias"
   "bits"
   "enum"
+  "library"
   "overlay"
   "protocol"
   "struct"

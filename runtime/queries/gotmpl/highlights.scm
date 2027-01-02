@@ -87,14 +87,14 @@
   [
     "block"
     "end"
-  ] @keyword.directive
+  ] @keyword
   (#set! priority 110))
 
 (define_action
   [
     "define"
     "end"
-  ] @keyword.directive.define
+  ] @keyword.function
   (#set! priority 110))
 
 (with_action

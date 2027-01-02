@@ -36,7 +36,6 @@
   "block"
   "with"
   "filter"
-  "macro"
   "set"
   "trans"
   "pluralize"
@@ -49,12 +48,17 @@
   (endblock_statement)
   (endwith_statement)
   (endfilter_statement)
-  (endmacro_statement)
   (endcall_statement)
   (endset_statement)
   (endautoescape_statement)
-  "required"
 ] @keyword
+
+[
+  "macro"
+  (endmacro_statement)
+] @keyword.function
+
+"required" @keyword.modifier
 
 (do_statement
   "do" @keyword)

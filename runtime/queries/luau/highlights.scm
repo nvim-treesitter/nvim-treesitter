@@ -32,6 +32,7 @@
 [
   (break_statement)
   (continue_statement)
+  "in"
 ] @keyword.repeat
 
 (if_statement
@@ -95,7 +96,6 @@
   "and"
   "not"
   "or"
-  "in"
   "typeof"
 ] @keyword.operator
 

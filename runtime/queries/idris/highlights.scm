@@ -75,7 +75,10 @@
   "\\case"
 ] @keyword.conditional
 
-"import" @keyword.import
+[
+  "import"
+  "as"
+] @keyword.import
 
 (wildcard) @character.special
 
@@ -138,8 +141,6 @@
   "proof"
   "mutual"
 ] @keyword
-
-"as" @keyword.operator
 
 [
   (visibility)

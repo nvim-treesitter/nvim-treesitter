@@ -11,6 +11,12 @@
   "using"
 ] @keyword.import
 
+(field
+  "using" @keyword.modifier)
+
+(parameter
+  "using" @keyword.modifier)
+
 ; Keywords
 [
   "foreign"
@@ -20,6 +26,9 @@
   "matrix"
   "where"
 ] @keyword
+
+(import_declaration
+  "foreign" @keyword.import)
 
 [
   "struct"
@@ -324,6 +333,13 @@
   "transmute"
   "auto_cast"
 ] @keyword.operator
+
+(for_statement
+  "in" @keyword.repeat)
+
+(switch_statement
+  (in_expression
+    "in" @keyword.conditional))
 
 ; Punctuation
 [

@@ -134,7 +134,7 @@
 
 ; Doctype declaration
 (doctypedecl
-  "DOCTYPE" @keyword.directive.define)
+  "DOCTYPE" @keyword.directive)
 
 (doctypedecl
   (Name) @type.definition)

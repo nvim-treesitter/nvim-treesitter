@@ -361,6 +361,10 @@
 
 "static" @keyword.modifier
 
+; static { }
+(class_static_block
+  "static" @keyword)
+
 "class" @keyword.type
 
 [
@@ -383,6 +387,9 @@
   "typeof"
 ] @keyword.operator
 
+(for_in_statement
+  "in" @keyword.repeat)
+
 [
   "throw"
   "try"
@@ -391,7 +398,10 @@
 ] @keyword.exception
 
 (export_statement
-  "default" @keyword)
+  "default" @keyword.import)
+
+(import_attribute
+  "with" @keyword.import)
 
 (switch_default
   "default" @keyword.conditional)

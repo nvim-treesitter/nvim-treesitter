@@ -8,7 +8,7 @@
   "style"
 ] @tag
 
-(doctype) @constant
+(doctype) @keyword.directive
 
 (attribute
   name: (attribute_name) @tag.attribute)
@@ -76,7 +76,7 @@
   "templ"
   "css"
   "script"
-] @keyword
+] @keyword.function
 
 (component_children_expression
   "children..." @variable.builtin)

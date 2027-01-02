@@ -132,6 +132,7 @@
 [
   "atomic"
   "local"
+  "rec"
   (quit_statement)
 ] @keyword
 
@@ -147,8 +148,6 @@
   "not"
   "or"
 ] @keyword.operator
-
-"rec" @keyword.type
 
 [
   "readonly"

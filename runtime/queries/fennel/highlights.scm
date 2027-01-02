@@ -37,7 +37,12 @@
   (symbol_binding)
 ] @variable
 
-(symbol_option) @keyword.directive
+; `&` and `&as` in bindings
+(symbol_option) @punctuation.special
+
+; `&into` and `&until` in loops
+((symbol_option) @keyword.repeat
+  (#any-of? @keyword.repeat "&into" "&until"))
 
 (escape_sequence) @string.escape
 
@@ -137,29 +142,28 @@
   call: (_) @keyword.conditional)
 
 ((symbol) @keyword.function
-  (#any-of? @keyword.function "fn" "lambda" "λ" "hashfn" "macro"))
+  (#any-of? @keyword.function "fn" "lambda" "λ" "hashfn" "macro" "macros"))
 
 ((symbol) @keyword.repeat
-  (#any-of? @keyword.repeat "for" "each" "while"))
+  (#any-of? @keyword.repeat
+    "for" "each" "while" "collect" "icollect" "fcollect" "accumulate" "faccumulate"))
 
 ((symbol) @keyword.conditional
   (#any-of? @keyword.conditional "if" "when" "match" "case" "match-try" "case-try"))
 
 ((symbol) @keyword
-  (#any-of? @keyword
-    "global" "local" "let" "set" "var" "comment" "do" "doc" "eval-compiler" "lua" "macros" "unquote"
-    "quote" "tset" "values" "tail!"))
+  (#any-of? @keyword "global" "local" "let" "set" "var" "do" "tset" "with-open"))
 
 ((symbol) @keyword.import
   (#any-of? @keyword.import "require-macros" "import-macros" "include"))
 
 ((symbol) @function.macro
   (#any-of? @function.macro
-    "collect" "icollect" "fcollect" "accumulate" "faccumulate" "->" "->>" "-?>" "-?>>" "?." "doto"
-    "macrodebug" "partial" "pick-args" "pick-values" "with-open"))
+    "->" "->>" "-?>" "-?>>" "?." "doto" "macrodebug" "partial" "pick-args" "pick-values" "comment"
+    "doc" "eval-compiler" "lua" "quote" "tail!" "unquote" "values"))
 
 (case_catch
-  call: (symbol) @keyword)
+  call: (symbol) @keyword.conditional)
 
 (import_macros_form
   imports: (table_binding

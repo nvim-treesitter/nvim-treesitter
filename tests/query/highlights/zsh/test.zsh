@@ -11,7 +11,7 @@ name="value"
 #    ^^^^^^^ @string
 
 export PATH="/usr/bin:$PATH"
-#^^^^^ @keyword.import
+#^^^^^ @keyword
 #      ^^^^ @variable @constant @variable.builtin
 #          ^ @operator
 #           ^^^^^^^^^^^^^^^^ @string
@@ -53,7 +53,7 @@ ls -la
 if [[ -f "$file" ]]; then
 #^ @keyword.conditional
 #  ^^ @punctuation.bracket
-#     ^^ @operator @operator
+#     ^^ @keyword.operator
 #        ^^^^^^^ @string
 #         ^ @punctuation.special
 #                ^^ @punctuation.bracket
@@ -201,12 +201,12 @@ diff <(ls dir1) <(ls dir2)
 # Test commands
 [[ -f file.txt ]]
 #^ @punctuation.bracket
-#  ^^ @operator @operator
+#  ^^ @keyword.operator
 #              ^^ @punctuation.bracket
 
  [ -n "$var" ]
 #^ @punctuation.bracket
-#  ^^ @operator @operator
+#  ^^ @keyword.operator
 #     ^^^^^ @string
 #      ^ @punctuation.special
 #            ^ @punctuation.bracket

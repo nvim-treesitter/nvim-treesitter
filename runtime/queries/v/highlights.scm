@@ -11,6 +11,8 @@
   "goto"
   "sql"
   "unsafe"
+  "lock"
+  "rlock"
 ] @keyword
 
 "assert" @keyword.debug
@@ -46,14 +48,17 @@
 [
   "$if"
   "$else"
+  "$for"
 ] @keyword.directive
 
 [
   "for"
-  "$for"
   "continue"
   "break"
 ] @keyword.repeat
+
+(range_clause
+  "in" @keyword.repeat)
 
 "fn" @keyword.function
 
@@ -76,8 +81,6 @@
 [
   "go"
   "spawn"
-  "lock"
-  "rlock"
 ] @keyword.coroutine
 
 ; Variables

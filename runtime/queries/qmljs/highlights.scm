@@ -122,6 +122,7 @@
   "required"
   "override"
   "virtual"
+  "declare"
 ] @keyword.modifier
 
 (ui_property_modifier
@@ -148,7 +149,6 @@
   "on"
   "property"
   "signal"
-  "declare"
   "implements"
 ] @keyword
 

@@ -26,8 +26,8 @@
   "print"
   "echo"
   "where"
+  "as"
   "super"
-  "concurrent"
   "unset"
 ] @keyword
 
@@ -44,6 +44,7 @@
 [
   "async"
   "await"
+  "concurrent"
 ] @keyword.coroutine
 
 [
@@ -53,6 +54,14 @@
   "require"
   "require_once"
 ] @keyword.import
+
+(use_type
+  [
+    "namespace"
+    "function"
+    "type"
+    "const"
+  ] @keyword.import)
 
 (anonymous_function_expression
   (use_clause
@@ -67,10 +76,18 @@
 [
   "new"
   "clone"
-  "as"
   "?as"
   "is"
 ] @keyword.operator
+
+(as_expression
+  "as" @keyword.operator)
+
+(foreach_statement
+  "as" @keyword.repeat)
+
+(type_const_declaration
+  "const" @keyword.modifier)
 
 (use_clause
   "as" @keyword.import)

@@ -1,9 +1,10 @@
 ; Keywords
+"select" @keyword
+
 [
-  "select"
   "asc"
   "desc"
-] @keyword
+] @keyword.modifier
 
 [
   "in"

@@ -15,9 +15,10 @@
   "|"
 ] @punctuation.delimiter
 
-"EXTERNAL" @keyword
-
-"out of" @property
+[
+  "EXTERNAL"
+  "out of"
+] @keyword
 
 (number) @number
 

@@ -102,9 +102,6 @@
   (func_item
     name: (id) @function.method))
 
-(resource_method
-  "constructor" @constructor)
-
 (toplevel_use_item
   "use" @keyword.import)
 
@@ -123,7 +120,10 @@
 (use_names_item
   (id) @type)
 
-"func" @keyword.function
+[
+  "func"
+  "constructor"
+] @keyword.function
 
 (external_id
   "@" @punctuation.special

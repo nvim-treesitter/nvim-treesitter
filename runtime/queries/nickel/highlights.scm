@@ -7,6 +7,9 @@
   "forall"
   "in"
   "let"
+] @keyword
+
+[
   "default"
   "doc"
   "rec"
@@ -14,7 +17,7 @@
   "priority"
   "force"
   "not_exported"
-] @keyword
+] @keyword.modifier
 
 "fun" @keyword.function
 

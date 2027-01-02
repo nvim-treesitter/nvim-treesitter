@@ -162,6 +162,12 @@
 (block_params
   "as" @keyword)
 
+((block_statement_start
+  path: (identifier) @_path
+  (block_params
+    "as" @keyword.repeat))
+  (#any-of? @_path "each" "each-in"))
+
 (block_params
   "|" @punctuation.bracket)
 

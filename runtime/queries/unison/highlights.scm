@@ -19,6 +19,7 @@
 [
   "type"
   "namespace"
+  "ability"
 ] @keyword.type
 
 [
@@ -26,7 +27,6 @@
   "∀"
   "do"
   "let"
-  "ability"
   "where"
   "handle"
 ] @keyword

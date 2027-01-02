@@ -58,6 +58,10 @@
   "NOT_IN"
   "INCLUDES"
   "EXCLUDES"
+  "ABOVE"
+  "ABOVE_OR_BELOW"
+  "AT"
+  "BELOW"
 ] @keyword.operator
 
 [
@@ -98,16 +102,10 @@
 (null_literal) @constant.builtin
 
 [
-  "ABOVE"
-  "ABOVE_OR_BELOW"
   "ALL"
   "AS"
-  "ASC"
-  "AT"
-  "BELOW"
   "CUSTOM"
   "DATA_CATEGORY"
-  "DESC"
   "END"
   "FIELDS"
   "FOR"
@@ -115,8 +113,6 @@
   "GROUP_BY"
   "HAVING"
   "LIMIT"
-  "NULLS_FIRST"
-  "NULLS_LAST"
   "OFFSET"
   "ORDER_BY"
   "REFERENCE"
@@ -133,6 +129,13 @@
   "VIEWSTAT"
   "WITH"
 ] @keyword
+
+[
+  "ASC"
+  "DESC"
+  "NULLS_FIRST"
+  "NULLS_LAST"
+] @keyword.modifier
 
 [
   "WHERE"

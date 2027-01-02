@@ -20,6 +20,7 @@ match command.split():
     case ["drop", *objects]:
     # ^ @keyword.conditional
         for obj in objects:
+        #       ^^ @keyword.repeat
             character.drop(obj, current_room)
 
 match command.split():

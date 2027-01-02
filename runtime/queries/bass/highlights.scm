@@ -22,11 +22,14 @@
 
 ; Includes
 ((symbol) @keyword.import
-  (#any-of? @keyword.import "use" "import" "load"))
+  (#any-of? @keyword.import "use" "import" "load" "provide"))
 
 ; Keywords
 ((symbol) @keyword
-  (#any-of? @keyword "def" "do" "doc" "let"))
+  (#any-of? @keyword "def" "do" "let"))
+
+((symbol) @keyword.type
+  (#eq? @keyword.type "module"))
 
 ; Keyword literals (e.g. `:foo`)
 (keyword) @string.special.symbol
@@ -47,7 +50,7 @@
     "take" "take-all" "insecure!" "from" "cd" "wrap-cmd" "mkfile" "path-base" "not"))
 
 ((symbol) @function.macro
-  (#any-of? @function.macro "current-scope" "quote" "provide" "module" "curryfn" "$" "linux"))
+  (#any-of? @function.macro "current-scope" "quote" "doc" "curryfn" "$" "linux"))
 
 ; Namespaces (`foo:bar`, but not `foo :bar`, which is parsed as the same node)
 ((symbind
@@ -135,7 +138,7 @@
 
 ; Operators
 ((symbol) @operator
-  (#any-of? @operator "&" "*" "+" "-" "<" "<=" "=" ">" ">="))
+  (#any-of? @operator "*" "+" "-" "<" "<=" "=" ">" ">="))
 
 ; Punctuation
 [
@@ -155,6 +158,10 @@
 
 ((symbol) @punctuation.delimiter
   (#eq? @punctuation.delimiter "->"))
+
+; Rest parameters
+((symbol) @punctuation.special
+  (#eq? @punctuation.special "&"))
 
 ; Threading macro
 (list

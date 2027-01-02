@@ -1,15 +1,12 @@
 ; Keywords
 [
   "and"
-  "as"
+  "clone"
   "instanceof"
   "or"
   "xor"
   "new"
 ] @keyword.operator
-
-(namespace_use_clause
-  "as" @keyword.import)
 
 [
   "fn"
@@ -17,11 +14,10 @@
 ] @keyword.function
 
 [
-  "clone"
-  "declare"
+  "as"
+  "const"
   "default"
   "echo"
-  "enddeclare"
   "extends"
   "global"
   "goto"
@@ -48,7 +44,6 @@
 
 [
   "abstract"
-  "const"
   "final"
   "private"
   "protected"
@@ -57,8 +52,8 @@
   "static"
 ] @keyword.modifier
 
-(const_declaration
-  "const" @keyword)
+(function_static_declaration
+  "static" @keyword)
 
 [
   "return"
@@ -93,6 +88,9 @@
   "while"
 ] @keyword.repeat
 
+(foreach_statement
+  "as" @keyword.repeat)
+
 [
   "catch"
   "finally"
@@ -107,6 +105,19 @@
   "require"
   "use"
 ] @keyword.import
+
+(namespace_use_declaration
+  [
+    "function"
+    "const"
+  ] @keyword.import)
+
+(namespace_use_clause
+  [
+    "function"
+    "const"
+    "as"
+  ] @keyword.import)
 
 (anonymous_function_use_clause
   "use" @keyword)
@@ -479,6 +490,11 @@
   ":" @keyword.conditional.ternary)
 
 ; Directives
+[
+  "declare"
+  "enddeclare"
+] @keyword.directive
+
 (declare_directive
   [
     "strict_types"

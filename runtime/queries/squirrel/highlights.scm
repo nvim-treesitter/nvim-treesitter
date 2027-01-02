@@ -1,6 +1,5 @@
 ; Keywords
 [
-  "clone"
   "extends"
   "rawcall"
   "var"
@@ -13,12 +12,16 @@
   "enum"
 ] @keyword.type
 
-"function" @keyword.function
+[
+  "function"
+  "constructor"
+] @keyword.function
 
 [
   "in"
   "instanceof"
   "typeof"
+  "clone"
   "delete"
 ] @keyword.operator
 
@@ -47,6 +50,9 @@
   "continue"
   "break"
 ] @keyword.repeat
+
+(foreach_statement
+  "in" @keyword.repeat)
 
 ; Exceptions
 [
@@ -195,9 +201,6 @@
     "call" "wakeup" "wakeupthrow" "getstackinfos" "newthread" "suspend"
     ; Weak Reference Methods
     "ref" "weakref"))
-
-(member_declaration
-  "constructor" @constructor)
 
 ; Constants
 (const_declaration

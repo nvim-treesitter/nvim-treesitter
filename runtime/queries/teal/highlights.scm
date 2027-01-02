@@ -46,6 +46,7 @@
 
 [
   "for"
+  "in"
   "while"
   "repeat"
   "until"
@@ -55,7 +56,6 @@
 "return" @keyword.return
 
 [
-  "in"
   "local"
   (goto)
   "do"
@@ -119,6 +119,12 @@
   "macroexp" @keyword.function
   .
   (identifier) @function)
+
+(macroexp_declaration
+  "macroexp" @keyword.function)
+
+(macroexp_body
+  "end" @keyword.function)
 
 (interface_declaration
   "interface" @keyword.type

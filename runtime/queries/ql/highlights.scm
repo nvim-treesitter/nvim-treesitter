@@ -23,6 +23,9 @@
   "in"
   "not"
   "or"
+  "exists"
+  "forall"
+  "forex"
 ] @keyword.operator
 
 (instance_of
@@ -33,7 +36,6 @@
   "any"
   "count"
   "concat"
-  "exists"
   "max"
   "min"
   "rank"
@@ -47,16 +49,14 @@
 
 "import" @keyword.import
 
+(importDirective
+  "as" @keyword.import)
+
 [
   "if"
   "then"
   "else"
 ] @keyword.conditional
-
-[
-  "forall"
-  "forex"
-] @keyword.repeat
 
 [
   "asc"

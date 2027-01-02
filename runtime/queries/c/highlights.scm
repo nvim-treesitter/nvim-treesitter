@@ -22,6 +22,7 @@
 [
   "sizeof"
   "offsetof"
+  "defined"
 ] @keyword.operator
 
 (alignof_expression
@@ -146,8 +147,6 @@
 
 (char_literal) @character
 
-(preproc_defined) @function.macro
-
 ((field_expression
   (field_identifier) @variable.member) @_parent
   (#not-has-parent? @_parent function_declarator call_expression))
@@ -176,6 +175,14 @@
   (type_qualifier)
   (gnu_asm_qualifier)
   "__extension__"
+  "__based"
+  "__cdecl"
+  "__clrcall"
+  "__stdcall"
+  "__fastcall"
+  "__thiscall"
+  "__vectorcall"
+  (ms_pointer_modifier)
 ] @keyword.modifier
 
 (linkage_specification
@@ -326,13 +333,5 @@
 [
   "__attribute__"
   "__declspec"
-  "__based"
-  "__cdecl"
-  "__clrcall"
-  "__stdcall"
-  "__fastcall"
-  "__thiscall"
-  "__vectorcall"
-  (ms_pointer_modifier)
   (attribute_declaration)
 ] @attribute

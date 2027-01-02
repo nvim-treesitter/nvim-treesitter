@@ -48,9 +48,10 @@
   "let"
   "parse"
   "refill"
-  "rule"
   "shortest"
 ] @keyword
+
+"rule" @keyword.function
 
 ; Punctuation
 [

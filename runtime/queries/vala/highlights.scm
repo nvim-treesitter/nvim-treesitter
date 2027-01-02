@@ -122,16 +122,16 @@
     (_)
     (identifier) @function.method.call))
 
-; highlight macros
+; highlight functions from GLib
 ((method_call_expression
   (member_access_expression
-    (identifier) @function.macro))
-  (#lua-match? @function.macro "^assert[%w_]*$"))
+    (identifier) @function.builtin))
+  (#lua-match? @function.builtin "^assert[%w_]*$"))
 
 ((method_call_expression
   (member_access_expression
-    (identifier) @function.macro))
-  (#any-of? @function.macro "error" "info" "debug" "print" "warning" "warning_once"))
+    (identifier) @function.builtin))
+  (#any-of? @function.builtin "error" "info" "debug" "print" "warning" "warning_once"))
 
 (lambda_expression
   (identifier) @variable.parameter)
@@ -183,10 +183,7 @@
 
 (verbatim_string) @string
 
-[
-  "var"
-  "void"
-] @type.builtin
+"void" @type.builtin
 
 (if_directive
   expression: (identifier) @constant.macro)
@@ -195,6 +192,7 @@
   expression: (identifier) @constant.macro)
 
 [
+  "const"
   "construct"
   "default"
   "get"
@@ -202,6 +200,7 @@
   "new"
   "set"
   "signal"
+  "var"
   "with"
   "requires"
   "ensures"
@@ -220,9 +219,8 @@
   "struct"
   "interface"
   "namespace"
+  "delegate"
 ] @keyword.type
-
-"delegate" @keyword.function
 
 [
   "async"
@@ -230,7 +228,6 @@
 ] @keyword.coroutine
 
 [
-  "const"
   "dynamic"
   "out"
   "owned"
@@ -298,11 +295,11 @@
 (object_creation_expression
   "new" @keyword.operator)
 
-(argument
-  "out" @keyword.operator)
+(member_declaration_modifier
+  "new" @keyword.modifier)
 
-(argument
-  "ref" @keyword.operator)
+(signal_declaration_modifier
+  "new" @keyword.modifier)
 
 [
   "break"
@@ -312,6 +309,9 @@
   "foreach"
   "while"
 ] @keyword.repeat
+
+(foreach_statement
+  "in" @keyword.repeat)
 
 [
   "catch"

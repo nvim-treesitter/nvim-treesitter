@@ -17,8 +17,6 @@
 
 (doc_comment) @comment.documentation @spell
 
-"errors" @keyword
-
 [
   "method"
   "event"
@@ -27,6 +25,7 @@
 [
   "enum"
   "data"
+  "errors"
   "service"
 ] @keyword.type
 

@@ -12,8 +12,6 @@
   (class_type_name)
   (type_constructor)
   (block_access_type)
-  (mode)
-  (modality)
   (kind_name)
 ] @type
 
@@ -131,29 +129,23 @@
   "and"
   "as"
   "begin"
-  "borrow_"
   "constraint"
   "end"
-  "exclave_"
-  "external"
-  "global_"
   "in"
   "inherit"
   "initializer"
-  "kind_"
-  "kind_of_"
   "let"
-  "local_"
   "of"
-  "sig"
-  "stack_"
   "val"
   "with"
 ] @keyword
 
 "assert" @keyword.debug
 
-"new" @keyword.operator
+[
+  "kind_of_"
+  "new"
+] @keyword.operator
 
 [
   "object"
@@ -161,6 +153,8 @@
   "struct"
   "type"
   "module"
+  "kind_"
+  "sig"
 ] @keyword.type
 
 [
@@ -170,6 +164,13 @@
   "rec"
   "private"
   "virtual"
+  (modality)
+  (mode)
+  "borrow_"
+  "exclave_"
+  "global_"
+  "local_"
+  "stack_"
 ] @keyword.modifier
 
 [
@@ -177,6 +178,7 @@
   "function"
   "functor"
   "method"
+  "external"
 ] @keyword.function
 
 [

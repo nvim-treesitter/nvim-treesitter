@@ -130,8 +130,10 @@
 
 ; Loops
 (for_statement
-  "for" @keyword.repeat
-  "in"
+  [
+    "for"
+    "in"
+  ] @keyword.repeat
   ":" @punctuation.delimiter)
 
 ; Keywords
@@ -140,7 +142,6 @@
   "output"
   "param"
   "resource"
-  "existing"
   "targetScope"
   "var"
   "test"
@@ -149,6 +150,8 @@
 "type" @keyword.type
 
 "func" @keyword.function
+
+"existing" @keyword.modifier
 
 "assert" @keyword.debug
 
@@ -180,8 +183,6 @@
 
 (nullable_type
   "?" @operator)
-
-"in" @keyword.operator
 
 ; Literals
 (string) @string
@@ -232,7 +233,6 @@
   (identifier) @variable)
 
 ; Comments
-[
-  (comment)
-  (diagnostic_comment)
-] @comment @spell
+(comment) @comment @spell
+
+(diagnostic_comment) @keyword.directive

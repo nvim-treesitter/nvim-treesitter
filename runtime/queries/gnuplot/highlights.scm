@@ -59,6 +59,12 @@
 ("cmd" @keyword.repeat
   (#any-of? @keyword.repeat "break" "continue"))
 
+("cmd" @keyword.import
+  (#any-of? @keyword.import "load" "call" "import"))
+
+(cmd_import
+  "kw_fn" @keyword.import)
+
 ; pseudo plot-elements: they fill an element slot but name no data source
 [
   "newhistogram"
@@ -86,10 +92,9 @@
   "nofilled"
   ; coordinate systems (first/second/graph/screen/character/polar) — alias "coord"
   "coord"
-] @keyword.directive
-
-; on/off toggle flags ({no}X) — alias "flag"
-"flag" @keyword.directive
+  ; on/off toggle flags ({no}X) — alias "flag"
+  "flag"
+] @keyword.modifier
 
 ; enumerated VALUES / modes (alias "mod")
 "mod" @constant.builtin
@@ -101,10 +106,14 @@
   "pi"
 ] @constant.builtin
 
-; plot/splot ELEMENT modifiers (alias "attr") — @property
+; plot/splot ELEMENT clauses (alias "attr")
 ; (title/notitle/with/using/index/every/axes/smooth in a plot command;
-;  distinct from set-option names which are @variable.member)
-"attr" @property
+;  distinct from set-option names which are @property)
+"attr" @keyword
+
+; Keys like `dx=1`
+(binary_options
+  "attr" @property)
 
 ; -----------------------------------------------------------------------
 [

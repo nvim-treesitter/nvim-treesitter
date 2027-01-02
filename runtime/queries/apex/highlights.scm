@@ -82,8 +82,6 @@
 (constructor_declaration
   name: (identifier) @constructor)
 
-(dml_type) @function.builtin
-
 (assignment_operator) @operator
 
 (update_operator) @operator
@@ -246,6 +244,7 @@
 [
   (abstract)
   (all_rows_clause)
+  (dml_type)
   "extends"
   (final)
   "get"

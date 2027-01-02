@@ -25,10 +25,8 @@
   "file"
   "classpath"
   "required"
-] @keyword
-
-(include
-  "include" @keyword.import)
+  "include"
+] @keyword.import
 
 (substitution
   [

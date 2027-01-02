@@ -52,7 +52,9 @@
   (pushmeta)
   (popmeta)
   (option)
-  (plugin)
 ] @keyword
 
-(include) @keyword.import
+[
+  (include)
+  (plugin)
+] @keyword.import

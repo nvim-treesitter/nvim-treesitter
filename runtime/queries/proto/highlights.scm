@@ -22,9 +22,7 @@
   (identifier) @property)
 
 [
-  "extend"
   "extensions"
-  "oneof"
   "option"
   "reserved"
   "syntax"
@@ -35,9 +33,11 @@
 
 [
   "enum"
+  "extend"
   "group"
   "service"
   "message"
+  "oneof"
 ] @keyword.type
 
 "rpc" @keyword.function
@@ -51,13 +51,13 @@
   "repeated"
   "required"
   "stream"
-  "weak"
-  "public"
 ] @keyword.modifier
 
 [
   "package"
   "import"
+  "public"
+  "weak"
 ] @keyword.import
 
 [

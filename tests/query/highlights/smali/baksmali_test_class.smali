@@ -7,7 +7,7 @@
 #           ^ @punctuation.delimiter
 
 .source "baksmali_test_class.smali"
-# <- @keyword
+# <- @keyword.directive
 
 .implements Lsome/interface;
 .implements Lsome/other/interface;
@@ -226,13 +226,13 @@
     .parameter "LastParam"
 
     .prologue
-#   ^^^^^^^^^ @keyword
+#   ^^^^^^^^^ @keyword.directive
 
     nop
     nop
 
     .source "somefile.java"
-#   ^^^^^^^ @keyword
+#   ^^^^^^^ @keyword.directive
     .line 101
 #         ^^^ @number
 
@@ -256,6 +256,6 @@
     .end local v0
 
     .epilogue
-#   ^^^^^^^^^ @keyword
+#   ^^^^^^^^^ @keyword.directive
 
 .end method

@@ -2,11 +2,11 @@
 
 [
   "extends"
+  "is"
   "const"
 ] @keyword
 
 [
-  "is"
   "valueof"
   "typeof"
 ] @keyword.operator

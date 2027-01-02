@@ -23,8 +23,6 @@
   "details"
   "title"
   "rect"
-  "par"
-  "and"
   "end"
   (sequence_stmt_autonumber)
   (note_placement_left)
@@ -45,6 +43,11 @@
 "class" @keyword.type
 
 "loop" @keyword.repeat
+
+[
+  "par"
+  "and"
+] @keyword.coroutine
 
 [
   "opt"

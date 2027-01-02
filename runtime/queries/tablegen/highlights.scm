@@ -1,12 +1,14 @@
 ; Preprocs
 (preprocessor_directive) @keyword.directive
 
+((preprocessor_directive) @keyword.directive.define
+  (#lua-match? @keyword.directive.define "^#define"))
+
 ; Includes
 "include" @keyword.import
 
 ; Keywords
 [
-  "field"
   "let"
   "def"
   "defm"
@@ -14,6 +16,8 @@
   "defvar"
   "in"
 ] @keyword
+
+"field" @keyword.modifier
 
 "assert" @keyword.debug
 
@@ -30,7 +34,11 @@
 ] @keyword.conditional
 
 ; Repeats
-"foreach" @keyword.repeat
+(foreach
+  [
+    "foreach"
+    "in"
+  ] @keyword.repeat)
 
 ; Variables
 (identifier) @variable

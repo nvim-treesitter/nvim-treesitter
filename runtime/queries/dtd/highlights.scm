@@ -139,10 +139,11 @@
   "="
 ] @operator
 
-; Misc
+; Conditional sections
 [
   "INCLUDE"
   "IGNORE"
-] @keyword.import
+] @keyword.directive
 
+; Misc
 (Comment) @comment @spell

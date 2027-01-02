@@ -200,13 +200,16 @@
   "animate" @keyword)
 
 (callback
-  "callback" @keyword)
+  "callback" @keyword.function)
+
+(callback_alias
+  "callback" @keyword.function)
 
 (component_definition
-  [
-    "component"
-    "inherits"
-  ] @keyword)
+  "component" @keyword.type)
+
+(component_definition
+  "inherits" @keyword)
 
 (enum_definition
   "enum" @keyword.type)
@@ -221,7 +224,7 @@
   "function" @keyword.function)
 
 (global_definition
-  "global" @keyword)
+  "global" @keyword.type)
 
 (imperative_block
   "return" @keyword.return)

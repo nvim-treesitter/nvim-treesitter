@@ -2,10 +2,8 @@
 "@module" @keyword.import @nospell
 
 [
-  "@class"
   "@type"
   "@param"
-  "@alias"
   "@field"
   "@generic"
   "@vararg"
@@ -15,10 +13,8 @@
   "@meta"
   "@source"
   "@version"
-  "@operator"
   "@nodiscard"
   "@overload"
-  "@enum"
   "@language"
   "@see"
   "@link"
@@ -28,7 +24,15 @@
   (diagnostic_identifier)
 ] @keyword @nospell
 
+[
+  "@class"
+  "@alias"
+  "@enum"
+] @keyword.type @nospell
+
 "@async" @keyword.coroutine @nospell
+
+"@operator" @keyword.function @nospell
 
 (function_type
   [

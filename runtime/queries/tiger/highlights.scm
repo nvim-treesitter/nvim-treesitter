@@ -26,7 +26,10 @@
   (break_expression)
 ] @keyword.repeat
 
-"new" @keyword.operator
+[
+  "new"
+  "_cast"
+] @keyword.operator
 
 "import" @keyword.import
 
@@ -38,7 +41,6 @@
   "of"
   "var"
   "extends"
-  "_cast"
   "_chunks"
   "_exp"
   "_lvalue"

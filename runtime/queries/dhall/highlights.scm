@@ -7,6 +7,10 @@
 ; Imports
 [
   (missing_import)
+  (env_import)
+  (import_as_bytes)
+  (import_as_location)
+  (import_as_text)
   "as"
   "using"
 ] @keyword.import
@@ -19,12 +23,6 @@
   (env_variable)
   (import_hash)
 ] @string.special
-
-[
-  (import_as_bytes)
-  (import_as_location)
-  (import_as_text)
-] @type
 
 ; Types
 ([
@@ -57,8 +55,6 @@
   (_) @variable.member)
 
 ; Keywords
-(env_import) @keyword
-
 [
   "let"
   "in"

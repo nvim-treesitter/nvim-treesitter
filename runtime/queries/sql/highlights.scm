@@ -39,7 +39,7 @@
 
 (term
   value: (cast
-    name: (keyword_cast) @function.call
+    name: (keyword_cast) @keyword.operator
     parameter: (literal)?))
 
 (literal) @string
@@ -65,16 +65,23 @@
   (keyword_false)
 ] @boolean
 
+(keyword_current_timestamp) @attribute
+
 [
   (keyword_asc)
   (keyword_desc)
   (keyword_nulls)
   (keyword_last)
   (keyword_first)
-  (keyword_current_timestamp)
-] @attribute
-
-[
+  (keyword_distinct)
+  (keyword_left)
+  (keyword_right)
+  (keyword_full)
+  (keyword_inner)
+  (keyword_outer)
+  (keyword_cross)
+  (keyword_natural)
+  (keyword_lateral)
   (keyword_materialized)
   (keyword_recursive)
   (keyword_temp)
@@ -94,10 +101,13 @@
   (keyword_auto_increment)
   (keyword_concurrently)
   (keyword_immutable)
+  (keyword_stable)
   (keyword_atomic)
   (keyword_parallel)
   (keyword_leakproof)
   (keyword_safe)
+  (keyword_unsafe)
+  (keyword_restricted)
   (keyword_strict)
   (keyword_out)
   (keyword_inout)
@@ -124,7 +134,6 @@
   (keyword_unload)
   (keyword_insert)
   (keyword_merge)
-  (keyword_distinct)
   (keyword_replace)
   (keyword_update)
   (keyword_into)
@@ -134,11 +143,6 @@
   (keyword_value)
   (keyword_attribute)
   (keyword_set)
-  (keyword_left)
-  (keyword_right)
-  (keyword_outer)
-  (keyword_inner)
-  (keyword_full)
   (keyword_order)
   (keyword_partition)
   (keyword_group)
@@ -162,9 +166,6 @@
   (keyword_exists)
   (keyword_column)
   (keyword_columns)
-  (keyword_cross)
-  (keyword_lateral)
-  (keyword_natural)
   (keyword_alter)
   (keyword_drop)
   (keyword_add)
@@ -230,15 +231,12 @@
   (keyword_filter)
   (keyword_input)
   (keyword_oids)
-  (keyword_restricted)
   (keyword_returns)
   (keyword_separator)
   (keyword_setof)
-  (keyword_stable)
   (keyword_support)
   (keyword_tblproperties)
   (keyword_trigger)
-  (keyword_unsafe)
   (keyword_admin)
   (keyword_connection)
   (keyword_cycle)
@@ -450,12 +448,46 @@
   (keyword_intersect)
 ] @keyword.operator
 
+(exists
+  (keyword_exists) @keyword.operator)
+
+(unary_expression
+  [
+    (keyword_any)
+    (keyword_some)
+    (keyword_all)
+  ] @keyword.operator)
+
+(distinct_from
+  [
+    (keyword_distinct)
+    (keyword_from)
+  ] @keyword.operator)
+
+(not_distinct_from
+  [
+    (keyword_distinct)
+    (keyword_from)
+  ] @keyword.operator)
+
+(similar_to
+  (keyword_to) @keyword.operator)
+
+(not_similar_to
+  (keyword_to) @keyword.operator)
+
 ; Parts of clauses, not operators
 (window_frame
   (keyword_between) @keyword)
 
 (comment_statement
   (keyword_is) @keyword)
+
+(storage_location
+  (keyword_in) @keyword)
+
+(function_argument
+  (keyword_in) @keyword.modifier)
 
 [
   "+"

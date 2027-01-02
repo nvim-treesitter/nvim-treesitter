@@ -13,6 +13,7 @@
   "ensure"
   "rescue"
   "then"
+  "undef"
   "BEGIN"
   "END"
 ] @keyword
@@ -35,12 +36,12 @@
   "defined?"
 ] @keyword.operator
 
-[
-  "def"
-  "undef"
-] @keyword.function
+"def" @keyword.function
 
 (method
+  "end" @keyword.function)
+
+(singleton_method
   "end" @keyword.function)
 
 [
@@ -142,15 +143,13 @@
 
 ((identifier) @function.builtin
   (#any-of? @function.builtin
-    "attr_reader" "attr_writer" "attr_accessor" "module_function" "__id__" "__send__"))
+    "attr_reader" "attr_writer" "attr_accessor" "module_function" "__id__" "__send__" "raise" "fail"
+    "catch" "throw"))
 
 ((call
   !receiver
   method: (identifier) @function.builtin)
   (#any-of? @function.builtin "include" "extend" "prepend" "refine" "using"))
-
-((identifier) @keyword.exception
-  (#any-of? @keyword.exception "raise" "fail" "catch" "throw"))
 
 ((constant) @type
   (#not-lua-match? @type "^[A-Z0-9_]+$"))

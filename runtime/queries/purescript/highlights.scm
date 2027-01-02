@@ -48,7 +48,10 @@
   "of"
 ] @keyword.conditional
 
-"import" @keyword.import
+[
+  "import"
+  "hiding"
+] @keyword.import
 
 [
   (operator)
@@ -97,7 +100,6 @@
   "derive"
   "foreign"
   "as"
-  "hiding"
   "do"
   "ado"
   "forall"
@@ -121,6 +123,25 @@
 (type_role_declaration
   "role" @keyword
   role: (type_role) @keyword.modifier)
+
+(derive_declaration
+  "newtype" @keyword.modifier)
+
+(import
+  "as" @keyword.import)
+
+(export
+  [
+    "class"
+    "module"
+    "type"
+  ] @keyword.import)
+
+(class_import
+  "class" @keyword.import)
+
+(type_operator_import
+  "type" @keyword.import)
 
 ; `_` wildcards in if-then-else and case-of expressions,
 ; as well as record updates and operator sections

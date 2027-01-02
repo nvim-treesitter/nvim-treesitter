@@ -27,6 +27,15 @@
 
 "do" @keyword.repeat
 
+(scf_dialect
+  [
+    "in"
+    "iter_args"
+    "shared_outs"
+    "step"
+    "to"
+  ] @keyword.repeat)
+
 ; format-ignore
 [
   "module"

@@ -1,6 +1,6 @@
 ; inherits: html_tags
 
-(doctype) @constant
+(doctype) @keyword.directive
 
 "<!" @tag.delimiter
 

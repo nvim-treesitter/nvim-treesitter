@@ -89,8 +89,8 @@
 
 (type_identifier) @type
 
-((type_identifier) @type.builtin
-  (#eq? @type.builtin "var"))
+((type_identifier) @keyword
+  (#eq? @keyword "var"))
 
 ((method_invocation
   object: (identifier) @type)
@@ -198,10 +198,7 @@
   "default"
   "extends"
   "implements"
-  "@interface"
   "permits"
-  "to"
-  "with"
 ] @keyword
 
 (wildcard
@@ -217,6 +214,7 @@
   "class"
   "enum"
   "interface"
+  "@interface"
   "module"
 ] @keyword.type
 
@@ -243,6 +241,9 @@
     "default"
     "synchronized"
   ] @keyword.modifier)
+
+(static_initializer
+  "static" @keyword)
 
 [
   "transient"
@@ -288,8 +289,19 @@
   "package"
   "provides"
   "requires"
+  "to"
   "uses"
+  "with"
 ] @keyword.import
+
+(import_declaration
+  "static" @keyword.import)
+
+(requires_modifier
+  [
+    "static"
+    "transitive"
+  ] @keyword.import)
 
 (import_declaration
   (asterisk

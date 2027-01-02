@@ -38,11 +38,10 @@
   [
     "all"
     "none"
-  ] @keyword)
+  ] @keyword.import)
 
 ; Keywords
 [
-  "attributes"
   "associate"
   "block"
   "call"
@@ -55,6 +54,8 @@
   "enumerator"
   "equivalence"
   "extends"
+  "final"
+  "generic"
   "goto"
   "implicit"
   "namelist"
@@ -77,6 +78,8 @@
   "endsubmodule"
   "interface"
   "endinterface"
+  "program"
+  "endprogram"
 ] @keyword.type
 
 (implicit_statement
@@ -97,6 +100,7 @@
 [
   "abstract"
   "allocatable"
+  "attributes"
   "automatic"
   "bind"
   "constant"
@@ -106,8 +110,6 @@
   "dimension"
   "external"
   "family"
-  "final"
-  "generic"
   "global"
   "grid_global"
   "host"
@@ -145,6 +147,12 @@
   "out"
 ] @keyword.modifier
 
+(use_statement
+  [
+    "intrinsic"
+    "non_intrinsic"
+  ] @keyword.import)
+
 ; Labels
 [
   (statement_label)
@@ -153,14 +161,27 @@
 
 [
   "endfunction"
-  "endprogram"
   "endprocedure"
   "endsubroutine"
   "function"
   "procedure"
-  "program"
   "subroutine"
 ] @keyword.function
+
+[
+  (operator
+    "operator" @keyword.function)
+  (assignment
+    "assignment" @keyword.function)
+]
+
+(included_items
+  [
+    (operator
+      "operator" @keyword.import)
+    (assignment
+      "assignment" @keyword.import)
+  ])
 
 [
   "result"
@@ -292,6 +313,8 @@
     "end" @keyword.type)
   (end_submodule_statement
     "end" @keyword.type)
+  (end_program_statement
+    "end" @keyword.type)
   (end_type_statement
     "end" @keyword.type)
 ]
@@ -300,8 +323,6 @@
   (end_function_statement
     "end" @keyword.function)
   (end_module_procedure_statement
-    "end" @keyword.function)
-  (end_program_statement
     "end" @keyword.function)
   (end_subroutine_statement
     "end" @keyword.function)

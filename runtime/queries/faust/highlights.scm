@@ -101,8 +101,6 @@
   (seq)
   (sum)
   (prod)
-  (component)
-  (library)
   (mem)
   (vslider_type)
   (hslider_type)
@@ -178,6 +176,14 @@
 (file_import
   "import" @keyword.import)
 
+(component
+  "component" @keyword.import)
+
+(library
+  "library" @keyword.import)
+
+"ffunction" @keyword.function
+
 [
   (wire)
   (cut)
@@ -187,7 +193,6 @@
   "where"
   "environment"
   "waveform"
-  "ffunction"
   "fconstant"
   "fvariable"
 ] @keyword

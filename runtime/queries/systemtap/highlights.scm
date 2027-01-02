@@ -120,10 +120,7 @@
   "}"
 ] @punctuation.bracket
 
-[
-  "limit"
-  "probe"
-] @keyword
+"probe" @keyword
 
 "function" @keyword.function
 
@@ -147,8 +144,12 @@
   "continue"
   "for"
   "foreach"
+  "limit"
   "while"
 ] @keyword.repeat
+
+(foreach_statement
+  "in" @keyword.repeat)
 
 [
   "try"

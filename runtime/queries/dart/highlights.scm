@@ -266,7 +266,7 @@
 ; --------------------
 [
   "import"
-  "library"
+  "deferred"
   "export"
   "part"
   "show"
@@ -278,7 +278,6 @@
 [
   "on"
   "extends"
-  "in"
   "with"
 ] @keyword
 
@@ -295,6 +294,7 @@
   "class"
   "enum"
   "extension"
+  "library"
   "mixin"
   "typedef"
 ] @keyword.type
@@ -312,14 +312,12 @@
 ; Built in identifiers:
 ; alone these are marked as keywords
 [
-  "deferred"
-  "factory"
   "get"
   "implements"
-  "library"
-  "operator"
   "set"
 ] @keyword
+
+"operator" @keyword.function
 
 [
   "async"
@@ -329,11 +327,10 @@
 ] @keyword.coroutine
 
 [
-  (const_builtin)
-  (final_builtin)
   "abstract"
   "covariant"
   "external"
+  "factory"
   "static"
   "final"
   "base"
@@ -342,6 +339,32 @@
   "sealed"
   "required"
 ] @keyword.modifier
+
+; in the place of `var`
+(const_builtin) @keyword
+
+(final_builtin
+  "final" @keyword)
+
+[
+  (constant_constructor_signature
+    (const_builtin) @keyword.modifier)
+  (redirecting_factory_constructor_signature
+    (const_builtin) @keyword.modifier)
+  (extension_type_declaration
+    (const_builtin) @keyword.modifier)
+  (const_object_expression
+    (const_builtin) @keyword.modifier)
+  (list_literal
+    (const_builtin) @keyword.modifier)
+  (set_or_map_literal
+    (const_builtin) @keyword.modifier)
+  (record_literal
+    (const_builtin) @keyword.modifier)
+  (formal_parameter
+    (final_builtin
+      "final" @keyword.modifier))
+]
 
 ; when used as an identifier:
 ((identifier) @variable.builtin
@@ -396,5 +419,6 @@
   "while"
   "continue"
   "for"
+  "in"
   (break_statement)
 ] @keyword.repeat

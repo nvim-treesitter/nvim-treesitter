@@ -30,7 +30,10 @@
 ] @keyword.conditional
 
 ; Repeats
-"for" @keyword.repeat
+[
+  "for"
+  "in"
+] @keyword.repeat
 
 (for_clause
   "_" @character.special)
@@ -41,8 +44,6 @@
 "try" @keyword.exception
 
 "func" @keyword.function
-
-"in" @keyword.operator
 
 ; Operators
 [

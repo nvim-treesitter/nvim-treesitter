@@ -121,7 +121,10 @@
 
 (return) @keyword.return
 
-(print) @keyword
+[
+  (print)
+  (as)
+] @keyword
 
 (constant
   "#const" @keyword.directive.define)
@@ -211,5 +214,3 @@
     ">"
     ">="
   ] @operator)
-
-(as) @keyword.operator

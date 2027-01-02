@@ -31,7 +31,7 @@
   (#any-of? @function.builtin
     "append" "cd" "dict" "eval" "exec" "exit" "incr" "info" "join" "lappend" "lassign" "lindex"
     "linsert" "list" "llength" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch" "lset" "lsort"
-    "puts" "source" "split" "subst" "trace" "unset"))
+    "puts" "split" "subst" "trace" "unset"))
 
 (command
   name: (simple_word) @keyword.return
@@ -47,11 +47,15 @@
 
 (command
   name: (simple_word) @keyword.repeat
-  (#any-of? @keyword.repeat "break" "continue"))
+  (#any-of? @keyword.repeat "break" "continue" "lmap"))
+
+(command
+  name: (simple_word) @keyword.import
+  (#any-of? @keyword.import "package" "source"))
 
 (command
   name: (simple_word) @keyword
-  (#any-of? @keyword "lmap" "package" "variable"))
+  (#eq? @keyword "variable"))
 
 [
   "global"

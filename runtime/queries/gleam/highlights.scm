@@ -16,6 +16,15 @@
 ; Imports
 "import" @keyword.import
 
+(import
+  "as" @keyword.import)
+
+(unqualified_import
+  [
+    "type"
+    "as"
+  ] @keyword.import)
+
 ; Conditionals
 [
   "case"

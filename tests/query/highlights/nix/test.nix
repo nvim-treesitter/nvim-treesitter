@@ -14,7 +14,7 @@
       # ^ @function.call
               # ^ @string.special.path
   hi = if true then 9 else throw "an error ${here + "string"}";
-                           # ^ @keyword.exception
+                           # ^ @function.builtin
                                   # ^ @string
                                              # ^ @variable
                                                      # ^ @string

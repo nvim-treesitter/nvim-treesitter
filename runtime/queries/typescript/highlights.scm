@@ -20,6 +20,30 @@
   "module"
 ] @keyword.type
 
+(import_statement
+  [
+    "type"
+    "typeof"
+  ] @keyword.import)
+
+(import_specifier
+  [
+    "type"
+    "typeof"
+  ] @keyword.import)
+
+(import_attribute
+  "assert" @keyword.import)
+
+(export_statement
+  [
+    "type"
+    "namespace"
+  ] @keyword.import)
+
+(export_specifier
+  "type" @keyword.import)
+
 [
   "keyof"
   "satisfies"
@@ -32,8 +56,15 @@
 (mapped_type_clause
   "as" @keyword.operator)
 
+(construct_signature
+  "new" @keyword.function)
+
+(constructor_type
+  "new" @keyword.function)
+
 [
   "abstract"
+  "accessor"
   "declare"
   "private"
   "protected"

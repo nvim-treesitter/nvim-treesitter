@@ -20,7 +20,10 @@
   "for"
 ] @keyword.repeat
 
-"def" @keyword.function
+[
+  "def"
+  "extern"
+] @keyword.function
 
 [
   "try"
@@ -35,10 +38,10 @@
   "type"
 ] @keyword.type
 
-[
-  "export"
-  "extern"
-] @keyword.modifier
+"export" @keyword.modifier
+
+(decl_use
+  "export" @keyword.import)
 
 (decl_use
   module: (unquoted) @module)
@@ -299,7 +302,11 @@ key: (identifier) @property
 
 (command
   head: (cmd_identifier) @keyword
-  (#any-of? @keyword "do" "source" "source-env" "hide" "hide-env"))
+  (#any-of? @keyword "do" "hide" "hide-env"))
+
+(command
+  head: (cmd_identifier) @keyword.import
+  (#any-of? @keyword.import "source" "source-env"))
 
 (command
   head: (cmd_identifier) @keyword.repeat
@@ -328,9 +335,9 @@ key: (identifier) @property
 
 (command
   head: (cmd_identifier) @_cmd
-  arg_str: (val_string) @keyword
+  arg_str: (val_string) @keyword.import
   (#eq? @_cmd "overlay")
-  (#eq? @keyword "as"))
+  (#eq? @keyword.import "as"))
 
 (command
   "^" @punctuation.delimiter

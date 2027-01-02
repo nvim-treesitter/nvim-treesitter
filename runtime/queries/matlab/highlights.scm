@@ -2,17 +2,15 @@
 [
   "arguments"
   "end"
+  "enumeration"
   "events"
   "global"
   "methods"
   "persistent"
   "properties"
-  "spmd"
   "get."
   "set."
 ] @keyword
-
-"enumeration" @keyword.type
 
 (class_definition
   [
@@ -62,6 +60,13 @@
   ] @keyword.repeat)
 
 (continue_statement) @keyword.repeat
+
+; Parallel blocks
+(spmd_statement
+  [
+    "spmd"
+    "end"
+  ] @keyword.coroutine)
 
 ; Exceptions
 (try_statement

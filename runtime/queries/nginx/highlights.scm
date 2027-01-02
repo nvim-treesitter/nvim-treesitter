@@ -12,6 +12,9 @@
   "location"
 ] @keyword
 
+((keyword) @keyword.import
+  (#any-of? @keyword.import "include" "load_module"))
+
 [
   "if"
   "map"

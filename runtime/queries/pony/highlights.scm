@@ -7,10 +7,7 @@
   "let"
   "var"
   (compile_intrinsic)
-  "as"
-  "consume"
   "recover"
-  "object"
   "where"
   "is"
   "with"
@@ -24,19 +21,25 @@
   "trait"
   "actor"
   "primitive"
+  "object"
 ] @keyword.type
 
 (recover_statement
   "end" @keyword)
 
 (object_literal
-  "end" @keyword)
+  "end" @keyword.type)
 
-"fun" @keyword.function
+[
+  "fun"
+  "be"
+  "new"
+] @keyword.function
 
-"be" @keyword.coroutine
-
-"in" @keyword.operator
+[
+  "as"
+  "consume"
+] @keyword.operator
 
 "return" @keyword.return
 
@@ -58,7 +61,6 @@
 ; Conditionals
 [
   "if"
-  "ifdef"
   "iftype"
   "then"
   "else"
@@ -75,12 +77,15 @@
 (match_statement
   "end" @keyword.conditional)
 
+"ifdef" @keyword.directive
+
 ; Repeats
 [
   "repeat"
   "until"
   "while"
   "for"
+  "in"
   "continue"
   "do"
   "break"
@@ -135,7 +140,6 @@
 
 ; Constructors
 (constructor
-  "new" @keyword
   (identifier) @constructor)
 
 ; Methods

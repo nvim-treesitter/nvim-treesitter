@@ -89,7 +89,7 @@
   [
     "WAIT"
     "END"
-  ] @keyword)
+  ] @keyword.coroutine)
 
 (with_docker_command
   [

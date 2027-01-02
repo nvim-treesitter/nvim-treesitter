@@ -122,13 +122,13 @@
   "mutation"
   "subscription"
   "fragment"
-  "extend"
   "directive"
   "schema"
   "on"
-  "repeatable"
   "implements"
 ] @keyword
+
+"repeatable" @keyword.modifier
 
 [
   "enum"
@@ -137,6 +137,7 @@
   "interface"
   "scalar"
   "input"
+  "extend"
 ] @keyword.type
 
 ; Punctuation

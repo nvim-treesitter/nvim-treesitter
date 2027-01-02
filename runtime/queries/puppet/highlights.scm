@@ -31,12 +31,10 @@
 [
   "type"
   "class"
+  "define"
 ] @keyword.type
 
-[
-  "define"
-  "function"
-] @keyword.function
+"function" @keyword.function
 
 [
   "if"

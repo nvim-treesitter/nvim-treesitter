@@ -2,6 +2,8 @@
 [
   (directive)
   (shebang)
+  (pragma)
+  (version)
 ] @keyword.directive
 
 (import) @keyword.import
@@ -11,12 +13,9 @@
   (asm)
   (invariant)
   (mixin)
-  (pragma)
   (template)
   (unittest)
-  (version)
   (with)
-  (traits)
   (vector)
   (parameters_)
   (goto)
@@ -41,8 +40,6 @@
   (delegate)
   (function)
 ] @keyword.function
-
-(synchronized) @keyword.coroutine
 
 [
   (if)
@@ -96,6 +93,7 @@
   (cast)
   (delete)
   (new)
+  (traits)
   (in)
   (is)
   (not_in)
@@ -113,6 +111,7 @@
   (pure)
   (export)
   (shared)
+  (synchronized)
   (gshared)
   (out)
   (inout)
@@ -141,6 +140,9 @@
 
 (scope_guard_statement
   (scope) @keyword)
+
+(synchronized_statement
+  (synchronized) @keyword)
 
 [
   (debug)

@@ -253,7 +253,6 @@
   "in"
   "not"
   "or"
-  "del"
 ] @keyword.operator
 
 [
@@ -263,6 +262,7 @@
 
 [
   "async"
+  "del"
   "exec"
   "pass"
   "print"
@@ -294,6 +294,13 @@
   "break"
   "continue"
 ] @keyword.repeat
+
+; `in` is also the membership test
+(for_statement
+  "in" @keyword.repeat)
+
+(for_in_clause
+  "in" @keyword.repeat)
 
 [
   "("

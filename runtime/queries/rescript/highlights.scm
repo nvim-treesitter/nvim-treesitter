@@ -133,6 +133,10 @@
 (call_expression
   function: (value_identifier) @function.call)
 
+(call_expression
+  function: (value_identifier) @function.builtin
+  (#eq? @function.builtin "raise"))
+
 ; highlight the right-hand side of a pipe operator as a function call
 (pipe_expression
   (value_identifier) @function.call .)
@@ -175,17 +179,13 @@
   "of" @keyword.type)
 
 [
-  "with"
-  "as"
-] @keyword.operator
-
-[
   "and"
   "external"
   "let"
-  "await"
   "lazy"
   "constraint"
+  "with"
+  "as"
 ] @keyword
 
 "assert" @keyword.debug
@@ -210,10 +210,6 @@
   "try"
   "catch"
 ] @keyword.exception
-
-(call_expression
-  function: (value_identifier) @keyword.exception
-  (#eq? @keyword.exception "raise"))
 
 [
   "for"

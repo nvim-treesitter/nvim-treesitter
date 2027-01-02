@@ -88,7 +88,7 @@
 
 (operator_name) @function
 
-"operator" @function
+"operator" @keyword.function
 
 "static_assert" @function.builtin
 
@@ -211,10 +211,9 @@
 ] @keyword.exception
 
 [
-  "decltype"
-  "friend"
   "using"
   "requires"
+  "template"
 ] @keyword
 
 (using_declaration
@@ -226,7 +225,6 @@
 [
   "class"
   "namespace"
-  "template"
   "typename"
   "concept"
   "interface"
@@ -247,11 +245,13 @@
   "override"
   "explicit"
   "constexpr"
+  "friend"
 ] @keyword.modifier
 
 [
   "new"
   "delete"
+  "decltype"
   "xor"
   "bitand"
   "bitor"
@@ -340,18 +340,21 @@
 [
   "var"
   "let"
-  "extension"
   "property"
   "where"
   "get"
   "set"
 ] @keyword
 
-"associatedtype" @keyword.type
+[
+  "associatedtype"
+  "extension"
+] @keyword.type
 
-"__init" @constructor
-
-"__subscript" @function.builtin
+[
+  "__init"
+  "__subscript"
+] @keyword.function
 
 (interface_requirements
   (identifier) @type)

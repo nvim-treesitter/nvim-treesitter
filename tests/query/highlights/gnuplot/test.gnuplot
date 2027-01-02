@@ -22,6 +22,6 @@ do for [i=1:3] {
   plot "data.txt" using 1:2 with lines
 # ^^^^ @keyword
 #      ^^^^^^^^^^ @string
-#                 ^^^^^ @property
-#                           ^^^^ @property
+#                 ^^^^^ @keyword
+#                           ^^^^ @keyword
 }

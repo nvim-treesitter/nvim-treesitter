@@ -5,7 +5,7 @@
 {% for item in items | sort(attribute="name") %}
 {# ^^^ @keyword.repeat #}
 {#     ^^^^ @variable #}
-{#          ^^ @keyword.operator #}
+{#          ^^ @keyword.repeat #}
 {#                   ^ @operator #}
 {#                     ^^^^ @function.method.call #}
   {% if item.size > 1.5 and true %}
@@ -28,8 +28,8 @@
 {#       ^ @operator #}
 {#         ^^ @number #}
 {% macro add(a, b=1) %}
-{# ^^^^^ @keyword #}
+{# ^^^^^ @keyword.function #}
 {#       ^^^ @function #}
 {#           ^ @variable.parameter #}
 {% endmacro %}
-{# ^^^^^^^^ @keyword #}
+{# ^^^^^^^^ @keyword.function #}

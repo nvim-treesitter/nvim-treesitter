@@ -17,8 +17,9 @@
 [
   "import"
   "mod"
-  "export"
 ] @keyword.import
+
+"export" @keyword.modifier
 
 [
   ":="

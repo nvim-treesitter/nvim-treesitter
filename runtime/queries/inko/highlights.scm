@@ -50,10 +50,7 @@
 
 ; Keywords
 [
-  "as"
   "for"
-  "impl"
-  "in"
   "let"
   "recover"
 ] @keyword
@@ -70,9 +67,14 @@
 [
   "and"
   "or"
+  "as"
 ] @keyword.operator
 
+(import_as
+  "as" @keyword.import)
+
 [
+  "impl"
   "trait"
   "type"
 ] @keyword.type
@@ -90,14 +92,18 @@
   "uni"
 ] @keyword.modifier
 
+(extern_import
+  "extern" @keyword.import)
+
 ; Borrow expressions
 (ref
-  "ref" @keyword)
+  "ref" @keyword.operator)
 
 (mut
-  "mut" @keyword)
+  "mut" @keyword.operator)
 
 [
+  "in"
   "loop"
   "while"
   (break)

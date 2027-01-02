@@ -50,7 +50,7 @@ contract Ballot {
 
     /// Create a new ballot to choose one of `proposalNames`.
     constructor(bytes32[] memory proposalNames) {
-//  ^ @constructor
+//  ^ @keyword.function
         chairperson = msg.sender;
         voters[chairperson].weight = 1;
 

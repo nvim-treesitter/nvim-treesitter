@@ -61,7 +61,8 @@
   "with"
   "as"
   "initially"
-] @function.macro
+  "never"
+] @keyword.repeat
 
 "=" @operator
 
@@ -93,9 +94,18 @@
 
 (comment) @comment @spell
 
-; dynamic variables
+; predefined dynamic variables
 ((sym_lit) @variable.builtin
-  (#lua-match? @variable.builtin "^[*].+[*]$"))
+  (#any-of? @variable.builtin
+    "*break-on-signals*" "*compile-file-pathname*" "*compile-file-truename*" "*compile-print*"
+    "*compile-verbose*" "*debug-io*" "*debugger-hook*" "*default-pathname-defaults*"
+    "*error-output*" "*features*" "*gensym-counter*" "*load-pathname*" "*load-print*"
+    "*load-truename*" "*load-verbose*" "*macroexpand-hook*" "*modules*" "*package*" "*print-array*"
+    "*print-base*" "*print-case*" "*print-circle*" "*print-escape*" "*print-gensym*"
+    "*print-length*" "*print-level*" "*print-lines*" "*print-miser-width*" "*print-pprint-dispatch*"
+    "*print-pretty*" "*print-radix*" "*print-readably*" "*print-right-margin*" "*query-io*"
+    "*random-state*" "*read-base*" "*read-default-float-format*" "*read-eval*" "*read-suppress*"
+    "*readtable*" "*standard-input*" "*standard-output*" "*terminal-io*" "*trace-output*"))
 
 ; quote
 (format_specifier) @string.escape
@@ -275,25 +285,25 @@
   (sym_lit) @function.macro
   ; Generated via https://github.com/theHamsta/nvim-treesitter-commonlisp/blob/22fdc9fd6ed594176cc7299cc6f68dd21c94c63b/scripts/generate-symbols.lisp#L1-L21
   (#any-of? @function.macro
-    "step" "decf" "destructuring-bind" "with-standard-io-syntax" "restart-bind" "with-slots"
-    "defclass" "define-condition" "print-unreadable-object" "with-open-file" "prog" "incf" "declaim"
-    "loop-finish" "multiple-value-bind" "pop" "psetf" "with-open-stream" "define-modify-macro"
+    "step" "decf" "with-standard-io-syntax" "restart-bind" "with-slots" "defclass"
+    "define-condition" "print-unreadable-object" "with-open-file" "incf" "pop" "with-open-stream"
     "defsetf" "formatter" "call-method" "pushnew" "with-hash-table-iterator" "remf"
-    "define-compiler-macro" "multiple-value-list" "deftype" "with-accessors" "trace"
-    "with-simple-restart" "nth-value" "define-symbol-macro" "psetq" "rotatef" "check-type"
-    "multiple-value-setq" "push" "pprint-pop" "define-setf-expander" "pprint-exit-if-list-exhausted"
-    "with-condition-restarts" "defstruct" "with-input-from-string" "with-compilation-unit"
-    "with-output-to-string" "untrace" "with-package-iterator" "in-package" "defpackage" "shiftf"
-    "setf" "pprint-logical-block" "time" "restart-case" "prog*" "define-method-combination"
-    "optimize"))
+    "multiple-value-list" "deftype" "with-accessors" "trace" "with-simple-restart" "nth-value"
+    "define-symbol-macro" "rotatef" "check-type" "push" "pprint-pop" "define-setf-expander"
+    "pprint-exit-if-list-exhausted" "with-condition-restarts" "defstruct" "with-input-from-string"
+    "with-compilation-unit" "with-output-to-string" "untrace" "with-package-iterator" "in-package"
+    "defpackage" "shiftf" "pprint-logical-block" "time" "restart-case" "define-method-combination"
+    "optimize" "eval-when" "function" "load-time-value" "locally" "multiple-value-call"
+    "multiple-value-prog1" "quote" "symbol-macrolet" "the"))
 
 (list_lit
   .
   (sym_lit) @operator
   (#any-of? @operator "+" "-" "*" "=" "<" ">" "<=" ">=" "/="))
 
-((sym_lit) @string.special.symbol
-  (#lua-match? @string.special.symbol "^[&]"))
+; lambda list keywords (`&rest`, `&optional`, ...)
+((sym_lit) @punctuation.special
+  (#lua-match? @punctuation.special "^[&]"))
 
 [
   (array_dimension)
@@ -314,7 +324,8 @@
   .
   (sym_lit) @keyword.function
   (#any-of? @keyword.function
-    "defgeneric" "defmacro" "defmethod" "defun" "lambda" "flet" "labels" "macrolet"))
+    "defgeneric" "defmacro" "defmethod" "defun" "lambda" "flet" "labels" "macrolet"
+    "define-compiler-macro" "define-modify-macro"))
 
 (list_lit
   .
@@ -326,23 +337,32 @@
   .
   (sym_lit) @keyword.repeat
   (#any-of? @keyword.repeat
-    "do*" "do-all-symbols" "do-external-symbols" "do-symbols" "dolist" "dotimes" "loop" "do"))
+    "do*" "do-all-symbols" "do-external-symbols" "do-symbols" "dolist" "dotimes" "loop"
+    "loop-finish" "do"))
 
 (list_lit
   .
   (sym_lit) @keyword
   (#any-of? @keyword
-    "defconstant" "defparameter" "defvar" "prog1" "prog2" "let" "let*" "progn" "block"))
+    "defconstant" "defparameter" "defvar" "prog1" "prog2" "let" "let*" "progn" "block"
+    "destructuring-bind" "go" "multiple-value-bind" "multiple-value-setq" "prog" "prog*" "progv"
+    "psetf" "psetq" "setf" "setq" "tagbody"))
 
 (list_lit
   .
   (sym_lit) @keyword.exception
-  (#any-of? @keyword.exception "handler-bind" "handler-case" "ignore-errors" "unwind-protect"))
+  (#any-of? @keyword.exception
+    "catch" "handler-bind" "handler-case" "ignore-errors" "throw" "unwind-protect"))
 
 (list_lit
   .
   (sym_lit) @keyword.operator
   (#any-of? @keyword.operator "and" "or"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.directive
+  (#any-of? @keyword.directive "declaim" "declare"))
 
 (list_lit
   .

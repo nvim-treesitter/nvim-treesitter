@@ -3,7 +3,6 @@
 
 [
   "goto"
-  "in"
   "local"
 ] @keyword
 
@@ -16,7 +15,10 @@
     "global" @keyword)
 ]
 
-(break_statement) @keyword.repeat
+[
+  (break_statement)
+  "in"
+] @keyword.repeat
 
 (do_statement
   [

@@ -114,6 +114,7 @@
 
 [
   "declare"
+  "export"
   "typeset"
   "readonly"
   "local"
@@ -122,8 +123,6 @@
   "unset"
   "unsetenv"
 ] @keyword
-
-"export" @keyword.import
 
 "coproc" @keyword.coroutine
 
@@ -135,8 +134,6 @@
   (#any-of? @boolean "true" "false"))
 
 (comment) @comment @spell
-
-(test_operator) @operator
 
 (command_substitution
   "$(" @punctuation.special
@@ -174,6 +171,8 @@
 (postfix_expression
   operator: _ @operator)
 
+(test_operator) @keyword.operator
+
 (function_definition
   name: (word) @function)
 
@@ -183,11 +182,15 @@
 (command_name
   (word) @function.builtin
   (#any-of? @function.builtin
-    "." ":" "alias" "bg" "bind" "builtin" "caller" "cd" "command" "compgen" "complete" "compopt"
+    ":" "alias" "bg" "bind" "builtin" "caller" "cd" "command" "compgen" "complete" "compopt"
     "coproc" "dirs" "disown" "echo" "enable" "eval" "exec" "exit" "false" "fc" "fg" "getopts" "hash"
     "help" "history" "jobs" "kill" "let" "logout" "mapfile" "popd" "printf" "pushd" "pwd" "read"
-    "readarray" "set" "shift" "shopt" "source" "suspend" "test" "time" "times" "trap" "true" "type"
-    "typeset" "ulimit" "umask" "unalias" "wait"))
+    "readarray" "set" "shift" "shopt" "suspend" "test" "time" "times" "trap" "true" "type" "typeset"
+    "ulimit" "umask" "unalias" "wait"))
+
+(command_name
+  (word) @keyword.import
+  (#any-of? @keyword.import "." "source"))
 
 (command_name
   (word) @keyword.repeat

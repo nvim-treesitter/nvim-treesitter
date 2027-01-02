@@ -171,10 +171,7 @@
     (#any-of? @keyword.import "@import" "@cImport")))
 
 ; Builtins
-[
-  "c"
-  "..."
-] @variable.builtin
+"..." @variable.builtin
 
 ((identifier) @character.special
   (#eq? @character.special "_"))
@@ -210,6 +207,9 @@
   "opaque"
 ] @keyword.type
 
+(error_set_declaration
+  "error" @keyword.type)
+
 [
   "async"
   "await"
@@ -241,10 +241,7 @@
   "continue"
 ] @keyword.repeat
 
-[
-  "usingnamespace"
-  "export"
-] @keyword.import
+"usingnamespace" @keyword.import
 
 [
   "try"
@@ -263,10 +260,12 @@
   "inline"
   "noinline"
   "extern"
+  "export"
   "comptime"
   "packed"
   "bitpack"
   "threadlocal"
+  "c" ; [*c]T
 ] @keyword.modifier
 
 ; Operator

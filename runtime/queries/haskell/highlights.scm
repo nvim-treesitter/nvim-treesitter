@@ -68,6 +68,8 @@
 [
   "import"
   "qualified"
+  "as"
+  "hiding"
 ] @keyword.import
 
 (foreign_export
@@ -105,12 +107,8 @@
   "instance"
   "pattern"
   "family"
-  "as"
-  "hiding"
   "deriving"
   "via"
-  "stock"
-  "anyclass"
   "do"
   "mdo"
   "rec"
@@ -133,7 +131,24 @@
   "module"
 ] @keyword.type
 
+(export
+  (namespace
+    _ @keyword.import))
+
+(import_name
+  (namespace
+    _ @keyword.import))
+
+(module_export
+  "module" @keyword.import)
+
 (type_role) @keyword.modifier
+
+(deriving_strategy
+  _ @keyword.modifier)
+
+(default_signature
+  "default" @keyword.modifier)
 
 ; ----------------------------------------------------------------------------
 ; Functions and variables
@@ -476,18 +491,15 @@
 
 ; Highlighting of quasiquote_body for other languages is handled by injections.scm
 ; ----------------------------------------------------------------------------
-; Exceptions/error handling
-((variable) @keyword.exception
-  (#any-of? @keyword.exception
+; Library functions that act like keywords
+((variable) @function.builtin
+  (#any-of? @function.builtin
+    ; exceptions
     "error" "undefined" "try" "tryJust" "tryAny" "catch" "catches" "catchJust" "handle" "handleJust"
     "throw" "throwIO" "throwTo" "throwError" "ioError" "mask" "mask_" "uninterruptibleMask"
     "uninterruptibleMask_" "bracket" "bracket_" "bracketOnErrorSource" "finally" "fail"
-    "onException" "expectationFailure"))
-
-; ----------------------------------------------------------------------------
-; Debugging
-((variable) @keyword.debug
-  (#any-of? @keyword.debug
+    "onException" "expectationFailure"
+    ; debugging
     "trace" "traceId" "traceShow" "traceShowId" "traceWith" "traceShowWith" "traceStack" "traceIO"
     "traceM" "traceShowM" "traceEvent" "traceEventWith" "traceEventIO" "flushEventLog" "traceMarker"
     "traceMarkerIO"))

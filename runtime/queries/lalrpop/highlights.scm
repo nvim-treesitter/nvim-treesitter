@@ -1,6 +1,9 @@
 (comment) @comment @spell
 
-"grammar" @keyword
+[
+  "grammar"
+  "extern"
+] @keyword
 
 [
   "type"
@@ -9,7 +12,6 @@
 
 [
   "pub"
-  "extern"
   (mut)
 ] @keyword.modifier
 

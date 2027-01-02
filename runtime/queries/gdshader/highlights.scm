@@ -42,6 +42,7 @@
   "#elif"
   "#else"
   "#endif"
+  "#pragma"
 ] @keyword.directive
 
 [

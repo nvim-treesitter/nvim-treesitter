@@ -1,14 +1,14 @@
 ; inherits: html
 
 [
-  "as"
   "key"
   "html"
-  "snippet"
   "render"
 ] @keyword
 
 "const" @keyword
+
+"snippet" @keyword.function
 
 [
   "if"
@@ -17,7 +17,10 @@
   "then"
 ] @keyword.conditional
 
-"each" @keyword.repeat
+[
+  "each"
+  "as"
+] @keyword.repeat
 
 [
   "await"

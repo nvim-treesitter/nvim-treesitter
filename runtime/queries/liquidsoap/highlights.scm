@@ -12,6 +12,7 @@
   "and"
   "or"
   "not"
+  "%typeof"
 ] @keyword.operator
 
 [
@@ -23,7 +24,6 @@
 (let_decoration) @keyword.modifier
 
 [
-  "open"
   "begin"
   "block_end"
   "let"
@@ -71,10 +71,10 @@
   "%else"
   "%endif"
   "%argsof"
-  "%typeof"
 ] @keyword.directive
 
 [
+  "open"
   "%include"
   "%include_extra"
 ] @keyword.import

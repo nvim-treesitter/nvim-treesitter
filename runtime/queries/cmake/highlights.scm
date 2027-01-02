@@ -57,6 +57,11 @@
   (endwhile)
 ] @keyword.repeat
 
+(foreach_command
+  (argument_list
+    (argument) @keyword.repeat)
+  (#any-of? @keyword.repeat "IN" "LISTS" "ITEMS" "RANGE" "ZIP_LISTS"))
+
 (normal_command
   (identifier) @keyword.repeat
   (#any-of? @keyword.repeat "continue" "CONTINUE" "break" "BREAK"))

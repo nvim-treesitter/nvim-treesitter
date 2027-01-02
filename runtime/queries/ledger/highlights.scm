@@ -27,13 +27,14 @@
 
 "include" @keyword.import
 
+"def" @keyword.function
+
 [
   "account"
   "alias"
   "check"
   "commodity"
   "comment"
-  "def"
   "default"
   "end"
   "eval"

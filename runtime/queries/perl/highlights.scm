@@ -111,6 +111,11 @@
   "ge"
   "gt"
   "isa"
+  "x"
+  "m"
+  "s"
+  "tr"
+  "y"
 ] @keyword.operator
 
 (eof_marker) @keyword.directive

@@ -46,4 +46,4 @@
 (breaking_change
   (value) @spell)
 
-(scissor) @comment
+(scissor) @keyword.directive

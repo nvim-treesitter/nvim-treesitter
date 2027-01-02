@@ -191,9 +191,6 @@
 
 (metavariable) @function.macro
 
-(macro_definition
-  "macro_rules!" @function.macro)
-
 ; Attributes
 (attribute_item
   (attribute
@@ -237,19 +234,13 @@
 (char_literal) @character
 
 ; Keywords
-[
-  "use"
-  "mod"
-] @keyword.import
+"use" @keyword.import
 
 (use_as_clause
   "as" @keyword.import)
 
 [
-  "impl"
   "let"
-  "move"
-  "unsafe"
   "where"
 ] @keyword
 
@@ -259,7 +250,16 @@
   "union"
   "trait"
   "type"
+  "impl"
+  "mod"
 ] @keyword.type
+
+(abstract_type
+  "impl" @keyword)
+
+(mod_item
+  "mod" @keyword.import
+  !body)
 
 [
   "async"
@@ -279,6 +279,8 @@
   "dyn"
   "extern"
   "default"
+  "move"
+  "unsafe"
 ] @keyword.modifier
 
 (extern_crate_declaration
@@ -290,6 +292,18 @@
 (const_item
   "const" @keyword)
 
+(const_parameter
+  "const" @keyword)
+
+(const_block
+  "const" @keyword)
+
+(static_item
+  "static" @keyword)
+
+(unsafe_block
+  "unsafe" @keyword)
+
 (lifetime
   [
     "'"
@@ -300,7 +314,10 @@
   (identifier) @attribute.builtin
   (#any-of? @attribute.builtin "static" "_"))
 
-"fn" @keyword.function
+[
+  "fn"
+  "macro_rules!"
+] @keyword.function
 
 [
   "return"
@@ -351,6 +368,9 @@
 
 (for_expression
   "for" @keyword.repeat)
+
+(visibility_modifier
+  "in" @keyword.modifier)
 
 ; Operators
 [

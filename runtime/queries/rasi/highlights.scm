@@ -96,7 +96,7 @@
     "normal"
     "selected"
     "alternate"
-  ] @attribute)
+  ] @keyword.modifier)
 
 (id_selector_state
   [

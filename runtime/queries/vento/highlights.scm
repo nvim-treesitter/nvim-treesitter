@@ -3,8 +3,6 @@
 (comment_tag) @comment
 
 [
-  "layout"
-  "/layout"
   "set"
   "/set"
   "fragment"
@@ -16,10 +14,15 @@
   "export"
   "/export"
   "include"
+  "layout"
+  "/layout"
   "from"
 ] @keyword.import
 
-"async" @keyword.coroutine
+[
+  "async"
+  "await"
+] @keyword.coroutine
 
 [
   "function"

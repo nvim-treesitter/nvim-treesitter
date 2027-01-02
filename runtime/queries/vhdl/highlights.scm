@@ -11,19 +11,14 @@
   "access"
   "after"
   "alias"
-  "architecture"
   "array"
   ; "assume"
   "attribute"
   "block"
-  "body"
-  "component"
-  "configuration"
   "constant"
   "context"
   ; "cover"
   "disconnect"
-  "entity"
   ; "fairness"
   "file"
   "force"
@@ -33,8 +28,8 @@
   "label"
   "literal"
   "map"
+  "new"
   "of"
-  "package"
   "parameter"
   "port"
   "property"
@@ -44,7 +39,6 @@
   ; "restrict"
   "sequence"
   "signal"
-  "transport"
   "unaffected"
   "variable"
   "view"
@@ -69,7 +63,7 @@
 ] @keyword
 
 (parameter_specification
-  "in" @keyword)
+  "in" @keyword.repeat)
 
 [
   "process"
@@ -95,8 +89,18 @@
 [
   "to"
   "downto"
-  "new"
 ] @keyword.operator
+
+(allocator
+  "new" @keyword.operator)
+
+; range of a loop
+(parameter_specification
+  (simple_range
+    [
+      "to"
+      "downto"
+    ] @keyword.repeat))
 
 [
   "library"
@@ -112,13 +116,43 @@
   "record"
   "units"
   "protected"
+  "architecture"
+  "body"
+  "component"
+  "configuration"
+  "entity"
+  "package"
 ] @keyword.type
+
+; references to design units
+(instantiated_unit
+  [
+    "component"
+    "configuration"
+    "entity"
+  ] @keyword)
+
+(entity_aspect
+  [
+    "configuration"
+    "entity"
+  ] @keyword)
+
+(entity_specification
+  [
+    "architecture"
+    "component"
+    "configuration"
+    "entity"
+    "package"
+  ] @keyword)
 
 [
   "private"
   "pure"
   "impure"
   "inertial"
+  "transport"
   "postponed"
   ; "strong"
   "guarded"

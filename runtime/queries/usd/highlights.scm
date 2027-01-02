@@ -12,8 +12,6 @@
 
 (integer) @number
 
-(orderer) @function.call
-
 (prim_path) @string.special
 
 (relationship_type) @type
@@ -24,6 +22,7 @@
   (custom)
   (uniform)
   (varying)
+  (orderer)
 ] @keyword.modifier
 
 [
@@ -85,9 +84,8 @@
 [
   "def"
   "over"
-] @keyword.function
-
-"class" @keyword.type
+  "class"
+] @keyword.type
 
 [
   "("

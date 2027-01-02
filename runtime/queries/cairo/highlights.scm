@@ -21,7 +21,6 @@
 [
   "as"
   "use"
-  "mod"
 ] @keyword.import
 
 ; Namespaces
@@ -99,8 +98,6 @@
   "const"
   "local"
   "tempvar"
-  "rel"
-  "abs"
   "dw"
   "alloc_locals"
   "with_attr"
@@ -108,7 +105,6 @@
   "call"
   "nondet"
   ; 1.0
-  "impl"
   "implicits"
   "of"
 ] @keyword
@@ -120,7 +116,16 @@
   "type"
   "trait"
   "using"
+  "impl"
+  "mod"
 ] @keyword.type
+
+(abstract_type
+  "impl" @keyword)
+
+(mod_item
+  "mod" @keyword.import
+  !body)
 
 [
   "func"
@@ -143,6 +148,8 @@
   "extern"
   "ref"
   "mut"
+  "rel"
+  "abs"
 ] @keyword.modifier
 
 [

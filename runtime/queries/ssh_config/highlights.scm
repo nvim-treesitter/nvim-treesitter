@@ -59,6 +59,8 @@
 (parameter
   keyword: _ @keyword)
 
+"Include" @keyword.import
+
 (host_declaration
   argument: _ @module)
 

@@ -66,7 +66,7 @@
 
 ; Definitions and references
 (new_command_definition
-  command: _ @function.macro @nospell)
+  command: _ @keyword.function @nospell)
 
 (new_command_definition
   declaration: [
@@ -76,34 +76,34 @@
   ])
 
 (old_command_definition
-  command: _ @function.macro @nospell)
+  command: _ @keyword.function @nospell)
 
 (old_command_definition
   declaration: (command_name) @function)
 
 (let_command_definition
-  command: _ @function.macro @nospell)
+  command: _ @keyword.function @nospell)
 
 (let_command_definition
   declaration: (command_name) @function)
 
 (environment_definition
-  command: _ @function.macro @nospell
+  command: _ @keyword.function @nospell
   name: (curly_group_text
     (_) @label @nospell))
 
 (theorem_definition
-  command: _ @function.macro @nospell
+  command: _ @keyword.function @nospell
   name: (curly_group_text_list
     (_) @label @nospell))
 
 (paired_delimiter_definition
-  command: _ @function.macro @nospell
+  command: _ @keyword.function @nospell
   declaration: (curly_group_command_name
     (_) @function))
 
 (counter_declaration
-  command: _ @function.macro @nospell
+  command: _ @keyword @nospell
   counter: (curly_group_word
     (word) @variable)
   supercounter: (brack_group_word
@@ -184,7 +184,7 @@
   (#set! @_hyperlink url @markup.link.url))
 
 (glossary_entry_definition
-  command: _ @function.macro @nospell
+  command: _ @keyword @nospell
   name: (curly_group_text
     (_) @markup.link @nospell))
 
@@ -194,7 +194,7 @@
     (_) @markup.link))
 
 (acronym_definition
-  command: _ @function.macro @nospell
+  command: _ @keyword @nospell
   name: (curly_group_text
     (_) @markup.link @nospell))
 
@@ -204,7 +204,7 @@
     (_) @markup.link))
 
 (color_definition
-  command: _ @function.macro
+  command: _ @keyword
   name: (curly_group_text
     (_) @markup.link))
 

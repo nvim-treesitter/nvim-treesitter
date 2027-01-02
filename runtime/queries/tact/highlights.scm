@@ -204,7 +204,13 @@
   "fun"
   "native"
   "asm"
+  "init"
+  "receive"
+  "external"
 ] @keyword.function
+
+(bounced_function
+  "bounced" @keyword.function)
 
 ; keyword.operator
 ; ----------------
@@ -287,18 +293,6 @@
 
 ; function.method
 ; ---------------
-(init_function
-  "init" @function.method)
-
-(receive_function
-  "receive" @function.method)
-
-(bounced_function
-  "bounced" @function.method)
-
-(external_function
-  "external" @function.method)
-
 (storage_function
   name: (identifier) @function.method)
 

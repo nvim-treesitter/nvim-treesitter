@@ -89,7 +89,7 @@
 
 (operator_name) @function
 
-"operator" @function
+"operator" @keyword.function
 
 "static_assert" @function.builtin
 
@@ -221,10 +221,9 @@
 ] @keyword.exception
 
 [
-  "decltype"
-  "friend"
   "using"
   "requires"
+  "template"
 ] @keyword
 
 (using_declaration
@@ -236,7 +235,6 @@
 [
   "class"
   "namespace"
-  "template"
   "typename"
   "concept"
 ] @keyword.type
@@ -256,11 +254,13 @@
   "override"
   "explicit"
   "constexpr"
+  "friend"
 ] @keyword.modifier
 
 [
   "new"
   "delete"
+  "decltype"
   "xor"
   "bitand"
   "bitor"

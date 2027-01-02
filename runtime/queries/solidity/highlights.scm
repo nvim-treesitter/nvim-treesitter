@@ -97,10 +97,6 @@
 
 (yul_evm_builtin) @function.builtin
 
-; Use constructor coloring for special functions
-(constructor_definition
-  "constructor" @constructor)
-
 (modifier_invocation
   (identifier) @function)
 
@@ -141,7 +137,7 @@
   (yul_identifier) @variable.parameter)
 
 (meta_type_expression
-  "type" @keyword)
+  "type" @keyword.operator)
 
 ; calls with options (`a.g{value: 1}()`)
 (call_expression
@@ -174,12 +170,10 @@
   "is"
   "assembly"
   "emit"
-  "modifier"
   "var"
   "let"
   "error"
-  "fallback"
-  "receive"
+  "event"
   (unchecked)
 ] @keyword
 
@@ -189,7 +183,6 @@
   "contract"
   "interface"
   "library"
-  "event"
 ] @keyword.type
 
 (user_defined_type_definition
@@ -246,7 +239,13 @@
   (yul_leave)
 ] @keyword.return
 
-"function" @keyword.function
+[
+  "function"
+  "modifier"
+  "constructor"
+  "fallback"
+  "receive"
+] @keyword.function
 
 [
   "import"

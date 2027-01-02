@@ -102,7 +102,6 @@
   "unwind"
   "global"
   "constant"
-  "externally_initialized"
   "alias"
   "ifunc"
   "section"
@@ -112,7 +111,6 @@
   "largest"
   "nodeduplicate"
   "samesize"
-  "distinct"
   "attributes"
   "vscale"
 ] @keyword
@@ -128,6 +126,8 @@
   "sideeffect"
   "alignstack"
   "inteldialect"
+  "externally_initialized"
+  "distinct"
 ] @keyword.modifier
 
 [

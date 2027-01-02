@@ -25,16 +25,18 @@
   (protocol_qualifier)
 ] @keyword.modifier
 
+(property_attribute
+  .
+  (identifier) @keyword.modifier)
+
 ; Keywords
 [
   "@autoreleasepool"
   "@synthesize"
   "@dynamic"
-  "@implementation"
-  "@compatibility_alias"
   "@property"
-  "@selector"
   "@defs"
+  "@synchronized"
   "availability"
   "@end"
   "asm"
@@ -45,6 +47,8 @@
 [
   "@protocol"
   "@interface"
+  "@implementation"
+  "@compatibility_alias"
 ] @keyword.type
 
 "@" @punctuation.special
@@ -69,18 +73,16 @@
   "__typeof__"
   "__typeof"
   "typeof"
-  "in"
+  "@encode"
+  "@selector"
   "__real"
   "__imag"
 ] @keyword.operator
 
+"in" @keyword.repeat
+
 (protocol_qualifier
   "in" @keyword.modifier)
-
-[
-  "@synchronized"
-  "oneway"
-] @keyword.coroutine
 
 ; Exceptions
 [
@@ -203,11 +205,6 @@
   "Class"
   "id"
 ] @type.builtin
-
-; Constants
-(property_attribute
-  (identifier) @constant
-  "="?)
 
 ; Properties
 (property_implementation

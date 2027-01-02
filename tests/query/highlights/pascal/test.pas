@@ -1,5 +1,5 @@
 program foobar;
-// ^ @keyword
+// ^ @keyword.type
 
 var
 // <- @keyword

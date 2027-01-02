@@ -315,7 +315,7 @@
   [
     "macro"
     "end"
-  ] @keyword)
+  ] @keyword.function)
 
 (return_statement
   "return" @keyword.return)
@@ -415,6 +415,10 @@
 ; Keyword operators
 ((operator) @keyword.operator
   (#any-of? @keyword.operator "in" "isa"))
+
+((for_binding
+  (operator) @keyword.repeat)
+  (#eq? @keyword.repeat "in"))
 
 (where_expression
   "where" @keyword.operator)

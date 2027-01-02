@@ -123,6 +123,10 @@
 [
   "import"
   "open"
+  "using"
+  "hiding"
+  "renaming"
+  "to"
 ] @keyword.import
 
 (module_name) @module
@@ -139,31 +143,20 @@
   "postulate"
   "tactic"
   "quote"
-  "renaming"
   "in"
-  "hiding"
-  "constructor"
   "let"
   "field"
   "mutual"
   "infix"
   "infixl"
   "infixr"
-  "using"
-  "to"
   "with"
   "do"
   "instance"
   "variable"
-  "macro"
   "syntax"
   "pattern"
   "primitive"
-  "overlap"
-  "inductive"
-  "coinductive"
-  "eta-equality"
-  "no-eta-equality"
   "unquote"
   "unquoteDecl"
   "unquoteDef"
@@ -173,9 +166,19 @@
 ] @keyword
 
 [
+  "constructor"
+  "macro"
+] @keyword.function
+
+[
   "abstract"
   "private"
   "public"
+  "overlap"
+  "inductive"
+  "coinductive"
+  "eta-equality"
+  "no-eta-equality"
 ] @keyword.modifier
 
 [

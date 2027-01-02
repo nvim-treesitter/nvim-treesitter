@@ -11,8 +11,6 @@
   "exception"
   "typedef"
   "home"
-  "typeid"
-  "typeprefix"
   (interface_kind)
   (value_kind)
   "component"
@@ -28,7 +26,6 @@
 
 [
   "attribute"
-  "factory"
   "manages"
   "const"
   "supports"
@@ -40,8 +37,14 @@
   "publishes"
   "consumes"
   "primarykey"
-  "finder"
+  "typeid"
+  "typeprefix"
 ] @keyword
+
+[
+  "factory"
+  "finder"
+] @keyword.function
 
 [
   "readonly"

@@ -11,6 +11,9 @@
 
 (keyword) @keyword
 
+((keyword) @keyword.import
+  (#eq? @keyword.import "import"))
+
 (boolean) @boolean
 
 (placeholder

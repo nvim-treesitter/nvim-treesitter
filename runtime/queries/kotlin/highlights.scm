@@ -124,17 +124,18 @@
 (setter
   "set" @keyword)
 
-(primary_constructor) @constructor
+; the keyword is not a node of its own here
+(primary_constructor) @keyword.function
 
 (secondary_constructor
-  "constructor" @constructor)
+  "constructor" @keyword.function)
 
 (constructor_invocation
   (user_type
     (type_identifier) @constructor))
 
 (anonymous_initializer
-  "init" @constructor)
+  "init" @keyword)
 
 (parameter
   (simple_identifier) @variable.parameter)
@@ -280,6 +281,10 @@
 
 "fun" @keyword.function
 
+; `fun interface`
+(class_declaration
+  "fun" @keyword.modifier)
+
 [
   "if"
   "else"
@@ -343,6 +348,9 @@
 
 (import_alias
   "as" @keyword.import)
+
+(for_statement
+  "in" @keyword.repeat)
 
 [
   "!"

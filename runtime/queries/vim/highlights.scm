@@ -128,6 +128,22 @@
   name: (command_name) @keyword.repeat)
   (#any-of? @keyword.repeat "brea" "break" "con" "cont" "conti" "contin" "continu" "continue"))
 
+; Commands that load other files
+((command
+  name: (command_name) @keyword.import)
+  (#any-of? @keyword.import
+    "so" "sou" "sour" "sourc" "source" "ru" "run" "runt" "runti" "runtim" "runtime" "pa" "pac"
+    "pack" "packa" "packad" "packadd" "packl" "packlo" "packloa" "packload" "packloada" "packloadal"
+    "packloadall" "luaf" "luafi" "luafil" "luafile"))
+
+((unknown_command
+  (command_name) @keyword.import)
+  (#eq? @keyword.import "import"))
+
+(command_statement
+  .
+  (command_name) @keyword.function)
+
 (command_statement
   defined: (command_name) @function.macro)
 
@@ -191,9 +207,10 @@
 ; Highlight groups
 [
   "clear"
-  "default"
   "link"
 ] @keyword
+
+"default" @keyword.modifier
 
 (hl_group) @type
 
@@ -252,7 +269,7 @@
 (value) @constant
 
 ; Mappings
-(map_argument) @constant.builtin
+(map_argument) @keyword.modifier
 
 (keycode) @character.special
 

@@ -49,9 +49,19 @@
 (qq_lit
   (sym_lit) @string.special.symbol)
 
-; Dynamic variables
+; Rest parameters (also `&opt`, `&keys` and `&named`)
+((sym_lit) @punctuation.special
+  (#any-of? @punctuation.special "&" "&keys" "&named" "&opt"))
+
+; Predefined dynamic variables
 ((sym_lit) @variable.builtin
-  (#lua-match? @variable.builtin "^[*].+[*]$"))
+  (#any-of? @variable.builtin
+    "*args*" "*current-file*" "*debug*" "*defdyn-prefix*" "*doc-color*" "*doc-width*" "*err*"
+    "*err-color*" "*executable*" "*exit*" "*exit-value*" "*ffi-context*" "*flychecking*"
+    "*lint-error*" "*lint-levels*" "*lint-warn*" "*macro-form*" "*macro-lints*" "*module-cache*"
+    "*module-loaders*" "*module-loading*" "*module-make-env*" "*module-paths*" "*optimize*" "*out*"
+    "*peg-grammar*" "*pretty-format*" "*profilepath*" "*redef*" "*repl-prompt*" "*syspath*"
+    "*task-id*"))
 
 ; Comment
 ((sym_lit) @comment
@@ -71,11 +81,9 @@
     ; special forms
     "quasiquote" "quote" "splice" "unquote" "upscope"
     ; macros
-    "->" "->>" "-?>" "-?>>" "as->" "as-macro" "as?->" "catseq" "chr" "comptime" "coro" "default"
-    "defdyn" "defer" "delay" "doc" "edefer" "ev/do-thread" "ev/gather" "ev/spawn" "ev/spawn-thread"
-    "ev/with-deadline" "ev/with-lock" "ev/with-rlock" "ev/with-wlock" "ffi/defbind"
-    "ffi/defbind-alias" "fiber-fn" "generate" "juxt" "label" "prompt" "seq" "tabseq" "toggle"
-    "tracev" "with" "with-dyns" "with-env" "with-syms" "with-vars"
+    "->" "->>" "-?>" "-?>>" "as->" "as-macro" "as?->" "chr" "comptime" "delay" "doc"
+    "ev/with-deadline" "ffi/defbind" "ffi/defbind-alias" "juxt" "label" "prompt" "toggle" "tracev"
+    "with-dyns" "with-env" "with-syms" "with-vars"
     ; obsolete builtin macros
     "eachy"))
 
@@ -153,8 +161,8 @@
     "parser/where" "partial" "partition" "partition-by" "peg/compile" "peg/find" "peg/find-all"
     "peg/match" "peg/replace" "peg/replace-all" "pos?" "postwalk" "pp" "prewalk" "prin" "prinf"
     "print" "printf" "product" "propagate" "put" "put-in" "quit" "range" "reduce" "reduce2" "repl"
-    "require" "resume" "return" "reverse" "reverse!" "run-context" "sandbox" "scan-number" "setdyn"
-    "signal" "slice" "slurp" "some" "sort" "sort-by" "sorted" "sorted-by" "spit" "string"
+    "require" "resume" "reverse" "reverse!" "run-context" "sandbox" "scan-number" "setdyn" "signal"
+    "slice" "slurp" "some" "sort" "sort-by" "sorted" "sorted-by" "spit" "string"
     "string/ascii-lower" "string/ascii-upper" "string/bytes" "string/check-set" "string/find"
     "string/find-all" "string/format" "string/from-bytes" "string/has-prefix?" "string/has-suffix?"
     "string/join" "string/repeat" "string/replace" "string/replace-all" "string/reverse"
@@ -165,7 +173,7 @@
     "table/weak-keys" "table/weak-values" "table?" "take" "take-until" "take-while" "thaw" "trace"
     "true?" "truthy?" "tuple" "tuple/brackets" "tuple/setmap" "tuple/slice" "tuple/sourcemap"
     "tuple/type" "tuple?" "type" "unmarshal" "untrace" "update" "update-in" "values" "varglobal"
-    "walk" "warn-compile" "xprin" "xprinf" "xprint" "xprintf" "yield" "zero?" "zipcoll"
+    "walk" "warn-compile" "xprin" "xprinf" "xprint" "xprintf" "zero?" "zipcoll"
     ; XXX: obsolete
     "tarray/buffer" "tarray/copy-bytes" "tarray/length" "tarray/new" "tarray/properties"
     "tarray/slice" "tarray/swap-bytes" "thread/close" "thread/current" "thread/exit" "thread/new"
@@ -186,10 +194,20 @@
 
 ((sym_lit) @keyword.repeat
   (#any-of? @keyword.repeat
-    "break" "each" "eachk" "eachp" "for" "forever" "forv" "loop" "repeat" "while"))
+    "break" "each" "eachk" "eachp" "for" "forever" "forv" "loop" "repeat" "while" "catseq"
+    "generate" "seq" "tabseq"))
 
 ((sym_lit) @keyword
-  (#any-of? @keyword "def" "def-" "let" "set" "var" "var-" "do"))
+  (#any-of? @keyword
+    "def" "def-" "let" "set" "var" "var-" "do" "default" "defdyn" "defer" "edefer" "ev/with-lock"
+    "ev/with-rlock" "ev/with-wlock" "with"))
+
+((sym_lit) @keyword.coroutine
+  (#any-of? @keyword.coroutine
+    "coro" "ev/do-thread" "ev/gather" "ev/spawn" "ev/spawn-thread" "fiber-fn"))
+
+((sym_lit) @keyword.return
+  (#any-of? @keyword.return "return" "yield"))
 
 ((sym_lit) @keyword.exception
   (#any-of? @keyword.exception "protect" "try"))

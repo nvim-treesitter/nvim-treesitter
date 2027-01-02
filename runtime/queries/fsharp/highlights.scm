@@ -369,13 +369,13 @@
   "rec"
   "global"
   (access_modifier)
-  "extern"
+  "default"
 ] @keyword.modifier
 
 [
-  "member"
   "fun"
   "function"
+  "extern"
 ] @keyword.function
 
 [
@@ -389,8 +389,8 @@
   "module"
 ] @keyword.type
 
-((identifier) @keyword.exception
-  (#any-of? @keyword.exception "failwith" "failwithf" "raise" "reraise"))
+((identifier) @function.builtin
+  (#any-of? @function.builtin "failwith" "failwithf" "raise" "reraise"))
 
 [
   "let"
@@ -402,7 +402,6 @@
   "as"
   "begin"
   "end"
-  "default"
   "in"
   "do"
   "do!"
@@ -414,12 +413,32 @@
   "val"
   "with"
   "and!"
+  "member"
 ] @keyword
 
 "assert" @keyword.debug
 
-(prefixed_expression
-  "new" @keyword.operator)
+(for_expression
+  [
+    "in"
+    "do"
+  ] @keyword.repeat)
+
+(short_comp_expression
+  "in" @keyword.repeat)
+
+(while_expression
+  "do" @keyword.repeat)
+
+[
+  (prefixed_expression
+    "new" @keyword.operator)
+  (object_expression
+    "new" @keyword.operator)
+]
+
+(additional_constr_defn
+  "new" @keyword.function)
 
 [
   "null"

@@ -14,7 +14,6 @@
 "nil" @constant.builtin
 
 [
-  "as"
   "def"
   "attr_reader"
   "attr_writer"
@@ -26,7 +25,10 @@
   "prepend"
 ] @keyword
 
-"use" @keyword.import
+[
+  "use"
+  "as"
+] @keyword.import
 
 [
   "interface"
@@ -200,6 +202,6 @@
 
 (inline_generic) @keyword
 
-(inline_override) @keyword
+(inline_override) @keyword.modifier
 
 (inline_skip) @keyword

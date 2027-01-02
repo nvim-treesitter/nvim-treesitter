@@ -184,8 +184,6 @@
 
 [
   "as"
-  "mod"
-  "impl"
   "where"
   "for"
   "let"
@@ -218,11 +216,10 @@
   "yield"
 ] @keyword.return
 
-"use" @keyword.import
-
-(mod_item
-  "mod" @keyword.import
-  !body)
+[
+  "use"
+  "mod"
+] @keyword.import
 
 (use_as_clause
   "as" @keyword.import)
@@ -237,15 +234,17 @@
   "configurable"
   "type"
   "trait"
+  "impl"
+  "abi"
 ] @keyword.type
 
-[
-  "fn"
-  "abi"
-] @keyword.function
+(abstract_type
+  "impl" @keyword)
 
-(abi_item
-  "abi" @keyword.type)
+(abi_instance_expression
+  "abi" @keyword.operator)
+
+"fn" @keyword.function
 
 [
   (mutable_specifier)

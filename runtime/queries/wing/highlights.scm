@@ -149,18 +149,18 @@
 [
   "as"
   "let"
-  "new"
-  (phase_specifier)
   "impl"
   "test"
   "extends"
   "lift"
   "defer"
-  (reassignable)
 ] @keyword
 
 (new_expression
   "new" @keyword.operator)
+
+(initializer
+  "new" @keyword.function)
 
 "bring" @keyword.import
 
@@ -196,6 +196,8 @@
   "internal"
   "extern"
   (static)
+  (phase_specifier)
+  (reassignable)
 ] @keyword.modifier
 
 "return" @keyword.return

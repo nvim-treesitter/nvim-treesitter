@@ -104,8 +104,6 @@
   "const"
   "defer"
   "goto"
-  "range"
-  "select"
   "var"
   "fallthrough"
 ] @keyword
@@ -124,6 +122,7 @@
 
 [
   "for"
+  "range"
   "break"
   "continue"
 ] @keyword.repeat
@@ -137,6 +136,7 @@
   "else"
   "case"
   "switch"
+  "select"
   "if"
   "default"
 ] @keyword.conditional

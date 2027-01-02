@@ -26,7 +26,10 @@
 ; Declarations
 [
   "func"
+  "init"
   "deinit"
+  "subscript"
+  "macro"
 ] @keyword.function
 
 [
@@ -44,6 +47,8 @@
   "required"
   "unowned"
   "weak"
+  "some"
+  "any"
   (property_behavior_modifier)
 ] @keyword.modifier
 
@@ -62,9 +67,6 @@
 
 (protocol_function_declaration
   name: (simple_identifier) @function.method)
-
-(init_declaration
-  "init" @constructor)
 
 (parameter
   external_name: (simple_identifier) @variable.parameter)
@@ -85,12 +87,8 @@
     (simple_identifier) @type))
 
 [
-  "extension"
-  "some"
-  "any"
   "didSet"
   "willSet"
-  "subscript"
   "let"
   "var"
   (where_keyword)
@@ -115,9 +113,6 @@
 (precedence_group_declaration
   "precedencegroup" @keyword)
 
-(macro_declaration
-  "macro" @keyword)
-
 (class_declaration
   "actor" @keyword.type)
 
@@ -128,6 +123,7 @@
   "protocol"
   "typealias"
   "associatedtype"
+  "extension"
 ] @keyword.type
 
 [
@@ -155,7 +151,17 @@
     (simple_identifier) @variable.member))
 
 (import_declaration
-  "import" @keyword.import)
+  [
+    "import"
+    "typealias"
+    "struct"
+    "class"
+    "enum"
+    "protocol"
+    "let"
+    "var"
+    "func"
+  ] @keyword.import)
 
 (import_declaration
   (identifier
@@ -326,7 +332,7 @@
 
 ; Lambda literals
 (lambda_literal
-  "in" @keyword.operator)
+  "in" @keyword)
 
 ; Basic literals
 [

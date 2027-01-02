@@ -34,9 +34,7 @@
     (identifier) @function.call))
 
 [
-  "bitcast"
   "discard"
-  "enable"
   "fallthrough"
   "let"
   "var"
@@ -61,6 +59,10 @@
   "read_write"
   "write"
 ] @keyword.modifier
+
+"bitcast" @keyword.operator
+
+"enable" @keyword.directive
 
 "fn" @keyword.function
 

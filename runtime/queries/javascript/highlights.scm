@@ -56,3 +56,6 @@
 (optional_chain) @punctuation.delimiter
 
 "using" @keyword
+
+(export_specifier
+  "default" @keyword.import)

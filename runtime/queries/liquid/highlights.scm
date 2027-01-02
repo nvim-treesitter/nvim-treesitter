@@ -26,7 +26,6 @@
   (#set! priority 110))
 
 ([
-  "as"
   "assign"
   "capture"
   "custom_keyword"
@@ -41,12 +40,10 @@
   "form"
   "increment"
   "javascript"
-  "layout"
   "liquid"
   "raw"
   "schema"
   "style"
-  "with"
 ] @keyword
   (#set! priority 110))
 
@@ -72,6 +69,7 @@
   "endpaginate"
   "endtablerow"
   "for"
+  "in"
   "paginate"
   "tablerow"
 ] @keyword.repeat
@@ -80,7 +78,6 @@
 ([
   "and"
   "contains"
-  "in"
   "or"
 ] @keyword.operator
   (#set! priority 110))
@@ -97,13 +94,17 @@
 ] @punctuation.special
   (#set! priority 110))
 
-[
+([
+  "as"
   "include"
   "include_relative"
+  "layout"
   "render"
   "section"
   "sections"
+  "with"
 ] @keyword.import
+  (#set! priority 110))
 
 [
   "|"

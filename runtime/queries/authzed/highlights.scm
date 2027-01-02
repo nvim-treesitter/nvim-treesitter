@@ -68,10 +68,12 @@
 (nil) @constant.builtin
 
 [
-  (caveat_literal)
-  (definition_literal)
   (relation_literal)
   (permission_literal)
 ] @keyword
+
+(definition_literal) @keyword.type
+
+(caveat_literal) @keyword.function
 
 (comment) @comment @spell

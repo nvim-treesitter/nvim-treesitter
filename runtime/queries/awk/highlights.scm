@@ -127,7 +127,7 @@
   "@load"
 ] @keyword.import
 
-"@namespace" @keyword.directive
+"@namespace" @keyword.type
 
 [
   "BEGIN"

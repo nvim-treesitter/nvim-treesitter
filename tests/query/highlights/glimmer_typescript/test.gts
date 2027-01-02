@@ -12,6 +12,7 @@ interface Args {
 
 export default class Hello extends Component<Args> {
 // <- @keyword.import
+//     ^^^^^^^ @keyword.import
 //             ^^^^^ @keyword.type
 //                   ^^^^^ @type
 //                         ^^^^^^^ @keyword
