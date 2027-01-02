@@ -429,7 +429,7 @@
   name: (variable_name) @variable.parameter)
 
 (argument
-  (name) @variable.parameter)
+  name: (name) @variable.parameter)
 
 ; Member
 (property_element
@@ -451,6 +451,9 @@
 
 ; Variables
 (relative_scope) @variable.builtin
+
+(relative_scope
+  "static" @variable.builtin)
 
 ((variable_name) @variable.builtin
   (#eq? @variable.builtin "$this"))

@@ -22,7 +22,9 @@
   "@" @variable.builtin)
 
 (class_parameter
-  (simple_identifier) @variable.member)
+  (simple_identifier) @variable.member
+  .
+  ":")
 
 ; NOTE: temporary fix for treesitter bug that causes delay in file opening
 ;(class_body

@@ -531,7 +531,7 @@ port_name: (simple_identifier) @variable
 
 (tf_call
   (hierarchical_identifier
-    (simple_identifier) @function.call))
+    (simple_identifier) @function.call .))
 
 ; instance
 (module_instantiation
@@ -626,6 +626,10 @@ c_name: (c_identifier) @function
 
 (net_declaration
   (simple_identifier) @type)
+
+(net_declaration
+  "interconnect"
+  (simple_identifier) @variable)
 
 (constraint_declaration
   (simple_identifier) @constructor)

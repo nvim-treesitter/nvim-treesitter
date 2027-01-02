@@ -1,3 +1,6 @@
+; Variables
+(identifier) @variable
+
 ; Namespaces
 (circuit
   (identifier) @module)
@@ -5,9 +8,13 @@
 (module
   (identifier) @module)
 
-; Types
-((identifier) @type
-  (#lua-match? @type "^[A-Z][A-Za-z0-9_$]*$"))
+(inst
+  "of"
+  .
+  (identifier) @module)
+
+(defname
+  (identifier) @module)
 
 ; Keywords
 [
@@ -95,43 +102,6 @@
 ; Fields
 ((field_id) @variable.member
   (#set! priority 105))
-
-(port
-  (identifier) @variable.member)
-
-(wire
-  (identifier) @variable.member)
-
-(cmem
-  (identifier) @variable.member)
-
-(smem
-  (identifier) @variable.member)
-
-(memory
-  (identifier) @variable.member)
-
-(register
-  (identifier) @variable.member)
-
-; Parameters
-(primitive_operation
-  (identifier) @variable.parameter)
-
-(mux
-  (identifier) @variable.parameter)
-
-(printf
-  (identifier) @variable.parameter)
-
-(reset
-  (identifier) @variable.parameter)
-
-(stop
-  (identifier) @variable.parameter)
-
-; Variables
-(identifier) @variable
 
 ; Operators
 (primop) @keyword.operator

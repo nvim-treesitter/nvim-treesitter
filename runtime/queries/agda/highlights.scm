@@ -13,7 +13,7 @@
 
 (id) @function
 
-(bid) @function
+(bid) @variable.parameter
 
 (function_name
   (atom
@@ -36,11 +36,87 @@
   "Prop"
 ] @type.builtin
 
+; Names in expressions
+(expr
+  (atom
+    (qid) @variable))
+
 (expr
   .
-  (atom) @function)
+  (atom
+    (qid) @function.call)
+  .
+  (atom
+    [
+      "("
+      "{"
+      (literal)
+    ]))
 
-((atom) @boolean
+; Exclude infix operators, which are also parsed as arguments
+(expr
+  .
+  (atom
+    (qid) @function.call)
+  .
+  (atom
+    (qid) @_arg)
+  (#lua-match? @_arg "^[%w_]"))
+
+; Names in types
+(typed_binding
+  (expr
+    (atom
+      (qid) @type)))
+
+(signature
+  (expr
+    (atom
+      (qid) @type)))
+
+(rhs
+  ":"
+  (expr
+    (atom
+      (qid) @type)))
+
+(data
+  ":"
+  (expr
+    (atom
+      (qid) @type)))
+
+(expr
+  .
+  (atom
+    (qid) @type)
+  .
+  [
+    "→"
+    "->"
+  ])
+
+(expr
+  [
+    "→"
+    "->"
+  ]
+  (expr
+    (atom
+      (qid) @type)))
+
+(forall
+  (expr
+    (atom
+      (qid) @type)))
+
+; Literals
+(literal) @string
+
+((qid) @number
+  (#lua-match? @number "^%d+$"))
+
+((qid) @boolean
   (#any-of? @boolean "true" "false" "True" "False"))
 
 ; Imports and Module Declarations

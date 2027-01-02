@@ -4,9 +4,6 @@
 
 (timestamp) @string.special
 
-(closure_variables
-  (ident) @variable.parameter)
-
 (integer) @number
 
 (float) @number.float
@@ -32,6 +29,9 @@
 (boolean) @boolean
 
 (ident) @variable
+
+(closure_variables
+  (ident) @variable.parameter)
 
 (noop) @character.special
 

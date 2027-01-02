@@ -497,9 +497,6 @@
     (infix_expression
       operator: "as" @keyword.import)))
 
-(except_clause
-  "except" @keyword.import)
-
 ; =============================================================================
 ; @keyword.exception           ; keywords related to exceptions (e.g. `throw` / `catch`)
 [
@@ -508,6 +505,10 @@
   "finally"
   "raise"
 ] @keyword.exception
+
+; `import foo except bar`
+(except_clause
+  "except" @keyword.import)
 
 ; =============================================================================
 ; @type            ; type or class definitions and annotations

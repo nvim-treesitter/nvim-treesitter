@@ -118,14 +118,6 @@
 (call_expression
   function: (operator_identifier) @function.call)
 
-(call_expression
-  function: (field_expression
-    field: (identifier) @function.method.call))
-
-((call_expression
-  function: (identifier) @constructor)
-  (#lua-match? @constructor "^[A-Z]"))
-
 (generic_function
   function: (identifier) @function.call)
 
@@ -144,6 +136,10 @@
 ; expressions
 (field_expression
   field: (identifier) @variable.member)
+
+(call_expression
+  function: (field_expression
+    field: (identifier) @function.method.call))
 
 (generic_function
   function: (field_expression
@@ -368,6 +364,20 @@
 
 ((identifier) @type
   (#lua-match? @type "^[A-Z]"))
+
+((call_expression
+  function: [
+    (identifier) @constructor
+    (field_expression
+      field: (identifier) @constructor)
+    (generic_function
+      function: [
+        (identifier) @constructor
+        (field_expression
+          field: (identifier) @constructor)
+      ])
+  ])
+  (#lua-match? @constructor "^[A-Z]"))
 
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin "this" "super"))

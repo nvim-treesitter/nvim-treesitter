@@ -17,16 +17,10 @@
 ; Literals
 [
   (string)
+  (hex_string_literal)
+  (unicode_string_literal)
   (yul_string_literal)
 ] @string
-
-(hex_string_literal
-  "hex" @string.special.symbol
-  (_) @string)
-
-(unicode_string_literal
-  "unicode" @string.special.symbol
-  (_) @string)
 
 [
   (number_literal)
@@ -43,9 +37,6 @@
 ] @variable
 
 ; Types
-(type_name
-  (identifier) @type)
-
 (type_name
   (user_defined_type
     (identifier) @type))
@@ -90,7 +81,8 @@
 
 ; Handles ContractA, ContractB in function foo() override(ContractA, contractB) {}
 (override_specifier
-  (user_defined_type) @type)
+  (user_defined_type
+    (identifier) @type))
 
 ; Functions and parameters
 (function_definition
@@ -108,12 +100,15 @@
 (modifier_invocation
   (identifier) @function)
 
+(member_expression
+  property: (_) @variable.member)
+
 ; Handles expressions like structVariable.g();
 (call_expression
   .
   (expression
     (member_expression
-      (identifier) @function.method.call)))
+      property: (identifier) @function.method.call)))
 
 ; Handles expressions like g();
 (call_expression
@@ -121,7 +116,6 @@
   (expression
     (identifier) @function.call))
 
-; after the patterns for calls, which also match the object of a method call
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin "this" "super"))
 
@@ -144,9 +138,6 @@
 
 (meta_type_expression
   "type" @keyword)
-
-(member_expression
-  property: (_) @variable.member)
 
 ; calls with options (`a.g{value: 1}()`)
 (call_expression
@@ -236,10 +227,6 @@
   "default"
 ] @keyword.conditional
 
-(ternary_expression
-  "?" @keyword.conditional.ternary
-  ":" @keyword.conditional.ternary)
-
 [
   "try"
   "catch"
@@ -297,6 +284,12 @@
   "->"
   "=>"
 ] @punctuation.delimiter
+
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 ; Operators
 [

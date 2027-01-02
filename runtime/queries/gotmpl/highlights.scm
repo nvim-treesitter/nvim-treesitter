@@ -27,7 +27,7 @@
   (#set! priority 110)
   (#any-of? @function.builtin
     "and" "call" "html" "index" "slice" "js" "len" "not" "or" "print" "printf" "println" "urlquery"
-    "eq" "ne" "lt" "ge" "gt" "ge"))
+    "eq" "ne" "lt" "le" "gt" "ge"))
 
 ; Operators
 ([

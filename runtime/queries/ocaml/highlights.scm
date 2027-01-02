@@ -39,8 +39,7 @@
 ((value_pattern) @variable.parameter
   (#has-ancestor? @variable.parameter parameter))
 
-((value_pattern) @character.special
-  (#eq? @character.special "_"))
+(any_pattern) @character.special
 
 ; Functions
 ;----------
@@ -209,6 +208,23 @@
 
 ; Punctuation
 ;------------
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+  "[|"
+  "|]"
+  "[<"
+  "[>"
+  "[:"
+  ":]"
+  "#("
+  "#{"
+] @punctuation.bracket
+
 (attribute
   [
     "[@"
@@ -254,29 +270,6 @@
 "%" @punctuation.special
 
 [
-  "("
-  ")"
-  "["
-  "]"
-  "{"
-  "}"
-  "[|"
-  "|]"
-  "[<"
-  "[>"
-  "[:"
-  ":]"
-  "#("
-  "#{"
-] @punctuation.bracket
-
-(object_type
-  [
-    "<"
-    ">"
-  ] @punctuation.bracket)
-
-[
   ","
   "."
   ";"
@@ -295,6 +288,12 @@
   ".#"
   "->"
 ] @punctuation.delimiter
+
+(object_type
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 (range_pattern
   ".." @character.special)

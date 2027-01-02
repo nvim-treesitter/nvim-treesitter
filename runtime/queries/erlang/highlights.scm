@@ -91,8 +91,14 @@
   (#any-of? @boolean "true" "false"))
 
 ; Macros
-((macro_call_expr) @constant.macro
-  (#set! priority 101))
+(macro_call_expr
+  "?" @constant.macro
+  name: _ @constant.macro)
+
+(macro_call_expr
+  "?" @function.macro
+  name: _ @function.macro
+  args: (macro_call_args))
 
 ; Preprocessor
 (pp_define
@@ -159,23 +165,9 @@
     name: _ @attribute)) @attribute
 
 ; Records
-[
-  (record_expr)
-  (qualified_record_expr)
-  (anon_record_expr)
-] @type
-
-[
-  (qualified_record_field_expr)
-  (anon_record_field_expr)
-] @type
-
 (qualified_record_name
   module: _ @module
   name: _ @type) @type
-
-(record_field_expr
-  _ @variable.member) @type
 
 (record_field_name
   _ @variable.member) @type

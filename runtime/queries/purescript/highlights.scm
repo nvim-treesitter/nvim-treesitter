@@ -1,9 +1,6 @@
 ; ----------------------------------------------------------------------------
 ; Literals and comments
-[
-  (integer)
-  (exp_negation)
-] @number
+(integer) @number
 
 (exp_literal
   (number)) @number.float
@@ -67,6 +64,9 @@
   "`"
   "@"
 ] @operator
+
+(exp_negation
+  "-" @operator)
 
 ; Arrows in types are parsed as operators
 ((type_operator) @punctuation.delimiter
@@ -151,7 +151,7 @@
   (variable) @variable.member)
 
 (exp_record_access
-  (variable) @variable.member)
+  field: (variable) @variable.member)
 
 (signature
   name: (variable) @function)

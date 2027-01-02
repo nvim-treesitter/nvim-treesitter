@@ -42,13 +42,6 @@
   (real)) @number.float
 
 ; Types
-(_
-  type: [
-    (int_type)
-    (float_type)
-    (any_type)
-  ]) @type.builtin
-
 [
   (single_precision)
   (double_precision)
@@ -127,6 +120,15 @@
   "route"
 ] @function.builtin
 
+; Types (after the functions with the same names)
+(int_type
+  "int" @type.builtin)
+
+(float_type
+  "float" @type.builtin)
+
+(any_type) @type.builtin
+
 ; xor is a @keyword.operator
 [
   (add)
@@ -165,9 +167,6 @@
     "+>"
   ] @operator)
 
-(parallel
-  "," @operator)
-
 ; Keywords
 [
   (par)
@@ -205,6 +204,9 @@
   "=>"
   "->"
 ] @punctuation.delimiter
+
+(parallel
+  "," @operator)
 
 [
   "("

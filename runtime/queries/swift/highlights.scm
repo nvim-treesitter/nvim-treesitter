@@ -163,19 +163,24 @@
     (user_type
       (type_identifier) @attribute)))
 
-; Function calls
+; Function calls, but not subscripts (`foo[0]`), which are the same node
 (call_expression
-  (simple_identifier) @function.call) ; foo()
-
-(call_expression
-  ; foo.bar.baz(): highlight the baz()
-  (navigation_expression
-    (navigation_suffix
-      (simple_identifier) @function.method.call)))
-
-(call_expression
-  (prefix_expression
-    (simple_identifier) @function.call)) ; .foo()
+  [
+    (simple_identifier) @function.call ; foo()
+    (navigation_expression
+      (navigation_suffix
+        (simple_identifier) @function.method.call)) ; foo.bar.baz(): highlight the baz()
+    (prefix_expression
+      (simple_identifier) @function.call) ; .foo()
+  ]
+  (call_suffix
+    .
+    [
+      (value_arguments
+        .
+        "(")
+      (lambda_literal)
+    ]))
 
 ((navigation_expression
   (simple_identifier) @type) ; SomeType.method(): highlight SomeType as a type
@@ -230,12 +235,6 @@
   (default_keyword) @keyword.conditional)
 
 "return" @keyword.return
-
-(ternary_expression
-  [
-    "?"
-    ":"
-  ] @keyword.conditional.ternary)
 
 [
   (try_operator)
@@ -365,6 +364,12 @@
   "..."
   (bang)
 ] @operator
+
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 (type_arguments
   [

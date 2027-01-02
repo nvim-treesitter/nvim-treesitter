@@ -174,13 +174,9 @@
   field: (identifier) @variable.member)
 
 (object_type
-  (identifier) @variable.member)
-
-(table_constructor
-  [
-    "{"
-    "}"
-  ] @constructor)
+  (identifier) @variable.member
+  .
+  ":")
 
 ; Functions
 (parameter
@@ -188,7 +184,9 @@
   (identifier) @variable.parameter)
 
 (function_type
-  (identifier) @variable.parameter)
+  (identifier) @variable.parameter
+  .
+  ":")
 
 (function_call
   name: (identifier) @function.call)
@@ -294,7 +292,7 @@
 (function_call
   (dot_index_expression
     field: (identifier) @_method
-    (#any-of? @_method "find" "format" "match" "gmatch" "gsub"))
+    (#any-of? @_method "find" "match" "gmatch" "gsub"))
   arguments: (arguments
     .
     (_)
@@ -306,7 +304,7 @@
 (function_call
   (method_index_expression
     method: (identifier) @_method
-    (#any-of? @_method "find" "format" "match" "gmatch" "gsub"))
+    (#any-of? @_method "find" "match" "gmatch" "gsub"))
   arguments: (arguments
     .
     (string

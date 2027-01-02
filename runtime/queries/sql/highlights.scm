@@ -19,7 +19,11 @@
   (#not-has-parent? @_obj_ref invocation))
 
 (cte
+  .
   (identifier) @type)
+
+(cte
+  argument: (identifier) @variable.member)
 
 (relation
   alias: (identifier) @variable)
@@ -44,11 +48,15 @@
 
 (marginalia) @comment
 
-((literal) @number
-  (#lua-match? @number "^%d+$"))
-
+; Also matches integers, which are captured below
 ((literal) @number.float
-  (#lua-match? @number.float "^[-]?%d*%.%d*$"))
+  (#lua-match? @number.float "^[-+]?%.?%d[%d_.]*[eE]?[-+]?[%d_]*$"))
+
+((literal) @number
+  (#lua-match? @number "^[-+]?%d[%d_]*$"))
+
+((literal) @number
+  (#lua-match? @number "^[-+]?0[xXoObB][%x_]+$"))
 
 (parameter) @variable.parameter
 

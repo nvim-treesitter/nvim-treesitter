@@ -204,6 +204,9 @@
   (hash_key_symbol)
 ] @string.special.symbol
 
+(bare_symbol
+  (string_content) @string.special.symbol)
+
 (delimited_symbol
   ":\"" @string.special.symbol
   (string_content) @string.special.symbol

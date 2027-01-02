@@ -40,12 +40,20 @@
 (union_type_case
   (identifier) @constructor)
 
-(rules
-  (rule
-    pattern: (_) @constant
-    block: (_)))
+; Names bound in the pattern of a match rule
+(rule
+  pattern: (_) @variable)
 
-(wildcard_pattern) @character.special
+; Cases without arguments, but not values (`let Pi = 3.14`) or typed parameters
+((identifier_pattern
+  .
+  (_) @constructor .) @_pattern
+  (#lua-match? @constructor "^%u")
+  (#not-has-parent? @_pattern value_declaration_left typed_pattern))
+
+(field_pattern
+  .
+  (long_identifier) @variable.member)
 
 (identifier_pattern
   .
@@ -53,12 +61,10 @@
   .
   (_) @variable)
 
+(wildcard_pattern) @character.special
+
 (optional_pattern
   "?" @character.special)
-
-(fsi_directive_decl
-  .
-  (string) @module)
 
 (import_decl
   .
@@ -126,30 +132,39 @@
 
 (member_defn
   (method_or_prop_defn
-    [
-      (property_or_ident) @function
-      (property_or_ident
-        instance: (identifier) @variable.parameter.builtin
-        method: (identifier) @function.method)
-    ]
-    args: (_)* @variable.parameter))
+    (property_or_ident
+      instance: (identifier) @variable.parameter.builtin
+      method: (identifier) @function.method)))
+
+(member_defn
+  (method_or_prop_defn
+    args: (_) @variable.parameter))
 
 (member_defn
   (method_or_prop_defn
     (property_or_ident
       !instance) @function.method))
 
-(dot_expression
-  .
-  (_) @variable.member
-  .
-  (_))
-
 (application_expression
   .
   (_) @function.call
   .
   (_) @variable)
+
+(dot_expression
+  base: [
+    (long_identifier_or_op)
+    (index_expression)
+    (paren_expression)
+  ] @variable)
+
+(dot_expression
+  field: (_) @variable.member)
+
+(application_expression
+  .
+  (dot_expression
+    field: (_) @function.method.call))
 
 ((infix_expression
   .
@@ -196,6 +211,9 @@
   (triple_quoted_string)
   (verbatim_string)
 ] @spell @string
+
+(fsi_directive_decl
+  (string) @string.special.path)
 
 (char) @character
 
@@ -254,6 +272,8 @@
   "||"
   ":>"
   ":?>"
+  ":?"
+  "::"
   ".."
   "*"
   (infix_op)
@@ -368,7 +388,6 @@
   "lazy"
   "new"
   "of"
-  "struct"
   "val"
   "with"
 ] @keyword
@@ -416,15 +435,14 @@
     "Array" "Async" "Directory" "File" "List" "Option" "Path" "Map" "Set" "Lazy" "Seq" "Task"
     "String" "Result"))
 
-((value_declaration
+((declaration_expression
   (attributes
     (attribute
-      (_type
-        (simple_type
-          (long_identifier
-            (identifier) @attribute)))))
+      (simple_type
+        (long_identifier
+          (identifier) @_attribute))))
+  .
   (function_or_value_defn
     (value_declaration_left
-      .
-      (_) @constant)))
-  (#eq? @attribute "Literal"))
+      (identifier_pattern) @constant)))
+  (#eq? @_attribute "Literal"))

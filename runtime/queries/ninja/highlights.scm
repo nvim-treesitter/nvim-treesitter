@@ -74,8 +74,8 @@
 (rule
   (body
     (let
-      name: (identifier) @constant.builtin
-      (#not-any-of? @constant.builtin
+      name: (identifier) @variable.builtin
+      (#any-of? @variable.builtin
         "command" "depfile" "deps" "msvc_deps_prefix" "description" "dyndep" "generator" "in"
         "in_newline" "out" "restat" "rspfile" "rspfile_content" "pool"))))
 

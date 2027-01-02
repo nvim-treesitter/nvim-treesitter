@@ -68,9 +68,6 @@
 (effective_address
   hint: _ @type)
 
-(effective_address
-  segment: _ @constant.builtin)
-
 (register) @variable.builtin
 
 (string_literal) @string
@@ -113,10 +110,14 @@
   (preproc_multiline_unmacro)
 ] @keyword.directive.define
 
-[
-  (preproc_expression)
-  (preproc_arg)
-] @constant.macro
+(preproc_expression) @constant.macro
+
+; (preproc_arg) is both the directive `%arg` and the body of `%define`
+(preproc_def
+  (preproc_arg) @constant.macro)
+
+(preproc_function_def
+  (preproc_arg) @constant.macro)
 
 (preproc_multiline_macro
   name: (word) @function.macro)

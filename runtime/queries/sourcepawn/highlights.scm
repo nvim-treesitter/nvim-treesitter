@@ -284,7 +284,6 @@
 
 [
   "defined"
-  "delete"
   "get"
   "new"
   "property"

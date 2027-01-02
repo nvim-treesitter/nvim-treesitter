@@ -8,6 +8,9 @@
 
 (type_declaration) @type
 
+(type_declaration
+  (identifier) @type)
+
 (function_declaration
   (identifier) @function)
 
@@ -25,6 +28,10 @@
 
 (type_constructor_or_function_call_expression
   (type_declaration) @function.call)
+
+(type_constructor_or_function_call_expression
+  (type_declaration
+    (identifier) @function.call))
 
 [
   "bitcast"

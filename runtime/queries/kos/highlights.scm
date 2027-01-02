@@ -149,12 +149,12 @@
     ":"
   ] @keyword.conditional.ternary)
 
+(function_decl
+  name: (identifier) @function)
+
 (class_member
   (function_decl
     name: (identifier) @function.method))
-
-(function_decl
-  name: (identifier) @function)
 
 (class_decl
   name: (identifier) @type)

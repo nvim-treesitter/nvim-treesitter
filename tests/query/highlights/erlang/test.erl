@@ -30,3 +30,8 @@ add(X, Y) when X > 1.5, is_integer(Y) ->
 %                ^^^^^ @constant.macro
     end.
 %   ^^^ @keyword.conditional
+
+person() -> #person{status = ok}.
+%           ^^^^^^^ @type
+%                   ^^^^^^ @variable.member
+%                            ^^ @string.special.symbol

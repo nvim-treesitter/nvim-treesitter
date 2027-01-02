@@ -31,10 +31,7 @@
 "null" @constant.builtin
 
 ; Interpolation
-[
-  "\\("
-  ")"
-] @punctuation.special
+"\\(" @punctuation.special
 
 ; Format
 (format) @attribute
@@ -170,6 +167,9 @@
   "("
   ")"
 ] @punctuation.bracket
+
+(string_interp
+  ")" @punctuation.special)
 
 ; Comments
 (comment) @comment @spell

@@ -218,14 +218,6 @@
     (identifier)
   ] @attribute)
 
-; Constants
-(enum_member
-  (identifier) @constant)
-
-(manifest_declarator
-  .
-  (identifier) @constant)
-
 ; Members
 (aggregate_body
   (variable_declaration
@@ -268,6 +260,14 @@
 
 ((identifier) @type
   (#lua-match? @type "^[A-Z].*"))
+
+; Constants (after the general pattern for capitalized names)
+(enum_member
+  (identifier) @constant)
+
+(manifest_declarator
+  .
+  (identifier) @constant)
 
 (type
   .

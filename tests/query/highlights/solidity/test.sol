@@ -62,6 +62,8 @@ contract Ballot {
             // Proposal object and `proposals.push(...)`
             // appends it to the end of `proposals`.
             proposals.push(Proposal({
+//          ^ @variable
+//                    ^ @function.method.call
                 name: proposalNames[i],
 //              ^ @variable.member
                 voteCount: 0

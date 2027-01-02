@@ -59,14 +59,14 @@
 ] @punctuation.bracket
 
 ; Types
+((identifier) @type
+  (#lua-match? @type "^[A-Z]"))
+
 (clazz
-  (identifier) @type.definition)
+  (identifier) @type)
 
 (typeAlias
   (identifier) @type.definition)
-
-((identifier) @type
-  (#lua-match? @type "^[A-Z]"))
 
 (typeArgumentList
   [

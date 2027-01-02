@@ -43,7 +43,8 @@
   service_name: (identifier) @type)
 
 (error_set
-  (identifier) @variable.member)
+  (values_block
+    (identifier) @constant))
 
 (error_set
   name: (identifier) @type)

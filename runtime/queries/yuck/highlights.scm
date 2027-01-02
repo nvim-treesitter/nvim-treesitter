@@ -1,6 +1,9 @@
 ; Tags
-; TODO apply to every symbol in list? I think it should probably only be applied to the first child of the list
 (list
+  (symbol) @variable)
+
+(list
+  .
   (symbol) @tag)
 
 ; Includes
@@ -66,7 +69,9 @@
 
 (json_object
   (simplexpr
-    (ident) @property))
+    (ident) @property)
+  .
+  ":")
 
 ; Functions
 (function_call

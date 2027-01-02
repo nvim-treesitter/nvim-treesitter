@@ -8,6 +8,7 @@
 ((command_paragraph
   (command) @keyword
   (content) @string)
+  (#not-eq? @keyword "=item")
   (#set! priority 99))
 
 (command_paragraph
@@ -94,7 +95,5 @@
   (#eq? @character "X")
   (content) @markup.link)
 
-(interior_sequence
-  (sequence_letter) @character
-  (#eq? @character "E")
+(escape_sequence
   (content) @string.escape)

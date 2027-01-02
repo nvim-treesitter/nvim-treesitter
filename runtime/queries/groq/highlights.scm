@@ -99,6 +99,7 @@
 
 ; String keys in projections/objects
 (pair
+  .
   (literal
     (string) @property))
 

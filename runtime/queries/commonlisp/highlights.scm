@@ -133,24 +133,6 @@
   (sym_lit) @function
   (#eq? @function.macro "deftest"))
 
-; Macros and Special Operators
-(list_lit
-  .
-  (sym_lit) @function.macro
-  ; Generated via https://github.com/theHamsta/nvim-treesitter-commonlisp/blob/22fdc9fd6ed594176cc7299cc6f68dd21c94c63b/scripts/generate-symbols.lisp#L1-L21
-  (#any-of? @function.macro
-    "step" "decf" "destructuring-bind" "with-standard-io-syntax" "restart-bind" "with-slots"
-    "defclass" "define-condition" "print-unreadable-object" "with-open-file" "prog" "incf" "declaim"
-    "loop-finish" "multiple-value-bind" "pop" "psetf" "with-open-stream" "define-modify-macro"
-    "defsetf" "formatter" "call-method" "pushnew" "with-hash-table-iterator" "remf"
-    "define-compiler-macro" "multiple-value-list" "deftype" "with-accessors" "trace"
-    "with-simple-restart" "nth-value" "define-symbol-macro" "psetq" "rotatef" "check-type"
-    "multiple-value-setq" "push" "pprint-pop" "define-setf-expander" "pprint-exit-if-list-exhausted"
-    "with-condition-restarts" "defstruct" "with-input-from-string" "with-compilation-unit"
-    "with-output-to-string" "untrace" "with-package-iterator" "in-package" "defpackage" "shiftf"
-    "setf" "pprint-logical-block" "time" "restart-case" "prog*" "define-method-combination"
-    "optimize"))
-
 ; constant
 ((sym_lit) @constant
   (#lua-match? @constant "^[+].+[+]$"))
@@ -286,6 +268,24 @@
     "array-element-type" "setq" "copy-seq" "time" "restart-case" "prog*" "shared-initialize"
     "array-total-size" "simple-bit-vector-p" "define-method-combination" "write-byte" "constantly"
     "caddar" "print-object" "vector" "throw" "reverse" ">=" "upper-case-p" "nbutlast"))
+
+; Macros and Special Operators (also in the list of functions)
+(list_lit
+  .
+  (sym_lit) @function.macro
+  ; Generated via https://github.com/theHamsta/nvim-treesitter-commonlisp/blob/22fdc9fd6ed594176cc7299cc6f68dd21c94c63b/scripts/generate-symbols.lisp#L1-L21
+  (#any-of? @function.macro
+    "step" "decf" "destructuring-bind" "with-standard-io-syntax" "restart-bind" "with-slots"
+    "defclass" "define-condition" "print-unreadable-object" "with-open-file" "prog" "incf" "declaim"
+    "loop-finish" "multiple-value-bind" "pop" "psetf" "with-open-stream" "define-modify-macro"
+    "defsetf" "formatter" "call-method" "pushnew" "with-hash-table-iterator" "remf"
+    "define-compiler-macro" "multiple-value-list" "deftype" "with-accessors" "trace"
+    "with-simple-restart" "nth-value" "define-symbol-macro" "psetq" "rotatef" "check-type"
+    "multiple-value-setq" "push" "pprint-pop" "define-setf-expander" "pprint-exit-if-list-exhausted"
+    "with-condition-restarts" "defstruct" "with-input-from-string" "with-compilation-unit"
+    "with-output-to-string" "untrace" "with-package-iterator" "in-package" "defpackage" "shiftf"
+    "setf" "pprint-logical-block" "time" "restart-case" "prog*" "define-method-combination"
+    "optimize"))
 
 (list_lit
   .

@@ -118,11 +118,13 @@
 ; Functions
 ;-----------
 (macro_statement
-  name: (identifier) @function
-  (parameter_list
-    parameter: (identifier) @variable.parameter
-    (optional_parameter
-      name: (identifier) @variable.parameter)))
+  name: (identifier) @function)
+
+(parameter_list
+  parameter: (identifier) @variable.parameter)
+
+(optional_parameter
+  name: (identifier) @variable.parameter)
 
 (macro_statement
   "endmacro"

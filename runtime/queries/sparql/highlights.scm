@@ -177,21 +177,14 @@
 
 (comment) @comment @spell
 
-; Could this be summarized?
-(select_clause
-  bound_variable: (var) @variable.parameter)
-
 (select_clause
   "*" @character.special)
 
-(bind
-  bound_variable: (var) @variable.parameter)
-
-(data_block
-  bound_variable: (var) @variable.parameter)
-
-(group_condition
-  bound_variable: (var) @variable.parameter)
+[
+  (var)
+  (blank_node_label)
+  (prefixed_name)
+] @variable
 
 (iri_reference
   [
@@ -211,21 +204,11 @@
     ] @type) @type)
 
 (function_call
-  identifier: (_) @function)
+  identifier: (_) @function.call)
 
 (function_call
   identifier: (iri_reference
     [
       "<"
       ">"
-    ] @function))
-
-(function_call
-  identifier: (prefixed_name
-    (namespace) @function))
-
-[
-  (var)
-  (blank_node_label)
-  (prefixed_name)
-] @variable
+    ] @function.call))

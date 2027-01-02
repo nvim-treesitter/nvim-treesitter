@@ -5,10 +5,6 @@
 
 ; Identifiers
 ;------------
-; Escaped identifiers like \"+."
-((value_identifier) @constant.macro
-  (#lua-match? @constant.macro "^%.*$"))
-
 (value_identifier) @variable
 
 [
@@ -257,17 +253,7 @@
   "|>"
   ":>"
   "+="
-  (uncurry)
 ] @operator
-
-; Explicitly enclose these operators with binary_expression
-; to avoid confusion with JSX tag delimiters
-(binary_expression
-  [
-    "<"
-    ">"
-    "/"
-  ] @operator)
 
 [
   "("
@@ -279,6 +265,15 @@
   "<"
   ">"
 ] @punctuation.bracket
+
+; Explicitly enclose these operators with binary_expression
+; to avoid confusion with JSX tag delimiters
+(binary_expression
+  [
+    "<"
+    ">"
+    "/"
+  ] @operator)
 
 (unit
   [

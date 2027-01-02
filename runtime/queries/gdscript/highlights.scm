@@ -77,10 +77,6 @@
 (call
   (identifier) @function.call)
 
-(call
-  (identifier) @keyword.import
-  (#any-of? @keyword.import "preload" "load"))
-
 ; Properties and Methods
 ; Should (source (variable_statement (name))) be @variable.member, too? Since a
 ; script file is a class in gdscript.
@@ -516,6 +512,10 @@
     ; from modules/gdscript/doc_classes/@GDScript.xml
     "Color8" "assert" "char" "convert" "dict_to_inst" "get_stack" "inst_to_dict" "is_instance_of"
     "len" "load" "ord" "preload" "print_debug" "print_stack" "range" "type_exists"))
+
+(call
+  (identifier) @keyword.import
+  (#any-of? @keyword.import "preload" "load"))
 
 ; Builtin Constants
 ((identifier) @constant.builtin

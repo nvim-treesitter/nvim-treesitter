@@ -1,8 +1,3 @@
-((source_file
-  .
-  (comment) @keyword.directive @nospell)
-  (#lua-match? @keyword.directive "^#!/"))
-
 [
   "use"
   "no"
@@ -380,6 +375,11 @@
 ]
 
 (comment) @comment @spell
+
+((source_file
+  .
+  (comment) @keyword.directive @nospell)
+  (#lua-match? @keyword.directive "^#!/"))
 
 [
   ","

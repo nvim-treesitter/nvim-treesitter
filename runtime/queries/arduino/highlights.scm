@@ -1,6 +1,7 @@
 ; inherits: cpp
 
-((identifier) @function.builtin
+((call_expression
+  function: (identifier) @function.builtin)
   (#any-of? @function.builtin
     ; Digital I/O
     "digitalRead" "digitalWrite" "pinMode"

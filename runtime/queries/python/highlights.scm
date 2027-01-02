@@ -35,10 +35,6 @@
     function: (identifier) @_func))
   (#any-of? @_func "TypeVar" "NewType"))
 
-; Function definitions
-(function_definition
-  name: (identifier) @function)
-
 (type
   (identifier) @type)
 
@@ -296,6 +292,10 @@
     "bool" "int" "float" "complex" "list" "tuple" "range" "str" "bytes" "bytearray" "memoryview"
     "set" "frozenset" "dict" "type" "object"))
 
+; Function definitions (after @type.builtin, which are valid names of functions)
+(function_definition
+  name: (identifier) @function)
+
 ; Normal parameters
 (parameters
   (identifier) @variable.parameter)
@@ -427,6 +427,10 @@
   function: (attribute
     object: (identifier) @_re)
   arguments: (argument_list
+    "("
+    .
+    (comment)*
+    .
     (string
       (string_content) @string.regexp))
   (#eq? @_re "re"))
@@ -435,6 +439,10 @@
   function: (attribute
     object: (identifier) @_re)
   arguments: (argument_list
+    "("
+    .
+    (comment)*
+    .
     (concatenated_string
       (string
         (string_content) @string.regexp)))

@@ -37,13 +37,6 @@
 (import
   (bareword) @string.special.path)
 
-(wildcard
-  [
-    "*"
-    "**"
-    "?"
-  ] @character.special)
-
 (command
   argument: (bareword) @variable.parameter)
 
@@ -77,6 +70,13 @@
   ">s"
   ">=s"
 ] @function.builtin
+
+(wildcard
+  [
+    "*"
+    "**"
+    "?"
+  ] @character.special)
 
 [
   ">"

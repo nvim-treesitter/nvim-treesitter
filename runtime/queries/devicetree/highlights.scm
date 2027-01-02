@@ -42,6 +42,9 @@
 
 (reference) @label ; referencing labeled_item.identifier
 
+(reference
+  (identifier) @label)
+
 (unit_address) @constant
 
 "=" @operator

@@ -127,6 +127,11 @@ alias: (identifier) @variable.member
 (parameter
   (identifier) @variable.parameter)
 
+; Arguments
+(function_call
+  (parameter
+    value: (identifier) @variable))
+
 (variable
   (keyword_let)
   name: (identifier) @variable)

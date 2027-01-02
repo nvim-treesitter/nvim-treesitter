@@ -22,12 +22,6 @@
 
 (string) @string
 
-(table_constructor
-  [
-    "{"
-    "}"
-  ] @constructor)
-
 (varargs
   "..." @variable.parameter.builtin)
 
@@ -105,9 +99,16 @@
 
 ; Functions
 (function_statement
-  "function" @keyword.function
-  .
-  name: (_) @function)
+  "function" @keyword.function)
+
+(function_statement
+  name: (identifier) @function)
+
+(table_function_name
+  entry: (identifier) @function .)
+
+(table_function_name
+  method: (identifier) @function.method)
 
 (anon_function
   "function" @keyword.function)

@@ -16,7 +16,12 @@
 (global_type
   (local_var) @type.definition)
 
-(argument) @variable.parameter
+(function_header
+  (argument_list
+    (argument
+      (value
+        (var
+          (local_var) @variable.parameter)))))
 
 (_
   inst_name: _ @keyword.operator)
@@ -48,8 +53,29 @@
 
 (fcmp_cond) @keyword
 
-(_
-  callee: _ @function)
+(instruction_call
+  callee: (value
+    (var
+      [
+        (global_var)
+        (local_var)
+      ] @function.call)))
+
+(instruction_invoke
+  callee: (value
+    (var
+      [
+        (global_var)
+        (local_var)
+      ] @function.call)))
+
+(instruction_callbr
+  callee: (value
+    (var
+      [
+        (global_var)
+        (local_var)
+      ] @function.call)))
 
 (function_header
   name: _ @function)

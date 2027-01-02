@@ -29,7 +29,7 @@
   "as"
   "assign"
   "capture"
-  (custom_unpaired_statement)
+  "custom_keyword"
   "decrement"
   "echo"
   "endcapture"

@@ -25,7 +25,6 @@
 [
   "try"
   "catch"
-  "error"
 ] @keyword.exception
 
 "use" @keyword.import
@@ -88,12 +87,6 @@ file_path: (val_string) @string.special.path
 (unescaped_interpolated_content) @string
 
 (escaped_interpolated_content) @string
-
-(expr_interpolated
-  [
-    "("
-    ")"
-  ] @variable.parameter)
 
 ; ---
 ; operators
@@ -228,6 +221,12 @@ file_path: (val_string) @string.special.path
 (parameter_pipes
   "|" @punctuation.bracket)
 
+(expr_interpolated
+  [
+    "("
+    ")"
+  ] @punctuation.special)
+
 key: (identifier) @property
 
 ; ---
@@ -255,7 +254,8 @@ key: (identifier) @property
 ] @attribute
 
 (scope_pattern
-  (wild_card) @function)
+  (wild_card
+    "*" @character.special))
 
 (cmd_identifier) @function
 
@@ -303,11 +303,18 @@ key: (identifier) @property
   head: (cmd_identifier) @keyword
   .
   arg_str: (val_string) @keyword.import
-  (#any-of? @keyword "overlay" "error"))
+  (#eq? @keyword "overlay"))
 
 (command
   head: (cmd_identifier) @keyword.exception
   (#eq? @keyword.exception "error"))
+
+(command
+  head: (cmd_identifier) @_cmd
+  .
+  arg_str: (val_string) @keyword.exception
+  (#eq? @_cmd "error")
+  (#eq? @keyword.exception "make"))
 
 (command
   head: (cmd_identifier) @_cmd

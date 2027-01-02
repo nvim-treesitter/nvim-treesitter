@@ -1,6 +1,11 @@
 ; Variables
 (identifier) @variable
 
+; Strings (also as names)
+(string) @string
+
+(multi_line_string) @string
+
 ; Nodes
 (node
   name: (identifier) @tag)
@@ -15,6 +20,10 @@
 (type
   name: (identifier) @type)
 
+(type
+  name: (identifier
+    (string) @type))
+
 ; Reserved type annotations are advisory in the spec, not syntax.
 ((type
   name: (identifier) @type.builtin)
@@ -28,16 +37,14 @@
 (prop
   key: (identifier) @property)
 
+(prop
+  key: (identifier
+    (string) @property))
+
 ; Operators
 "=" @operator
 
 ; Literals
-(string) @string
-
-(multi_line_string) @string
-
-(string_fragment) @string
-
 (escape) @string.escape
 
 (escaped_whitespace) @string.escape

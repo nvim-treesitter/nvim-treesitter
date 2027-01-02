@@ -65,27 +65,25 @@
     name: (identifier) @function.method.call))
 
 (invocation_expression
-  function: (conditional_access_expression
-    (member_binding_expression
-      name: (identifier) @function.method.call)))
+  function: (member_binding_expression
+    name: (identifier) @function.method.call))
+
+(qualified_name
+  name: (identifier) @type)
+
+(qualified_name
+  qualifier: [
+    (identifier) @module
+    (qualified_name
+      name: (identifier) @module)
+  ])
 
 (namespace_declaration
   name: [
-    (qualified_name)
-    (identifier)
-  ] @module)
-
-(qualified_name
-  (identifier) @type)
-
-(namespace_declaration
-  name: (identifier) @module)
-
-(qualified_name
-  (identifier) @module
-  (#not-has-ancestor? @module method_declaration)
-  (#not-has-ancestor? @module record_declaration)
-  (#has-ancestor? @module namespace_declaration))
+    (identifier) @module
+    (qualified_name
+      name: (identifier) @module)
+  ])
 
 (qualified_name
   name: (generic_name
@@ -177,14 +175,6 @@
     (qualified_name
       name: (identifier) @module)
   ])
-
-((qualified_name
-  qualifier: [
-    (identifier) @module
-    (qualified_name
-      name: (identifier) @module)
-  ])
-  (#has-ancestor? @module using_directive))
 
 (using_directive
   "static"
@@ -562,8 +552,9 @@
   "default" @keyword.conditional)
 
 (attribute_target_specifier
+  _ @keyword
   .
-  _ @keyword)
+  ":")
 
 [
   "enum"
@@ -824,11 +815,19 @@
 (razor_using_directive
   "at_using"
   .
-  (identifier) @module)
+  [
+    (identifier) @module
+    (qualified_name
+      name: (identifier) @module)
+  ])
 
 (razor_using_directive
   "static"
-  (identifier) @type)
+  [
+    (identifier) @type
+    (qualified_name
+      name: (identifier) @type)
+  ])
 
 ; alias
 (razor_using_directive

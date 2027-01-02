@@ -76,4 +76,5 @@
   ")+"
 ] @punctuation.bracket
 
-(section) @module
+(section
+  name: (symbol) @module)

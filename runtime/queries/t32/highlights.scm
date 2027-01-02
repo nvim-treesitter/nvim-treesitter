@@ -117,18 +117,18 @@
 
 (hll_primitive_type) @type.builtin
 
+; HLL variables
+(identifier) @variable
+
+(hll_field_identifier) @variable.member
+
 ; HLL expressions
 (hll_call_expression
   function: (identifier) @function.call)
 
 (hll_call_expression
   function: (hll_field_expression
-    field: (hll_field_identifier) @function.call))
-
-; HLL variables
-(identifier) @variable
-
-(hll_field_identifier) @variable.member
+    field: (hll_field_identifier) @function.method.call))
 
 ; Commands
 (command_expression
@@ -160,6 +160,9 @@
   (symbol)
 ] @variable
 
+(macro
+  "&" @punctuation.special)
+
 (argument_list
   (identifier) @constant.builtin)
 
@@ -167,11 +170,13 @@
   (identifier) @constant.builtin)
   (#lua-match? @constant.builtin "^[%%/][%l%u][%l%u%d.]*$"))
 
-((symbol) @constant
-  (#lua-match? @constant "^\\\\\\\\\\\\[^\\\\]*(\\\\\\\\[^\\\\]*)?(\\\\[^\\\\]*)?$"))
+; machines, programs and modules: `\\\machine`, `\\\machine\\program\module`
+((symbol) @module
+  (#lua-match? @module "^\\\\\\[^\\]*\\?\\?[^\\]*\\?[^\\]*$"))
 
-((symbol) @constant
-  (#lua-match? @constant "^\\\\\\\\[^\\\\]*(\\\\[^\\\\]*)?$"))
+; programs and modules: `\\program`, `\\program\module`
+((symbol) @module
+  (#lua-match? @module "^\\\\[^\\]+\\?[^\\]*$"))
 
 ((command_expression
   command: (identifier) @keyword

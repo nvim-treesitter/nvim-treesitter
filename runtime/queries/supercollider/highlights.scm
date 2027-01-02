@@ -32,7 +32,9 @@
 
 ; Functions
 (function_definition
-  name: (variable) @function)
+  name: (variable
+    (_
+      (identifier) @function)))
 
 ; Methods
 (function_call
@@ -135,8 +137,10 @@
   "]"
   "{"
   "}"
-  "|"
 ] @punctuation.bracket
+
+(parameter_list
+  "|" @punctuation.bracket)
 
 ; Delimiters
 [

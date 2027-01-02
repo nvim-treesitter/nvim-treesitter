@@ -323,7 +323,9 @@
 
 (generic_command
   (command_name) @keyword.conditional
-  (#lua-match? @keyword.conditional "^\\if[a-zA-Z@]+$"))
+  (#lua-match? @keyword.conditional "^\\if[a-zA-Z@]+$")
+  ; equivalence in math
+  (#not-eq? @keyword.conditional "\\iff"))
 
 (generic_command
   (command_name) @keyword.conditional

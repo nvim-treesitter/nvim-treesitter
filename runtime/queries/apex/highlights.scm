@@ -23,8 +23,9 @@
     ":"
   ] @keyword.conditional.ternary)
 
-; Default general color definition
-(identifier) @variable
+; lower priority to prefer the captures from soql
+((identifier) @variable
+  (#set! priority 99))
 
 (type_identifier) @type
 
@@ -62,11 +63,9 @@
     ">"
   ] @punctuation.bracket)
 
-(field_access
+((field_access
   object: (identifier) @type)
-
-(field_access
-  field: (identifier) @property)
+  (#lua-match? @type "^[A-Z]"))
 
 ((scoped_identifier
   scope: (identifier) @type)
@@ -131,7 +130,7 @@
     "-"
     "!"
     "~"
-  ]) @operator
+  ] @operator)
 
 "=>" @punctuation.delimiter
 
@@ -165,6 +164,14 @@
 
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")) ; SCREAM SNAKE CASE
+
+; SOQL functions are usually upper case
+[
+  (function_expression
+    function_name: (identifier) @function.call)
+  (geo_location_type
+    function_name: (identifier) @function.call)
+]
 
 [
   (this)

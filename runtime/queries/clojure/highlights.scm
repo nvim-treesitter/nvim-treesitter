@@ -180,6 +180,7 @@
 ; Builtin macros
 ; TODO: Do all these items belong here?
 ((sym_lit
+  !namespace
   name: (sym_name) @function.macro)
   (#any-of? @function.macro
     "." ".." "->" "->>" "amap" "areduce" "as->" "binding" "bound-fn" "delay" "dosync" "doto"
@@ -196,6 +197,7 @@
 ;      clojure.pprint/pprint))
 ; ...and then lots of manual filtering...
 ((sym_lit
+  !namespace
   name: (sym_name) @function.builtin)
   (#any-of? @function.builtin
     "->ArrayChunk" "->Eduction" "->Vec" "->VecNode" "->VecSeq" "-cache-protocol-fn" "-reset-methods"

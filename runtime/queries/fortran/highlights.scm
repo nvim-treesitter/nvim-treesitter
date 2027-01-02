@@ -1,3 +1,6 @@
+; Variables
+(identifier) @variable
+
 ; Preprocs
 (preproc_directive) @keyword.directive
 
@@ -285,9 +288,6 @@
     "end" @keyword.repeat)
 ]
 
-; Variables
-(identifier) @variable
-
 ; Parameters
 (keyword_argument
   name: (identifier) @variable.parameter)
@@ -356,11 +356,25 @@
 [
   ":"
   ","
-  "/"
   "%"
   "::"
   "=>"
 ] @punctuation.delimiter
+
+[
+  (bind_statement
+    "/" @punctuation.delimiter)
+  (data_value
+    "/" @punctuation.delimiter)
+  (edit_descriptor
+    "/" @punctuation.delimiter)
+  (save_statement
+    "/" @punctuation.delimiter)
+  (transfer_items
+    "/" @punctuation.delimiter)
+  (variable_group
+    "/" @punctuation.delimiter)
+]
 
 ; pointer assignment and initialization
 [

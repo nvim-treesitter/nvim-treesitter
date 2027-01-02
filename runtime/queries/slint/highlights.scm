@@ -148,9 +148,6 @@
 (states_definition
   name: (simple_identifier) @variable)
 
-(callback
-  name: (simple_identifier) @variable)
-
 (typed_identifier
   name: (_) @variable.parameter)
 

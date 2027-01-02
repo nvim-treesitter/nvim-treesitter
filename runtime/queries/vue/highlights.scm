@@ -10,7 +10,8 @@
 "." @punctuation.delimiter
 
 [
-  (interpolation)
+  "{{"
+  "}}"
   "@"
 ] @punctuation.special
 

@@ -57,10 +57,10 @@
 
 (important) @keyword.modifier
 
-[
-  (nesting_selector)
-  (universal_selector)
-] @character.special
+(nesting_selector) @character.special
+
+(universal_selector
+  "*" @character.special)
 
 (attribute_selector
   (plain_value) @string)

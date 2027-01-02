@@ -72,7 +72,8 @@
     (identifier) @variable.parameter))
 
 (iterator_statement
-  (variable) @variable.parameter)
+  (variable
+    (identifier) @variable.parameter))
 
 ; Functions
 (function_declaration

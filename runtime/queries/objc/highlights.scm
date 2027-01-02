@@ -1,9 +1,5 @@
 ; inherits: c
 
-; Preprocs
-(preproc_undef
-  name: (_) @constant) @keyword.directive
-
 ; Includes
 (module_import
   "@import" @keyword.import
@@ -50,6 +46,8 @@
   "@protocol"
   "@interface"
 ] @keyword.type
+
+"@" @punctuation.special
 
 (class_declaration
   "@" @keyword.type
@@ -244,9 +242,13 @@
 (version_number) @string.special
 
 ; Punctuation
-"@" @punctuation.special
-
 [
   "<"
   ">"
 ] @punctuation.bracket
+
+(binary_expression
+  [
+    "<"
+    ">"
+  ] @operator)

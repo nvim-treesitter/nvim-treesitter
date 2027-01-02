@@ -17,7 +17,7 @@
 
 (tag
   (tag_name) @_tag
-  (#eq? @_tag "@function.method")
+  (#eq? @_tag "@method")
   (name) @function.method)
 
 (parameter

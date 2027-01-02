@@ -50,12 +50,6 @@
 
 (escape_sequence) @string.escape
 
-(string_interpolation
-  [
-    "<"
-    ">"
-  ] @punctuation.special)
-
 (string_tag) @punctuation.special
 
 ; Types
@@ -96,6 +90,12 @@
 
 (arithmetic
   "%" @operator)
+
+(string_interpolation
+  [
+    "<"
+    ">"
+  ] @punctuation.special)
 
 (def_type_keyword) @keyword
 

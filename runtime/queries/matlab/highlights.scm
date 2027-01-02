@@ -1,7 +1,3 @@
-; Includes
-((command_name) @keyword.import
-  (#eq? @keyword.import "import"))
-
 ; Keywords
 [
   "arguments"
@@ -77,13 +73,6 @@
 ; Variables
 (identifier) @variable
 
-; Constants
-(events
-  (identifier) @constant)
-
-(attribute
-  (identifier) @constant)
-
 (ignored_argument
   "~" @character.special)
 
@@ -117,15 +106,22 @@
   .
   (identifier) @type .)
 
-(attributes
-  (identifier) @constant)
-
 ((identifier) @type
   (#lua-match? @type "^_*[A-Z][a-zA-Z0-9_]+$"))
 
-; After the pattern for types, since enum members can have the same case
+; Constants
+; After the pattern for types, since these names can have the same case
 (enum
   .
+  (identifier) @constant)
+
+(events
+  (identifier) @constant)
+
+(attribute
+  (identifier) @constant)
+
+(attributes
   (identifier) @constant)
 
 ; Functions
@@ -164,6 +160,9 @@
 (command
   (command_name) @function.call)
 
+((command_name) @keyword.import
+  (#eq? @keyword.import "import"))
+
 (command_argument) @variable.parameter
 
 (return_statement) @keyword.return
@@ -201,8 +200,6 @@
   ".\\"
   "^"
   ".^"
-  "'"
-  ".'"
   "|"
   "&"
   "?"
@@ -221,6 +218,12 @@
 
 (not_operator
   "~" @operator)
+
+(postfix_operator
+  [
+    "'"
+    ".'"
+  ] @operator)
 
 ; Literals
 (string) @string

@@ -143,6 +143,9 @@
 
 (strong) @markup.strong
 
+(strong
+  "*" @markup.strong)
+
 (emph) @markup.italic
 
 ((url) @markup.link.url
@@ -157,6 +160,13 @@
     (#offset! @markup.link.url 0 1 0 -1)
     (#set! @markup.link.url url @markup.link.url)))
 
+; lists
+(item
+  "-" @markup.list)
+
+(term
+  "/" @markup.list)
+
 ; code blocks
 (raw_span) @markup.raw
 
@@ -170,6 +180,12 @@
 
 ; refs and labels
 (label) @markup.link.label
+
+(label
+  [
+    "<"
+    ">"
+  ] @markup.link.label)
 
 (ref) @markup.link
 

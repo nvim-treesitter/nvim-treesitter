@@ -125,7 +125,7 @@
 (comment) @comment @spell
 
 (comment
-  "..") @comment
+  ".." @comment)
 
 (directive
   name: (type) @_directive

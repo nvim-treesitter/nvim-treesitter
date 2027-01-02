@@ -13,34 +13,6 @@
   (stream_redirect)
 ] @operator
 
-; match operators of test command
-(command
-  name: (word) @function.builtin
-  (#eq? @function.builtin "test")
-  argument: (word) @operator
-  (#any-of? @operator "=" "!="))
-
-; match operators of test command
-(command
-  name: (word) @function.builtin
-  (#eq? @function.builtin "test")
-  argument: (word) @operator
-  (#lua-match? @operator "^%-%a+$"))
-
-; match operators of [ command
-(command
-  name: (word) @punctuation.bracket
-  (#eq? @punctuation.bracket "[")
-  argument: (word) @operator
-  (#any-of? @operator "=" "!="))
-
-; match operators of [ command
-(command
-  name: (word) @punctuation.bracket
-  (#eq? @punctuation.bracket "[")
-  argument: (word) @operator
-  (#lua-match? @operator "^%-%a+$"))
-
 [
   "not"
   "and"
@@ -138,6 +110,23 @@
       "path" "printf" "pwd" "random" "read" "realpath" "set" "set_color" "source" "status" "string"
       "test" "time" "type" "ulimit" "wait")
   ])
+
+; test and [ commands (after the general patterns for command names and options)
+((command
+  name: (word) @punctuation.bracket)
+  (#eq? @punctuation.bracket "["))
+
+(command
+  name: (word) @_name
+  argument: (word) @operator
+  (#any-of? @_name "test" "[")
+  (#any-of? @operator "=" "!="))
+
+(command
+  name: (word) @_name
+  argument: (word) @operator
+  (#any-of? @_name "test" "[")
+  (#lua-match? @operator "^%-%a+$"))
 
 ; Functions
 (function_definition

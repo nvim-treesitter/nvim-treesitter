@@ -120,28 +120,6 @@
 ((symbol) @keyword.import
   (#any-of? @keyword.import "import" "export"))
 
-; quote
-(quote
-  "'"
-  (symbol)) @string.special.symbol
-
-(syntax_quote
-  "#'"
-  (symbol)) @string.special.symbol
-
-(list
-  .
-  (symbol) @_f
-  (#eq? @_f "quote")) @string.special.symbol
-
-; library
-(list
-  .
-  (symbol) @_lib
-  .
-  (symbol) @module
-  (#eq? @_lib "library"))
-
 ; builtin procedures
 ; procedures in R5RS and R6RS but not in R6RS-lib
 ((symbol) @function.builtin
@@ -199,3 +177,31 @@
     "write" "display" "newline" "write-char"
     ; system
     "load" "transcript-on" "transcript-off"))
+
+; quoted symbols
+(quote
+  "'" @string.special.symbol
+  (symbol) @string.special.symbol)
+
+(syntax_quote
+  "#'" @string.special.symbol
+  (symbol) @string.special.symbol)
+
+(list
+  .
+  (symbol) @_f
+  .
+  (symbol) @string.special.symbol
+  (#eq? @_f "quote"))
+
+; library name
+(list
+  .
+  (symbol) @_lib
+  .
+  [
+    (symbol) @module
+    (list
+      (symbol) @module)
+  ]
+  (#eq? @_lib "library"))

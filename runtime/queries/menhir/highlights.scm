@@ -53,6 +53,12 @@
 ] @punctuation.bracket
 
 (old_rule
+  (symbol) @variable.parameter)
+
+(old_rule
+  .
+  (flags)?
+  .
   (symbol) @function)
 
 (new_rule

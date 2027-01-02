@@ -84,8 +84,15 @@
   name: (name
     (symbol) @constant))
 
+; Names can start with a digit (`64BIT`)
 ((symbol) @constant
-  (#lua-match? @constant "[A-Z0-9]+"))
+  (#lua-match? @constant "^[A-Z%d_]+$"))
+
+((symbol) @number
+  (#lua-match? @number "^%-?%d+$"))
+
+((symbol) @number
+  (#lua-match? @number "^0[xX]%x+$"))
 
 (mainmenu
   name: (string) @markup.heading)
