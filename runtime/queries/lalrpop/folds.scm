@@ -3,3 +3,5 @@
   (use)+
   (action)
 ] @fold
+
+(comment)+ @fold

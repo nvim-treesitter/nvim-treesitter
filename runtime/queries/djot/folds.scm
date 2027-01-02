@@ -5,3 +5,5 @@
   (list)
   (div)
 ] @fold
+
+(inline_comment)+ @fold

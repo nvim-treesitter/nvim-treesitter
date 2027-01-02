@@ -9,3 +9,8 @@
   (subroutine)
   (interface)
 ] @fold
+
+[
+  (comment)+
+  (multiline_preproc_comment)+
+] @fold

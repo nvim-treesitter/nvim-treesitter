@@ -12,3 +12,9 @@
   (razor_section)
   (razor_block)
 ] @fold
+
+[
+  (comment)+
+  (html_comment)+
+  (razor_comment)+
+] @fold

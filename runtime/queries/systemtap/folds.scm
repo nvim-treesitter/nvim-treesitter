@@ -14,5 +14,6 @@
   (foreach_statement)
   (try_statement)
   (catch_clause)
-  (comment)
 ] @fold
+
+(comment)+ @fold

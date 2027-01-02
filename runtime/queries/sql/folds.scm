@@ -1,1 +1,3 @@
 (statement) @fold
+
+(comment)+ @fold

@@ -5,3 +5,8 @@
   (else_if_clause)
   (else_clause)
 ] @fold
+
+[
+  (block_comment)+
+  (comment)+
+] @fold

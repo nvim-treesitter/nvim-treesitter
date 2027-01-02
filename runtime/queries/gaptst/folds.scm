@@ -5,3 +5,5 @@
   (exec_statement)
   (test_case)
 ] @fold
+
+(comment)+ @fold

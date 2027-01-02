@@ -7,3 +7,5 @@
   (foreach_command)
   (list)
 ] @fold
+
+(comment)+ @fold

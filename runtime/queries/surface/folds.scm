@@ -4,3 +4,5 @@
   (component)
   (block)
 ] @fold
+
+(comment)+ @fold

@@ -8,3 +8,5 @@
   (diagram_flow)
   (flow_stmt_subgraph)
 ] @fold
+
+(comment)+ @fold

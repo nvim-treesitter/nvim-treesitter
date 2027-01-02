@@ -11,3 +11,5 @@
   (singleton_class)
   (lambda)
 ] @fold
+
+(comment)+ @fold

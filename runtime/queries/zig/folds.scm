@@ -21,3 +21,5 @@
   (union_declaration)
   (error_set_declaration)
 ] @fold
+
+(comment)+ @fold

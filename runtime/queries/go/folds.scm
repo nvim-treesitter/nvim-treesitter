@@ -17,3 +17,5 @@
   (literal_element)
   (block)
 ] @fold
+
+(comment)+ @fold

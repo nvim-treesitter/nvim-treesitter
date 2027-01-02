@@ -7,3 +7,5 @@
   (json_object)
   (parenthesized_expression)
 ] @fold
+
+(comment)+ @fold

@@ -39,3 +39,10 @@
   (iterator_expression)
   (concept_declaration)
 ] @fold
+
+[
+  (block_comment)+
+  (block_documentation_comment)+
+  (comment)+
+  (documentation_comment)+
+] @fold

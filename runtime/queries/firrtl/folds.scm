@@ -4,3 +4,5 @@
   (when)
   (else)
 ] @fold
+
+(comment)+ @fold

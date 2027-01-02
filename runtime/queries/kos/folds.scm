@@ -17,3 +17,5 @@
   (while_statement)
   (for_statement)
 ] @fold
+
+(comment)+ @fold

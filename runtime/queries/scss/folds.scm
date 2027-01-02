@@ -46,9 +46,6 @@
 ; Include statements with content blocks
 (include_statement) @fold
 
-; Multi-line comments
-(comment) @fold
-
 ; Sassdoc blocks
 (sassdoc_block) @fold
 
@@ -61,3 +58,8 @@
 (use_statement)+ @fold
 
 (forward_statement)+ @fold
+
+[
+  (comment)+
+  (single_line_comment)+
+] @fold

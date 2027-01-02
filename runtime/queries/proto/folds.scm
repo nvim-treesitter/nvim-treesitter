@@ -7,3 +7,5 @@
 ] @fold
 
 (import)+ @fold
+
+(comment)+ @fold

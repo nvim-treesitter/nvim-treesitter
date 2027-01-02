@@ -8,7 +8,6 @@
   (function_definition)
   (struct_specifier)
   (enum_specifier)
-  (comment)
   (preproc_if)
   (preproc_elif)
   (preproc_else)
@@ -21,3 +20,5 @@
 
 (compound_statement
   (compound_statement) @fold)
+
+(comment)+ @fold

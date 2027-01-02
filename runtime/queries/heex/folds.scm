@@ -4,3 +4,5 @@
   (tag)
   (slot)
 ] @fold
+
+(comment)+ @fold

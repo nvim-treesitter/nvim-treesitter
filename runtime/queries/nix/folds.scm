@@ -9,3 +9,5 @@
   (list_expression)
   (indented_string_expression)
 ] @fold
+
+(comment)+ @fold

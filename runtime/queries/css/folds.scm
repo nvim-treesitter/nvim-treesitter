@@ -8,3 +8,8 @@
   (keyframe_block)
   (import_statement)+
 ] @fold
+
+[
+  (comment)+
+  (js_comment)+
+] @fold

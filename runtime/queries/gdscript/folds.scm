@@ -24,3 +24,5 @@
 ; Fold strings that are probably doc strings.
 (expression_statement
   (string) @fold)
+
+(comment)+ @fold

@@ -10,3 +10,8 @@
   (record)
   (include_statement)+
 ] @fold
+
+[
+  (block_comment)+
+  (line_comment)+
+] @fold

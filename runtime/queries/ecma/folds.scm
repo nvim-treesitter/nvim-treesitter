@@ -23,3 +23,8 @@
   (generator_function)
   (generator_function_declaration)
 ] @fold
+
+[
+  (comment)+
+  (html_comment)+
+] @fold

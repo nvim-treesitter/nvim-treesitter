@@ -18,7 +18,11 @@
   (tuple_expression)
   (record_expression)
   (indexes_list)
-  (block_comment)
 ] @fold
 
 (import_statement)+ @fold
+
+[
+  (block_comment)+
+  (line_comment)+
+] @fold

@@ -15,3 +15,5 @@
   (import_statement)+
   (initializer)
 ] @fold
+
+(comment)+ @fold

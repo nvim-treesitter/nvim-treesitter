@@ -8,3 +8,5 @@
   (config_expr)
   (string)
 ] @fold
+
+(comment)+ @fold

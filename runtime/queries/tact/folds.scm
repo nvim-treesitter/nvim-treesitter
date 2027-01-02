@@ -18,3 +18,5 @@
   ; <{ … }>
   (asm_sequence)
 ] @fold
+
+(comment)+ @fold

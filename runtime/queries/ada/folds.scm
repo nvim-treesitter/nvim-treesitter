@@ -11,3 +11,5 @@
   (gnatprep_declarative_if_statement)
   (gnatprep_if_statement)
 ] @fold
+
+(comment)+ @fold

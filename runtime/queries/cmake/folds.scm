@@ -6,3 +6,8 @@
   (macro_def)
   (block_def)
 ] @fold
+
+[
+  (bracket_comment)+
+  (line_comment)+
+] @fold

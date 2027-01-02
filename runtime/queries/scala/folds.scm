@@ -14,3 +14,9 @@
   (try_expression)
   (match_expression)
 ] @fold
+
+[
+  (block_comment)+
+  (comment)+
+  (xml_comment)+
+] @fold

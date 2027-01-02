@@ -4,5 +4,9 @@
   (statement_block)
   (if_statement)
   (ui_binding)
-  (comment)
+] @fold
+
+[
+  (comment)+
+  (html_comment)+
 ] @fold

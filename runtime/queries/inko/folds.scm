@@ -16,3 +16,5 @@
   (trait)
   (while)
 ] @fold
+
+(line_comment)+ @fold

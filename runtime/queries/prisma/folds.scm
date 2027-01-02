@@ -5,3 +5,8 @@
   (enum_declaration)
   (view_declaration)
 ] @fold
+
+[
+  (comment)+
+  (developer_comment)+
+] @fold

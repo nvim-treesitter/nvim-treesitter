@@ -11,3 +11,5 @@
   (class_statement)
   (class_method_definition)
 ] @fold
+
+(comment)+ @fold

@@ -13,3 +13,8 @@ initializer: (initializer_expression) @fold
   (preproc_else)
   (using_directive)+
 ] @fold
+
+[
+  (comment)+
+  (documentation_comment)+
+] @fold

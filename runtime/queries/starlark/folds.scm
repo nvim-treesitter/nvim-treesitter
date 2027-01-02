@@ -15,3 +15,5 @@
   (dictionary)
   (string)
 ] @fold
+
+(comment)+ @fold

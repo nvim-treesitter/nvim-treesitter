@@ -32,3 +32,5 @@
   (anonymous_array_expression)
   (anonymous_hash_expression)
 ] @fold
+
+(comment)+ @fold

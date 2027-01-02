@@ -5,3 +5,5 @@
   (template_element)
   (wxs_element)
 ] @fold
+
+(comment)+ @fold

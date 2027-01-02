@@ -1,5 +1,6 @@
 [
   (element)
   (doctypedecl)
-  (Comment)
 ] @fold
+
+(Comment)+ @fold

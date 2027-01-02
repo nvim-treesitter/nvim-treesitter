@@ -4,3 +4,5 @@
   (array)
   (arguments)
 ] @fold
+
+(comment)+ @fold

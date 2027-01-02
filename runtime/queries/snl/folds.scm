@@ -4,7 +4,6 @@
   (while_statement)
   (funcdef)
   (structdef)
-  (comment)
   (preproc_if)
   (preproc_elif)
   (preproc_else)
@@ -19,3 +18,5 @@
 
 (initial_defn
   (preproc_include))+ @fold
+
+(comment)+ @fold
