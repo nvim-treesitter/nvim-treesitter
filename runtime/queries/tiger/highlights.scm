@@ -2,6 +2,8 @@
 (identifier) @variable
 
 ; Built-ins {{{
+(type_identifier) @type
+
 ((type_identifier) @type.builtin
   (#any-of? @type.builtin "int" "string" "Object"))
 
@@ -118,8 +120,6 @@
 ; }}}
 ; Misc {{{
 (comment) @comment @spell
-
-(type_identifier) @type
 
 (field_identifier) @variable.member
 

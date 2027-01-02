@@ -9,10 +9,15 @@
 
 (tag_name) @tag
 
+(nesting_selector) @character.special
+
+(class_name) @type
+
 [
-  (universal_selector)
-  (nesting_selector)
-] @character.special
+  (plain_value)
+  (keyword_query)
+  (feature_value)
+] @constant.builtin
 
 (attribute_selector
   (plain_value) @string)
@@ -41,6 +46,9 @@
   "<="
   (range_operator)
 ] @operator
+
+(universal_selector
+  "*" @character.special)
 
 (binary_expression
   operator: "%" @operator)
@@ -117,8 +125,6 @@
 
 (id_name) @constant
 
-(class_name) @type
-
 (placeholder_name) @type
 
 (placeholder_selector
@@ -151,12 +157,6 @@
 
 (mixin_statement
   (name) @function)
-
-[
-  (plain_value)
-  (keyword_query)
-  (feature_value)
-] @constant.builtin
 
 (map_pair
   key: (plain_value) @property)
@@ -194,10 +194,11 @@
   "@warn"
 ] @keyword.debug
 
-[
-  (to)
-  (from)
-] @keyword
+(keyframe_block
+  [
+    (to)
+    (from)
+  ] @keyword)
 
 [
   (important)

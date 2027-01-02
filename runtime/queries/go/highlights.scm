@@ -154,7 +154,8 @@
     "uintptr"))
 
 ; Builtin functions
-((identifier) @function.builtin
+((call_expression
+  function: (identifier) @function.builtin)
   (#any-of? @function.builtin
     "append" "cap" "clear" "close" "complex" "copy" "delete" "imag" "len" "make" "max" "min" "new"
     "panic" "print" "println" "real" "recover"))

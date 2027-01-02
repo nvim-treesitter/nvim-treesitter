@@ -9,13 +9,6 @@
 
 (value) @variable
 
-(directive
-  (keyword) @attribute)
-
-(global_options
-  (option
-    (keyword) @attribute))
-
 (keyword) @keyword
 
 (boolean) @boolean

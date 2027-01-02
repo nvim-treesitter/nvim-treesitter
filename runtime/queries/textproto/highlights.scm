@@ -18,12 +18,20 @@
 
 (string_escape) @string.escape
 
-; For stuff like "inf" and "-inf".
+; Enum values
 (scalar_value
-  [
-    (identifier)
-    (signed_identifier)
-  ]) @number
+  (identifier) @constant)
+
+(scalar_value
+  (identifier) @boolean
+  (#any-of? @boolean "true" "True" "t" "false" "False" "f"))
+
+(scalar_value
+  (identifier) @number.float
+  (#any-of? @number.float "inf" "infinity" "nan"))
+
+; "-inf" and "-nan"
+(signed_identifier) @number.float
 
 [
   (open_squiggly)

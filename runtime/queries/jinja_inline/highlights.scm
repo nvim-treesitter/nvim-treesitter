@@ -10,8 +10,6 @@
 
 (null_literal) @constant.builtin
 
-"defined" @constant
-
 (comment) @comment @spell
 
 [

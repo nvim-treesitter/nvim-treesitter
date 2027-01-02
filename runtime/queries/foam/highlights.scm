@@ -12,6 +12,7 @@
 (macro
   [
     "$"
+    "${"
     (prev_scope)
   ] @punctuation.special)
 
@@ -33,12 +34,12 @@
 (preproc_call
   argument: (identifier) @module)
 
-((preproc_call
-  argument: (identifier)* @module) @keyword.conditional
-  (#eq? @keyword.conditional "ifeq"))
+; These have no node for the name of the directive
+((preproc_call) @keyword.directive
+  (#lua-match? @keyword.directive "^#ifeq"))
 
-((preproc_call) @keyword.conditional
-  (#any-of? @keyword.conditional "else" "endif"))
+((preproc_call) @keyword.directive
+  (#any-of? @keyword.directive "#else" "#endif"))
 
 ; Literals
 (number_literal) @number.float

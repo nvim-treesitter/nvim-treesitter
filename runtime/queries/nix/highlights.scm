@@ -170,7 +170,7 @@ function: (select_expression
 ; function definition
 (binding
   attrpath: (attrpath
-    attr: (identifier) @function)
+    attr: (identifier) @function .)
   expression: (function_expression))
 
 ; unary operators

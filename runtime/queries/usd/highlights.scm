@@ -31,7 +31,7 @@
   (permission)
 ] @constant.builtin
 
-(variant_set_definition) @keyword
+"variantSet" @keyword
 
 ; Array edits
 [

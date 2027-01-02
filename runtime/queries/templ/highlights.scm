@@ -4,9 +4,7 @@
   name: (component_identifier) @function)
 
 [
-  (tag_start)
-  (tag_end)
-  (self_closing_tag)
+  (element_identifier)
   "style"
 ] @tag
 
@@ -49,7 +47,11 @@
 (component_import
   name: (component_identifier) @function.call)
 
-(component_render) @function.call
+(component_render
+  [
+    "{!"
+    "}"
+  ] @punctuation.special)
 
 (element_comment) @comment @spell
 
@@ -60,6 +62,13 @@
   "/>"
   "<!"
 ] @tag.delimiter
+
+; Comparisons in Go expressions
+(binary_expression
+  operator: [
+    "<"
+    ">"
+  ] @operator)
 
 "@" @operator
 

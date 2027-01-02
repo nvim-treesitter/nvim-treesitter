@@ -35,12 +35,14 @@
   "else"
 ] @keyword.conditional
 
-(tag
-  [
-    "{{"
-    "{{-"
-    "}}"
-    "-}}"
-  ] @punctuation.special)
+[
+  "{{"
+  "{{-"
+  "}}"
+  "-}}"
+] @punctuation.special
+
+(javascript_tag
+  "{{>" @punctuation.special)
 
 "|>" @operator

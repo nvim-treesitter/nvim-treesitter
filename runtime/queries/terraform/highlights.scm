@@ -31,11 +31,18 @@
 
 ; Terraform specific keywords
 ; FIXME: ideally only for identifiers under a `variable` block to minimize false positives
-((identifier) @type.builtin
+([
+  (expression
+    .
+    (variable_expr
+      (identifier) @type.builtin) .)
+  (function_call
+    (identifier) @type.builtin)
+]
   (#any-of? @type.builtin "bool" "string" "number" "object" "tuple" "list" "map" "set" "any"))
 
+; These are also expressions
 (object_elem
-  val: (expression
+  key: (expression
     (variable_expr
-      (identifier) @type.builtin
-      (#any-of? @type.builtin "bool" "string" "number" "object" "tuple" "list" "map" "set" "any"))))
+      (identifier) @property)))

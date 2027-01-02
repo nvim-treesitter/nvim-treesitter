@@ -28,11 +28,11 @@
 
 (comment) @comment @spell
 
-(image_spec
-  (image_tag
-    ":" @punctuation.special)
-  (image_digest
-    "@" @punctuation.special))
+(image_tag
+  ":" @punctuation.special)
+
+(image_digest
+  "@" @punctuation.special)
 
 (double_quoted_string) @string
 

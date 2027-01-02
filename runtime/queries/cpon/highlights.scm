@@ -3,17 +3,20 @@
 
 (escape_sequence) @string.escape
 
+(hex_blob) @string
+
 (hex_blob
-  "x" @character.special
-  (_) @string)
+  "x" @character.special)
+
+(esc_blob) @string
 
 (esc_blob
-  "b" @character.special
-  (_) @string)
+  "b" @character.special)
+
+(datetime) @string.special
 
 (datetime
-  "d" @character.special
-  (_) @string.special)
+  "d" @character.special)
 
 (_
   key: (_) @property)

@@ -70,6 +70,9 @@
 ; Variables
 (identifier) @variable
 
+(attribute
+  name: (identifier) @attribute)
+
 ; Fields & Properties
 (field
   (label

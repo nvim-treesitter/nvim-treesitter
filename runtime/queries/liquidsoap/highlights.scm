@@ -121,3 +121,13 @@
 (regexp) @string.regexp
 
 (type) @type
+
+[
+  (type
+    (var) @type)
+  (source_type
+    .
+    (var) @type)
+  (content_type
+    (var) @type)
+]

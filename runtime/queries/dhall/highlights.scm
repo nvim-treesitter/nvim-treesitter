@@ -1,3 +1,9 @@
+; Variables
+(label) @variable
+
+(identifier
+  (de_bruijn_index) @operator)
+
 ; Imports
 [
   (missing_import)
@@ -30,27 +36,14 @@
   (#lua-match? @type "^%u"))
 
 ((primitive_expression
+  .
   (identifier
-    (label) @type)
-  (selector
-    (label) @type)) @variable
-  (#lua-match? @variable "^[A-Z][^.]*$"))
+    (label) @type) .)
+  (#lua-match? @type "^%u"))
 
 ; Parameters
 (lambda_expression
   label: (label) @variable.parameter)
-
-; Variables
-(label) @variable
-
-(identifier
-  [
-    (label) @variable
-    (de_bruijn_index) @operator
-  ])
-
-(let_binding
-  label: (label) @variable)
 
 ; Fields
 (record_literal_entry
