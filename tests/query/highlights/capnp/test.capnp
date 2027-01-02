@@ -28,7 +28,7 @@ using Cxx = import "c++.capnp";
 #     ^^^ @type
 #         ^ @operator
 #           ^^^^^^ @keyword.import
-#                  ^^^^^^^^^^^ @string.special.path
+#                  ^^^^^^^^^^^ @string
 
 # Use a namespace likely to cause trouble if the generated code doesn't use fully-qualified
 # names for stuff in the capnproto namespace.
@@ -100,7 +100,7 @@ struct TestInterleavedGroups {
 #   ^^^^^ @keyword.type
       qux @4 :UInt16;
       corge :group {
-#     ^^^^^ @type
+#     ^^^^^ @variable.member
         grault @6 :UInt64;
         garply @8 :UInt16;
         plugh @14 :Text;
@@ -136,6 +136,7 @@ struct TestInterleavedGroups {
 struct TestUnionDefaults {
   s16s8s64s8Set @0 :TestUnion =
       (union0 = (u0f0s16 = 321), union1 = (u1f0s8 = 123), union2 = (u2f0s64 = 12345678901234567),
+#      ^^^^^^ @variable.member
 #                          ^^^ @number
        union3 = (u3f0s8 = 55));
   s0sps1s32Set @1 :TestUnion =
@@ -232,7 +233,7 @@ struct TestGenerics(Foo, Bar) {
   annotation ann(struct) :Foo;
 # ^^^^^^^^^^ @keyword.type
 #            ^^^ @attribute
-#                ^^^^^^ @variable.parameter.builtin
+#                ^^^^^^ @constant.builtin
 
   using AliasFoo = Foo;
   using AliasInner = Inner;
@@ -281,7 +282,7 @@ struct TestGenericsUnion(Foo, Bar) {
 }
 
 struct TestUseGenerics $TestGenerics(Text, Data).ann("foo") {
-#                      ^ @punctuation.special
+#                      ^ @attribute
 #                       ^^^^^^^^^^^^ @attribute
 #                                               ^ @punctuation.delimiter
 #                                                ^^^ @attribute

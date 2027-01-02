@@ -12,8 +12,6 @@
   "using"
 ] @keyword.import
 
-(import_path) @string.special.path
-
 ; Keywords
 "extends" @keyword
 
@@ -50,13 +48,17 @@
 ; Properties
 (property) @property
 
+(struct_shorthand
+  (property) @variable.member)
+
 ; Parameters
 [
   (param_identifier)
   (return_identifier)
 ] @variable.parameter
 
-(annotation_target) @variable.parameter.builtin
+(annotation_target
+  _ @constant.builtin)
 
 ; Constants
 [
@@ -74,11 +76,15 @@
   (type_identifier)
 ] @type
 
+(group
+  (type_identifier) @variable.member)
+
 ; Attributes
 [
   (annotation_definition_identifier)
   (annotation_identifier)
   (attribute)
+  "$"
 ] @attribute
 
 ; Operators
@@ -90,6 +96,7 @@
   (concatenated_string)
   (block_text)
   (namespace)
+  (import_path)
 ] @string
 
 (namespace) @string.special
@@ -107,8 +114,6 @@
 (data_hex) @string.special.symbol
 
 ; Punctuation
-"$" @punctuation.special
-
 "*" @character.special
 
 [

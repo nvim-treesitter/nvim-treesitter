@@ -7,6 +7,12 @@
   (pixel)
   (percentage)
   (number)
+  "pt"
+  "px"
+  "%"
+  "ratio"
+  "c"
+  (time_suffix)
 ] @number
 
 [
@@ -64,24 +70,16 @@
 
 (pattern) @string.regexp
 
-(flag) @constant
+(flag) @variable.parameter
 
-((string) @constant
-  (#lua-match? @constant "^-"))
+((string) @variable.parameter
+  (#lua-match? @variable.parameter "^-"))
 
 (generic_action) @function.call
 
 (action_name) @function.call
 
-[
-  "pt"
-  "px"
-  "%"
-  "ratio"
-  "c"
-  (time_suffix)
-  (font_feature)
-] @type
+(font_feature) @type
 
 [
   (signal_name)

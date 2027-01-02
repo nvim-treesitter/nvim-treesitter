@@ -42,7 +42,7 @@
   (#any-of? @keyword.directive "#else" "#endif"))
 
 ; Literals
-(number_literal) @number.float
+(number_literal) @number
 
 (string_literal) @string
 
@@ -52,7 +52,7 @@
 
 ; Treat [m^2 s^-2] the same as if it was put in numbers format
 (dimensions
-  dimension: (identifier) @number.float)
+  dimension: (identifier) @number)
 
 ; Punctuation
 [

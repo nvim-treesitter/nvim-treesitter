@@ -111,6 +111,11 @@
   "ge"
   "gt"
   "isa"
+  "x"
+  "m"
+  "s"
+  "tr"
+  "y"
 ] @keyword.operator
 
 (eof_marker) @keyword.directive
@@ -155,7 +160,7 @@
   (regexp_content)
 ] @string.regexp
 
-(autoquoted_bareword) @string.special
+(autoquoted_bareword) @string
 
 (use_statement
   (package) @type)
@@ -204,6 +209,12 @@
 
 (func1op_call_expression
   function: _ @function.builtin)
+
+[
+  "__FILE__"
+  "__LINE__"
+  "__PACKAGE__"
+] @constant.builtin
 
 ; this was a regex for the CLI
 ([

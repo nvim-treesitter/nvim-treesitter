@@ -1,7 +1,7 @@
 hi! def link Foo Bar
 " <- @keyword
 " ^ @punctuation.special
-"   ^^^ @keyword
+"   ^^^ @keyword.modifier
 "       ^^^^ @keyword
 "            ^^^ @type
 "                ^^^ @type
@@ -85,7 +85,7 @@ syn sync minlines=50
 
 nnoremap <silent> <Leader>x :call Foo()<CR>
 " <- @keyword
-"        ^^^^^^^^ @constant.builtin
+"        ^^^^^^^^ @keyword.modifier
 "                 ^^^^^^^^ @character.special
 "                                      ^^^^ @character.special
 
@@ -104,7 +104,7 @@ autocmd! MyGroup BufRead,BufNewFile *.txt ++once echo 1
 "                                                ^^^^ @keyword
 
 command! -nargs=1 Foo echo <args>
-" <- @keyword
+" <- @keyword.function
 "        ^^^^^^ @property
 "              ^ @operator
 "               ^ @constant
@@ -114,6 +114,7 @@ edit ~/foo.vim
 " <- @keyword
 "    ^^^^^^^^^ @string.special.path
 so foo.vim | ru! plugin/*.vim
+" <- @keyword.import
 "  ^^^^^^^ @string.special.path
 "                ^^^^^^^^^^^^ @string.special.path
 

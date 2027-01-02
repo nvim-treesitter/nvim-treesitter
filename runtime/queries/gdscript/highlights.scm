@@ -23,10 +23,10 @@
 (getter) @function
 
 (set_body
-  "set" @keyword.function)
+  "set" @keyword)
 
 (get_body
-  "get" @keyword.function)
+  "get" @keyword)
 
 (static_keyword) @keyword.modifier
 
@@ -206,6 +206,9 @@
   "not"
   "or"
 ] @keyword.operator
+
+(for_statement
+  "in" @keyword.repeat)
 
 [
   "pass"

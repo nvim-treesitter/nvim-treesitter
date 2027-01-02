@@ -8,16 +8,16 @@ use Foo\Baz as Baaz;
 //          ^^ @keyword.import
 
 use function Foo\foo as fooo;
-//  ^^^^^^^^ @keyword.function
+//  ^^^^^^^^ @keyword.import
 
 use const Foo\FOO as FOOO;
-//  ^^^^^ @keyword.modifier
+//  ^^^^^ @keyword.import
 
 use Foo\Baz\{
   function foo,
-//^^^^^^^^ @keyword.function
+//^^^^^^^^ @keyword.import
   const FOO,
-//^^^^^ @keyword.modifier
+//^^^^^ @keyword.import
 };
 
 abstract class A
@@ -49,12 +49,12 @@ class B extends A implements T
     T::big as protected tBig;
 //  ^ @type
 //     ^^^ @function.method
-//         ^^ @keyword.operator
+//         ^^ @keyword
 //            ^^^^^^^^^ @keyword.modifier
 //                      ^^^^ @function.method
     big as private tBig;
 //  ^^^ @function.method
-//      ^^ @keyword.operator
+//      ^^ @keyword
 //         ^^^^^^^^^ @keyword.modifier
 //                 ^^^^ @function.method
   }
@@ -63,7 +63,7 @@ class B extends A implements T
 //                                     ^^^^ @type.builtin
   {
     static $a;
-//  ^^^^^^ @keyword.modifier
+//  ^^^^^^ @keyword
     yield $a;
 //  ^^^^^ @keyword.return
     yield from $a;

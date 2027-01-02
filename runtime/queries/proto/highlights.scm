@@ -5,6 +5,11 @@
   (identifier)
   (identifier) @variable.member)
 
+; only the name of an enum member is possible here
+(constant
+  (full_ident
+    (identifier) @constant .))
+
 (package
   (full_ident
     (identifier) @module))
@@ -22,9 +27,7 @@
   (identifier) @property)
 
 [
-  "extend"
   "extensions"
-  "oneof"
   "option"
   "reserved"
   "syntax"
@@ -35,9 +38,11 @@
 
 [
   "enum"
+  "extend"
   "group"
   "service"
   "message"
+  "oneof"
 ] @keyword.type
 
 "rpc" @keyword.function
@@ -51,13 +56,13 @@
   "repeated"
   "required"
   "stream"
-  "weak"
-  "public"
 ] @keyword.modifier
 
 [
   "package"
   "import"
+  "public"
+  "weak"
 ] @keyword.import
 
 [

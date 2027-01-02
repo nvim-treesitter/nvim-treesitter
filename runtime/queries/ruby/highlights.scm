@@ -13,6 +13,7 @@
   "ensure"
   "rescue"
   "then"
+  "undef"
   "BEGIN"
   "END"
 ] @keyword
@@ -35,12 +36,12 @@
   "defined?"
 ] @keyword.operator
 
-[
-  "def"
-  "undef"
-] @keyword.function
+"def" @keyword.function
 
 (method
+  "end" @keyword.function)
+
+(singleton_method
   "end" @keyword.function)
 
 [
@@ -102,25 +103,6 @@
     (identifier) @keyword.import)
   (#any-of? @keyword.import "require" "require_relative" "load"))
 
-; Function definitions
-(alias
-  (identifier) @function)
-
-(setter
-  (identifier) @function)
-
-(method
-  name: [
-    (identifier) @function
-    (constant) @type
-  ])
-
-(singleton_method
-  name: [
-    (identifier) @function
-    (constant) @type
-  ])
-
 (class
   name: (constant) @type)
 
@@ -142,18 +124,51 @@
 
 ((identifier) @function.builtin
   (#any-of? @function.builtin
-    "attr_reader" "attr_writer" "attr_accessor" "module_function" "__id__" "__send__"))
+    "attr_reader" "attr_writer" "attr_accessor" "module_function" "__id__" "__send__" "raise" "fail"
+    "catch" "throw"))
 
 ((call
   !receiver
   method: (identifier) @function.builtin)
   (#any-of? @function.builtin "include" "extend" "prepend" "refine" "using"))
 
-((identifier) @keyword.exception
-  (#any-of? @keyword.exception "raise" "fail" "catch" "throw"))
-
 ((constant) @type
   (#not-lua-match? @type "^[A-Z0-9_]+$"))
+
+; Function definitions (after the patterns for constants, since `def Integer(x)` is valid)
+(method
+  name: [
+    (identifier)
+    (constant)
+  ] @function)
+
+(singleton_method
+  name: [
+    (identifier)
+    (constant)
+  ] @function.method)
+
+(setter
+  (identifier) @function.method)
+
+(alias
+  (identifier) @function.method)
+
+; in a class or module, but also in `Struct.new do … end`
+(body_statement
+  (method
+    name: [
+      (identifier)
+      (constant)
+    ] @function.method))
+
+; `private def foo`
+(argument_list
+  (method
+    name: [
+      (identifier)
+      (constant)
+    ] @function.method))
 
 [
   (self)
@@ -326,6 +341,34 @@
     "=>" @operator)
   (match_pattern
     "=>" @operator)
+]
+
+; unpacking and variadic parameters
+[
+  (splat_parameter
+    "*" @punctuation.special)
+  (splat_argument
+    "*" @punctuation.special)
+  (rest_assignment
+    "*" @punctuation.special)
+  (hash_splat_parameter
+    "**" @punctuation.special)
+  (hash_splat_argument
+    "**" @punctuation.special)
+  (hash_splat_nil
+    "**" @punctuation.special)
+  (block_parameter
+    "&" @punctuation.special)
+  (block_argument
+    "&" @punctuation.special)
+]
+
+; `def f(...) = g(...)`
+[
+  (forward_parameter
+    "..." @variable.parameter.builtin)
+  (forward_argument
+    "..." @variable.parameter.builtin)
 ]
 
 (regex

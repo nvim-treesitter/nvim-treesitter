@@ -4,7 +4,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 
 entity counter is
--- <- @keyword
+-- <- @keyword.type
 --             ^^ @keyword
   generic (width : integer := 8);
 --^^^^^^^ @keyword
@@ -29,6 +29,8 @@ begin
 --                      ^^^ @keyword.operator
 --                          ^^^^ @boolean
       for i in 0 to 3 loop
+--          ^^ @keyword.repeat
+--               ^^ @keyword.repeat
 --    ^^^ @keyword.repeat
 --                    ^^^^ @keyword.repeat
         count <= count + 1;

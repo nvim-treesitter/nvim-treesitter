@@ -9,6 +9,7 @@
 [
   "class"
   "interface"
+  "@interface"
 ] @keyword.type
 
 [
@@ -44,6 +45,9 @@
 
 (groovy_import
   "as" @keyword.import)
+
+(for_in_loop
+  "in" @keyword.repeat)
 
 [
   "for"
@@ -84,6 +88,17 @@
   "synchronized"
 ] @keyword.modifier
 
+; `final x = 1`, but not `final int x = 1`
+(declaration
+  (modifier
+    "final" @keyword)
+  .
+  name: (identifier))
+
+(groovy_import
+  (modifier
+    "static" @keyword.import))
+
 (comment) @comment @spell
 
 (shebang) @keyword.directive
@@ -117,6 +132,9 @@
   ","
   "."
   "?."
+  ".&"
+  ".@"
+  "*."
 ] @punctuation.delimiter
 
 (number_literal) @number
@@ -181,16 +199,19 @@
   "&&"
   "||"
   "?:"
-  ".&"
-  ".@"
-  "*."
-  "*:"
   "++"
   "--"
   "!"
 ] @operator
 
 (wildcard_import) @character.special
+
+; spread values
+(access_op
+  [
+    "*"
+    "*:"
+  ] @punctuation.special)
 
 (string
   "/" @string)
@@ -291,12 +312,28 @@
 (function_declaration
   function: (identifier) @function)
 
+(class_definition
+  body: (closure
+    [
+      (function_definition
+        function: (identifier) @function.method)
+      (function_declaration
+        function: (identifier) @function.method)
+    ]))
+
+(unary_op
+  "new"
+  (function_call
+    function: [
+      (identifier) @type
+      (dotted_identifier
+        (identifier) @type .)
+    ]))
+
 (annotation) @attribute
 
 (annotation
   (identifier) @attribute)
-
-"@interface" @keyword
 
 (groovy_doc) @comment.documentation @spell
 

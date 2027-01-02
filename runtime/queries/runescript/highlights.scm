@@ -2,16 +2,16 @@
 (identifier) @variable
 
 (local_variable
-  "$" @attribute.builtin)
+  "$" @punctuation.special)
 
 (game_variable
   [
     "%"
     ".%"
-  ] @attribute.builtin)
+  ] @punctuation.special)
 
 (constant_variable
-  "^" @attribute.builtin)
+  "^" @punctuation.special)
 
 (parameter
   (local_variable
@@ -19,7 +19,7 @@
 
 ; Scripts
 (script
-  trigger: (identifier) @keyword.directive
+  trigger: (identifier) @keyword.function
   subject: (identifier) @function)
 
 ; Calls
@@ -27,7 +27,9 @@
   [
     "~"
     "@"
-  ]? @attribute.builtin
+  ] @punctuation.special)
+
+(call
   callee: (identifier) @function.call)
 
 ; Literals
@@ -111,4 +113,4 @@
   (switch_type_keyword)
 ] @keyword.conditional
 
-"calc" @keyword
+"calc" @keyword.operator

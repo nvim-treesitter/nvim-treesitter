@@ -126,13 +126,13 @@ The valid captures are listed below.
 
 ```query
 @variable                    ; various variable names
-@variable.builtin            ; built-in variable names (e.g. `this`)
+@variable.builtin            ; built-in variable names (e.g. `this`, and predefined names whose value depends on the program or environment, e.g. `stdout` / `__name__`)
 @variable.parameter          ; parameters of a function
 @variable.parameter.builtin  ; special parameters (e.g. `_` as a parameter name, and implicit ones like `it` in Kotlin or `value` in C# setters)
-@variable.member             ; object and struct fields (declarations and accesses)
+@variable.member             ; object and struct fields (declarations, accesses, and in literals like `Foo { x = 1 }`)
 
-@constant          ; constant identifiers
-@constant.builtin  ; built-in constant values (e.g. `nil` / `null` / `undefined`)
+@constant          ; constant identifiers, including enum members
+@constant.builtin  ; built-in constant values (e.g. `nil` / `null` / `undefined`, and fixed words used as values)
 @constant.macro    ; constants defined by the preprocessor (including in conditions, e.g. `#ifdef FOO`)
 
 @module            ; modules or namespaces
@@ -143,20 +143,20 @@ The valid captures are listed below.
 #### Literals
 
 ```query
-@string                 ; string literals
+@string                 ; string literals, including quoted file names in imports and unquoted words that stand for a string
 @string.documentation   ; string documenting code (e.g. Python docstrings)
 @string.regexp          ; regular expressions
 @string.escape          ; escape sequences
 @string.special         ; other special strings (e.g. dates)
 @string.special.symbol  ; symbols or atoms
 @string.special.url     ; URIs (e.g. hyperlinks)
-@string.special.path    ; filenames
+@string.special.path    ; filenames without quotes
 
 @character              ; character literals
 @character.special      ; special characters (e.g. wildcards, including `_` in patterns and `*` in imports)
 
 @boolean                ; boolean literals
-@number                 ; numeric literals
+@number                 ; numeric literals, including units (e.g. `px` in `10px`)
 @number.float           ; floating-point number literals
 ```
 
@@ -176,28 +176,28 @@ The valid captures are listed below.
 
 ```query
 @function             ; function definitions
-@function.builtin     ; built-in functions
+@function.builtin     ; built-in functions (and instructions in assembly languages)
 @function.call        ; function calls
 @function.macro       ; preprocessor macros (and macros in Lisps that are not special forms)
 
 @function.method      ; method definitions
 @function.method.call ; method calls
 
-@constructor          ; constructor calls and definitions
-@operator             ; symbolic operators (e.g. `+` / `*`, and arrows that operate on values, e.g. `<-` for assignment)
+@constructor          ; constructor calls and definitions (but `Foo` in `new Foo()` is `@type`)
+@operator             ; symbolic operators (e.g. `+` / `*`, arrows that operate on values, e.g. `<-` for assignment, and symbols that build a type, e.g. `?` in `int? x`)
 ```
 
 #### Keywords
 
 ```query
 @keyword                   ; keywords not fitting into specific categories (including declarations like `let` / `var` / `const`)
-@keyword.coroutine         ; keywords related to coroutines (e.g. `go` in Go, `async/await` in Python)
-@keyword.function          ; keywords that define a function (e.g. `func` in Go, `def` in Python, `fun`, `lambda`)
-@keyword.operator          ; operators that are English words (e.g. `and` / `or`, `new`)
-@keyword.import            ; keywords for including or exporting modules (e.g. `import` / `from` in Python, `use` in Rust, `using` in C#)
-@keyword.type              ; keywords describing namespaces and composite types (e.g. `struct`, `enum`, `interface`, `type` / `typedef`, `module` / `namespace` declarations)
-@keyword.modifier          ; keywords modifying other constructs (e.g. `static`, `public`, `const` as a type qualifier)
-@keyword.repeat            ; keywords related to loops (e.g. `for` / `while`), including `break` / `continue`
+@keyword.coroutine         ; keywords that start, suspend, or wait for concurrent work (e.g. `go` in Go, `async/await` in Python; not locks)
+@keyword.function          ; keywords that define a function or anything else that can be called (e.g. `func` in Go, `def` in Python, `fun`, `lambda`, `macro`, `constructor`)
+@keyword.operator          ; operators that are English words, i.e., take operands and yield a value (e.g. `and` / `or`, `new`, `typeof`, `as` for casts)
+@keyword.import            ; keywords for including or exporting modules (e.g. `import` / `from` in Python, `use` in Rust, `using` in C#), including all other keywords in these statements (e.g. `as`, `hiding`)
+@keyword.type              ; keywords that declare or extend namespaces and composite types (e.g. `struct`, `enum`, `interface`, `type` / `typedef`, `extension`, `module` / `namespace` declarations)
+@keyword.modifier          ; keywords modifying other constructs (e.g. `static`, `public`, `const` as a type qualifier, `rec`, `asc`)
+@keyword.repeat            ; keywords related to loops (e.g. `for` / `while`), including `in` / `of` in loops and comprehensions and `break` / `continue`
 @keyword.return            ; keywords like `return` and `yield`
 @keyword.debug             ; keywords related to debugging (e.g. `assert`, `debugger`)
 @keyword.exception         ; keywords related to exceptions (e.g. `throw` / `catch`)
@@ -205,7 +205,7 @@ The valid captures are listed below.
 @keyword.conditional         ; keywords related to conditionals (e.g. `if` / `else`, `switch` / `case` / `default`)
 @keyword.conditional.ternary ; ternary operator (e.g. `?` / `:`)
 
-@keyword.directive         ; various preprocessor directives & shebangs
+@keyword.directive         ; preprocessor directives, shebangs, and other instructions to the compiler, assembler, or parser (e.g. pragmas, `<!DOCTYPE>`)
 @keyword.directive.define  ; preprocessor definition directives (e.g. `#define` / `#undef`)
 ```
 
@@ -214,7 +214,7 @@ The valid captures are listed below.
 ```query
 @punctuation.delimiter ; delimiters (e.g. `;` / `.` / `,`, including `?.`, `::` as path separator, and arrows that separate syntax, e.g. `->` for return types)
 @punctuation.bracket   ; brackets (e.g. `()` / `{}` / `[]`)
-@punctuation.special   ; special symbols (e.g. `{}` in string interpolation, template delimiters `{{ }}` / `{% %}`)
+@punctuation.special   ; special symbols (e.g. `{}` in string interpolation, template delimiters `{{ }}` / `{% %}`, `...` for variadic parameters and spread values, and sigils that mark what follows)
 ```
 
 #### Comments
@@ -239,7 +239,7 @@ Mainly for markup languages.
 @markup.strikethrough  ; struck-through text
 @markup.underline      ; underlined text (only for literal underline markup!)
 
-@markup.heading        ; headings, titles (including markers)
+@markup.heading        ; headings, titles (including markers), and section names in config files
 @markup.heading.1      ; top-level heading
 @markup.heading.2      ; section heading
 @markup.heading.3      ; subsection heading
@@ -270,7 +270,7 @@ Mainly for markup languages.
 ```
 
 ```query
-@tag           ; XML-style tag names (and similar)
+@tag           ; XML-style tag names (and similar), including components (e.g. `<Foo />` in JSX)
 @tag.builtin   ; builtin tag names (e.g. HTML5 tags)
 @tag.attribute ; XML-style tag attributes
 @tag.delimiter ; XML-style tag delimiters
@@ -299,17 +299,21 @@ Mainly for markup languages.
 
 #### Conventions
 
-* Capture keywords by their role in the language, not by their spelling. For example, `const x = 1` is `@keyword` (like `let`), but `const int` in C is `@keyword.modifier`; `using` that brings names into scope is `@keyword.import`, but a `using` resource declaration in C# is `@keyword`; `new Foo()` is `@keyword.operator`, but `new` in a declaration is `@keyword`.
-  The same holds for words with several roles: `in` is `@keyword.operator` in `x in xs`, but `@keyword.modifier` in `interface Foo<in T>`; `default` is `@keyword.conditional` in a `switch`, but `@keyword.modifier` for a method in a Java interface. Use the most common role for the general pattern and nested patterns for the others.
+* Capture keywords by their role in the language, not by their spelling. For example, `const x = 1` is `@keyword` (like `let`), but `const int` in C is `@keyword.modifier`; `using` that brings names into scope is `@keyword.import`, but a `using` resource declaration in C# is `@keyword`; `new Foo()` is `@keyword.operator`, but `new` in `public new void Foo()` in C# is `@keyword.modifier`, and `new` that defines a constructor is `@keyword.function`.
+  The same holds for words with several roles: `in` is `@keyword.operator` in the test `x in xs`, but `@keyword.repeat` in `for x in xs` and `@keyword.modifier` in `interface Foo<in T>`; `default` is `@keyword.conditional` in a `switch`, but `@keyword.modifier` for a method in a Java interface. Use the most common role for the general pattern and nested patterns for the others.
 * Some keywords can also be used as names (e.g. `prefix` in Swift or `where` in Kotlin), and the grammar may still have the keyword as a child of the identifier. Capture these only in the constructs where they are keywords (e.g. `(operator_declaration "prefix" @keyword)`), and check that a variable with this name is not highlighted as a keyword.
-* Distinguish definitions from uses, and functions from methods: `@function` and `@function.method` are only for the name in a definition, `@function.call` and `@function.method.call` for calls. Functions defined in the body of a class (or interface, trait, etc.) are methods, and so are calls on an object (`x.foo()`).
-* Capture struct and object fields as `@variable.member` in declarations and accesses, even if the language calls them properties; `@property` is for keys in key/value pairs.
+* Use keyword captures only for keywords. Library functions that act like keywords (e.g. `raise` in F# or `error` in Haskell) are `@function.builtin`; exceptions are Lisps (see below), shells, functions that import modules (e.g. `require` in Lua), and functions for loops, branches, or returning from a function (e.g. `return` in R).
+* Conditional compilation with keywords of its own (e.g. `#if`, `$if` in V, `%rep` in NASM) is `@keyword.directive`. Ordinary code that runs at compile time keeps its captures (e.g. `comptime` in Zig is `@keyword.modifier`, and `when` in Nim is `@keyword.conditional`).
+* Distinguish definitions from uses, and functions from methods: `@function` and `@function.method` are only for the name in a definition, `@function.call` and `@function.method.call` for calls. Functions defined in the body of a class (or interface, trait, etc.) are methods, and so are calls on an object (`x.foo()`). In a definition without parameters (e.g. `foo = 1` in functional languages), the name is `@variable`.
+* Capture struct and object fields as `@variable.member` in declarations and accesses, even if the language calls them properties; `@property` is for keys in key/value pairs without a declared type (data formats, JavaScript objects, settings).
+* Capture symbols by what they do: `@punctuation.delimiter` if they separate parts or access a member (`.`, `::`, `$` in R), `@operator` if they operate on values or types (`..` in ranges, `?` in `int? x`), and `@punctuation.special` if they only mark what follows or precedes (`...` in `f(xs...)`, `*` in `f(*args)`, `?` of an optional parameter, `~` of a labeled argument in OCaml). The `@` of an attribute has the capture of the attribute.
+* Command-line options (e.g. `-l` in a shell script) are `@variable.parameter`; other unquoted arguments are `@string`.
 * Capture arrows (`->`, `=>`, `<-`, …) according to one of two categories:
   - Arrows that *separate parts of a construct* are `@punctuation.delimiter`, like `.` and `:` in the same roles in other languages. These are arrows for member access (`p->x`), return and function types (`-> T`, `a -> b`), match and case arms (`pattern => expr`), lambda and clause bodies (`x => x + 1`), and key–value pairs (`"key" => value`).
   - Arrows that *operate on values* are `@operator`, like `=`. These are arrows for assignment and binding (`x <- 1`, `x <- action` in `do` blocks), channel operations (`ch <- v`), pipes, logical implication, and relations.
 
   If a language uses the same arrow in both categories, use nested patterns to distinguish them (e.g. Fortran `=>` for pointer assignment and for renames).
-* Capture special forms and core macros of Lisps that correspond to keywords in other languages (e.g. `if`, `let`, `defun`, `loop`) with the specific keyword capture; use `@function.macro` for other macros.
+* Capture special forms and core macros of Lisps that correspond to keywords in other languages (e.g. `if`, `let`, `defun`, `loop`) with the specific keyword capture; use `@function.macro` for other macros. `&` before rest parameters is `@punctuation.special`.
 * For ALL_CAPS constants, use
   ```query
   ((identifier) @constant

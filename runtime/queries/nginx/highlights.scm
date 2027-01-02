@@ -1,6 +1,9 @@
 (comment) @comment @spell
 
-(value) @variable
+(value) @string
+
+((value) @variable
+  (#lua-match? @variable "^%$"))
 
 [
   (location_modifier)
@@ -11,6 +14,9 @@
   (keyword)
   "location"
 ] @keyword
+
+((keyword) @keyword.import
+  (#any-of? @keyword.import "include" "load_module"))
 
 [
   "if"

@@ -20,9 +20,6 @@
   "#elifndef"
   "#else"
   "#endif"
-] @keyword.directive
-
-[
   (memory_reservation)
   (file_version)
   "/plugin/"
@@ -30,7 +27,7 @@
   "/delete-node/"
   "/delete-property/"
   "/omit-if-no-ref/"
-] @attribute
+] @keyword.directive
 
 [
   (string_literal)
@@ -54,7 +51,7 @@
 (preproc_elifdef
   name: (identifier) @constant.macro)
 
-(preproc_defined) @function.macro
+"defined" @keyword.operator
 
 (preproc_defined
   (identifier) @constant.macro)
@@ -82,6 +79,8 @@
 (unit_address) @constant
 
 "=" @operator
+
+"..." @punctuation.special
 
 [
   "("

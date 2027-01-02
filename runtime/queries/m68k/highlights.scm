@@ -3,10 +3,12 @@
 (label
   name: (symbol) @label)
 
+(instruction_mnemonic) @function.builtin
+
 [
-  (instruction_mnemonic)
   (directive_mnemonic)
-] @function.builtin
+  (control_mnemonic)
+] @keyword.directive
 
 (include
   (directive_mnemonic) @keyword.import)
@@ -47,21 +49,17 @@
   (named_register)
 ] @variable.builtin
 
-(control_mnemonic) @keyword
-
-(repeat
-  (control_mnemonic) @keyword.repeat)
-
-(conditional
-  (control_mnemonic) @keyword.conditional)
+(macro_definition
+  (control_mnemonic) @keyword.directive.define)
 
 (comment) @comment @spell
 
 [
   (operator)
   "="
-  "#"
 ] @operator
+
+"#" @punctuation.special
 
 [
   "."

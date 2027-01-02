@@ -261,6 +261,61 @@
     name: (identifier) @function)
 ]
 
+; Names without parameters are variables, unless they have a function type
+([
+  (def
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (opaque
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (axiom
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (instance
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (local_definition
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+]
+  (#not-lua-match? @_type "→")
+  (#not-lua-match? @_type "%->")
+  (#not-lua-match? @_type "^∀")
+  (#not-lua-match? @_type "^forall"))
+
+; ... or the value is a function
+([
+  (def
+    name: (identifier) @variable
+    .
+    ":="
+    .
+    body: _ @_body)
+  (local_definition
+    name: (identifier) @variable
+    .
+    ":="
+    .
+    body: _ @_body)
+]
+  (#not-kind-eq? @_body "fun"))
+
 (initialize
   name: (identifier) @variable)
 
@@ -413,6 +468,9 @@
   "where"
   "with"
   (mutual)
+  "alias"
+  "axiom"
+  "instance"
 ] @keyword
 
 [
@@ -424,10 +482,6 @@
   "notation"
   "notation3"
   "syntax"
-  "macro"
-  "macro_rules"
-  "elab"
-  "elab_rules"
   "declare_syntax_cat"
   "unif_hint"
   "grind_pattern"
@@ -458,12 +512,9 @@
 ]
 
 ((keyword_application
-  name: (identifier) @keyword.exception)
-  (#any-of? @keyword.exception "throwError" "throwErrorAt" "panic!"))
-
-((keyword_application
-  name: (identifier) @keyword.debug)
-  (#any-of? @keyword.debug "assert!" "debug_assert!" "dbg_trace" "trace["))
+  name: (identifier) @function.macro)
+  (#any-of? @function.macro
+    "throwError" "throwErrorAt" "panic!" "assert!" "debug_assert!" "dbg_trace" "trace["))
 
 ((keyword_application
   name: (identifier) @keyword.modifier)
@@ -475,14 +526,15 @@
   "lemma"
   "example"
   "abbrev"
-  "instance"
-  "axiom"
   "opaque"
-  "alias"
   "fun"
   "λ"
   "⇓"
   "⇓?"
+  "macro"
+  "macro_rules"
+  "elab"
+  "elab_rules"
 ] @keyword.function
 
 [
@@ -495,12 +547,8 @@
   "namespace"
 ] @keyword.type
 
-; (`deriving instance`)
 (deriving_command
-  [
-    "instance"
-    "for"
-  ] @keyword)
+  "for" @keyword)
 
 (custom_command
   "for" @keyword)
@@ -552,7 +600,13 @@
 ] @keyword.repeat
 
 (for
-  "for" @keyword.repeat)
+  [
+    "for"
+    "do"
+  ] @keyword.repeat)
+
+(while
+  "do" @keyword.repeat)
 
 (for_range
   "in" @keyword.repeat)
@@ -583,7 +637,6 @@
 [
   (operator)
   (star)
-  (ellipsis)
   ":="
   "←"
   "<-"
@@ -615,8 +668,6 @@
   "↑"
   "↓"
   "↾"
-  "@"
-  "&"
   "*...*"
   "*..."
 ] @operator
@@ -680,6 +731,19 @@
 ; `xs[i]'h`
 (index
   "'" @punctuation.bracket)
+
+[
+  (ellipsis)
+  "@"
+  "&"
+] @punctuation.special
+
+(named_pattern
+  "@" @operator)
+
+; `?foo`
+(synthetic_hole
+  "?" @punctuation.special)
 
 (tactic_block
   [

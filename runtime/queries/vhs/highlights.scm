@@ -64,7 +64,11 @@
 
 (float) @number.float
 
-(integer) @number
+[
+  (integer)
+  (time)
+  "%"
+] @number
 
 (comment) @comment @spell
 
@@ -74,5 +78,3 @@
 ] @string
 
 (path) @string.special.path
-
-(time) @string.special

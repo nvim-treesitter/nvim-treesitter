@@ -34,11 +34,14 @@
     (arguments_spec
       (argument_spec
         (argument_name_spec
-          "?"? @character.special
+          "?"? @punctuation.special
           name: (_) @variable.parameter)))))
 
 (union_type_case
   (identifier) @constructor)
+
+(enum_type_case
+  (identifier) @constant)
 
 ; Names bound in the pattern of a match rule
 (rule
@@ -64,7 +67,7 @@
 (wildcard_pattern) @character.special
 
 (optional_pattern
-  "?" @character.special)
+  "?" @punctuation.special)
 
 (import_decl
   .
@@ -84,7 +87,7 @@
   (_) @constant.macro)
 
 (field_initializer
-  field: (_) @property)
+  field: (_) @variable.member)
 
 (record_fields
   (record_field
@@ -100,6 +103,15 @@
   (access_modifier)
   .
   (_) @variable)
+
+; Values with a function type or a lambda
+((value_declaration_left
+  (identifier_pattern) @function)
+  .
+  _
+  .
+  _ @_type_or_value
+  (#kind-eq? @_type_or_value "function_type" "fun_expression" "function_expression"))
 
 (function_declaration_left
   .
@@ -131,12 +143,6 @@
   (typed_pattern
     (_pattern) @variable.parameter
     (_type) @type))
-
-(argument_patterns
-  (record_pattern
-    (field_pattern
-      .
-      (long_identifier) @variable.parameter)))
 
 (argument_patterns
   (array_pattern
@@ -171,6 +177,24 @@
   (_) @function.call
   .
   (_) @variable)
+
+; `new Foo(1)`, `new Foo<int>()`, `{ new IFoo with ... }`
+(prefixed_expression
+  "new"
+  .
+  (application_expression
+    .
+    [
+      (long_identifier_or_op) @type
+      (typed_expression
+        .
+        (long_identifier_or_op) @type)
+    ]))
+
+(object_expression
+  "new"
+  .
+  (_) @type)
 
 (dot_expression
   base: [
@@ -232,9 +256,6 @@
   (triple_quoted_string)
   (verbatim_string)
 ] @spell @string
-
-(fsi_directive_decl
-  (string) @string.special.path)
 
 (char) @character
 
@@ -369,13 +390,13 @@
   "rec"
   "global"
   (access_modifier)
-  "extern"
+  "default"
 ] @keyword.modifier
 
 [
-  "member"
   "fun"
   "function"
+  "extern"
 ] @keyword.function
 
 [
@@ -389,8 +410,8 @@
   "module"
 ] @keyword.type
 
-((identifier) @keyword.exception
-  (#any-of? @keyword.exception "failwith" "failwithf" "raise" "reraise"))
+((identifier) @function.builtin
+  (#any-of? @function.builtin "failwith" "failwithf" "raise" "reraise"))
 
 [
   "let"
@@ -402,7 +423,6 @@
   "as"
   "begin"
   "end"
-  "default"
   "in"
   "do"
   "do!"
@@ -414,12 +434,32 @@
   "val"
   "with"
   "and!"
+  "member"
 ] @keyword
 
 "assert" @keyword.debug
 
-(prefixed_expression
-  "new" @keyword.operator)
+(for_expression
+  [
+    "in"
+    "do"
+  ] @keyword.repeat)
+
+(short_comp_expression
+  "in" @keyword.repeat)
+
+(while_expression
+  "do" @keyword.repeat)
+
+[
+  (prefixed_expression
+    "new" @keyword.operator)
+  (object_expression
+    "new" @keyword.operator)
+]
+
+(additional_constr_defn
+  "new" @keyword.function)
 
 [
   "null"

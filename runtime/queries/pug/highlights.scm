@@ -75,7 +75,7 @@
   (keyword) @keyword.repeat)
 
 (mixin_use
-  "+" @punctuation.delimiter
+  "+" @punctuation.special
   (mixin_name) @function.call)
 
 (mixin_definition
@@ -86,7 +86,7 @@
   (attribute_name) @variable.parameter)
 
 (filter
-  ":" @punctuation.delimiter
+  ":" @punctuation.special
   (filter_name) @function.method.call)
 
 (filter
@@ -102,6 +102,7 @@
 [
   "#{"
   "}"
+  "|"
   ; unsupported
   ; "!{"
   ; "#[" "]"
@@ -110,14 +111,13 @@
 [
   ","
   "."
-  "|"
 ] @punctuation.delimiter
 
 (buffered_code
-  "=" @punctuation.delimiter)
+  "=" @punctuation.special)
 
 (unbuffered_code
-  "-" @punctuation.delimiter)
+  "-" @punctuation.special)
 
 (unescaped_buffered_code
-  "!=" @punctuation.delimiter)
+  "!=" @punctuation.special)

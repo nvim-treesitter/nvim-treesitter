@@ -25,7 +25,7 @@
 "=" @operator
 
 ; HEEx inherits the DOCTYPE tag from HTML
-(doctype) @constant
+(doctype) @keyword.directive
 
 ; HEEx comments are highlighted as such
 (comment) @comment @spell
@@ -44,10 +44,10 @@
   (quoted_attribute_value)
 ] @string
 
-; HEEx components are highlighted as modules and function calls
+; HEEx components are highlighted as tags (with a module)
 (component_name
   [
     (module) @module
-    (function) @function
+    (function) @tag
     "." @punctuation.delimiter
   ])

@@ -5,7 +5,7 @@ POST https://example.org/api/{{id}}
 Content-Type: application/json
 # <- @property
 [Options]
-#^^^^^^^ @module
+#^^^^^^^ @markup.heading
 retry: 3
 #      ^ @number
 insecure: true

@@ -2,11 +2,11 @@
 
 [
   "extends"
+  "is"
   "const"
 ] @keyword
 
 [
-  "is"
   "valueof"
   "typeof"
 ] @keyword.operator
@@ -56,10 +56,12 @@
   "|"
   "&"
   "="
-  "..."
 ] @operator
 
-"?" @punctuation.special
+[
+  "?"
+  "..."
+] @punctuation.special
 
 [
   (single_line_comment)

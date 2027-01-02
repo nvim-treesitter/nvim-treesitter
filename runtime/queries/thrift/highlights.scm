@@ -10,11 +10,16 @@
 
 ; Function
 (function_definition
-  (identifier) @function)
+  (identifier) @function.method)
 
 ; Fields
 (field
   (identifier) @variable.member)
+
+(struct_literal
+  (identifier) @variable.member
+  .
+  "=")
 
 ; Parameters
 (function_definition
@@ -86,7 +91,7 @@
 
 ; Namespace
 (namespace_declaration
-  (namespace_scope) @string.special)
+  (namespace_scope) @constant.builtin)
 
 (namespace_declaration
   (namespace_scope)
@@ -151,11 +156,11 @@
   "ruby_namespace"
   "smalltalk_category"
   "smalltalk_prefix"
-  "xsd_all"
+] @keyword.type
+
+[
   "xsd_attrs"
   "xsd_namespace"
-  "xsd_nillable"
-  "xsd_optional"
 ] @keyword
 
 ; Extended Keywords
@@ -164,15 +169,13 @@
   "performs"
 ] @keyword
 
-[
-  "async"
-  "oneway"
-] @keyword.coroutine
+"async" @keyword.coroutine
 
 ; Qualifiers
 [
   "client"
   "idempotent"
+  "oneway"
   "optional"
   "permanent"
   "readonly"
@@ -181,6 +184,9 @@
   "server"
   "stateful"
   "transient"
+  "xsd_all"
+  "xsd_nillable"
+  "xsd_optional"
 ] @keyword.modifier
 
 ; Literals

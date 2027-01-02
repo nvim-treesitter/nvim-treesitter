@@ -21,7 +21,8 @@ model User {
   //                    ^ attribute
   avatarUrl  String   @map("avatar_url")
   about      String?
-  //               ^ type
+  //             ^ type
+  //               ^ operator
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 

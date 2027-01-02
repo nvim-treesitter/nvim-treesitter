@@ -1,15 +1,20 @@
 ; inherits: c
 
 [
-  "launch"
   "unmasked"
   "template"
-  "typename"
-  (sync_expression)
 ] @keyword
 
+"typename" @keyword.type
+
+"operator" @keyword.function
+
 [
-  "in"
+  "launch"
+  (sync_expression)
+] @keyword.coroutine
+
+[
   "new"
   "delete"
 ] @keyword.operator
@@ -22,6 +27,7 @@
   "foreach_tiled"
   "foreach_active"
   "foreach_unique"
+  "in"
 ] @keyword.repeat
 
 "cif" @keyword.conditional
@@ -31,15 +37,11 @@
   "uniform"
   "soa"
   "task"
+  "__regcall"
 ] @keyword.modifier
 
 (type_qualifier
   "unmasked" @keyword.modifier)
-
-"__regcall" @attribute
-
-(overload_declarator
-  name: _ @function)
 
 (foreach_statement
   range_operator: _ @operator)

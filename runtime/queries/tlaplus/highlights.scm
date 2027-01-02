@@ -16,20 +16,17 @@
   "HAVE"
   "HIDE"
   "IN"
-  "INSTANCE"
   "LEMMA"
   "LET"
   "NEW"
   "OBVIOUS"
   "OMITTED"
-  "ONLY"
   "PICK"
   "PROOF"
   "PROPOSITION"
   "PROVE"
   "QED"
   "RECURSIVE"
-  "SF_"
   "STATE"
   "SUFFICES"
   "TAKE"
@@ -38,8 +35,6 @@
   "USE"
   "VARIABLE"
   "VARIABLES"
-  "WF_"
-  "WITH"
   "WITNESS"
   (address)
   (exists)
@@ -57,12 +52,10 @@
   "define"
   "end"
   "goto"
-  "macro"
   "process"
   (pcal_skip)
   "variable"
   "variables"
-  "when"
   "with"
   (pcal_end_with)
 ] @keyword
@@ -71,19 +64,34 @@
 
 [
   "LAMBDA"
+  "macro"
   "procedure"
 ] @keyword.function
 
-"EXTENDS" @keyword.import
+(pcal_macro
+  "end" @keyword.function)
+
+(pcal_procedure
+  "end" @keyword.function)
+
+[
+  "EXTENDS"
+  "INSTANCE"
+  "WITH"
+] @keyword.import
 
 "MODULE" @keyword.type
 
 [
   "LOCAL"
+  "ONLY"
   "fair"
 ] @keyword.modifier
 
-"await" @keyword.coroutine
+[
+  "await"
+  "when"
+] @keyword.coroutine
 
 (pcal_with
   "=" @operator)
@@ -202,6 +210,8 @@
 ] @operator
 
 [
+  "SF_"
+  "WF_"
   (domain)
   (enabled)
   (powerset)
@@ -216,7 +226,7 @@
   name: (_) @module)
 
 (operator_definition
-  name: (_) @function.macro)
+  name: (_) @function)
 
 (pcal_macro_decl
   name: (identifier) @function.macro)
@@ -231,11 +241,11 @@
   name: (identifier) @function)
 
 (recursive_declaration
-  (identifier) @function.macro)
+  (identifier) @function)
 
 (recursive_declaration
   (operator_declaration
-    name: (_) @function.macro))
+    name: (_) @function))
 
 ; Constants and variables
 (constant_declaration

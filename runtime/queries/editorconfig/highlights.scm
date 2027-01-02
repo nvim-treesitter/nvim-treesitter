@@ -24,12 +24,12 @@
 
 [
   ","
-  ".."
   "/"
-  "-"
 ] @punctuation.delimiter
 
 [
   "="
   "!"
+  ".."
+  "-"
 ] @operator

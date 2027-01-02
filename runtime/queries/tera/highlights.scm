@@ -86,6 +86,7 @@
   "extends"
   "ignore"
   "missing"
+  "as"
 ] @keyword.import
 
 [
@@ -95,6 +96,14 @@
   "not"
   "is"
 ] @keyword.operator
+
+(for_statement
+  "in" @keyword.repeat)
+
+[
+  "macro"
+  "endmacro"
+] @keyword.function
 
 [
   "break"
@@ -108,11 +117,8 @@
   "endfilter"
   "block"
   "endblock"
-  "macro"
-  "endmacro"
   "raw"
   "endraw"
-  "as"
 ] @keyword
 
 ; Functions

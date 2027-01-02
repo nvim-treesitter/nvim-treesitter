@@ -36,11 +36,11 @@
   "/>"
 ] @tag.delimiter
 
-; Surface tags are highlighted as HTML
-(tag_name) @tag
-
-; Surface components are highlighted as types (Elixir modules)
-(component_name) @type
+; Surface tags and components are highlighted as HTML
+[
+  (tag_name)
+  (component_name)
+] @tag
 
 ; Surface directives are highlighted as keywords
 (directive_name) @keyword

@@ -1,8 +1,5 @@
 ; -- Keywords
 [
-  (kProgram)
-  (kLibrary)
-  (kUnit)
   (kBegin)
   (kEnd)
   (kAsm)
@@ -19,10 +16,7 @@
   (kFile)
   (kSet)
   (kOf)
-  (kHelper)
   (kInherited)
-  (kGeneric)
-  (kSpecialize)
   (kReference)
   (kImplementation)
   (kInitialization)
@@ -41,6 +35,10 @@
   (kObjcclass)
   (kObjccategory)
   (kObjcprotocol)
+  (kProgram)
+  (kLibrary)
+  (kUnit)
+  (kHelper)
 ] @keyword.type
 
 ; "interface" section of a unit
@@ -78,6 +76,10 @@
 
 (exceptionHandler
   (kDo) @keyword.exception)
+
+; "class helper for T"
+(declHelper
+  (kFor) @keyword)
 
 ; "reference to function"
 (declProcRef
@@ -119,35 +121,8 @@
   (kInline)
   (kForward)
   (kExternal)
-] @keyword.modifier
-
-(declArg
-  [
-    (kVar)
-    (kConst)
-  ] @keyword.modifier)
-
-; class methods, properties, and variables
-[
-  (declProc
-    (kClass) @keyword.modifier)
-  (declProp
-    (kClass) @keyword.modifier)
-  (declVars
-    (kClass) @keyword.modifier)
-  (declConsts
-    (kClass) @keyword.modifier)
-]
-
-[
-  (kUses)
-  (kExports)
-] @keyword.import
-
-(kString) @type.builtin
-
-; -- Attributes
-[
+  (kGeneric)
+  (kSpecialize)
   (kDefault)
   (kIndex)
   (kNodefault)
@@ -187,12 +162,35 @@
   (kWinapi)
   (kAlias)
   (kDelayed)
-  (rttiAttributes)
-  (procAttribute)
-] @attribute
+] @keyword.modifier
 
-(procAttribute
-  (kPublic) @attribute)
+(declArg
+  [
+    (kVar)
+    (kConst)
+  ] @keyword.modifier)
+
+; class methods, properties, and variables
+[
+  (declProc
+    (kClass) @keyword.modifier)
+  (declProp
+    (kClass) @keyword.modifier)
+  (declVars
+    (kClass) @keyword.modifier)
+  (declConsts
+    (kClass) @keyword.modifier)
+]
+
+[
+  (kUses)
+  (kExports)
+] @keyword.import
+
+(kString) @type.builtin
+
+; -- Attributes
+(rttiAttributes) @attribute
 
 ; -- Punctuation & operators
 [
@@ -262,6 +260,9 @@
   (kAs)
   (kIn)
 ] @keyword.operator
+
+(foreach
+  (kIn) @keyword.repeat)
 
 ; -- Builtin constants
 [
@@ -368,17 +369,6 @@
   name: (genericTpl
     entity: (identifier) @function))
 
-; foo.bar
-(declProc
-  name: (genericDot
-    rhs: (identifier) @function))
-
-; foo.bar<t>
-(declProc
-  name: (genericDot
-    rhs: (genericTpl
-      entity: (identifier) @function)))
-
 ; Treat property declarations like functions
 (declProp
   name: (identifier) @function)
@@ -422,6 +412,48 @@
 (genericTpl
   entity: (genericDot
     (identifier) @type))
+
+; -- Methods
+(declClass
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+(declSection
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+(declIntf
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+(declHelper
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+; foo.bar
+(declProc
+  name: (genericDot
+    rhs: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
 
 ; -- Exception parameters
 (exceptionHandler

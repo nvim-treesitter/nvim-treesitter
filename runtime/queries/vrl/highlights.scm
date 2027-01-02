@@ -104,7 +104,6 @@
 (closure_variables
   "|" @punctuation.bracket)
 
-(function_call
-  (ident) @keyword.exception
-  "!"
-  (#any-of? @keyword.exception "assert" "assert_eq"))
+((function_call
+  (ident) @function.builtin)
+  (#any-of? @function.builtin "assert" "assert_eq"))

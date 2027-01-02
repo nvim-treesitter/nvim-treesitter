@@ -2,17 +2,15 @@
 [
   "arguments"
   "end"
+  "enumeration"
   "events"
   "global"
   "methods"
   "persistent"
   "properties"
-  "spmd"
   "get."
   "set."
 ] @keyword
-
-"enumeration" @keyword.type
 
 (class_definition
   [
@@ -62,6 +60,13 @@
   ] @keyword.repeat)
 
 (continue_statement) @keyword.repeat
+
+; Parallel blocks
+(spmd_statement
+  [
+    "spmd"
+    "end"
+  ] @keyword.coroutine)
 
 ; Exceptions
 (try_statement
@@ -154,6 +159,10 @@
 (function_call
   name: (identifier) @function.call)
 
+(field_expression
+  field: (function_call
+    name: (identifier) @function.method.call))
+
 (handle_operator
   (identifier) @function)
 
@@ -166,7 +175,10 @@
 ((command_name) @keyword.import
   (#eq? @keyword.import "import"))
 
-(command_argument) @variable.parameter
+(command_argument) @string
+
+((command_argument) @variable.parameter
+  (#lua-match? @variable.parameter "^%-"))
 
 (return_statement) @keyword.return
 

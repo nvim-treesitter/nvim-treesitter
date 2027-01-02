@@ -87,10 +87,12 @@
 [
   (string_value)
   (color_value)
-  (unit)
 ] @string
 
-(integer_value) @number
+[
+  (integer_value)
+  (unit)
+] @number
 
 (float_value) @number.float
 

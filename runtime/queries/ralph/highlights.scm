@@ -6,15 +6,31 @@
 (enum_field
   (type_identifier) @constant)
 
+(enum_field_selector
+  "."
+  .
+  (type_identifier) @constant)
+
 (identifier) @variable
 
-(primitive_type) @type.builtin
+[
+  (primitive_type)
+  "mapping"
+] @type.builtin
 
 (alph_token_id) @constant.builtin
 
 (var_declaration) @variable
 
 (struct_field
+  (identifier) @variable.member)
+
+(ident_selector
+  (identifier) @variable.member)
+
+(assignment_target
+  "."
+  .
   (identifier) @variable.member)
 
 (arg_def
@@ -45,7 +61,7 @@
     [
       (identifier)
       "!"
-    ] @function))
+    ] @function.method))
 
 (call_expression
   (func_id
@@ -69,6 +85,10 @@
     (identifier)
   ] @attribute)
 
+(annotation_field
+  .
+  (identifier) @property)
+
 (map_def
   (identifier) @variable.member)
 
@@ -81,8 +101,6 @@
   "AssetScript"
   "struct"
   "enum"
-  "event"
-  "mapping"
 ] @keyword.type
 
 [
@@ -106,6 +124,7 @@
 [
   "const"
   "let"
+  "event"
   "emit"
   "extends"
   "embeds"

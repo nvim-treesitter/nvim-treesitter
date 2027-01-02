@@ -16,7 +16,7 @@
   (symfony_predefined_function)
 ] @function.builtin
 
-(modifier_parameter) @variable.parameter
+(modifier_parameter) @string
 
 [
   (condition)

@@ -12,8 +12,6 @@
 
 (integer) @number
 
-(orderer) @function.call
-
 (prim_path) @string.special
 
 (relationship_type) @type
@@ -24,6 +22,7 @@
   (custom)
   (uniform)
   (varying)
+  (orderer)
 ] @keyword.modifier
 
 [
@@ -55,11 +54,14 @@
 
 ; Splines
 [
-  (spline_curve_type)
-  (spline_tangent_algorithm)
   "pre"
   "post"
   "loop"
+] @keyword
+
+[
+  (spline_curve_type)
+  (spline_tangent_algorithm)
   "sloped"
   "repeat"
   "reset"
@@ -68,7 +70,7 @@
   "held"
   "linear"
   "curve"
-] @keyword
+] @constant.builtin
 
 ; Prefer namespace highlighting, if any.
 ;
@@ -85,9 +87,8 @@
 [
   "def"
   "over"
-] @keyword.function
-
-"class" @keyword.type
+  "class"
+] @keyword.type
 
 [
   "("
@@ -169,30 +170,15 @@
     "Transform" "Transform[]"
     "Vec3f" "Vec3f[]"))
 
-((identifier) @keyword
-  (#any-of? @keyword
-    ; Reference: https://openusd.org/release/api/sdf_page_front.html
-    ; LIVRPS names
-    "inherits" "payload" "references" "specializes" "variantSets" "variants"
-    ; assetInfo names
-    "assetInfo" "identifier" "name" "payloadAssetDependencies" "version"
-    ; clips names
-    "clips" "active" "assetPaths" "manifestAssetPath" "primPath" "templateAssetPath"
-    "templateEndTime" "templateStartTime" "templateStride" "times"
-    ; customData names
-    "customData" "apiSchemaAutoApplyTo" "apiSchemaOverridePropertyNames" "className" "extraPlugInfo"
-    "isUsdShadeContainer" "libraryName" "providesUsdShadeConnectableAPIBehavior"
-    "requiresUsdShadeEncapsulation" "skipCodeGeneration"
-    ; Layer metadata names
-    "colorConfiguration" "colorManagementSystem" "customLayerData" "defaultPrim" "doc" "endTimeCode"
-    "framesPerSecond" "owner" "startTimeCode" "subLayers"
-    ; Prim metadata
-    "instanceable"))
+; Keys of metadata
+(metadata_assignment
+  (identifier) @property)
 
-; Common attribute metadata
+(dictionary
+  (identifier) @property)
+
 (layer_offset
-  (identifier) @keyword
-  (#any-of? @keyword "offset" "scale"))
+  (identifier) @property)
 
 ; Docstrings in USD
 (metadata

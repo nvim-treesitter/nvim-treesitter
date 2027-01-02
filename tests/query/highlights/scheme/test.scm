@@ -25,4 +25,5 @@
 
 (add 'sym `(a ,b))
 ;^^^ @function.call
-;    ^^^^ @string.special.symbol
+;    ^ @punctuation.special
+;     ^^^ @string.special.symbol

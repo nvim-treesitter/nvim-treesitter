@@ -29,7 +29,13 @@
 
 (call_expression
   function: (member_expression
-    property: (property_identifier) @function.call))
+    property: (property_identifier) @function.method.call))
+
+(call_expression
+  function: (member_expression
+    object: (identifier) @_namespace
+    property: (property_identifier) @function.call)
+  (#any-of? @_namespace "az" "sys"))
 
 (user_defined_function
   name: (identifier) @function)
@@ -130,8 +136,10 @@
 
 ; Loops
 (for_statement
-  "for" @keyword.repeat
-  "in"
+  [
+    "for"
+    "in"
+  ] @keyword.repeat
   ":" @punctuation.delimiter)
 
 ; Keywords
@@ -140,7 +148,6 @@
   "output"
   "param"
   "resource"
-  "existing"
   "targetScope"
   "var"
   "test"
@@ -149,6 +156,8 @@
 "type" @keyword.type
 
 "func" @keyword.function
+
+"existing" @keyword.modifier
 
 "assert" @keyword.debug
 
@@ -181,7 +190,7 @@
 (nullable_type
   "?" @operator)
 
-"in" @keyword.operator
+(nullable_return_type) @operator
 
 ; Literals
 (string) @string
@@ -197,8 +206,6 @@
 ; Misc
 (compatible_identifier
   "?" @punctuation.special)
-
-(nullable_return_type) @punctuation.special
 
 [
   "{"
@@ -232,7 +239,6 @@
   (identifier) @variable)
 
 ; Comments
-[
-  (comment)
-  (diagnostic_comment)
-] @comment @spell
+(comment) @comment @spell
+
+(diagnostic_comment) @keyword.directive

@@ -65,8 +65,9 @@
 
 "_" @character.special
 
+"..." @punctuation.special
+
 [
-  (line)
   ;"async"
   "const"
   "defer"
@@ -95,7 +96,10 @@
   (true)
 ] @boolean
 
-(void) @constant.builtin
+[
+  (void)
+  (line)
+] @constant.builtin
 
 [
   "("
@@ -132,7 +136,6 @@
   (logical_operator)
   (unary_operator)
   "->"
-  "..."
   "="
   "?"
 ] @operator

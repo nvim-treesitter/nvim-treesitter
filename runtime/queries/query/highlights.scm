@@ -53,6 +53,9 @@
 
 "MISSING" @keyword
 
+(parameters
+  (identifier) @string)
+
 ((parameters
   (identifier) @number)
   (#lua-match? @number "^[-+]?%d+$"))

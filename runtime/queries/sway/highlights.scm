@@ -89,6 +89,9 @@
 (use_wildcard
   "*" @character.special)
 
+(remaining_field_pattern
+  ".." @character.special)
+
 [
   (string_literal)
   (raw_string_literal)
@@ -103,6 +106,9 @@
 ; Extraneous
 ; ---
 (self) @variable.builtin
+
+(storage
+  "storage" @variable.builtin)
 
 (field_initializer
   (field_identifier) @variable.member)
@@ -138,7 +144,13 @@
   "}"
 ] @punctuation.bracket
 
-"#" @punctuation.special
+[
+  "#"
+  "..."
+] @punctuation.special
+
+(base_field_initializer
+  ".." @punctuation.special)
 
 (type_arguments
   [
@@ -184,8 +196,6 @@
 
 [
   "as"
-  "mod"
-  "impl"
   "where"
   "for"
   "let"
@@ -218,11 +228,10 @@
   "yield"
 ] @keyword.return
 
-"use" @keyword.import
-
-(mod_item
-  "mod" @keyword.import
-  !body)
+[
+  "use"
+  "mod"
+] @keyword.import
 
 (use_as_clause
   "as" @keyword.import)
@@ -233,19 +242,23 @@
 [
   "struct"
   "enum"
-  "storage"
   "configurable"
   "type"
   "trait"
+  "impl"
+  "abi"
 ] @keyword.type
 
-[
-  "fn"
-  "abi"
-] @keyword.function
+(storage_item
+  "storage" @keyword.type)
 
-(abi_item
-  "abi" @keyword.type)
+(abstract_type
+  "impl" @keyword)
+
+(abi_instance_expression
+  "abi" @keyword.operator)
+
+"fn" @keyword.function
 
 [
   (mutable_specifier)
@@ -329,3 +342,26 @@
 
 (function_signature_item
   name: (identifier) @function)
+
+(impl_item
+  (declaration_list
+    (function_item
+      name: (identifier) @function.method)))
+
+(trait_item
+  (declaration_list
+    [
+      (function_item
+        name: (identifier) @function.method)
+      (function_signature_item
+        name: (identifier) @function.method)
+    ]))
+
+(abi_item
+  (declaration_list
+    [
+      (function_item
+        name: (identifier) @function.method)
+      (function_signature_item
+        name: (identifier) @function.method)
+    ]))

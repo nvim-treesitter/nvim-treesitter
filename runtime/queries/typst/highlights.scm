@@ -1,6 +1,9 @@
 ; punctuation
 "#" @punctuation.special
 
+(elude
+  ".." @punctuation.special)
+
 [
   ":"
   ";"
@@ -99,6 +102,10 @@
 (let
   pattern: (call
     item: (ident) @function))
+
+(let
+  pattern: (ident) @function
+  value: (lambda))
 
 (let
   pattern: (call

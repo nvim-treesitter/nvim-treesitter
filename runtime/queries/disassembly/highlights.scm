@@ -14,7 +14,7 @@
 
 (comment) @comment
 
-(instruction) @function
+(instruction) @function.builtin
 
 (memory_dump) @string
 

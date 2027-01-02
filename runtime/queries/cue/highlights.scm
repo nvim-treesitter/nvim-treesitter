@@ -30,7 +30,10 @@
 ] @keyword.conditional
 
 ; Repeats
-"for" @keyword.repeat
+[
+  "for"
+  "in"
+] @keyword.repeat
 
 (for_clause
   "_" @character.special)
@@ -41,8 +44,6 @@
 "try" @keyword.exception
 
 "func" @keyword.function
-
-"in" @keyword.operator
 
 ; Operators
 [
@@ -141,6 +142,13 @@
   "?"
 ] @punctuation.special
 
+(required
+  "!" @punctuation.special)
+
+; marks the default value
+(unary_expression
+  "*" @punctuation.special)
+
 (spread_expression
   "..." @punctuation.special)
 
@@ -156,9 +164,7 @@
 
 (float) @number.float
 
-(si_unit
-  (float)
-  (_) @string.special.symbol)
+(multiplier) @number
 
 (boolean) @boolean
 

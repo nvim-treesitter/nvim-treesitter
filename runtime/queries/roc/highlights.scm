@@ -82,7 +82,6 @@
   ":"
   "."
   (optional_access)
-  (optional_field)
 ] @punctuation.delimiter
 
 [
@@ -102,7 +101,6 @@
 [
   "="
   "&"
-  ".."
   (colon_equals)
   (double_colon)
   (default_value)
@@ -127,6 +125,11 @@
     "and"
     "or"
   ] @keyword.operator)
+
+[
+  ".."
+  (optional_field)
+] @punctuation.special
 
 [
   (wildcard_pattern)
@@ -208,6 +211,31 @@
     (identifier_pattern
       (identifier) @function))
   body: (anon_fun_expr))
+
+; functions in the block of a type
+(nominal_methods
+  (annotation_type_def
+    name: (annotation_pre_colon
+      (identifier) @function.method)
+    ":"
+    .
+    (function_type)))
+
+(nominal_methods
+  (annotation_type_def
+    name: (annotation_pre_colon
+      (identifier) @function.method)
+    ":"
+    .
+    (where_implements
+      type: (function_type))))
+
+(nominal_methods
+  (value_declaration
+    pattern: (decl_left
+      (identifier_pattern
+        (identifier) @function.method))
+    body: (anon_fun_expr)))
 
 ;----tags----
 (tag_name) @constructor
@@ -311,9 +339,6 @@
 
 (package_ref
   (string) @string.special.url)
-
-(import_file_expr
-  (string) @string.special.path)
 
 (const_pattern
   (string_pattern_capture)) @string

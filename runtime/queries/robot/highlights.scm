@@ -3,8 +3,9 @@
   (extra_text)
 ] @comment @spell
 
+(section_header) @markup.heading
+
 [
-  (section_header)
   (setting_statement)
   (keyword_setting)
   (test_case_setting)
@@ -39,6 +40,20 @@
   (list_variable)
   (dictionary_variable)
 ] @variable
+
+; Imports
+((setting_name) @keyword.import
+  (#any-of? @keyword.import
+    "Library" "library" "LIBRARY" "Resource" "resource" "RESOURCE" "Variables" "variables"
+    "VARIABLES"))
+
+(setting_statement
+  name: (setting_name) @_name
+  (arguments
+    .
+    (argument
+      (text_chunk) @string.special.path))
+  (#any-of? @_name "Resource" "resource" "RESOURCE" "Variables" "variables" "VARIABLES"))
 
 ; Control structures
 [

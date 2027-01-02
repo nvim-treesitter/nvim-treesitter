@@ -23,7 +23,10 @@
   "^="
 ] @operator
 
-"let" @keyword
+[
+  "let"
+  "as"
+] @keyword
 
 [
   "and"
@@ -66,8 +69,10 @@
   "export"
   "from"
   "import"
-  "as"
 ] @keyword.import
+
+(import_item
+  "as" @keyword.import)
 
 [
   "("
@@ -173,7 +178,10 @@
     (variable
       (identifier) @variable.parameter)))
 
-(ellipsis) @variable.parameter
+(ellipsis) @punctuation.special
 
 (type
   _ @type)
+
+(type
+  "?" @operator)

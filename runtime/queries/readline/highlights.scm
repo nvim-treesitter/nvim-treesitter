@@ -51,15 +51,15 @@
   (keymap_variable)
   (number_variable)
   (string_variable)
+  "version"
+  "term"
+  "mode"
 ] @variable.builtin
 
 [
   (bell_value)
   (edit_mode_value)
   (keymap_value)
-  "version"
-  "term"
-  "mode"
 ] @constant.builtin
 
 (number_value) @number

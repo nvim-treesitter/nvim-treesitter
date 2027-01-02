@@ -8,11 +8,14 @@
 ;-----------
 (property_identifier) @variable.member
 
-(shorthand_property_identifier) @variable.member
-
 (private_property_identifier) @variable.member
 
+(shorthand_property_identifier) @property
+
 (pair
+  key: (property_identifier) @property)
+
+(pair_pattern
   key: (property_identifier) @property)
 
 (object_pattern
@@ -32,6 +35,13 @@
 
 ((shorthand_property_identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+
+(new_expression
+  constructor: [
+    (identifier) @type
+    (member_expression
+      property: (property_identifier) @type)
+  ])
 
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin "arguments" "module" "console" "window" "document"))
@@ -137,11 +147,6 @@
   (#any-of? @function.builtin
     "eval" "isFinite" "isNaN" "parseFloat" "parseInt" "decodeURI" "decodeURIComponent" "encodeURI"
     "encodeURIComponent" "require"))
-
-; Constructor
-;------------
-(new_expression
-  constructor: (identifier) @constructor)
 
 ; Decorators
 ;----------
@@ -267,8 +272,9 @@
   "&&="
   "||="
   "??="
-  "..."
 ] @operator
+
+"..." @punctuation.special
 
 (binary_expression
   "/" @operator)
@@ -361,6 +367,10 @@
 
 "static" @keyword.modifier
 
+; static { }
+(class_static_block
+  "static" @keyword)
+
 "class" @keyword.type
 
 [
@@ -383,6 +393,9 @@
   "typeof"
 ] @keyword.operator
 
+(for_in_statement
+  "in" @keyword.repeat)
+
 [
   "throw"
   "try"
@@ -391,7 +404,10 @@
 ] @keyword.exception
 
 (export_statement
-  "default" @keyword)
+  "default" @keyword.import)
+
+(import_attribute
+  "with" @keyword.import)
 
 (switch_default
   "default" @keyword.conditional)

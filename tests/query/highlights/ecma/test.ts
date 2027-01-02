@@ -27,6 +27,7 @@ class H {
 function doSomething(options) {
   const {
     enable: on,
+    // <- @property
     //    ^ @punctuation.delimiter
   } = options
 }

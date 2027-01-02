@@ -43,7 +43,7 @@
 
 (attribute
   value: (id
-    (identifier) @constant))
+    (identifier) @string))
 
 (comment) @comment @spell
 

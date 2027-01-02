@@ -94,6 +94,9 @@
   "~"
 ] @operator
 
+(decl_method
+  "~" @punctuation.special)
+
 [
   "("
   ")"

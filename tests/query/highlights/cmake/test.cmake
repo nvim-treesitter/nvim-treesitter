@@ -23,6 +23,8 @@ endif()
 
 foreach(f IN LISTS SOURCES)
 # <- @keyword.repeat
+#         ^^ @keyword.repeat
+#            ^^^^^ @keyword.repeat
 endforeach()
 
 function(add_thing name)

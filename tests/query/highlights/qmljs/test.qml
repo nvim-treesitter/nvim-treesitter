@@ -8,21 +8,21 @@ Rectangle {
 //      ^^^^ @variable
     property int count: 0
 //  ^^^^^^^^ @keyword
-//               ^^^^^ @property
+//               ^^^^^ @variable.member
 //                      ^ @number
     signal activated(string name)
 //  ^^^^^^ @keyword
 //         ^^^^^^^^^ @function
     font.a.b: 2
-//  ^^^^ @property
-//       ^ @property
-//         ^ @property
+//  ^^^^ @variable.member
+//       ^ @variable.member
+//         ^ @variable.member
     width: 1.5
-//  ^^^^^ @property
+//  ^^^^^ @variable.member
 
     function add(n) {
 //  ^^^^^^^^ @keyword.function
-//           ^^^ @function
+//           ^^^ @function.method
         if (n === null) {
 //      ^^ @keyword.conditional
 //            ^^^ @operator

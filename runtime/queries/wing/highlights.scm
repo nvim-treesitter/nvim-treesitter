@@ -24,6 +24,11 @@
 (struct_field
   name: (identifier) @variable.member)
 
+(struct_literal_member
+  (identifier) @variable.member)
+
+(enum_field) @constant
+
 (class_definition
   name: (identifier) @type)
 
@@ -47,8 +52,6 @@
 
 (parameter_definition
   name: (identifier) @variable.parameter)
-
-(variadic) @variable.parameter.builtin
 
 (call
   caller: (reference
@@ -120,6 +123,8 @@
   "]"
 ] @punctuation.bracket
 
+(variadic) @punctuation.special
+
 (template_substitution
   [
     "{"
@@ -149,18 +154,18 @@
 [
   "as"
   "let"
-  "new"
-  (phase_specifier)
   "impl"
   "test"
   "extends"
   "lift"
   "defer"
-  (reassignable)
 ] @keyword
 
 (new_expression
   "new" @keyword.operator)
+
+(initializer
+  "new" @keyword.function)
 
 "bring" @keyword.import
 
@@ -196,6 +201,8 @@
   "internal"
   "extern"
   (static)
+  (phase_specifier)
+  (reassignable)
 ] @keyword.modifier
 
 "return" @keyword.return

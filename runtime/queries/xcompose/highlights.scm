@@ -15,7 +15,7 @@
 [
   (modifier)
   "None"
-] @keyword.modifier
+] @constant.builtin
 
 [
   "%L"

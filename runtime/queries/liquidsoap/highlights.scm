@@ -12,6 +12,7 @@
   "and"
   "or"
   "not"
+  "%typeof"
 ] @keyword.operator
 
 [
@@ -23,7 +24,6 @@
 (let_decoration) @keyword.modifier
 
 [
-  "open"
   "begin"
   "block_end"
   "let"
@@ -71,15 +71,20 @@
   "%else"
   "%endif"
   "%argsof"
-  "%typeof"
 ] @keyword.directive
 
 [
+  "open"
   "%include"
   "%include_extra"
 ] @keyword.import
 
 (encoder_name) @constant.builtin
+
+(spread
+  (op) @punctuation.special)
+
+"~" @punctuation.special
 
 (anonymous_argument
   (var) @variable.parameter)
@@ -101,7 +106,7 @@
 (app
   name: (var) @function.call)
 
-(method) @function.method
+(method) @variable.member
 
 (method_app
   name: (var) @function.method.call)

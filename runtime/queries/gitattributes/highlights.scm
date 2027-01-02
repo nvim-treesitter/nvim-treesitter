@@ -15,7 +15,7 @@
 
 (range_negation) @operator
 
-(character_class) @constant
+(character_class) @constant.builtin
 
 (class_range
   "-" @operator)

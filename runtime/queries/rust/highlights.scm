@@ -48,6 +48,20 @@
 (function_signature_item
   (identifier) @function)
 
+(impl_item
+  (declaration_list
+    (function_item
+      name: (identifier) @function.method)))
+
+(trait_item
+  (declaration_list
+    [
+      (function_item
+        name: (identifier) @function.method)
+      (function_signature_item
+        name: (identifier) @function.method)
+    ]))
+
 (parameter
   (identifier) @variable.parameter)
 
@@ -187,12 +201,7 @@
   (#any-of? @constant.builtin "Some" "None" "Ok" "Err"))
 
 ; Macro definitions
-"$" @function.macro
-
 (metavariable) @function.macro
-
-(macro_definition
-  "macro_rules!" @function.macro)
 
 ; Attributes
 (attribute_item
@@ -237,19 +246,13 @@
 (char_literal) @character
 
 ; Keywords
-[
-  "use"
-  "mod"
-] @keyword.import
+"use" @keyword.import
 
 (use_as_clause
   "as" @keyword.import)
 
 [
-  "impl"
   "let"
-  "move"
-  "unsafe"
   "where"
 ] @keyword
 
@@ -259,7 +262,16 @@
   "union"
   "trait"
   "type"
+  "impl"
+  "mod"
 ] @keyword.type
+
+(abstract_type
+  "impl" @keyword)
+
+(mod_item
+  "mod" @keyword.import
+  !body)
 
 [
   "async"
@@ -279,6 +291,8 @@
   "dyn"
   "extern"
   "default"
+  "move"
+  "unsafe"
 ] @keyword.modifier
 
 (extern_crate_declaration
@@ -290,6 +304,18 @@
 (const_item
   "const" @keyword)
 
+(const_parameter
+  "const" @keyword)
+
+(const_block
+  "const" @keyword)
+
+(static_item
+  "static" @keyword)
+
+(unsafe_block
+  "unsafe" @keyword)
+
 (lifetime
   [
     "'"
@@ -300,7 +326,10 @@
   (identifier) @attribute.builtin
   (#any-of? @attribute.builtin "static" "_"))
 
-"fn" @keyword.function
+[
+  "fn"
+  "macro_rules!"
+] @keyword.function
 
 [
   "return"
@@ -352,6 +381,9 @@
 (for_expression
   "for" @keyword.repeat)
 
+(visibility_modifier
+  "in" @keyword.modifier)
+
 ; Operators
 [
   "!"
@@ -369,7 +401,6 @@
   "-="
   ".."
   "..="
-  "..."
   "/"
   "/="
   "<"
@@ -397,14 +428,18 @@
 (remaining_field_pattern
   ".." @character.special)
 
-(range_pattern
-  [
-    ".."
-    "..="
-    "..."
-  ] @character.special)
-
 ; Punctuation
+[
+  "$"
+  "..."
+] @punctuation.special
+
+(range_pattern
+  "..." @operator)
+
+(base_field_initializer
+  ".." @punctuation.special)
+
 [
   "("
   ")"
@@ -465,21 +500,6 @@
 
 (never_type
   "!" @type.builtin)
-
-(macro_invocation
-  macro: (identifier) @_identifier @keyword.exception
-  "!" @keyword.exception
-  (#eq? @_identifier "panic"))
-
-(macro_invocation
-  macro: (identifier) @_identifier @keyword.debug
-  "!" @keyword.debug
-  (#contains? @_identifier "assert"))
-
-(macro_invocation
-  macro: (identifier) @_identifier @keyword.debug
-  "!" @keyword.debug
-  (#eq? @_identifier "dbg"))
 
 ; Comments
 [

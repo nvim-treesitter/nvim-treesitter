@@ -117,17 +117,14 @@
   (jmp_label)
 ] @label
 
-; Operators
-(opcode) @keyword.operator
+; Instructions
+(opcode) @function.builtin
 
 ((opcode) @keyword.return
   (#lua-match? @keyword.return "^return"))
 
 ((opcode) @keyword.conditional
   (#lua-match? @keyword.conditional "^if"))
-
-((opcode) @keyword.conditional
-  (#lua-match? @keyword.conditional "^cmp"))
 
 ((opcode) @keyword.exception
   (#lua-match? @keyword.exception "^throw"))
@@ -153,13 +150,6 @@
   ".end param"
   ".parameter"
   ".end parameter"
-  ".source"
-  ".line"
-  ".locals"
-  ".local"
-  ".end local"
-  ".restart local"
-  ".registers"
   ".packed-switch"
   ".end packed-switch"
   ".sparse-switch"
@@ -167,9 +157,20 @@
   ".array-data"
   ".end array-data"
   ".enum"
+] @keyword
+
+; information for the assembler and the debugger
+[
+  ".source"
+  ".line"
+  ".locals"
+  ".local"
+  ".end local"
+  ".restart local"
+  ".registers"
   (prologue_directive)
   (epilogue_directive)
-] @keyword
+] @keyword.directive
 
 [
   ".method"
@@ -194,7 +195,7 @@
 
 (character) @character
 
-"L" @character.special
+"L" @punctuation.special
 
 (number) @number
 

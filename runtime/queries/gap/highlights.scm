@@ -58,6 +58,9 @@
 ; Literals
 (bool) @boolean
 
+(bool
+  "fail" @constant.builtin)
+
 (integer) @number
 
 (float) @number.float
@@ -122,7 +125,6 @@
   ">"
   ">="
   ".."
-  (ellipsis)
 ] @operator
 
 (help_statement
@@ -132,6 +134,7 @@
 [
   "atomic"
   "local"
+  "rec"
   (quit_statement)
 ] @keyword
 
@@ -147,8 +150,6 @@
   "not"
   "or"
 ] @keyword.operator
-
-"rec" @keyword.type
 
 [
   "readonly"
@@ -206,6 +207,8 @@
   "{"
   "}"
 ] @punctuation.bracket
+
+(ellipsis) @punctuation.special
 
 (help_statement
   "?" @punctuation.special)

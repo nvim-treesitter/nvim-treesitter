@@ -40,9 +40,9 @@
 ; Especial entries
 ((entry
   key: (identifier) @_key
-  value: (string) @type)
+  value: (string) @constant.builtin)
   (#eq? @_key "Type")
-  (#any-of? @type "Application" "Link" "Directory"))
+  (#any-of? @constant.builtin "Application" "Link" "Directory"))
 
 ((entry
   key: (identifier) @_key

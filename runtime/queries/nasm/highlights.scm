@@ -49,7 +49,7 @@
   "}"
 ] @punctuation.bracket
 
-(instruction_prefix) @keyword
+(instruction_prefix) @keyword.modifier
 
 (actual_instruction
   instruction: (word) @function.builtin)
@@ -96,11 +96,10 @@
   (preproc_line)
   (preproc_clear)
   (preproc_if)
+  (preproc_rep_loop)
 ] @keyword.directive
 
 (preproc_include) @keyword.import
-
-(preproc_rep_loop) @keyword.repeat
 
 [
   (preproc_def)
@@ -122,14 +121,7 @@
 (preproc_multiline_macro
   name: (word) @function.macro)
 
-[
-  (pseudo_instruction_dx)
-  (pseudo_instruction_resx)
-  (pseudo_instruction_incbin_command)
-  (pseudo_instruction_equ_command)
-  (pseudo_instruction_times_prefix)
-  (pseudo_instruction_alignx_macro)
-] @function
+(pseudo_instruction_incbin_command) @keyword.import
 
 [
   (assembl_directive_target)
@@ -156,6 +148,11 @@
   (assembl_directive_primitive_sectalign)
   (assembl_directive_primitive_warning)
   (assembl_directive_primitive_map)
-] @keyword
+  (pseudo_instruction_dx)
+  (pseudo_instruction_resx)
+  (pseudo_instruction_equ_command)
+  (pseudo_instruction_times_prefix)
+  (pseudo_instruction_alignx_macro)
+] @keyword.directive
 
 (comment) @comment @spell

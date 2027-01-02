@@ -4,8 +4,8 @@
 ] @punctuation.bracket
 
 [
-  "^"
   "="
+  ".."
 ] @operator
 
 [
@@ -18,23 +18,27 @@
 
 [
   "#"
-  ".."
+  "^"
   "*"
 ] @punctuation.special
 
 ; Entities
 [
   "Profile"
-  "Alias"
   "Extension"
-  "Invariant"
-  "Instance"
   "ValueSet"
   "CodeSystem"
-  "Mapping"
   "Logical"
   "Resource"
-  "RuleSet"
+] @keyword.type
+
+"RuleSet" @keyword.function
+
+[
+  "Alias"
+  "Invariant"
+  "Instance"
+  "Mapping"
 ] @keyword
 
 ; Metadata Keywords
@@ -64,16 +68,21 @@
   "exclude"
   "where"
   "system"
-  "exactly"
-] @keyword
-
-[
-  "and"
-  "or"
   "contains"
   "only"
   "obeys"
-] @keyword.operator
+  "and"
+  "or"
+] @keyword
+
+"exactly" @keyword.modifier
+
+; Conditions of a filter, as opposed to lists of items
+(vs_filter_list
+  [
+    "and"
+    "or"
+  ] @keyword.operator)
 
 ; Types
 [
@@ -94,11 +103,12 @@
 (multiline_string) @string
 
 ; Constants
-(strength_value) @constant
+[
+  (strength_value)
+  (flag)
+] @constant.builtin
 
 (bool) @boolean
-
-(flag) @constant
 
 ; Special Params
 (code_value) @variable.parameter

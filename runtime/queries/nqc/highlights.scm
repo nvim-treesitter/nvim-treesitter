@@ -4,10 +4,12 @@
 
 "until" @keyword.repeat
 
+"acquire" @keyword
+
+"catch" @keyword.exception
+
 [
-  "acquire"
   "monitor"
-  "catch"
   "start"
   "stop"
 ] @keyword.coroutine

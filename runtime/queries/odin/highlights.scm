@@ -11,6 +11,12 @@
   "using"
 ] @keyword.import
 
+(field
+  "using" @keyword.modifier)
+
+(parameter
+  "using" @keyword.modifier)
+
 ; Keywords
 [
   "foreign"
@@ -20,6 +26,9 @@
   "matrix"
   "where"
 ] @keyword
+
+(import_declaration
+  "foreign" @keyword.import)
 
 [
   "struct"
@@ -136,6 +145,10 @@
 (call_expression
   function: (identifier) @function.call)
 
+(selector_call_expression
+  (_
+    function: (identifier) @function.method.call))
+
 ; Types
 (type
   (identifier) @type)
@@ -149,8 +162,6 @@
     "f16le" "f32le" "f64le" "f16be" "f32be" "f64be" "complex32" "complex64" "complex128"
     "complex_float" "complex_double" "quaternion64" "quaternion128" "quaternion256" "rune" "string"
     "cstring" "rawptr" "typeid" "any"))
-
-"..." @type.builtin
 
 (struct_declaration
   (identifier) @type
@@ -244,6 +255,9 @@
   (identifier) @attribute
   "="?)
 
+(attribute
+  "@" @attribute)
+
 ; Labels
 (label_statement
   (identifier) @label
@@ -325,6 +339,13 @@
   "auto_cast"
 ] @keyword.operator
 
+(for_statement
+  "in" @keyword.repeat)
+
+(switch_statement
+  (in_expression
+    "in" @keyword.conditional))
+
 ; Punctuation
 [
   "{"
@@ -351,9 +372,15 @@
 ] @punctuation.delimiter
 
 [
-  "@"
   "$"
+  "..."
 ] @punctuation.special
+
+(variadic_type
+  ".." @punctuation.special)
+
+(variadic_expression
+  ".." @punctuation.special)
 
 ; Comments
 [

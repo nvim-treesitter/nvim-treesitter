@@ -30,8 +30,8 @@
 ((identifier) @function.call
   (#lua-match? @function.call "^:"))
 
-; Keywords
-(opcode) @keyword
+; Instructions
+(opcode) @function.builtin
 
 ; Labels
 (label
@@ -47,7 +47,7 @@
 (raw_ascii) @string
 
 (hex_literal
-  "#" @string.special.symbol
+  "#" @punctuation.special
   (hex_lit_value) @number)
 
 (number) @number

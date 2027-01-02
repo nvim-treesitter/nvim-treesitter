@@ -22,7 +22,6 @@
   ","
   "."
   ":"
-  "?"
   "->"
 ] @punctuation.delimiter
 
@@ -72,6 +71,7 @@
   "||"
   "||="
   ".."
+  "?"
 ] @operator
 
 ; constructor
@@ -131,11 +131,6 @@
 ; string.escape
 ; -------------
 (escape_sequence) @string.escape
-
-; string.special.path
-; -------------------
-(import
-  name: (string) @string.special.path)
 
 ; boolean
 ; -------
@@ -204,7 +199,13 @@
   "fun"
   "native"
   "asm"
+  "init"
+  "receive"
+  "external"
 ] @keyword.function
+
+(bounced_function
+  "bounced" @keyword.function)
 
 ; keyword.operator
 ; ----------------
@@ -287,18 +288,6 @@
 
 ; function.method
 ; ---------------
-(init_function
-  "init" @function.method)
-
-(receive_function
-  "receive" @function.method)
-
-(bounced_function
-  "bounced" @function.method)
-
-(external_function
-  "external" @function.method)
-
 (storage_function
   name: (identifier) @function.method)
 
@@ -314,7 +303,7 @@
 
 ; asm-specific
 ; ------------
-(tvm_instruction) @function.call
+(tvm_instruction) @function.builtin
 
 (asm_integer) @number
 

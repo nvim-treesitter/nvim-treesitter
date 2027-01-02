@@ -45,7 +45,11 @@
 (symbol) @variable
 
 ((symbol) @variable.builtin
-  (#any-of? @variable.builtin "..." "."))
+  (#eq? @variable.builtin "."))
+
+; Ellipsis in patterns and templates
+((symbol) @character.special
+  (#eq? @character.special "..."))
 
 ; procedure
 (list
@@ -95,15 +99,20 @@
 
 ((symbol) @keyword
   (#any-of? @keyword
-    "define" "begin" "define-syntax" "=>" "let" "let*" "let-syntax" "let-values" "let*-values"
-    "letrec" "letrec*" "letrec-syntax" "set!" "syntax-rules" "identifier-syntax" "quote" "unquote"
-    "quote-splicing" "quasiquote" "unquote-splicing" "delay" "rename" "only" "except" "prefix"))
+    "define" "define-values" "begin" "=>" "let" "let*" "let-values" "let*-values" "letrec" "letrec*"
+    "parameterize" "set!"))
+
+((symbol) @function.macro
+  (#any-of? @function.macro
+    "delay" "identifier-syntax" "quasiquote" "quote" "quote-splicing" "syntax-rules" "unquote"
+    "unquote-splicing"))
 
 ((symbol) @keyword.conditional
   (#any-of? @keyword.conditional "if" "cond" "case" "when" "unless" "else"))
 
 ((symbol) @keyword.function
-  (#any-of? @keyword.function "lambda" "λ"))
+  (#any-of? @keyword.function
+    "lambda" "λ" "case-lambda" "define-syntax" "let-syntax" "letrec-syntax"))
 
 ((symbol) @keyword.operator
   (#any-of? @keyword.operator "and" "or"))
@@ -115,10 +124,10 @@
   (#eq? @keyword.debug "assert"))
 
 ((symbol) @keyword.type
-  (#eq? @keyword.type "library"))
+  (#any-of? @keyword.type "define-library" "define-record-type" "library"))
 
 ((symbol) @keyword.import
-  (#any-of? @keyword.import "import" "export"))
+  (#any-of? @keyword.import "import" "export" "except" "only" "prefix" "rename"))
 
 ; builtin procedures
 ; procedures in R5RS and R6RS but not in R6RS-lib
@@ -180,11 +189,11 @@
 
 ; quoted symbols
 (quote
-  "'" @string.special.symbol
+  "'" @punctuation.special
   (symbol) @string.special.symbol)
 
 (syntax_quote
-  "#'" @string.special.symbol
+  "#'" @punctuation.special
   (symbol) @string.special.symbol)
 
 (list

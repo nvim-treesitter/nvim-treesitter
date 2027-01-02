@@ -12,10 +12,9 @@
 
 "." @punctuation.delimiter
 
-[
-  ".."
-  "="
-] @operator
+"=" @operator
+
+".." @punctuation.special
 
 (input) @variable
 

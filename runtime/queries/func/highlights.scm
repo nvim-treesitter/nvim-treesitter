@@ -1,8 +1,6 @@
 ; Include
 "#include" @keyword.import
 
-(include_path) @string.special.path
-
 ; Preproc
 "#pragma" @keyword.directive
 
@@ -131,6 +129,7 @@
 ; Literals
 [
   (string)
+  (include_path)
   (asm_instruction)
 ] @string
 
@@ -142,6 +141,12 @@
 (number) @number
 
 ; Punctuation
+(method_call
+  [
+    "."
+    "~"
+  ] @punctuation.delimiter)
+
 [
   "{"
   "}"

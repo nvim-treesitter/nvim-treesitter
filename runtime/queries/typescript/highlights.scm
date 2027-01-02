@@ -2,9 +2,6 @@
 
 "require" @keyword.import
 
-(import_require_clause
-  source: (string) @string.special.url)
-
 [
   "implements"
   "asserts"
@@ -20,6 +17,30 @@
   "module"
 ] @keyword.type
 
+(import_statement
+  [
+    "type"
+    "typeof"
+  ] @keyword.import)
+
+(import_specifier
+  [
+    "type"
+    "typeof"
+  ] @keyword.import)
+
+(import_attribute
+  "assert" @keyword.import)
+
+(export_statement
+  [
+    "type"
+    "namespace"
+  ] @keyword.import)
+
+(export_specifier
+  "type" @keyword.import)
+
 [
   "keyof"
   "satisfies"
@@ -32,8 +53,15 @@
 (mapped_type_clause
   "as" @keyword.operator)
 
+(construct_signature
+  "new" @keyword.function)
+
+(constructor_type
+  "new" @keyword.function)
+
 [
   "abstract"
+  "accessor"
   "declare"
   "private"
   "protected"
@@ -47,6 +75,13 @@
 
 (type_parameter
   "const" @keyword.modifier)
+
+; enum members
+(enum_body
+  name: (property_identifier) @constant)
+
+(enum_assignment
+  name: (property_identifier) @constant)
 
 ; types
 (type_identifier) @type
@@ -84,12 +119,6 @@
     "|}"
   ] @punctuation.bracket)
 
-(union_type
-  "|" @punctuation.delimiter)
-
-(intersection_type
-  "&" @punctuation.delimiter)
-
 (type_annotation
   ":" @punctuation.delimiter)
 
@@ -126,7 +155,7 @@
   "?" @punctuation.special)
 
 (optional_type
-  "?" @punctuation.special)
+  "?" @operator)
 
 (public_field_definition
   [
@@ -135,7 +164,7 @@
   ] @punctuation.special)
 
 (flow_maybe_type
-  "?" @punctuation.special)
+  "?" @operator)
 
 (template_type
   [

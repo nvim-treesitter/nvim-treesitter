@@ -66,28 +66,32 @@ body: (_
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin "checkpoints" "config" "gather" "rules" "scatter" "workflow"))
 
-; References to directive labels in wildcard interpolations
+; References to directives in wildcard interpolations
 ; the #any-of? queries are moved above the #has-ancestor? queries to
 ; short-circuit the potentially expensive tree traversal, if possible
 ; see:
 ; https://github.com/nvim-treesitter/nvim-treesitter/pull/4302#issuecomment-1685789790
-; directive labels in wildcard context
+; directives in wildcard context
 ((wildcard
-  (identifier) @label)
-  (#any-of? @label "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards"))
+  (identifier) @variable.builtin)
+  (#any-of? @variable.builtin
+    "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards"))
 
 ((wildcard
   (attribute
-    object: (identifier) @label))
-  (#any-of? @label "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards"))
+    object: (identifier) @variable.builtin))
+  (#any-of? @variable.builtin
+    "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards"))
 
 ((wildcard
   (subscript
-    value: (identifier) @label))
-  (#any-of? @label "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards"))
+    value: (identifier) @variable.builtin))
+  (#any-of? @variable.builtin
+    "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards"))
 
-; directive labels in block context (eg. within 'run:')
-((identifier) @label
-  (#any-of? @label "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards")
-  (#has-ancestor? @label "directive")
-  (#has-ancestor? @label "block"))
+; directives in block context (eg. within 'run:')
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin
+    "input" "jobid" "log" "output" "params" "resources" "rule" "threads" "wildcards")
+  (#has-ancestor? @variable.builtin "directive")
+  (#has-ancestor? @variable.builtin "block"))

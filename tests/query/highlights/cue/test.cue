@@ -34,5 +34,5 @@ let limit = 10
 	}
 	list: [for x in [1, 2] {x}]
 //      ^^^ @keyword.repeat
-//            ^^ @keyword.operator
+//            ^^ @keyword.repeat
 }

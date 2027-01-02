@@ -30,7 +30,7 @@ fun name(arg1,
 #                        ^ punctuation.delimiter
          arg3...)
 #        ^ variable.parameter
-#            ^ operator
+#            ^ punctuation.special
 #               ^ punctuation.bracket
 {
 # <- punctuation.bracket

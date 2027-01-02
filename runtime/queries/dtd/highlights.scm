@@ -54,7 +54,7 @@
 ; Parsed entity declaration
 (PEDecl
   "ENTITY" @keyword.directive.define
-  "%" @operator
+  "%" @punctuation.special
   (Name) @function.macro)
 
 (PEDecl
@@ -139,10 +139,11 @@
   "="
 ] @operator
 
-; Misc
+; Conditional sections
 [
   "INCLUDE"
   "IGNORE"
-] @keyword.import
+] @keyword.directive
 
+; Misc
 (Comment) @comment @spell

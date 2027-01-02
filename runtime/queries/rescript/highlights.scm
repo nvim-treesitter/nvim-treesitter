@@ -22,11 +22,12 @@
   (polyvar_identifier)
 ] @constructor
 
-(record_type_field
-  (property_identifier) @variable.member)
-
-(record_field
-  (property_identifier) @property)
+[
+  (record_type_field
+    (property_identifier) @variable.member)
+  (record_field
+    (property_identifier) @variable.member)
+]
 
 (object
   (field
@@ -50,6 +51,11 @@
     (value_identifier) @variable.member))
 
 (record_pattern
+  (value_identifier) @variable.member)
+
+(record_pattern
+  ":"
+  .
   (value_identifier) @variable)
 
 (labeled_argument
@@ -115,6 +121,8 @@
 
 (parameter
   (record_pattern
+    ":"
+    .
     (value_identifier) @variable.parameter))
 
 ((value_identifier) @character.special
@@ -132,6 +140,10 @@
 
 (call_expression
   function: (value_identifier) @function.call)
+
+(call_expression
+  function: (value_identifier) @function.builtin
+  (#eq? @function.builtin "raise"))
 
 ; highlight the right-hand side of a pipe operator as a function call
 (pipe_expression
@@ -175,17 +187,13 @@
   "of" @keyword.type)
 
 [
-  "with"
-  "as"
-] @keyword.operator
-
-[
   "and"
   "external"
   "let"
-  "await"
   "lazy"
   "constraint"
+  "with"
+  "as"
 ] @keyword
 
 "assert" @keyword.debug
@@ -210,10 +218,6 @@
   "try"
   "catch"
 ] @keyword.exception
-
-(call_expression
-  function: (value_identifier) @keyword.exception
-  (#eq? @keyword.exception "raise"))
 
 [
   "for"

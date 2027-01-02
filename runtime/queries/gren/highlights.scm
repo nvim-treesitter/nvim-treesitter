@@ -23,6 +23,15 @@
   (exposing)
 ] @keyword.import
 
+(as_clause
+  (as) @keyword.import)
+
+(module_declaration
+  (port) @keyword.modifier)
+
+(port_annotation
+  (port) @keyword.function)
+
 ; Operators
 [
   (backslash)
@@ -73,14 +82,44 @@
 (char_constant_expr
   (regular_string_part) @character)
 
+; Names in definitions without parameters are variables, unless they have a function type
 (type_annotation
-  (lower_case_identifier) @function)
+  (lower_case_identifier) @variable)
+
+(function_declaration_left
+  (lower_case_identifier) @variable)
+
+(type_annotation
+  name: (lower_case_identifier) @function
+  typeExpression: (type_expression
+    (arrow)))
+
+((type_annotation
+  name: (lower_case_identifier) @_name
+  typeExpression: (type_expression
+    (arrow)))
+  .
+  (value_declaration
+    functionDeclarationLeft: (function_declaration_left
+      (lower_case_identifier) @function))
+  (#eq? @function @_name))
 
 (port_annotation
   (lower_case_identifier) @function)
 
 (function_declaration_left
-  (lower_case_identifier) @function)
+  .
+  (lower_case_identifier) @function
+  .
+  _)
+
+(value_declaration
+  functionDeclarationLeft: (function_declaration_left
+    (lower_case_identifier) @function)
+  .
+  (eq)
+  .
+  (anonymous_function_expr))
 
 (function_call_expr
   target: (value_expr
@@ -105,12 +144,7 @@
 (lower_pattern) @variable
 
 (function_declaration_left
-  [
-    (lower_pattern) @variable.parameter
-    (record_pattern
-      (record_pattern_field
-        (lower_pattern) @variable.parameter))
-  ])
+  (lower_pattern) @variable.parameter)
 
 [
   (function_declaration_left
@@ -119,9 +153,6 @@
         (lower_pattern) @variable.parameter
         (union_pattern
           (lower_pattern) @variable.parameter)
-        (record_pattern
-          (record_pattern_field
-            (lower_pattern) @variable.parameter))
       ]))
   (anonymous_function_expr
     param: (pattern
@@ -129,11 +160,20 @@
         (lower_pattern) @variable.parameter
         (union_pattern
           (lower_pattern) @variable.parameter)
-        (record_pattern
-          (record_pattern_field
-            (lower_pattern) @variable.parameter))
       ]))
 ]
+
+(record_pattern_field
+  [
+    (lower_pattern)
+    (lower_case_identifier)
+  ] @variable.member)
+
+(field
+  name: (lower_case_identifier) @variable.member)
+
+(field_type
+  name: (lower_case_identifier) @variable.member)
 
 (record_base_identifier) @variable
 

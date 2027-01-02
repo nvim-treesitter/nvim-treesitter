@@ -18,9 +18,10 @@
   (bracket_char_escaped)
 ] @string.escape
 
-(negation) @punctuation.special
-
-(bracket_negation) @operator
+[
+  (negation)
+  (bracket_negation)
+] @operator
 
 ; bracket expressions
 [

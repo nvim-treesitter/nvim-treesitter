@@ -30,6 +30,9 @@
   "use"
 ] @keyword.import
 
+(include_statement
+  (filename) @string)
+
 (included_items
   "only" @keyword.import)
 
@@ -38,11 +41,10 @@
   [
     "all"
     "none"
-  ] @keyword)
+  ] @keyword.import)
 
 ; Keywords
 [
-  "attributes"
   "associate"
   "block"
   "call"
@@ -55,6 +57,8 @@
   "enumerator"
   "equivalence"
   "extends"
+  "final"
+  "generic"
   "goto"
   "implicit"
   "namelist"
@@ -77,6 +81,8 @@
   "endsubmodule"
   "interface"
   "endinterface"
+  "program"
+  "endprogram"
 ] @keyword.type
 
 (implicit_statement
@@ -97,6 +103,7 @@
 [
   "abstract"
   "allocatable"
+  "attributes"
   "automatic"
   "bind"
   "constant"
@@ -106,8 +113,6 @@
   "dimension"
   "external"
   "family"
-  "final"
-  "generic"
   "global"
   "grid_global"
   "host"
@@ -145,6 +150,12 @@
   "out"
 ] @keyword.modifier
 
+(use_statement
+  [
+    "intrinsic"
+    "non_intrinsic"
+  ] @keyword.import)
+
 ; Labels
 [
   (statement_label)
@@ -153,14 +164,27 @@
 
 [
   "endfunction"
-  "endprogram"
   "endprocedure"
   "endsubroutine"
   "function"
   "procedure"
-  "program"
   "subroutine"
 ] @keyword.function
+
+[
+  (operator
+    "operator" @keyword.function)
+  (assignment
+    "assignment" @keyword.function)
+]
+
+(included_items
+  [
+    (operator
+      "operator" @keyword.import)
+    (assignment
+      "assignment" @keyword.import)
+  ])
 
 [
   "result"
@@ -185,6 +209,21 @@
 
 (end_module_procedure_statement
   (name) @function)
+
+; type-bound procedures
+(derived_type_procedures
+  (procedure_statement
+    [
+      (method_name) @function.method
+      (binding
+        (binding_name
+          (identifier) @function.method))
+    ]))
+
+(generic_statement
+  (binding_list
+    (binding_name
+      (identifier) @function.method)))
 
 (subroutine_call
   (identifier) @function.call)
@@ -292,6 +331,8 @@
     "end" @keyword.type)
   (end_submodule_statement
     "end" @keyword.type)
+  (end_program_statement
+    "end" @keyword.type)
   (end_type_statement
     "end" @keyword.type)
 ]
@@ -300,8 +341,6 @@
   (end_function_statement
     "end" @keyword.function)
   (end_module_procedure_statement
-    "end" @keyword.function)
-  (end_program_statement
     "end" @keyword.function)
   (end_subroutine_statement
     "end" @keyword.function)
@@ -335,6 +374,19 @@
 ; Properties
 (derived_type_member_expression
   (type_member) @variable.member)
+
+(subroutine_call
+  (derived_type_member_expression
+    (type_member) @function.method.call))
+
+; Enumerators
+(enumerator_statement
+  [
+    (identifier) @constant
+    (init_declarator
+      .
+      (identifier) @constant)
+  ])
 
 ; Operators
 [

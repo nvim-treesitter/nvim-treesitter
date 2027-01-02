@@ -61,10 +61,10 @@
 
 (object_value
   (object_field
-    (name) @property))
+    (name) @variable.member))
 
 (enum_value
-  (name) @property)
+  (name) @constant)
 
 ; Variable Definitions and Arguments
 ;-----------------------------------
@@ -110,10 +110,10 @@
 (comment) @comment @spell
 
 (directive_location
-  (executable_directive_location) @type.builtin)
+  (executable_directive_location) @constant.builtin)
 
 (directive_location
-  (type_system_directive_location) @type.builtin)
+  (type_system_directive_location) @constant.builtin)
 
 ; Keywords
 ;----------
@@ -122,13 +122,13 @@
   "mutation"
   "subscription"
   "fragment"
-  "extend"
   "directive"
   "schema"
   "on"
-  "repeatable"
   "implements"
 ] @keyword
+
+"repeatable" @keyword.modifier
 
 [
   "enum"
@@ -137,6 +137,7 @@
   "interface"
   "scalar"
   "input"
+  "extend"
 ] @keyword.type
 
 ; Punctuation
@@ -150,7 +151,10 @@
   "}"
 ] @punctuation.bracket
 
-"=" @operator
+[
+  "="
+  "!"
+] @operator
 
 "|" @punctuation.delimiter
 
@@ -159,5 +163,3 @@
 ":" @punctuation.delimiter
 
 "..." @punctuation.special
-
-"!" @punctuation.special

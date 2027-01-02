@@ -26,7 +26,7 @@
   (orientation_value)
   (cursor_value)
   "inherit"
-] @keyword
+] @constant.builtin
 
 (url_image
   "url" @function.builtin)
@@ -80,12 +80,9 @@
   (angle_unit)
   (integer_distance_unit)
   (float_distance_unit)
-] @string
+] @number
 
 (percentage) @number
-
-(percentage
-  "%" @string)
 
 (global_selector) @character.special
 
@@ -96,7 +93,7 @@
     "normal"
     "selected"
     "alternate"
-  ] @attribute)
+  ] @keyword.modifier)
 
 (id_selector_state
   [
@@ -111,7 +108,7 @@
   "#" @punctuation.special)
 
 (named_color
-  (identifier) @string.special)
+  (identifier) @constant.builtin)
 
 (named_color
   "/" @operator)

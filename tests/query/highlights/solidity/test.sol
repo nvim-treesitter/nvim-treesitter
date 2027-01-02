@@ -8,6 +8,7 @@ pragma solidity >=0.7.0 <0.9.0;
 
 import * as something from "anotherFile";
 // ^     ^            ^ @keyword.import
+//                         ^ @string
 
 /// @title Voting with delegation.
 // <- @comment
@@ -50,7 +51,7 @@ contract Ballot {
 
     /// Create a new ballot to choose one of `proposalNames`.
     constructor(bytes32[] memory proposalNames) {
-//  ^ @constructor
+//  ^ @keyword.function
         chairperson = msg.sender;
         voters[chairperson].weight = 1;
 
@@ -75,7 +76,7 @@ contract Ballot {
     // May only be called by `chairperson`.
     function giveRightToVote(address voter) external {
 //  ^ @keyword.function
-//           ^ @function
+//           ^ @function.method
 //                                   ^ @variable.parameter
         // If the first argument of `require` evaluates
         // to `false`, execution terminates and all

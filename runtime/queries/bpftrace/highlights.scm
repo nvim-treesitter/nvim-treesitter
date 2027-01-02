@@ -116,8 +116,9 @@
 [
   "config"
   "let"
-  "macro"
 ] @keyword
+
+"macro" @keyword.function
 
 [
   "offsetof"

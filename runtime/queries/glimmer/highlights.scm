@@ -1,12 +1,6 @@
 ; === Tag Names ===
-; Tags that start with a lower case letter are HTML tags
-; We'll also use this highlighting for named blocks (which start with `:`)
-((tag_name) @tag
-  (#lua-match? @tag "^:?[%l]"))
-
-; Tags that start with a capital letter are Glimmer components
-((tag_name) @constructor
-  (#lua-match? @constructor "^%u"))
+; HTML tags, components, and named blocks (which start with `:`)
+(tag_name) @tag
 
 (attribute_name) @tag.attribute
 
@@ -161,6 +155,12 @@
 
 (block_params
   "as" @keyword)
+
+((block_statement_start
+  path: (identifier) @_path
+  (block_params
+    "as" @keyword.repeat))
+  (#any-of? @_path "each" "each-in"))
 
 (block_params
   "|" @punctuation.bracket)

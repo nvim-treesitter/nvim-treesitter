@@ -1,4 +1,9 @@
-"source" @keyword.import
+[
+  "source"
+  "osource"
+  "rsource"
+  "orsource"
+] @keyword.import
 
 [
   "mainmenu"
@@ -13,9 +18,12 @@
   "default"
   "range"
   "help"
+] @keyword
+
+[
   (optional)
   (modules)
-] @keyword
+] @keyword.modifier
 
 [
   "if"
@@ -102,8 +110,5 @@
 
 (menu
   name: (string) @markup.heading)
-
-(source
-  (string) @string.special.path)
 
 (comment) @comment @spell

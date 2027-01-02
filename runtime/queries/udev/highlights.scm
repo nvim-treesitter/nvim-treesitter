@@ -17,13 +17,15 @@
   _ @variable.builtin)
   (#set! priority 101))
 
+(system_const) @variable.builtin
+
 [
-  (system_const)
   (run_type)
   (import_type)
-  (kernel_param)
   (seclabel)
-] @attribute
+] @constant.builtin
+
+(kernel_param) @attribute
 
 ((attribute) @attribute
   (#set! priority 101))

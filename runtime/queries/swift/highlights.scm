@@ -26,7 +26,10 @@
 ; Declarations
 [
   "func"
+  "init"
   "deinit"
+  "subscript"
+  "macro"
 ] @keyword.function
 
 [
@@ -44,6 +47,8 @@
   "required"
   "unowned"
   "weak"
+  "some"
+  "any"
   (property_behavior_modifier)
 ] @keyword.modifier
 
@@ -62,9 +67,6 @@
 
 (protocol_function_declaration
   name: (simple_identifier) @function.method)
-
-(init_declaration
-  "init" @constructor)
 
 (parameter
   external_name: (simple_identifier) @variable.parameter)
@@ -85,12 +87,8 @@
     (simple_identifier) @type))
 
 [
-  "extension"
-  "some"
-  "any"
   "didSet"
   "willSet"
-  "subscript"
   "let"
   "var"
   (where_keyword)
@@ -115,9 +113,6 @@
 (precedence_group_declaration
   "precedencegroup" @keyword)
 
-(macro_declaration
-  "macro" @keyword)
-
 (class_declaration
   "actor" @keyword.type)
 
@@ -128,6 +123,7 @@
   "protocol"
   "typealias"
   "associatedtype"
+  "extension"
 ] @keyword.type
 
 [
@@ -152,10 +148,26 @@
 
 (value_argument
   name: (value_argument_label
-    (simple_identifier) @variable.member))
+    (simple_identifier) @variable.parameter))
+
+(tuple_expression
+  name: (simple_identifier) @variable.member)
+
+(tuple_type_item
+  name: (simple_identifier) @variable.member)
 
 (import_declaration
-  "import" @keyword.import)
+  [
+    "import"
+    "typealias"
+    "struct"
+    "class"
+    "enum"
+    "protocol"
+    "let"
+    "var"
+    "func"
+  ] @keyword.import)
 
 (import_declaration
   (identifier
@@ -181,11 +193,19 @@
 (enum_entry
   "case" @keyword)
 
+(enum_entry
+  name: (simple_identifier) @constant)
+
 (modifiers
   (attribute
     "@" @attribute
     (user_type
       (type_identifier) @attribute)))
+
+(attribute
+  (simple_identifier) @property
+  .
+  ":")
 
 ; Function calls, but not subscripts (`foo[0]`), which are the same node
 (call_expression
@@ -326,7 +346,7 @@
 
 ; Lambda literals
 (lambda_literal
-  "in" @keyword.operator)
+  "in" @keyword)
 
 ; Basic literals
 [
@@ -386,6 +406,21 @@
   "..."
   (bang)
 ] @operator
+
+(type_annotation
+  "!" @operator)
+
+(parameter
+  "..." @punctuation.special)
+
+; optional chaining; `?` is nested in another node `?`, which would win otherwise
+("?" @punctuation.delimiter
+  .
+  [
+    (navigation_suffix)
+    (call_suffix)
+  ]
+  (#set! priority 101))
 
 (ternary_expression
   [

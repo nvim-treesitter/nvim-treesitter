@@ -34,11 +34,14 @@
 
 "use" @keyword.import
 
+(bareword) @string
+
 (import
   (bareword) @string.special.path)
 
 (command
-  argument: (bareword) @variable.parameter)
+  argument: (bareword) @variable.parameter
+  (#lua-match? @variable.parameter "^%-"))
 
 (command
   head: (identifier) @function.call)

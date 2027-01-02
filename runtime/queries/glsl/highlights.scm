@@ -13,7 +13,6 @@
   "coherent"
   "readonly"
   "writeonly"
-  "precision"
   "highp"
   "mediump"
   "lowp"
@@ -25,9 +24,10 @@
   "noperspective"
   "invariant"
   "precise"
+  "subroutine"
 ] @keyword.modifier
 
-"subroutine" @keyword.function
+"precision" @keyword
 
 (extension_storage_class) @keyword.modifier
 

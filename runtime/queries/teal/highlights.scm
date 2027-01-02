@@ -18,12 +18,27 @@
 
 (nil) @constant.builtin
 
+; Fields
+(field
+  key: (identifier) @variable.member)
+
+(index
+  key: (identifier) @variable.member)
+
+(table_entry
+  key: (identifier) @property)
+
 (number) @number
 
 (string) @string
 
 (varargs
   "..." @variable.parameter.builtin)
+
+(variadic_type
+  "..." @punctuation.special)
+
+(optional_marker) @punctuation.special
 
 [
   ","
@@ -46,6 +61,7 @@
 
 [
   "for"
+  "in"
   "while"
   "repeat"
   "until"
@@ -55,7 +71,6 @@
 "return" @keyword.return
 
 [
-  "in"
   "local"
   (goto)
   "do"
@@ -119,6 +134,12 @@
   "macroexp" @keyword.function
   .
   (identifier) @function)
+
+(macroexp_declaration
+  "macroexp" @keyword.function)
+
+(macroexp_body
+  "end" @keyword.function)
 
 (interface_declaration
   "interface" @keyword.type

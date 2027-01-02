@@ -29,7 +29,7 @@ set ts=8
 
 normal! ggVG
 " <- @keyword
-"       ^^^^ @constant
+"       ^^^^ @string
 
 colorscheme default
 "           ^^^^^^^ @string

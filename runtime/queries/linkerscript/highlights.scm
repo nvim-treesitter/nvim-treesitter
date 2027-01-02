@@ -56,7 +56,7 @@
   ] @type.builtin
   ")")
 
-; Fields
+; Settings of memory regions
 [
   "ORIGIN"
   "org"
@@ -64,7 +64,7 @@
   "LENGTH"
   "len"
   "l"
-] @variable.member
+] @property
 
 ; Labels
 (entry_command

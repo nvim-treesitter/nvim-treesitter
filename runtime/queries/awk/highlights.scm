@@ -127,7 +127,7 @@
   "@load"
 ] @keyword.import
 
-"@namespace" @keyword.directive
+"@namespace" @keyword.type
 
 [
   "BEGIN"
@@ -209,13 +209,16 @@
   ] @operator)
 
 (field_ref
-  "$" @punctuation.delimiter)
+  "$" @operator)
 
 (regex
   "/" @punctuation.delimiter)
 
 (regex_constant
-  "@" @punctuation.delimiter)
+  "@" @punctuation.special)
+
+(indirect_func_call
+  "@" @punctuation.special)
 
 [
   ";"

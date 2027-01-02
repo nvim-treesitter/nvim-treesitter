@@ -1,8 +1,9 @@
 <<A1>>
 //^ @attribute
 newtype T1 = ?shape(
-//     TODO: ?operator (? not captureable at the moment)
+//           ^ @operator
   ?'int' => int
+//^ @punctuation.special
 //       ^ @punctuation.delimiter
 );
 

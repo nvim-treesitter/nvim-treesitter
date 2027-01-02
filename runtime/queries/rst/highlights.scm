@@ -23,6 +23,12 @@
   name: (type) @keyword.import)
   (#eq? @keyword.import "include"))
 
+((directive
+  name: (type) @_name
+  body: (body
+    (arguments) @string.special.path))
+  (#eq? @_name "include"))
+
 (directive
   name: (type) @function.builtin
   (#any-of? @function.builtin

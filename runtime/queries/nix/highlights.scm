@@ -3,9 +3,15 @@
   "in"
   "inherit"
   "let"
-  "rec"
-  "with"
 ] @keyword
+
+"rec" @keyword.modifier
+
+; these bring names into scope, unlike `inherit x;`
+"with" @keyword.import
+
+(inherit_from
+  "inherit" @keyword.import)
 
 "assert" @keyword.debug
 
@@ -67,7 +73,7 @@
   "?"? @operator)
 
 ; `...` in `{ ... }`, used to ignore unknown named function arguments (see above)
-(ellipses) @variable.parameter.builtin
+(ellipses) @punctuation.special
 
 ; universal is the parameter of the function expression
 (function_expression
@@ -132,19 +138,19 @@ function: (select_expression
   name: (identifier) @function.builtin
   (#any-of? @function.builtin
     ; nix eval --impure --expr 'with builtins; filter (x: !(elem x [ "abort" "import" "throw" ]) && isFunction builtins.${x}) (attrNames builtins)'
-    "add" "addErrorContext" "all" "any" "appendContext" "attrNames" "attrValues" "baseNameOf"
-    "bitAnd" "bitOr" "bitXor" "break" "catAttrs" "ceil" "compareVersions" "concatLists" "concatMap"
-    "concatStringsSep" "deepSeq" "derivation" "derivationStrict" "dirOf" "div" "elem" "elemAt"
-    "fetchGit" "fetchMercurial" "fetchTarball" "fetchTree" "fetchurl" "filter" "filterSource"
-    "findFile" "floor" "foldl'" "fromJSON" "fromTOML" "functionArgs" "genList" "genericClosure"
-    "getAttr" "getContext" "getEnv" "getFlake" "groupBy" "hasAttr" "hasContext" "hashFile"
-    "hashString" "head" "intersectAttrs" "isAttrs" "isBool" "isFloat" "isFunction" "isInt" "isList"
-    "isNull" "isPath" "isString" "length" "lessThan" "listToAttrs" "map" "mapAttrs" "match" "mul"
-    "parseDrvName" "partition" "path" "pathExists" "placeholder" "readDir" "readFile" "removeAttrs"
-    "replaceStrings" "scopedImport" "seq" "sort" "split" "splitVersion" "storePath" "stringLength"
-    "sub" "substring" "tail" "toFile" "toJSON" "toPath" "toString" "toXML" "trace" "traceVerbose"
-    "tryEval" "typeOf" "unsafeDiscardOutputDependency" "unsafeDiscardStringContext"
-    "unsafeGetAttrPos" "zipAttrsWith"
+    "abort" "add" "addErrorContext" "all" "any" "appendContext" "attrNames" "attrValues"
+    "baseNameOf" "bitAnd" "bitOr" "bitXor" "break" "catAttrs" "ceil" "compareVersions" "concatLists"
+    "concatMap" "concatStringsSep" "deepSeq" "derivation" "derivationStrict" "dirOf" "div" "elem"
+    "elemAt" "fetchGit" "fetchMercurial" "fetchTarball" "fetchTree" "fetchurl" "filter"
+    "filterSource" "findFile" "floor" "foldl'" "fromJSON" "fromTOML" "functionArgs" "genList"
+    "genericClosure" "getAttr" "getContext" "getEnv" "getFlake" "groupBy" "hasAttr" "hasContext"
+    "hashFile" "hashString" "head" "intersectAttrs" "isAttrs" "isBool" "isFloat" "isFunction"
+    "isInt" "isList" "isNull" "isPath" "isString" "length" "lessThan" "listToAttrs" "map" "mapAttrs"
+    "match" "mul" "parseDrvName" "partition" "path" "pathExists" "placeholder" "readDir" "readFile"
+    "removeAttrs" "replaceStrings" "scopedImport" "seq" "sort" "split" "splitVersion" "storePath"
+    "stringLength" "sub" "substring" "tail" "throw" "toFile" "toJSON" "toPath" "toString" "toXML"
+    "trace" "traceVerbose" "tryEval" "typeOf" "unsafeDiscardOutputDependency"
+    "unsafeDiscardStringContext" "unsafeGetAttrPos" "zipAttrsWith"
     ; primops, `__<tab>` in `nix repl`
     "__add" "__filter" "__isFunction" "__split" "__addErrorContext" "__filterSource" "__isInt"
     "__splitVersion" "__all" "__findFile" "__isList" "__storeDir" "__any" "__floor" "__isPath"
@@ -163,9 +169,13 @@ function: (select_expression
 ; constants
 (variable_expression
   name: (identifier) @constant.builtin
-  (#any-of? @constant.builtin
+  (#eq? @constant.builtin "null"))
+
+(variable_expression
+  name: (identifier) @variable.builtin
+  (#any-of? @variable.builtin
     ; nix eval --impure --expr 'with builtins; filter (x: !(isFunction builtins.${x} || isBool builtins.${x})) (attrNames builtins)'
-    "builtins" "currentSystem" "currentTime" "langVersion" "nixPath" "nixVersion" "null" "storeDir"))
+    "builtins" "currentSystem" "currentTime" "langVersion" "nixPath" "nixVersion" "storeDir"))
 
 ; function definition
 (binding
@@ -202,8 +212,3 @@ function: (select_expression
     (float_expression))
   (float_expression)
 ] @number.float
-
-; exceptions
-(variable_expression
-  name: (identifier) @keyword.exception
-  (#any-of? @keyword.exception "abort" "throw"))

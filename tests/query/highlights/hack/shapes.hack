@@ -3,7 +3,8 @@ class C extends Superclass implements Iface {
   use Trait;
   // <- @keyword.import
   const type X = shape(
-  // <- @keyword ^ @type.builtin
+  // <- @keyword.modifier
+  //             ^ @type.builtin
     "a" => int,
   // ^ @string
     "b" => string,

@@ -1,5 +1,4 @@
 [
-  "require"
   "replace"
   "go"
   "toolchain"
@@ -7,6 +6,8 @@
   "retract"
   "tool"
 ] @keyword
+
+"require" @keyword.import
 
 "module" @keyword.type
 

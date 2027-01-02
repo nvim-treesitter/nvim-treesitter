@@ -5,14 +5,7 @@
   "]"
 ] @punctuation.bracket
 
-((section_name) @variable.builtin
-  (#any-of? @variable.builtin
-    "FileInfo" "FILEINFO" "fileinfo" "DeviceInfo" "DEVICEINFO" "deviceinfo" "DummyUsage"
-    "DUMMYUSAGE" "dummyusage" "MandatoryObjects" "MANDATORYOBJECTS" "mandatoryobjects"
-    "OptionalObjects" "OPTIONALOBJECTS" "optionalobjects"))
-
-((section_name) @variable.builtin
-  (#lua-match? @variable.builtin "^1"))
+(section_name) @markup.heading
 
 (section
   (section_name) @_name

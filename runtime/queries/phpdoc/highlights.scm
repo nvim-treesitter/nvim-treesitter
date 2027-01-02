@@ -44,11 +44,17 @@
 (tag
   (email_address) @string.special.url)
 
-(union_type
-  "|" @keyword)
+[
+  "?"
+  "|"
+  "&"
+] @operator
+
+(array_element
+  "?" @punctuation.special)
 
 (variable_name
-  "$" @keyword)
+  "$" @punctuation.special)
 
 (tag
   (tag_name) @_tag_name

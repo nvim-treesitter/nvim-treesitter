@@ -18,7 +18,6 @@
 
 ; Keywords
 [
-  "circuit"
   "parameter"
   "reset"
   "wire"
@@ -34,16 +33,13 @@
   "is"
   "invalid"
   "skip"
-  "infer"
-  "read"
-  "write"
-  "rdwr"
   "defname"
 ] @keyword
 
 [
   "module"
   "extmodule"
+  "circuit"
 ] @keyword.type
 
 ; Qualifiers
@@ -54,6 +50,10 @@
   "input"
   "output"
   "flip"
+  "infer"
+  "read"
+  "write"
+  "rdwr"
 ] @keyword.modifier
 
 ; Conditionals

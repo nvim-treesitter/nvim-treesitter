@@ -3,7 +3,6 @@
   "const"
   "let"
   "mapping"
-  "program"
   "self"
   "then"
 ] @keyword
@@ -15,14 +14,12 @@
 ] @keyword.debug
 
 [
+  "program"
   "record"
   "struct"
 ] @keyword.type
 
-[
-  "in"
-  "as"
-] @keyword.operator
+"as" @keyword.operator
 
 [
   "constant"
@@ -51,7 +48,10 @@
 
 (return_arrow) @punctuation.delimiter
 
-"for" @keyword.repeat
+[
+  "for"
+  "in"
+] @keyword.repeat
 
 [
   "else"
@@ -170,7 +170,7 @@
   (self_caller)
   (self_signer)
   (network_id)
-] @constant.builtin
+] @variable.builtin
 
 (free_function_call
   (locator

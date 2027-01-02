@@ -11,13 +11,16 @@
 
 (string) @string
 
-(number) @number
+[
+  (number)
+  (unit)
+] @number
 
 (pipe_call
   name: (identifier) @function.call)
 
 (structural_directive
-  "*" @keyword
+  "*" @punctuation.special
   (identifier) @keyword)
 
 (attribute
@@ -49,6 +52,10 @@
 (structural_assignment
   operator: (identifier) @keyword)
 
+((structural_assignment
+  operator: (identifier) @keyword.repeat)
+  (#eq? @keyword.repeat "of"))
+
 (member_expression
   property: (identifier) @variable.member)
 
@@ -70,6 +77,10 @@
   (control_keyword)
   (special_keyword)
 ] @keyword
+
+; `of` and `track`
+(for_declaration
+  (special_keyword) @keyword.repeat)
 
 ((special_keyword) @keyword.conditional
   (#eq? @keyword.conditional "else"))

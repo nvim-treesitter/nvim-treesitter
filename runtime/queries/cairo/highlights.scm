@@ -21,7 +21,6 @@
 [
   "as"
   "use"
-  "mod"
 ] @keyword.import
 
 ; Namespaces
@@ -99,16 +98,12 @@
   "const"
   "local"
   "tempvar"
-  "rel"
-  "abs"
   "dw"
   "alloc_locals"
   "with_attr"
   "with"
-  "call"
   "nondet"
   ; 1.0
-  "impl"
   "implicits"
   "of"
 ] @keyword
@@ -120,7 +115,16 @@
   "type"
   "trait"
   "using"
+  "impl"
+  "mod"
 ] @keyword.type
+
+(abstract_type
+  "impl" @keyword)
+
+(mod_item
+  "mod" @keyword.import
+  !body)
 
 [
   "func"
@@ -143,6 +147,8 @@
   "extern"
   "ref"
   "mut"
+  "rel"
+  "abs"
 ] @keyword.modifier
 
 [
@@ -203,10 +209,10 @@
 
 ; Builtins
 (builtin_directive
-  (identifier) @variable.builtin)
+  (identifier) @constant.builtin)
 
 (lang_directive
-  (identifier) @variable.builtin)
+  (identifier) @constant.builtin)
 
 [
   "ap"
@@ -229,6 +235,20 @@
 (extern_function_statement
   (identifier) @function)
 
+(impl_item
+  (block
+    (function_definition
+      (identifier) @function.method)))
+
+(trait_item
+  (declaration_list
+    [
+      (function_definition
+        (identifier) @function.method)
+      (function_signature
+        (identifier) @function.method)
+    ]))
+
 (call_expression
   function: (identifier) @function.call)
 
@@ -240,7 +260,10 @@
   function: (field_expression
     field: (field_identifier) @function.method.call))
 
-"jmp" @function.builtin
+[
+  "jmp"
+  "call"
+] @function.builtin
 
 ; Types
 (struct_definition
@@ -290,16 +313,16 @@
   (#any-of? @constant.builtin "Some" "None" "Ok" "Err"))
 
 ; Constructors
-(unary_expression
-  "new"
-  (call_expression
-    .
-    (identifier) @constructor))
-
 ((call_expression
   .
   (identifier) @constructor)
   (#lua-match? @constructor "^%u"))
+
+(unary_expression
+  "new"
+  (call_expression
+    .
+    (identifier) @type))
 
 ; Attributes
 (attribute_item
@@ -378,6 +401,9 @@
 ] @string
 
 ; Punctuation
+(base_field_initializer
+  ".." @punctuation.special)
+
 (attribute_item
   "#" @punctuation.special)
 

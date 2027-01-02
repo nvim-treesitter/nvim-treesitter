@@ -29,8 +29,6 @@
   "~/"
   "%"
   "|>"
-  "..."
-  "...?"
   "!!"
   "|"
 ] @operator
@@ -100,6 +98,10 @@
 (classProperty
   (identifier) @property)
 
+(classBody
+  (classProperty
+    (identifier) @variable.member))
+
 (objectProperty
   (identifier) @property)
 
@@ -142,7 +144,16 @@
   ")" @punctuation.special)
 
 (nullableType
-  "?" @punctuation.special)
+  "?" @operator)
+
+[
+  "..."
+  "...?"
+] @punctuation.special
+
+; marks the default type
+(defaultUnionType
+  "*" @punctuation.special)
 
 [
   (lineComment)
@@ -156,13 +167,15 @@
 ; Keywords
 "let" @keyword
 
-"for" @keyword.repeat
+[
+  "for"
+  "in"
+] @keyword.repeat
 
 "function" @keyword.function
 
 [
   "as"
-  "in"
   "is"
   "new"
 ] @keyword.operator
@@ -233,4 +246,4 @@
 (newExpr
   (declaredType
     (qualifiedIdentifier
-      (identifier) @constructor .)))
+      (identifier) @type .)))

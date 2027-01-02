@@ -11,6 +11,7 @@ let limit = 10
 def add(~gain=1.5, x) =
 # <- @keyword.function
 #   ^^^ @function
+#       ^ @punctuation.special
 #                  ^ @variable.parameter
 #             ^^^ @number.float
   if x > 1 and true then

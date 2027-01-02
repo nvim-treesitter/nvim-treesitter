@@ -42,8 +42,12 @@
     "print" "printd" "printdln" "printf" "println" "sprint" "sprintd" "sprintdln" "sprintf"
     "sprintln"))
 
+; `$$vars`; `$foo` is a variable of the probed program
 ((identifier) @variable.builtin
-  (#lua-match? @variable.builtin "^$+[0-9A-Z_a-z]+$*$"))
+  (#lua-match? @variable.builtin "^%$%$"))
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "$return" "$return$" "$return$$"))
 
 (shebang_line) @keyword.directive
 
@@ -103,6 +107,12 @@
 (probe_point
   "." @punctuation.delimiter)
 
+(sufficiency_mark
+  [
+    "!"
+    "?"
+  ] @punctuation.special)
+
 (ternary_expression
   [
     "?"
@@ -120,10 +130,7 @@
   "}"
 ] @punctuation.bracket
 
-[
-  "limit"
-  "probe"
-] @keyword
+"probe" @keyword
 
 "function" @keyword.function
 
@@ -147,8 +154,12 @@
   "continue"
   "for"
   "foreach"
+  "limit"
   "while"
 ] @keyword.repeat
+
+(foreach_statement
+  "in" @keyword.repeat)
 
 [
   "try"

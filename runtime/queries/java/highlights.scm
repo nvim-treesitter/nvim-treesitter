@@ -8,6 +8,9 @@
 (method_declaration
   name: (identifier) @function.method)
 
+(annotation_type_element_declaration
+  name: (identifier) @function.method)
+
 (method_invocation
   name: (identifier) @function.method.call)
 
@@ -89,8 +92,8 @@
 
 (type_identifier) @type
 
-((type_identifier) @type.builtin
-  (#eq? @type.builtin "var"))
+((type_identifier) @keyword
+  (#eq? @keyword "var"))
 
 ((method_invocation
   object: (identifier) @type)
@@ -153,6 +156,9 @@
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
+(enum_constant
+  name: (identifier) @constant)
+
 [
   (this)
   (super)
@@ -162,6 +168,9 @@
 (annotation
   "@" @attribute
   name: (identifier) @attribute)
+
+(element_value_pair
+  key: (identifier) @property)
 
 (marker_annotation
   "@" @attribute
@@ -198,10 +207,7 @@
   "default"
   "extends"
   "implements"
-  "@interface"
   "permits"
-  "to"
-  "with"
 ] @keyword
 
 (wildcard
@@ -217,6 +223,7 @@
   "class"
   "enum"
   "interface"
+  "@interface"
   "module"
 ] @keyword.type
 
@@ -243,6 +250,9 @@
     "default"
     "synchronized"
   ] @keyword.modifier)
+
+(static_initializer
+  "static" @keyword)
 
 [
   "transient"
@@ -288,8 +298,19 @@
   "package"
   "provides"
   "requires"
+  "to"
   "uses"
+  "with"
 ] @keyword.import
+
+(import_declaration
+  "static" @keyword.import)
+
+(requires_modifier
+  [
+    "static"
+    "transitive"
+  ] @keyword.import)
 
 (import_declaration
   (asterisk
@@ -299,12 +320,13 @@
 [
   ";"
   "."
-  "..."
   ","
   ":"
   "->"
   "::"
 ] @punctuation.delimiter
+
+"..." @punctuation.special
 
 (ternary_expression
   [

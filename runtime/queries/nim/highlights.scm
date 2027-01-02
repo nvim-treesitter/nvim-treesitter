@@ -94,11 +94,6 @@
 
 ; =============================================================================
 ; @keyword.directive               ; various preprocessor directives & shebangs
-[
-  "macro"
-  "template"
-] @keyword.directive
-
 (pragma_list
   [
     "{."
@@ -118,9 +113,9 @@
 ; dereference operator
 (bracket_expression
   !right
-  "[" @punctuation.special
+  "[" @operator
   .
-  "]" @punctuation.special)
+  "]" @operator)
 
 ; =============================================================================
 ; @string               ; string literals
@@ -223,25 +218,25 @@
         (identifier) @function.call))
     ; dot accessor
     (dot_expression
-      right: (identifier) @function.call)
+      right: (identifier) @function.method.call)
     (dot_expression
       right: (accent_quoted
-        (identifier) @function.call))
+        (identifier) @function.method.call))
     ; both
     (bracket_expression
       left: (dot_expression
-        right: (identifier) @function.call))
+        right: (identifier) @function.method.call))
     (bracket_expression
       left: (dot_expression
         right: (accent_quoted
-          (identifier) @function.call)))
+          (identifier) @function.method.call)))
   ])
 
 (dot_generic_call
   function: [
-    (identifier) @function.call
+    (identifier) @function.method.call
     (accent_quoted
-      (identifier) @function.call)
+      (identifier) @function.method.call)
   ])
 
 ; generalized_string is a function call
@@ -277,9 +272,9 @@
     (curly_construction)
   ]
   right: [
-    (identifier) @function.call
+    (identifier) @function.method.call
     (accent_quoted
-      (identifier) @function.call)
+      (identifier) @function.method.call)
   ])
 
 ; NOTE: will double capture as @function.call if it also has argument_list
@@ -381,15 +376,15 @@
 ; end
 ; interface
 ; static expression
-; addr operator
 ((call
   function: (identifier) @keyword)
-  (#any-of? @keyword "static" "addr"))
+  (#eq? @keyword "static"))
 
 [
   "const"
   "let"
   "var"
+  "as"
   "asm"
   "bind"
   "defer"
@@ -417,6 +412,8 @@
   "method"
   "converter"
   "iterator"
+  "macro"
+  "template"
 ] @keyword.function
 
 ; =============================================================================
@@ -431,7 +428,6 @@
   "shl"
   "shr"
   "from"
-  "as"
   "of"
   "in"
   "notin"
@@ -439,6 +435,14 @@
   "isnot"
   "cast"
 ] @keyword.operator
+
+((call
+  function: (identifier) @keyword.operator)
+  (#eq? @keyword.operator "addr"))
+
+; base type, `object of RootObj`
+(object_declaration
+  "of" @keyword)
 
 ; =============================================================================
 ; @keyword.return      ; keywords like `return` and `yield`

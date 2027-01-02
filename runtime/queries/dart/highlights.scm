@@ -23,7 +23,6 @@
 (escape_sequence) @string.escape
 
 [
-  ".."
   "??"
   "=="
   "!"
@@ -82,9 +81,19 @@
   ","
   ":"
   "?."
-  "?"
+  ".."
+  "?.."
   "=>"
 ] @punctuation.delimiter
+
+; `a?[0]`
+(conditional_assignable_selector
+  "?" @punctuation.delimiter)
+
+"..." @punctuation.special
+
+(spread_element
+  "?" @punctuation.special)
 
 ; Types
 ; --------------------
@@ -112,9 +121,6 @@
   name: (identifier) @function.method)
 
 (enum_declaration
-  name: (identifier) @type)
-
-(enum_constant
   name: (identifier) @type)
 
 (void_type) @type.builtin
@@ -177,6 +183,26 @@
 
 (conditional_assignable_selector
   (identifier) @variable.member)
+
+(record_field
+  (label
+    (identifier) @variable.member))
+
+; `x: y` and `:x` in record and object patterns
+([
+  "("
+  ","
+]
+  .
+  [
+    ((identifier) @variable.member
+      .
+      ":")
+    (":"
+      .
+      (_
+        (identifier) @variable.member .))
+  ])
 
 ; method calls
 ((selector
@@ -266,7 +292,7 @@
 ; --------------------
 [
   "import"
-  "library"
+  "deferred"
   "export"
   "part"
   "show"
@@ -278,7 +304,6 @@
 [
   "on"
   "extends"
-  "in"
   "with"
 ] @keyword
 
@@ -295,6 +320,7 @@
   "class"
   "enum"
   "extension"
+  "library"
   "mixin"
   "typedef"
 ] @keyword.type
@@ -312,14 +338,12 @@
 ; Built in identifiers:
 ; alone these are marked as keywords
 [
-  "deferred"
-  "factory"
   "get"
   "implements"
-  "library"
-  "operator"
   "set"
 ] @keyword
+
+"operator" @keyword.function
 
 [
   "async"
@@ -329,11 +353,10 @@
 ] @keyword.coroutine
 
 [
-  (const_builtin)
-  (final_builtin)
   "abstract"
   "covariant"
   "external"
+  "factory"
   "static"
   "final"
   "base"
@@ -343,11 +366,46 @@
   "required"
 ] @keyword.modifier
 
+; in the place of `var`
+(const_builtin) @keyword
+
+(final_builtin
+  "final" @keyword)
+
+[
+  (constant_constructor_signature
+    (const_builtin) @keyword.modifier)
+  (redirecting_factory_constructor_signature
+    (const_builtin) @keyword.modifier)
+  (extension_type_declaration
+    (const_builtin) @keyword.modifier)
+  (const_object_expression
+    (const_builtin) @keyword.modifier)
+  (formal_parameter
+    (final_builtin
+      "final" @keyword.modifier))
+]
+
+; `const [1]`, `const <int>{}`, etc.
+(_
+  .
+  (const_builtin) @keyword.modifier
+  .
+  [
+    "["
+    "{"
+    "("
+    (type_arguments)
+  ])
+
 ; when used as an identifier:
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin
     "abstract" "as" "covariant" "deferred" "dynamic" "export" "external" "factory" "Function" "get"
     "implements" "import" "interface" "library" "operator" "mixin" "part" "set" "static" "typedef"))
+
+(enum_constant
+  name: (identifier) @constant)
 
 (symbol_literal
   (identifier) @string.special.symbol)
@@ -361,6 +419,12 @@
     (scoped_identifier
       name: (identifier) @attribute)
   ])
+
+(annotation
+  (arguments
+    (named_argument
+      (label
+        (identifier) @property))))
 
 (dotted_identifier_list
   (identifier) @module)
@@ -396,5 +460,6 @@
   "while"
   "continue"
   "for"
+  "in"
   (break_statement)
 ] @keyword.repeat

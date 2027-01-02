@@ -24,7 +24,7 @@
           (local_var) @variable.parameter)))))
 
 (_
-  inst_name: _ @keyword.operator)
+  inst_name: _ @function.builtin)
 
 [
   "catch"
@@ -102,7 +102,6 @@
   "unwind"
   "global"
   "constant"
-  "externally_initialized"
   "alias"
   "ifunc"
   "section"
@@ -112,7 +111,6 @@
   "largest"
   "nodeduplicate"
   "samesize"
-  "distinct"
   "attributes"
   "vscale"
 ] @keyword
@@ -128,6 +126,8 @@
   "sideeffect"
   "alignstack"
   "inteldialect"
+  "externally_initialized"
+  "distinct"
 ] @keyword.modifier
 
 [
@@ -184,8 +184,9 @@
   "="
   "|"
   "x"
-  "..."
 ] @operator
+
+"..." @punctuation.special
 
 [
   "true"

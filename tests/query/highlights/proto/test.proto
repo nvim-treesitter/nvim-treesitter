@@ -46,7 +46,7 @@ message LogContent
     optional JsonFormat json_format = 6 [
 //  ^^^^^^^^ @keyword.modifier
       retention = RETENTION_RUNTIME,
-//                ^^^^^^^^^^^^^^^^^ @variable
+//                ^^^^^^^^^^^^^^^^^ @constant
 //                                 ^ @punctuation.delimiter
       targets = TARGET_TYPE_MESSAGE,
 //    ^^^^^^^ @property

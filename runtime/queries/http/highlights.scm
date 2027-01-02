@@ -12,7 +12,7 @@
 (identifier) @variable
 
 (variable_declaration
-  "@" @character.special)
+  "@" @punctuation.special)
 
 (variable_declaration
   (value) @string)

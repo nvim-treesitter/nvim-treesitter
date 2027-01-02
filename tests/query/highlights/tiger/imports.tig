@@ -1,4 +1,4 @@
 import "lib.tih"
 /* <- @keyword.import */
-/*      ^ @string.special.path */
+/*      ^ @string */
 /* vim: set ft=tiger: */

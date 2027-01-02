@@ -40,6 +40,11 @@
 
 (keyword) @keyword
 
+((unpaired_statement
+  (tag_name) @_tag
+  (keyword) @keyword.import)
+  (#any-of? @_tag "include" "load"))
+
 [
   "|"
   "="
@@ -47,6 +52,21 @@
 ] @operator
 
 (keyword_operator) @keyword.operator
+
+; for x in xs
+((tag_name) @_tag
+  .
+  (variable)
+  .
+  (keyword_operator) @keyword.repeat
+  (#eq? @_tag "for"))
+
+; for x, y in xs
+(","
+  .
+  (variable)
+  .
+  (keyword_operator) @keyword.repeat)
 
 (string) @string
 

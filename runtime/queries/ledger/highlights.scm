@@ -17,15 +17,19 @@
   (interval)
 ] @string.special
 
-[
-  (commodity)
-  (option)
-  (option_value)
-] @markup.raw
+(commodity) @markup.raw
+
+(option) @variable.parameter
+
+(option_value) @string
+
+(filename) @string.special.path
 
 (account) @variable.member
 
 "include" @keyword.import
+
+"def" @keyword.function
 
 [
   "account"
@@ -33,7 +37,6 @@
   "check"
   "commodity"
   "comment"
-  "def"
   "default"
   "end"
   "eval"

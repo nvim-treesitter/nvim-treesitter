@@ -19,6 +19,7 @@
 [
   "type"
   "namespace"
+  "ability"
 ] @keyword.type
 
 [
@@ -26,7 +27,6 @@
   "∀"
   "do"
   "let"
-  "ability"
   "where"
   "handle"
 ] @keyword
@@ -129,6 +129,15 @@
   name: (regular_identifier) @function
   .
   param: (_))
+
+(term_definition
+  name: (regular_identifier) @function
+  .
+  "="
+  .
+  (block_term
+    .
+    (literal_function)))
 
 (term_definition
   param: (regular_identifier) @variable.parameter)

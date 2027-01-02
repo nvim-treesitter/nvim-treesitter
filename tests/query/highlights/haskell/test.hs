@@ -14,12 +14,13 @@ module Main
 import Prelude hiding (show)
 -- ^ @keyword.import
       -- ^ @module
-              -- ^ @keyword
+              -- ^ @keyword.import
                       -- ^ @variable
 import Data.Map (fromList)
       -- ^ @module
 import qualified Data.Map as Map
                 -- ^ @module
+                        -- ^ @keyword.import
                            -- ^ @module
 import qualified Chronos
                 -- ^ @module
@@ -84,7 +85,7 @@ main :: IO ()
         -- ^ @type
 main = undefined
 -- ^ @function
-      -- ^ @keyword.exception
+      -- ^ @function.builtin
 
 someFunc0 :: Int -> Int
               -- ^ @punctuation.delimiter
@@ -200,11 +201,9 @@ intVal = 5
 
 intFun :: Int -> Int
 intFun = 5
--- ^ @function
 
 undefinedFun :: Int -> Int
 undefinedFun = undefined
--- ^ @function
 
 mbInt :: Maybe Int
 -- ^ @variable

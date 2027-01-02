@@ -16,6 +16,15 @@
 ; Imports
 "import" @keyword.import
 
+(import
+  "as" @keyword.import)
+
+(unqualified_import
+  [
+    "type"
+    "as"
+  ] @keyword.import)
+
 ; Conditionals
 [
   "case"
@@ -47,7 +56,10 @@
   "->"
 ] @punctuation.delimiter
 
-"#" @punctuation.special
+[
+  "#"
+  ".."
+] @punctuation.special
 
 ; Operators
 [
@@ -59,7 +71,6 @@
   "+."
   "-"
   "-."
-  ".."
   "/"
   "/."
   "<"
@@ -88,7 +99,10 @@
 ] @comment.documentation @spell
 
 ; Unused Identifiers
-(discard) @comment
+(discard) @variable
+
+(function_parameter
+  name: (discard) @variable.parameter)
 
 ; Wildcards
 (hole) @character.special
@@ -107,7 +121,10 @@
   "/" @punctuation.delimiter)
 
 (import
-  alias: ((identifier) @module)?)
+  alias: [
+    (identifier)
+    (discard)
+  ] @module)
 
 (remote_type_identifier
   module: (identifier) @module)

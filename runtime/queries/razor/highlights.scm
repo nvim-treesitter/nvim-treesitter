@@ -106,6 +106,25 @@
   (assignment_expression
     left: (identifier) @variable.member))
 
+(with_initializer
+  .
+  (identifier) @variable.member)
+
+(anonymous_object_creation_expression
+  (identifier) @variable.member
+  .
+  "=")
+
+(tuple_element
+  name: (identifier) @variable.member)
+
+(argument
+  name: (identifier) @variable.parameter)
+
+(tuple_expression
+  (argument
+    name: (identifier) @variable.member))
+
 (parameter
   name: (identifier) @variable.parameter)
 
@@ -242,7 +261,7 @@
   name: (identifier) @type)
 
 (enum_member_declaration
-  name: (identifier) @variable.member)
+  name: (identifier) @constant)
 
 (operator_declaration
   type: (identifier) @type)
@@ -272,7 +291,7 @@
   name: (identifier) @constructor)
 
 (destructor_declaration
-  name: (identifier) @constructor)
+  name: (identifier) @function.method)
 
 (constructor_initializer
   "base" @constructor)
@@ -351,6 +370,14 @@
   name: (qualified_name
     name: (identifier) @attribute))
 
+(attribute_argument
+  name: (identifier) @variable.parameter)
+
+(attribute_argument
+  name: (identifier) @property
+  .
+  "=")
+
 (foreach_statement
   type: (identifier) @type)
 
@@ -397,6 +424,7 @@
   "do"
   "continue"
   "foreach"
+  "in"
   "break"
 ] @keyword.repeat
 
@@ -481,6 +509,15 @@
 
 (interpolation_brace) @punctuation.special
 
+[
+  (spread_element
+    ".." @punctuation.special)
+  (slice_pattern
+    ".." @punctuation.special)
+  (destructor_declaration
+    "~" @punctuation.special)
+]
+
 (type_parameter_list
   [
     "<"
@@ -522,17 +559,16 @@
   "__makeref"
   "__reftype"
   "__refvalue"
-  "in"
-  "out"
-  "ref"
 ] @keyword.operator
+
+(constructor_constraint
+  "new" @keyword)
 
 [
   "lock"
-  "operator"
   "default"
-  "implicit"
-  "explicit"
+  "event"
+  "const"
   "get"
   "set"
   "init"
@@ -543,10 +579,21 @@
   "checked"
   "unchecked"
   "fixed"
-  "alias"
   "unsafe"
   "goto"
 ] @keyword
+
+(checked_expression
+  [
+    "checked"
+    "unchecked"
+  ] @keyword.operator)
+
+; `default(int)`, but not the literal `default`
+(default_expression
+  "default" @keyword.operator
+  .
+  "(")
 
 (switch_section
   "default" @keyword.conditional)
@@ -561,9 +608,9 @@
   "record"
   "class"
   "struct"
+  "extension"
   "interface"
   "namespace"
-  "event"
   "delegate"
   "union"
 ] @keyword.type
@@ -571,13 +618,14 @@
 (anonymous_method_expression
   "delegate" @keyword.function)
 
+"operator" @keyword.function
+
 [
   "async"
   "await"
 ] @keyword.coroutine
 
 [
-  "const"
   "extern"
   "readonly"
   "static"
@@ -594,11 +642,14 @@
   "partial"
   "sealed"
   "virtual"
-  "global"
   "closed"
   "safe"
   "override"
   "params"
+  "out"
+  "ref"
+  "implicit"
+  "explicit"
 ] @keyword.modifier
 
 (modifier
@@ -608,20 +659,33 @@
     "unsafe"
   ] @keyword.modifier)
 
+(modifier
+  "new" @keyword.modifier)
+
 (type_parameter
+  "in" @keyword.modifier)
+
+(argument
+  "in" @keyword.modifier)
+
+(function_pointer_parameter
+  "in" @keyword.modifier)
+
+(using_directive
   [
-    "in"
-    "out"
-  ] @keyword.modifier)
+    "global"
+    "static"
+    "unsafe"
+  ] @keyword.import)
 
-(type_parameter_constraint
-  "ref" @keyword.modifier)
+(extern_alias_directive
+  [
+    "extern"
+    "alias"
+  ] @keyword.import)
 
-(ref_type
-  "ref" @keyword.modifier)
-
-(struct_declaration
-  "ref" @keyword.modifier)
+(extern_alias_directive
+  (identifier) @module)
 
 (alias_qualified_name
   (identifier
@@ -638,13 +702,17 @@
       "select"
       "group"
       "by"
-      "ascending"
-      "descending"
       "equals"
       "let"
       "join"
       "on"
     ] @keyword))
+
+(order_by_clause
+  [
+    "ascending"
+    "descending"
+  ] @keyword.modifier)
 
 [
   (query_expression
@@ -687,15 +755,6 @@
 (preproc_endregion
   "endregion" @keyword.directive)
 
-(preproc_line
-  "line" @keyword.directive)
-
-(preproc_pragma
-  "pragma" @keyword.directive)
-
-(preproc_nullable
-  "nullable" @keyword.directive)
-
 (preproc_error
   "error" @keyword.directive)
 
@@ -710,7 +769,10 @@
   (preproc_line)
   (preproc_pragma)
   (preproc_nullable)
-] @constant.macro
+] @keyword.directive
+
+(preproc_line
+  "default" @keyword.directive)
 
 (preproc_pragma
   (identifier) @constant)
@@ -829,6 +891,9 @@
     (qualified_name
       name: (identifier) @module)
   ])
+
+(razor_using_directive
+  "static" @keyword.import)
 
 (razor_using_directive
   "static"

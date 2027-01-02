@@ -1,10 +1,10 @@
 def Xform "cube" (
     assetInfo = {
-    # <- @keyword
+    # <- @property
         asset[] payloadAssetDependencies = [@fizz.usd@, @buzz.usd@]
         # <- @type
         #    ^ @punctuation.bracket
-        #       ^ @keyword
+        #       ^ @property
         #                                   ^ @string.special.url
         #                                             ^ @punctuation.delimiter
         #                                               ^ @string.special.url
@@ -17,10 +17,10 @@ def "root" (
     add references = @foo.usda@</Model> (offset = 1; scale = 2.0)
                       # <- @string.special.url
                       #        ^ @string.special
-                      #                  ^ @keyword
+                      #                  ^ @property
                       #                           ^ @number
                       #                            ^ @punctuation.delimiter
-                      #                              ^ @keyword
+                      #                              ^ @property
                       #                                      ^ @number.float
 )
 {
@@ -30,13 +30,13 @@ def "World"
 {
     over "points" (
         clips = {
-        # <- @keyword
+        # <- @property
             dictionary default = {
             # <- @type
-            #          ^ @variable
+            #          ^ @property
                 double2[] times = [(101, 101), (102, 102)]
                 # <- @type
-                #         ^ @keyword
+                #         ^ @property
                 #                   ^ @number
             }
         }
@@ -77,13 +77,13 @@ def "foo" (
 
 def "foo" (
     add references = @foo.usda@
-    # <- @function.call
+    # <- @keyword.modifier
     append references = @foo.usda@
-    # <- @function.call
+    # <- @keyword.modifier
     delete references = @foo.usda@
-    # <- @function.call
+    # <- @keyword.modifier
     reorder references = [@foo.usda@]
-    # <- @function.call
+    # <- @keyword.modifier
 
     references = [@foo.usda@]  # explicit
 )
@@ -92,8 +92,8 @@ def "foo" (
 
 over "Parent" (
     prepend references = [</InternalRef>, @./ref.usda@</RefParent>]
-    # <- @function.call
-    #       ^ @keyword
+    # <- @keyword.modifier
+    #       ^ @property
     #                     ^ @string.special
     #                                     ^ @string.special.url
     #                                                 ^ @string.special

@@ -6,6 +6,8 @@
 
 (bool_literal) @boolean
 
+(texel_format) @constant.builtin
+
 (type_declaration) @type
 
 (type_declaration
@@ -34,14 +36,11 @@
     (identifier) @function.call))
 
 [
-  "bitcast"
   "discard"
-  "enable"
   "fallthrough"
   "let"
   "var"
   "override"
-  (texel_format)
 ] @keyword
 
 [
@@ -61,6 +60,10 @@
   "read_write"
   "write"
 ] @keyword.modifier
+
+"bitcast" @keyword.operator
+
+"enable" @keyword.directive
 
 "fn" @keyword.function
 
@@ -145,10 +148,16 @@
   ] @punctuation.bracket)
 
 (attribute
-  [
-    "@"
-    (identifier)
-  ] @attribute)
+  "@" @attribute
+  .
+  (identifier) @attribute)
+
+(attribute
+  "@"
+  .
+  (identifier) @_name
+  (identifier) @constant.builtin
+  (#any-of? @_name "builtin" "interpolate"))
 
 [
   (line_comment)

@@ -17,24 +17,18 @@
 [
   "import"
   "mod"
-  "export"
 ] @keyword.import
+
+"export" @keyword.modifier
 
 [
   ":="
-  "?"
   "=="
   "!="
   "=~"
-  "@"
   "="
-  "$"
-  "*"
   "+"
   "&&"
-  "@-"
-  "-@"
-  "-"
   "/"
   ":"
 ] @operator
@@ -53,7 +47,17 @@
   "```"
   "{{"
   "}}"
+  "?"
+  "@"
+  "-"
+  "@-"
+  "-@"
+  "$"
+  "*"
 ] @punctuation.special
+
+(variadic_parameter
+  "+" @punctuation.special)
 
 "," @punctuation.delimiter
 

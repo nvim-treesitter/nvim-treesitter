@@ -1,4 +1,4 @@
-(doctype) @constant
+(doctype) @keyword.directive
 
 (comment) @comment @spell
 

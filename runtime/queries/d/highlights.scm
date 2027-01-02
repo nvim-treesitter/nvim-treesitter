@@ -2,6 +2,8 @@
 [
   (directive)
   (shebang)
+  (pragma)
+  (version)
 ] @keyword.directive
 
 (import) @keyword.import
@@ -11,12 +13,9 @@
   (asm)
   (invariant)
   (mixin)
-  (pragma)
   (template)
   (unittest)
-  (version)
   (with)
-  (traits)
   (vector)
   (parameters_)
   (goto)
@@ -41,8 +40,6 @@
   (delegate)
   (function)
 ] @keyword.function
-
-(synchronized) @keyword.coroutine
 
 [
   (if)
@@ -96,6 +93,7 @@
   (cast)
   (delete)
   (new)
+  (traits)
   (in)
   (is)
   (not_in)
@@ -113,6 +111,7 @@
   (pure)
   (export)
   (shared)
+  (synchronized)
   (gshared)
   (out)
   (inout)
@@ -141,6 +140,9 @@
 
 (scope_guard_statement
   (scope) @keyword)
+
+(synchronized_statement
+  (synchronized) @keyword)
 
 [
   (debug)
@@ -176,7 +178,6 @@
   ">>>"
   "!"
   "!="
-  "$"
   "="
   "=="
   "*"
@@ -195,17 +196,10 @@
 (identifier) @variable
 
 [
-  "exit"
-  "success"
-  "failure"
   (this)
   (super)
+  (dollar)
 ] @variable.builtin
-
-(linkage_attribute
-  "("
-  _ @variable.builtin
-  ")")
 
 ; Modules
 (module_fqn
@@ -273,6 +267,10 @@
   .
   (identifier) @type .)
 
+(new_expression
+  (type
+    (identifier) @type .))
+
 [
   (auto)
   (void)
@@ -307,6 +305,10 @@
 (function_declaration
   (identifier) @function)
 
+(aggregate_body
+  (function_declaration
+    (identifier) @function.method))
+
 (call_expression
   (identifier) @function.call)
 
@@ -315,9 +317,15 @@
     (identifier) @function.call .))
 
 (call_expression
+  (type
+    "."
+    .
+    (identifier) @function.method.call .))
+
+(call_expression
   (property_expression
     (call_expression)
-    (identifier) @function.call .))
+    (identifier) @function.method.call .))
 
 ; Parameters
 (parameter
@@ -391,7 +399,21 @@
 [
   (null)
   (special_keyword)
+  "exit"
+  "success"
+  "failure"
 ] @constant.builtin
+
+(linkage_attribute
+  [
+    "C"
+    "++"
+    "D"
+    "Objective"
+    "-"
+    "System"
+    "Windows"
+  ] @constant.builtin)
 
 ; Comments
 (comment) @comment @spell
@@ -407,3 +429,10 @@
 
 ((comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[+][+][^+].*[+]/$"))
+
+[
+  (constructor
+    "~" @punctuation.special)
+  (destructor
+    "~" @punctuation.special)
+]

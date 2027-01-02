@@ -70,6 +70,34 @@
 (concatenation
   (word) @string)
 
+(array
+  (word) @string)
+
+(for_statement
+  value: (word) @string)
+
+(case_statement
+  value: (word) @string)
+
+(case_item
+  value: (word) @string)
+
+(expansion
+  (word) @string)
+
+(unary_expression
+  (test_operator)
+  (word) @string)
+
+(test_command
+  (binary_expression
+    (word) @string))
+
+(test_command
+  (binary_expression
+    (binary_expression
+      (word) @string)))
+
 [
   "if"
   "then"
@@ -95,6 +123,7 @@
 
 [
   "declare"
+  "export"
   "typeset"
   "readonly"
   "local"
@@ -102,15 +131,11 @@
   "unsetenv"
 ] @keyword
 
-"export" @keyword.import
-
 "function" @keyword.function
 
 (special_variable_name) @variable.builtin
 
 (comment) @comment @spell
-
-(test_operator) @operator
 
 (command_substitution
   "$(" @punctuation.special
@@ -148,6 +173,8 @@
 (postfix_expression
   operator: _ @operator)
 
+(test_operator) @keyword.operator
+
 (function_definition
   name: (word) @function)
 
@@ -157,11 +184,19 @@
 (command_name
   (word) @function.builtin
   (#any-of? @function.builtin
-    "." ":" "alias" "bg" "bind" "builtin" "caller" "cd" "command" "compgen" "complete" "compopt"
-    "coproc" "dirs" "disown" "echo" "enable" "eval" "exec" "exit" "false" "fc" "fg" "getopts" "hash"
-    "help" "history" "jobs" "kill" "let" "logout" "mapfile" "popd" "printf" "pushd" "pwd" "read"
-    "readarray" "set" "shift" "shopt" "source" "suspend" "test" "time" "times" "trap" "true" "type"
-    "typeset" "ulimit" "umask" "unalias" "wait"))
+    ":" "alias" "bg" "bind" "builtin" "caller" "cd" "command" "compgen" "complete" "compopt" "dirs"
+    "disown" "echo" "enable" "eval" "exec" "exit" "false" "fc" "fg" "getopts" "hash" "help"
+    "history" "jobs" "kill" "let" "logout" "mapfile" "popd" "printf" "pushd" "pwd" "read"
+    "readarray" "set" "shift" "shopt" "suspend" "test" "time" "times" "trap" "true" "type" "typeset"
+    "ulimit" "umask" "unalias" "wait"))
+
+(command_name
+  (word) @keyword.import
+  (#any-of? @keyword.import "." "source"))
+
+(command_name
+  (word) @keyword.coroutine
+  (#eq? @keyword.coroutine "coproc"))
 
 (command_name
   (word) @keyword.repeat
@@ -171,28 +206,49 @@
   (word) @keyword.return
   (#eq? @keyword.return "return"))
 
+; arguments, and options starting with a dash
+(command
+  argument: (word) @string)
+
 (command
   argument: [
     (word) @variable.parameter
     (concatenation
+      .
       (word) @variable.parameter)
-  ])
+  ]
+  (#lua-match? @variable.parameter "^%-"))
+
+(command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (word) @string.special.path
+  (#any-of? @_command "." "source"))
+
+; names of variables
+(command
+  name: (command_name
+    (word) @_command)
+  argument: (word) @variable
+  (#eq? @_command "read")
+  (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
 
 ; help trap
 (command
   name: (command_name
     (word) @_command)
-  argument: (word) @string.special
+  argument: (word) @constant.builtin
   (#eq? @_command "trap")
-  (#any-of? @string.special "EXIT" "DEBUG" "RETURN" "ERR"))
+  (#any-of? @constant.builtin "EXIT" "DEBUG" "RETURN" "ERR"))
 
 ; trap -l
 (command
   name: (command_name
     (word) @_command)
-  argument: (word) @string.special
+  argument: (word) @constant.builtin
   (#any-of? @_command "trap" "kill")
-  (#any-of? @string.special
+  (#any-of? @constant.builtin
     "SIGHUP" "SIGINT" "SIGQUIT" "SIGILL" "SIGTRAP" "SIGABRT" "SIGBUS" "SIGFPE" "SIGKILL" "SIGUSR1"
     "SIGSEGV" "SIGUSR2" "SIGPIPE" "SIGALRM" "SIGTERM" "SIGSTKFLT" "SIGCHLD" "SIGCONT" "SIGSTOP"
     "SIGTSTP" "SIGTTIN" "SIGTTOU" "SIGURG" "SIGXCPU" "SIGXFSZ" "SIGVTALRM" "SIGPROF" "SIGWINCH"
@@ -274,9 +330,6 @@
   (#eq? @_printf "printf")
   (#eq? @_v "-v")
   (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
-
-(case_item
-  value: (word) @variable.parameter)
 
 [
   (regex)

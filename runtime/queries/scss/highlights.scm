@@ -213,13 +213,13 @@
 ; parentheses) to avoid highlighting the entire parent clause.
 [
   (as_clause
-    "as" @keyword)
+    "as" @keyword.import)
   (with_clause
-    "with" @keyword)
+    "with" @keyword.import)
   (visibility_clause
-    "hide" @keyword)
+    "hide" @keyword.import)
   (visibility_clause
-    "show" @keyword)
+    "show" @keyword.import)
 ]
 
 [
@@ -330,11 +330,12 @@
 (color_value
   (hex_color) @number)
 
-(integer_value) @number
+[
+  (integer_value)
+  (unit)
+] @number
 
 (float_value) @number.float
-
-(unit) @type
 
 (boolean_value) @boolean
 
@@ -359,6 +360,8 @@
   "["
   "]"
 ] @punctuation.bracket
+
+"..." @punctuation.special
 
 (interpolation
   "#{" @punctuation.special

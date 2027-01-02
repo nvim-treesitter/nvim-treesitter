@@ -15,7 +15,7 @@
   "^" @punctuation.special)
 
 (character_range
-  "-" @punctuation.delimiter)
+  "-" @operator)
 
 (regexp_difference
   "#" @operator)
@@ -48,9 +48,10 @@
   "let"
   "parse"
   "refill"
-  "rule"
   "shortest"
 ] @keyword
+
+"rule" @keyword.function
 
 ; Punctuation
 [

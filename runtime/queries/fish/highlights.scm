@@ -54,6 +54,7 @@
 (for_statement
   [
     "for"
+    "in"
     "end"
   ] @keyword.repeat)
 
@@ -63,8 +64,6 @@
     "begin"
     "end"
   ] @keyword)
-
-"in" @keyword
 
 [
   (break)
@@ -85,12 +84,25 @@
 
 "," @punctuation.delimiter
 
+; Unquoted strings
+(word) @string
+
+(file_redirect
+  destination: [
+    (word) @string.special.path
+    (concatenation
+      (word) @string.special.path)
+  ])
+
 ; Commands
 (command
   argument: [
     (word) @variable.parameter
-    (#lua-match? @variable.parameter "^[-]")
-  ])
+    (concatenation
+      .
+      (word) @variable.parameter)
+  ]
+  (#lua-match? @variable.parameter "^[-]"))
 
 (command_substitution
   "$" @punctuation.special)
@@ -104,12 +116,49 @@
   name: [
     (word) @function.builtin
     (#any-of? @function.builtin
-      "." ":" "_" "abbr" "alias" "argparse" "bg" "bind" "block" "breakpoint" "builtin" "cd"
-      "command" "commandline" "complete" "contains" "count" "disown" "echo" "emit" "eval" "exec"
-      "exit" "fg" "fish_indent" "fish_key_reader" "functions" "history" "isatty" "jobs" "math"
-      "path" "printf" "pwd" "random" "read" "realpath" "set" "set_color" "source" "status" "string"
-      "test" "time" "type" "ulimit" "wait")
+      ":" "_" "abbr" "alias" "argparse" "bg" "bind" "block" "breakpoint" "builtin" "cd" "command"
+      "commandline" "complete" "contains" "count" "disown" "echo" "emit" "eval" "exec" "exit" "fg"
+      "fish_indent" "fish_key_reader" "functions" "history" "isatty" "jobs" "math" "path" "printf"
+      "pwd" "random" "read" "realpath" "set" "set_color" "status" "string" "test" "time" "type"
+      "ulimit" "wait")
   ])
+
+(command
+  name: (word) @keyword.import
+  (#any-of? @keyword.import "." "source"))
+
+(command
+  name: (word) @_name
+  .
+  argument: [
+    (word) @string.special.path
+    (concatenation
+      (word) @string.special.path)
+  ]
+  (#any-of? @_name "." "source"))
+
+; names of variables (`set foo`, `set -gx foo`, `read foo bar`)
+(command
+  name: (word) @_name
+  .
+  argument: (word) @variable
+  (#eq? @_name "set")
+  (#lua-match? @variable "^[%w_]+$"))
+
+(command
+  name: (word) @_name
+  argument: (word) @_option
+  .
+  argument: (word) @variable
+  (#eq? @_name "set")
+  (#lua-match? @_option "^%-")
+  (#lua-match? @variable "^[%w_]+$"))
+
+(command
+  name: (word) @_name
+  argument: (word) @variable
+  (#eq? @_name "read")
+  (#lua-match? @variable "^[%a_][%w_]*$"))
 
 ; test and [ commands (after the general patterns for command names and options)
 ((command
@@ -124,9 +173,9 @@
 
 (command
   name: (word) @_name
-  argument: (word) @operator
+  argument: (word) @keyword.operator
   (#any-of? @_name "test" "[")
-  (#lua-match? @operator "^%-%a+$"))
+  (#lua-match? @keyword.operator "^%-%a+$"))
 
 ; Functions
 (function_definition
@@ -137,9 +186,10 @@
 
 (function_definition
   name: [
-    (word)
-    (concatenation)
-  ] @function)
+    (word) @function
+    (concatenation
+      (word) @function)
+  ])
 
 (function_definition
   option: [

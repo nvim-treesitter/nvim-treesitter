@@ -11,12 +11,6 @@
 (trait_definition
   name: (identifier) @type)
 
-(full_enum_case
-  name: (identifier) @type)
-
-(simple_enum_case
-  name: (identifier) @type)
-
 ; variables
 (class_parameter
   name: (identifier) @variable.parameter)
@@ -198,8 +192,6 @@
   "var"
   "with"
   "given"
-  "using"
-  "extension"
 ] @keyword
 
 (end_marker) @keyword
@@ -212,6 +204,9 @@
   "object"
 ] @keyword.type
 
+(extension_definition
+  "extension" @keyword.type)
+
 [
   "abstract"
   "final"
@@ -221,7 +216,14 @@
   "private"
   "protected"
   "override"
+  "using"
 ] @keyword.modifier
+
+(class_definition
+  "case" @keyword.modifier)
+
+(object_definition
+  "case" @keyword.modifier)
 
 [
   (inline_modifier)
@@ -280,6 +282,16 @@
       "}"
     ] @punctuation.special))
 
+; variadic parameters and arguments
+[
+  (repeated_parameter_type
+    "*" @punctuation.special)
+  (vararg
+    "*" @punctuation.special)
+  (repeat_pattern
+    "*" @punctuation.special)
+]
+
 [
   "."
   ","
@@ -308,6 +320,11 @@
 ] @operator
 
 (annotation) @attribute
+
+(annotation
+  arguments: (arguments
+    (assignment_expression
+      left: (identifier) @property)))
 
 (annotation
   "@" @attribute
@@ -342,6 +359,12 @@
 (as_renamed_identifier
   "as" @keyword.import)
 
+(namespace_wildcard
+  "given" @keyword.import)
+
+(namespace_selectors
+  "given" @keyword.import)
+
 [
   "try"
   "catch"
@@ -359,7 +382,7 @@
 ((block_comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
 
-; `case` is a conditional keyword in `match` and `catch`, but not in `case class`
+; `case` is a conditional keyword in `match` and `catch`, but not in `case class` and `enum`
 (case_clause
   "case" @keyword.conditional)
 
@@ -367,6 +390,12 @@
 
 ((identifier) @type
   (#lua-match? @type "^[A-Z]"))
+
+(simple_enum_case
+  name: (identifier) @constant)
+
+(full_enum_case
+  name: (identifier) @constant)
 
 ((call_expression
   function: [
@@ -386,6 +415,9 @@
   (#any-of? @variable.builtin "this" "super"))
 
 ; Scala CLI using directives
+(using_directive
+  "using" @keyword.directive)
+
 (using_directive_key) @property
 
 (using_directive_value) @string

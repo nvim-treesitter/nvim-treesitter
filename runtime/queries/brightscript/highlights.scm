@@ -121,7 +121,10 @@
 
 (return) @keyword.return
 
-(print) @keyword
+[
+  (print)
+  (as)
+] @keyword
 
 (constant
   "#const" @keyword.directive.define)
@@ -186,9 +189,6 @@
 ; Special highlights for library statements
 (library_statement) @keyword.import
 
-(library_statement
-  path: (string) @module)
-
 ; Associative array literals
 (assoc_array_element
   key: (identifier) @property)
@@ -211,5 +211,3 @@
     ">"
     ">="
   ] @operator)
-
-(as) @keyword.operator

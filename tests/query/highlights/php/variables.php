@@ -4,11 +4,11 @@ class A {
   public function foo(self $a): self {
 //                          ^ @variable.parameter
     new self();
-//      ^^^^ @constructor
+//      ^^^^ @type
     new static();
-//      ^^^^^^ @constructor
+//      ^^^^^^ @type
     new parent();
-//      ^^^^^^ @constructor
+//      ^^^^^^ @type
     $this->foo();
 //   ^^^^ @variable.builtin
 //         ^^^ @function.method.call

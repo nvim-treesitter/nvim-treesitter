@@ -21,6 +21,7 @@
 [
   "syntax"
   "info"
+  (HTTPMETHOD)
 ] @keyword
 
 "import" @keyword.import
@@ -41,9 +42,6 @@
 
 ; Service
 (serviceName) @type
-
-; Httpmethod
-(HTTPMETHOD) @keyword.operator
 
 ; Field
 (fieldType) @type.builtin

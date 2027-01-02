@@ -18,6 +18,12 @@
 (statement_keyword
   "typedef") @keyword.type
 
+(statement_keyword
+  [
+    "action"
+    "rpc"
+  ]) @keyword.function
+
 (extension_keyword) @function
 
 ; Arguments
@@ -28,10 +34,6 @@
 (boolean) @boolean
 
 (date) @string.special
-
-(range
-  (_
-    ".." @punctuation.special))
 
 (range
   (_
@@ -75,7 +77,10 @@
     (string) @string.regexp))
 
 ; Punctuation
-(plus_symbol) @operator
+[
+  (plus_symbol)
+  ".."
+] @operator
 
 [
   "{"

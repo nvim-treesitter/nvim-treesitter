@@ -11,6 +11,8 @@
   "goto"
   "sql"
   "unsafe"
+  "lock"
+  "rlock"
 ] @keyword
 
 "assert" @keyword.debug
@@ -46,14 +48,17 @@
 [
   "$if"
   "$else"
+  "$for"
 ] @keyword.directive
 
 [
   "for"
-  "$for"
   "continue"
   "break"
 ] @keyword.repeat
+
+(range_clause
+  "in" @keyword.repeat)
 
 "fn" @keyword.function
 
@@ -76,8 +81,6 @@
 [
   "go"
   "spawn"
-  "lock"
-  "rlock"
 ] @keyword.coroutine
 
 ; Variables
@@ -173,7 +176,10 @@
   name: (identifier) @constant)
 
 ((identifier) @variable.builtin
-  (#any-of? @variable.builtin "err" "macos" "linux" "windows"))
+  (#eq? @variable.builtin "err"))
+
+((identifier) @constant.builtin
+  (#any-of? @constant.builtin "macos" "linux" "windows"))
 
 ; Attributes
 (attribute) @attribute
@@ -184,6 +190,12 @@
 
 (function_declaration
   receiver: (receiver)
+  name: (identifier) @function.method)
+
+(static_method_declaration
+  name: (identifier) @function.method)
+
+(interface_method_definition
   name: (identifier) @function.method)
 
 (call_expression
@@ -276,9 +288,7 @@
   "=="
   "?"
   "<-"
-  "$"
   ".."
-  "..."
 ] @operator
 
 ; Punctuation
@@ -297,6 +307,11 @@
   "["
   "]"
 ] @punctuation.bracket
+
+[
+  "$"
+  "..."
+] @punctuation.special
 
 ; Literals
 (int_literal) @number

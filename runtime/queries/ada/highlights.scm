@@ -4,21 +4,16 @@
 ; for a list of recommended @ tags, though not all of them have matching
 ; highlights in neovim.
 [
-  "abort"
-  "accept"
   "access"
   "all"
   "array"
   "at"
   "begin"
-  "body"
   "declare"
-  "delay"
   "delta"
   "digits"
   "do"
   "end"
-  "entry"
   "generic"
   "is"
   "mod"
@@ -26,16 +21,12 @@
   "null"
   "of"
   "others"
-  "package"
   "range"
   "renames"
   "separate"
-  "task"
-  "terminate"
   "until"
   "with"
   "goto"
-  "requeue"
 ] @keyword
 
 [
@@ -43,6 +34,8 @@
   "interface"
   "subtype"
   "type"
+  "body"
+  "package"
 ] @keyword.type
 
 [
@@ -63,8 +56,18 @@
 "pragma" @keyword.directive
 
 [
+  "abort"
+  "accept"
+  "delay"
+  "requeue"
+  "task"
+  "terminate"
+] @keyword.coroutine
+
+[
   "function"
   "procedure"
+  "entry"
 ] @keyword.function
 
 [
@@ -113,6 +116,9 @@
 
 (numeric_literal) @number
 
+(enumeration_type_definition
+  (identifier) @constant)
+
 ; Highlight the name of subprograms
 (procedure_specification
   name: (_) @function)
@@ -154,6 +160,50 @@
 (single_protected_declaration
   "protected" @keyword.type)
 
+(protected_body
+  "protected" @keyword.type)
+
+(delay_until_statement
+  "until" @keyword.coroutine)
+
+(entry_body
+  "end" @keyword.function)
+
+(subprogram_body
+  "end" @keyword.function)
+
+(selective_accept
+  "or" @keyword.conditional)
+
+(timed_entry_call
+  "or" @keyword.conditional)
+
+; `and then`, `or else`
+(expression
+  [
+    "then"
+    "else"
+  ] @keyword.operator)
+
+; list of interfaces
+(derived_type_definition
+  "and" @keyword)
+
+(interface_type_definition
+  "and" @keyword)
+
+(null_exclusion
+  [
+    "not"
+    "null"
+  ] @keyword.modifier)
+
+(overriding_indicator
+  "not" @keyword.modifier)
+
+(quantifier
+  "all" @keyword.repeat)
+
 (non_empty_mode
   "in" @keyword.modifier)
 
@@ -191,6 +241,9 @@
   "use" @keyword.import
   "type" @keyword.import)
 
+(use_clause
+  "all" @keyword.import)
+
 (with_clause
   "private" @keyword.import)
 
@@ -208,9 +261,6 @@
 
 (if_statement
   "end" @keyword.conditional)
-
-(loop_parameter_specification
-  "in" @keyword.repeat)
 
 (loop_parameter_specification
   "in" @keyword.repeat)

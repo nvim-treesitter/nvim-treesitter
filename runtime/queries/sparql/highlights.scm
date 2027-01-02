@@ -24,13 +24,12 @@
 
 "UNDEF" @constant.builtin
 
-"a" @variable.builtin
+"a" @constant.builtin
 
 [
   "ADD"
   "ALL"
   "AS"
-  "ASC"
   "ASK"
   "BIND"
   "BY"
@@ -42,11 +41,8 @@
   "DELETE"
   "DELETE DATA"
   "DELETE WHERE"
-  "DESC"
   "DESCRIBE"
-  "DISTINCT"
   "DROP"
-  "EXISTS"
   "FILTER"
   "FROM"
   "GRAPH"
@@ -64,10 +60,8 @@
   "OPTIONAL"
   "ORDER"
   "PREFIX"
-  "REDUCED"
   "SELECT"
   "SERVICE"
-  "SILENT"
   "UNION"
   "USING"
   "VALUES"
@@ -75,6 +69,14 @@
   "WITH"
   "TO"
 ] @keyword
+
+[
+  "ASC"
+  "DESC"
+  "DISTINCT"
+  "REDUCED"
+  "SILENT"
+] @keyword.modifier
 
 (string) @string
 
@@ -175,6 +177,7 @@
 ] @punctuation.bracket
 
 [
+  "EXISTS"
   "IN"
   "NOT"
 ] @keyword.operator

@@ -7,9 +7,10 @@
   (false)
 ] @boolean
 
-(number) @number
-
-(unit) @keyword
+[
+  (number)
+  (unit)
+] @number
 
 (string) @string
 
@@ -25,10 +26,8 @@
   "file"
   "classpath"
   "required"
-] @keyword
-
-(include
-  "include" @keyword.import)
+  "include"
+] @keyword.import
 
 (substitution
   [

@@ -4,12 +4,6 @@
   "end"
   "generate"
   "endgenerate"
-  "program"
-  "endprogram"
-  "package"
-  "endpackage"
-  "checker"
-  "endchecker"
   "config"
   "endconfig"
   "extends"
@@ -19,12 +13,7 @@
   "defparam"
   "assign"
   "modport"
-  "fork"
-  "join"
-  "join_none"
-  "join_any"
   "default"
-  "tagged"
   "alias"
   "posedge"
   "negedge"
@@ -32,7 +21,6 @@
   "expect"
   "coverpoint"
   "cross"
-  "nettype"
   "force"
   "release"
   "timeunit"
@@ -43,19 +31,12 @@
   "endproperty"
   "clocking"
   "endclocking"
-  "covergroup"
-  "endgroup"
   "specify"
   "endspecify"
-  "primitive"
-  "endprimitive"
-  "wait"
-  "wait_order"
   "constraint"
   "unique"
   "disable"
   "genvar"
-  "global"
   "initial"
   "final"
   (bins_keyword)
@@ -74,6 +55,17 @@
   "union"
   "typedef"
   "type"
+  "program"
+  "endprogram"
+  "package"
+  "endpackage"
+  "checker"
+  "endchecker"
+  "nettype"
+  "covergroup"
+  "endgroup"
+  "primitive"
+  "endprimitive"
 ] @keyword.type
 
 [
@@ -82,6 +74,15 @@
   "task"
   "endtask"
 ] @keyword.function
+
+[
+  "fork"
+  "join"
+  "join_none"
+  "join_any"
+  "wait"
+  "wait_order"
+] @keyword.coroutine
 
 "return" @keyword.return
 
@@ -189,7 +190,13 @@
     "*" @character.special)
 ]
 
-"#" @constructor
+[
+  "#"
+  "##"
+  "##[*]"
+  "##[+]"
+  "@"
+] @punctuation.special
 
 [
   ";"
@@ -241,7 +248,15 @@
   (dpi_task_import_property)
   "virtual"
   "extern"
+  "tagged"
+  "global"
 ] @keyword.modifier
+
+(tagged_union_expression
+  "tagged" @keyword.operator)
+
+(pattern
+  "tagged" @keyword)
 
 ; "unique" is also a constraint
 (unique_priority
@@ -261,13 +276,7 @@
   (block_comment)
 ] @comment @spell
 
-[
-  "@"
-  (cycle_delay_range)
-  (delay_control)
-  (cycle_delay)
-  (attribute_instance)
-] @attribute
+(attribute_instance) @attribute
 
 (attribute_instance
   (attr_spec
@@ -277,6 +286,8 @@
   (integral_number)
   (unbased_unsized_literal)
   (unsigned_number)
+  "1step"
+  (time_unit)
 ] @number
 
 (fixed_point_number) @number.float
@@ -284,7 +295,6 @@
 [
   (net_type)
   (integer_vector_type)
-  (time_unit)
   (integer_atom_type)
   (non_integer_type)
   "string"
@@ -388,6 +398,15 @@ port_name: (simple_identifier) @variable
   (dynamic_array_new
     "new" @keyword.operator)
 ]
+
+; enum members
+(enum_name_declaration
+  .
+  (simple_identifier) @constant)
+
+; fields in '{a: 1}
+(assignment_pattern
+  (simple_identifier) @variable.member)
 
 ; declaration
 (task_body_declaration
@@ -530,9 +549,19 @@ port_name: (simple_identifier) @variable
 (method_call_body
   name: (simple_identifier) @function.call)
 
+(method_call
+  "."
+  (method_call_body
+    name: (simple_identifier) @function.method.call))
+
 (tf_call
   (hierarchical_identifier
     (simple_identifier) @function.call .))
+
+(tf_call
+  (hierarchical_identifier
+    "."
+    (simple_identifier) @function.method.call .))
 
 ; instance
 (module_instantiation
@@ -612,6 +641,32 @@ c_name: (c_identifier) @function
 (function_prototype
   name: (simple_identifier) @function)
 
+; methods
+(class_method
+  [
+    (function_declaration
+      (function_body_declaration
+        name: (simple_identifier) @function.method))
+    (task_declaration
+      (task_body_declaration
+        name: (simple_identifier) @function.method))
+    (function_prototype
+      name: (simple_identifier) @function.method)
+    (task_prototype
+      name: (simple_identifier) @function.method)
+  ])
+
+; out-of-block definition (`function void C::foo()`)
+(function_body_declaration
+  (class_scope)
+  .
+  name: (simple_identifier) @function.method)
+
+(task_body_declaration
+  (class_scope)
+  .
+  name: (simple_identifier) @function.method)
+
 (type_assignment
   name: (simple_identifier) @type.definition)
 
@@ -669,10 +724,10 @@ c_name: (c_identifier) @function
 ] @keyword.directive
 
 (include_compiler_directive
-  (quoted_string) @string.special.path)
-
-(include_compiler_directive
-  (system_lib_string) @string)
+  [
+    (quoted_string)
+    (system_lib_string)
+  ] @string)
 
 (default_nettype_compiler_directive
   (default_nettype_value) @type.builtin)

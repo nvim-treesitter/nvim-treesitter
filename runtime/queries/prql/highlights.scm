@@ -98,8 +98,6 @@ alias: (identifier) @variable.member
   (keyword_target)
 ] @keyword.modifier
 
-(target) @function.builtin
-
 [
   (date)
   (time)
@@ -113,7 +111,8 @@ alias: (identifier) @variable.member
   (keyword_full)
   (keyword_csv)
   (keyword_json)
-] @function.method.call
+  (target)
+] @constant.builtin
 
 [
   (keyword_true)

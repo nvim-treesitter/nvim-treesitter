@@ -2,12 +2,12 @@
 # <- @keyword.type
 #      ^^^^^^ @keyword.modifier
 .super Ljava/lang/Object;
-#      ^ @character.special
+#      ^ @punctuation.special
 #       ^^^^ @module.builtin
 #           ^ @punctuation.delimiter
 
 .source "baksmali_test_class.smali"
-# <- @keyword
+# <- @keyword.directive
 
 .implements Lsome/interface;
 .implements Lsome/other/interface;
@@ -111,7 +111,7 @@
 #                          ^^^^^^ @constructor
     .registers 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-#   ^^^^^^^^^^^^^ @keyword.operator
+#   ^^^^^^^^^^^^^ @function.builtin
 #                  ^^ @variable.parameter.builtin
     return-void
 #   ^^^^^^^^^^^ @keyword.return
@@ -226,13 +226,13 @@
     .parameter "LastParam"
 
     .prologue
-#   ^^^^^^^^^ @keyword
+#   ^^^^^^^^^ @keyword.directive
 
     nop
     nop
 
     .source "somefile.java"
-#   ^^^^^^^ @keyword
+#   ^^^^^^^ @keyword.directive
     .line 101
 #         ^^^ @number
 
@@ -256,6 +256,6 @@
     .end local v0
 
     .epilogue
-#   ^^^^^^^^^ @keyword
+#   ^^^^^^^^^ @keyword.directive
 
 .end method

@@ -15,7 +15,7 @@ namespace Test
     {
         private const int Max = 10;
 //      ^^^^^^^ @keyword.modifier
-//              ^^^^^ @keyword.modifier
+//              ^^^^^ @keyword
 //                    ^^^ @type.builtin
 //                        ^^^ @variable.member
 //                              ^^ @number
@@ -45,7 +45,7 @@ namespace Test
 //                                              ^^ @string.escape
             foreach (var c in arg)
 //          ^^^^^^^ @keyword.repeat
-//                         ^^ @keyword.operator
+//                         ^^ @keyword.repeat
                 Console.WriteLine($"{c}", 'a', true);
 //                      ^^^^^^^^^ @function.method.call
 //                                        ^^^ @character

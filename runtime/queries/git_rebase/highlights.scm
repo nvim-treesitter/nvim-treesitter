@@ -2,6 +2,6 @@
   (label)? @constant
   (message)? @spell)
 
-(option) @operator
+(option) @variable.parameter
 
 (comment) @comment

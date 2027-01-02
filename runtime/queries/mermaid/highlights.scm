@@ -23,8 +23,6 @@
   "details"
   "title"
   "rect"
-  "par"
-  "and"
   "end"
   (sequence_stmt_autonumber)
   (note_placement_left)
@@ -47,6 +45,11 @@
 "loop" @keyword.repeat
 
 [
+  "par"
+  "and"
+] @keyword.coroutine
+
+[
   "opt"
   "alt"
   "else"
@@ -56,14 +59,17 @@
 
 [
   ":"
+  (state_division)
+] @punctuation.delimiter
+
+[
   (sequence_signal_plus_sign)
   (sequence_signal_minus_sign)
   (class_visibility_public)
   (class_visibility_private)
   (class_visibility_protected)
   (class_visibility_internal)
-  (state_division)
-] @punctuation.delimiter
+] @punctuation.special
 
 [
   "("
@@ -129,7 +135,7 @@
   (flowchart_direction_rl)
   (flowchart_direction_tb)
   (flowchart_direction_bt)
-] @constant
+] @constant.builtin
 
 [
   (flow_link_arrow)

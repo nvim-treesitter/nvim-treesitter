@@ -16,8 +16,12 @@
 (list
   .
   (symbol) @keyword
-  (#any-of? @keyword
-    "defwindow" "defwidget" "defvar" "defpoll" "deflisten" "geometry" "children" "struts"))
+  (#any-of? @keyword "defwindow" "defvar" "defpoll" "deflisten" "geometry" "children" "struts"))
+
+(list
+  .
+  (symbol) @keyword.function
+  (#eq? @keyword.function "defwidget"))
 
 ; Loop
 (loop_widget
@@ -26,7 +30,7 @@
   .
   (symbol) @variable
   .
-  "in" @keyword.operator)
+  "in" @keyword.repeat)
 
 (loop_widget
   .
@@ -34,7 +38,7 @@
   .
   (symbol) @variable
   .
-  "in" @keyword.operator
+  "in" @keyword.repeat
   .
   (symbol) @variable)
 

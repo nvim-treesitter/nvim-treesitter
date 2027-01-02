@@ -30,7 +30,15 @@
 ] @keyword
 
 ((tag) @keyword.import
-  (#any-of? @keyword.import "include" "embed" "import" "from" "extends" "use"))
+  (#any-of? @keyword.import "include" "embed" "endembed" "import" "from" "extends" "use"))
+
+((tag) @keyword.function
+  (#any-of? @keyword.function "macro" "endmacro"))
+
+((tag_statement
+  (tag) @_tag
+  (attribute) @keyword.import)
+  (#any-of? @_tag "include" "embed" "use"))
 
 (import_statement
   (keyword) @keyword.import)
@@ -41,6 +49,9 @@
 (conditional) @keyword.conditional
 
 (repeat) @keyword.repeat
+
+(for_statement
+  (keyword) @keyword.repeat)
 
 (method) @function
 

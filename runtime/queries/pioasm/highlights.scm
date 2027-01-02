@@ -8,22 +8,20 @@
 (string) @string
 
 (instruction
-  opcode: _ @function.call)
+  opcode: _ @function.builtin)
 
-[
-  "pins"
-  "null"
-  "osre"
-  "status"
-  "exec"
-] @constant.builtin
+"null" @constant.builtin
 
 [
   "x"
   "y"
   "isr"
   "osr"
+  "osre"
   "pc"
+  "pins"
+  "exec"
+  "status"
 ] @variable.builtin
 
 (wait_source
@@ -34,10 +32,10 @@
   ] @constant.builtin)
 
 (out_target
-  "pindirs" @constant.builtin)
+  "pindirs" @variable.builtin)
 
 (set_target
-  "pindirs" @constant.builtin)
+  "pindirs" @variable.builtin)
 
 (directive
   "pindirs" @keyword.modifier)

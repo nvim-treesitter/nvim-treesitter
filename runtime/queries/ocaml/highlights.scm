@@ -12,8 +12,6 @@
   (class_type_name)
   (type_constructor)
   (block_access_type)
-  (mode)
-  (modality)
   (kind_name)
 ] @type
 
@@ -49,13 +47,29 @@
 
 (let_binding
   pattern: (value_name) @function
+  type: [
+    (function_type)
+    (polymorphic_type
+      (function_type))
+  ])
+
+(let_binding
+  pattern: (value_name) @function
   body: [
     (fun_expression)
     (function_expression)
   ])
 
 (value_specification
-  (value_name) @function)
+  (value_name) @variable)
+
+(value_specification
+  (value_name) @function
+  type: [
+    (function_type)
+    (polymorphic_type
+      (function_type))
+  ])
 
 (external
   (value_name) @function)
@@ -131,29 +145,23 @@
   "and"
   "as"
   "begin"
-  "borrow_"
   "constraint"
   "end"
-  "exclave_"
-  "external"
-  "global_"
   "in"
   "inherit"
   "initializer"
-  "kind_"
-  "kind_of_"
   "let"
-  "local_"
   "of"
-  "sig"
-  "stack_"
   "val"
   "with"
 ] @keyword
 
 "assert" @keyword.debug
 
-"new" @keyword.operator
+[
+  "kind_of_"
+  "new"
+] @keyword.operator
 
 [
   "object"
@@ -161,6 +169,8 @@
   "struct"
   "type"
   "module"
+  "kind_"
+  "sig"
 ] @keyword.type
 
 [
@@ -170,6 +180,13 @@
   "rec"
   "private"
   "virtual"
+  (modality)
+  (mode)
+  "borrow_"
+  "exclave_"
+  "global_"
+  "local_"
+  "stack_"
 ] @keyword.modifier
 
 [
@@ -177,6 +194,7 @@
   "function"
   "functor"
   "method"
+  "external"
 ] @keyword.function
 
 [
@@ -267,7 +285,15 @@
     "}"
   ] @punctuation.special)
 
-"%" @punctuation.special
+[
+  "%"
+  "~"
+  "?"
+  "+"
+  "-"
+  "!"
+  "#"
+] @punctuation.special
 
 [
   ","
@@ -275,15 +301,8 @@
   ";"
   ":"
   "|"
-  "~"
-  "?"
-  "+"
-  "-"
-  "!"
   ">"
-  "&"
   ";;"
-  ":>"
   ".."
   ".#"
   "->"
@@ -295,8 +314,8 @@
     ">"
   ] @punctuation.bracket)
 
-(range_pattern
-  ".." @character.special)
+(method_invocation
+  "#" @punctuation.delimiter)
 
 ; Operators
 ;----------
@@ -344,10 +363,14 @@
   "+="
   ":="
   "*"
-  "#"
   "::"
   "<-"
+  "&"
+  ":>"
 ] @operator
+
+(range_pattern
+  ".." @operator)
 
 ; Attributes
 ;-----------

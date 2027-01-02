@@ -62,6 +62,12 @@
   (container_field
     name: (identifier) @constant))
 
+(error_set_declaration
+  (identifier) @constant)
+
+(error_type
+  (identifier) @constant)
+
 ; Names in type positions
 (variable_declaration
   type: [
@@ -155,10 +161,25 @@
 
 (call_expression
   function: (field_expression
-    member: (identifier) @function.call))
+    member: (identifier) @function.method.call))
 
 (function_declaration
   name: (identifier) @function)
+
+[
+  (struct_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+  (enum_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+  (union_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+  (opaque_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+]
 
 ; Modules
 ((builtin_identifier) @keyword.import
@@ -171,11 +192,6 @@
     (#any-of? @keyword.import "@import" "@cImport")))
 
 ; Builtins
-[
-  "c"
-  "..."
-] @variable.builtin
-
 ((identifier) @character.special
   (#eq? @character.special "_"))
 
@@ -184,7 +200,7 @@
   (#eq? @variable.parameter.builtin "_"))
 
 (calling_convention
-  (identifier) @variable.builtin)
+  (identifier) @constant.builtin)
 
 ; Keywords
 [
@@ -209,6 +225,9 @@
   "enum"
   "opaque"
 ] @keyword.type
+
+(error_set_declaration
+  "error" @keyword.type)
 
 [
   "async"
@@ -241,10 +260,7 @@
   "continue"
 ] @keyword.repeat
 
-[
-  "usingnamespace"
-  "export"
-] @keyword.import
+"usingnamespace" @keyword.import
 
 [
   "try"
@@ -263,10 +279,12 @@
   "inline"
   "noinline"
   "extern"
+  "export"
   "comptime"
   "packed"
   "bitpack"
   "threadlocal"
+  "c" ; [*c]T
 ] @keyword.modifier
 
 ; Operator
@@ -323,9 +341,6 @@
   ".."
 ] @operator
 
-(switch_case
-  "..." @operator)
-
 ; Literals
 (character) @character
 
@@ -347,6 +362,11 @@
 (escape_sequence) @string.escape
 
 ; Punctuation
+"..." @punctuation.special
+
+(switch_case
+  "..." @operator)
+
 [
   "["
   "]"

@@ -20,7 +20,10 @@
   "for"
 ] @keyword.repeat
 
-"def" @keyword.function
+[
+  "def"
+  "extern"
+] @keyword.function
 
 [
   "try"
@@ -35,23 +38,27 @@
   "type"
 ] @keyword.type
 
-[
-  "export"
-  "extern"
-] @keyword.modifier
+"export" @keyword.modifier
+
+(decl_use
+  "export" @keyword.import)
 
 (decl_use
   module: (unquoted) @module)
+
+((decl_use
+  module: (unquoted) @string.special.path)
+  (#lua-match? @string.special.path "%.nu$"))
 
 ; ---
 ; literals
 (val_number) @number
 
 (val_duration
-  unit: _ @variable.parameter)
+  unit: _ @number)
 
 (val_filesize
-  unit: _ @variable.parameter)
+  unit: _ @number)
 
 (val_binary
   [
@@ -69,8 +76,6 @@
 (val_nothing) @constant.builtin
 
 (val_string) @string
-
-arg_str: (val_string) @variable.parameter
 
 file_path: (val_string) @string.special.path
 
@@ -181,26 +186,14 @@ file_path: (val_string) @string.special.path
   "=>"
 ] @punctuation.delimiter
 
-(param_long_flag
-  "--" @punctuation.delimiter)
-
-(long_flag
-  "--" @punctuation.delimiter)
-
 (long_flag
   "=" @punctuation.delimiter)
 
 (short_flag
-  "-" @punctuation.delimiter)
-
-(short_flag
   "=" @punctuation.delimiter)
-
-(param_short_flag
-  "-" @punctuation.delimiter)
 
 (param_rest
-  "..." @punctuation.delimiter)
+  "..." @punctuation.special)
 
 (param_value
   "=" @punctuation.delimiter)
@@ -209,7 +202,7 @@ file_path: (val_string) @string.special.path
   "@" @punctuation.delimiter)
 
 (param_opt
-  "?" @punctuation.delimiter)
+  "?" @punctuation.special)
 
 (returns
   "->" @punctuation.delimiter)
@@ -256,12 +249,25 @@ key: (identifier) @property
 (attribute
   "@" @attribute)
 
+(attribute_identifier) @attribute
+
 [
-  (attribute_identifier)
   (long_flag_identifier)
   (param_short_flag_identifier)
   (short_flag_identifier)
-] @attribute
+] @variable.parameter
+
+(param_long_flag
+  "--" @variable.parameter)
+
+(long_flag
+  "--" @variable.parameter)
+
+(param_short_flag
+  "-" @variable.parameter)
+
+(short_flag
+  "-" @variable.parameter)
 
 (scope_pattern
   (wild_card
@@ -299,7 +305,18 @@ key: (identifier) @property
 
 (command
   head: (cmd_identifier) @keyword
-  (#any-of? @keyword "do" "source" "source-env" "hide" "hide-env"))
+  (#any-of? @keyword "do" "hide" "hide-env"))
+
+(command
+  head: (cmd_identifier) @keyword.import
+  (#any-of? @keyword.import "source" "source-env"))
+
+(command
+  head: (cmd_identifier) @_cmd
+  .
+  arg_str: (val_string) @string.special.path
+  (#any-of? @_cmd "source" "source-env")
+  (#lua-match? @string.special.path "^[^\"'`]"))
 
 (command
   head: (cmd_identifier) @keyword.repeat
@@ -328,22 +345,24 @@ key: (identifier) @property
 
 (command
   head: (cmd_identifier) @_cmd
-  arg_str: (val_string) @keyword
+  arg_str: (val_string) @keyword.import
   (#eq? @_cmd "overlay")
-  (#eq? @keyword "as"))
+  (#eq? @keyword.import "as"))
 
 (command
-  "^" @punctuation.delimiter
+  "^" @punctuation.special
   head: (_) @function.call)
 
 "where" @function.builtin
 
 (path
+  "." @punctuation.delimiter) @variable.member
+
+(path
   [
-    "."
     "?"
     "!"
-  ] @punctuation.delimiter) @variable.member
+  ] @punctuation.special)
 
 (stmt_let
   (identifier) @variable)

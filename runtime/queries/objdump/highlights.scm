@@ -29,7 +29,7 @@
 
 (file_path) @string.special.path
 
-(instruction) @function
+(instruction) @function.builtin
 
 (bad_instruction) @comment.warning
 

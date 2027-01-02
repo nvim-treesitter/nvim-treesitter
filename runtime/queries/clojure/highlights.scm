@@ -68,9 +68,13 @@
 (syn_quoting_lit
   (sym_lit) @string.special.symbol)
 
-; Used in destructure pattern
+; Implicit parameters of macros (`&env`, `&form`)
 ((sym_lit) @variable.parameter
   (#lua-match? @variable.parameter "^[&]"))
+
+; Rest parameters
+((sym_lit) @punctuation.special
+  (#eq? @punctuation.special "&"))
 
 ; Inline function variables
 ((sym_lit) @variable.parameter.builtin
@@ -148,12 +152,12 @@
   (#any-of? @keyword "def" "defonce" "declare"))
 
 ((sym_lit) @keyword.type
-  (#any-of? @keyword.type "defrecord" "definterface" "defstruct" "defprotocol" "deftype" "ns"))
+  (#any-of? @keyword.type
+    "defrecord" "definterface" "defstruct" "defprotocol" "deftype" "ns" "extend-protocol"
+    "extend-type"))
 
 ((sym_name) @keyword.coroutine
-  (#any-of? @keyword.coroutine
-    "alts!" "alts!!" "await" "await-for" "await1" "chan" "close!" "future" "go" "sync" "thread"
-    "timeout" "<!" "<!!" ">!" ">!!"))
+  (#any-of? @keyword.coroutine "alts!" "alts!!" "future" "go" "thread" "<!" "<!!" ">!" ">!!"))
 
 ((sym_lit
   name: (sym_name) @_keyword.function.name) @keyword.function
@@ -180,7 +184,7 @@
 
 ; Includes
 ((sym_lit) @keyword.import
-  (#any-of? @keyword.import "import" "require" "use"))
+  (#any-of? @keyword.import "import" "refer-clojure" "require" "use"))
 
 ; Builtin macros
 ; TODO: Do all these items belong here?
@@ -188,12 +192,11 @@
   !namespace
   name: (sym_name) @function.macro)
   (#any-of? @function.macro
-    "." ".." "->" "->>" "amap" "areduce" "as->" "binding" "bound-fn" "delay" "dosync" "doto"
-    "extend-protocol" "extend-type" "gen-class" "gen-interface" "io!" "lazy-cat" "lazy-seq"
-    "locking" "memfn" "monitor-enter" "monitor-exit" "proxy" "proxy-super" "pvalues" "refer-clojure"
-    "reify" "set!" "some->" "some->>" "time" "unquote" "unquote-splicing" "var" "vswap!"
-    "with-bindings" "with-in-str" "with-loading-context" "with-local-vars" "with-open"
-    "with-out-str" "with-precision" "with-redefs"))
+    "." ".." "->" "->>" "amap" "areduce" "as->" "bound-fn" "delay" "dosync" "doto" "gen-class"
+    "gen-interface" "io!" "lazy-cat" "lazy-seq" "memfn" "monitor-enter" "monitor-exit" "proxy-super"
+    "pvalues" "some->" "some->>" "time" "unquote" "unquote-splicing" "var" "vswap!" "with-bindings"
+    "with-in-str" "with-loading-context" "with-local-vars" "with-out-str" "with-precision"
+    "with-redefs" "quote" "sync"))
 
 ; All builtin functions
 ; (->> (ns-publics *ns*)
@@ -280,7 +283,11 @@
     "NaN?" "abs" "infinite?" "iteration" "random-uuid" "parse-boolean" "parse-double" "parse-long"
     "parse-uuid" "seq-to-map-for-destructuring" "update-keys" "update-vals"
     ; 1.12
-    "partitionv" "partitionv-all" "splitv-at"))
+    "partitionv" "partitionv-all" "splitv-at"
+    ; agents
+    "await" "await-for" "await1"
+    ; core.async
+    "chan" "close!" "timeout"))
 
 ; >> Context based highlighting
 ; def-likes
@@ -346,7 +353,7 @@
 ; Special forms
 ((sym_lit
   name: (sym_name) @keyword)
-  (#any-of? @keyword "let" "do"))
+  (#any-of? @keyword "binding" "do" "let" "locking" "proxy" "reify" "set!" "with-open"))
 
 ((sym_lit
   name: (sym_name) @keyword.debug)

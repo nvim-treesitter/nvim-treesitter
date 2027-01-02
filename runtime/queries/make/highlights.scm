@@ -40,15 +40,15 @@
 [
   "export"
   "unexport"
-] @keyword.import
-
-(override_directive
-  "override" @keyword.modifier)
+  "override"
+  "private"
+] @keyword.modifier
 
 (include_directive
   [
     "include"
     "-include"
+    "sinclude"
   ] @keyword.import
   filenames: (list
     (word) @string.special.path))
@@ -143,7 +143,11 @@
   (#set! priority 105))
 
 (recipe_line
-  "@" @character.special)
+  [
+    "@"
+    "-"
+    "+"
+  ] @punctuation.special)
 
 (function_call
   [

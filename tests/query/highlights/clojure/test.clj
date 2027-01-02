@@ -23,7 +23,7 @@
 ;^^^^ @variable
 
  &
-;^ @variable.parameter
+;^ @punctuation.special
 
  ->abc
 ;^^^^^ @constructor

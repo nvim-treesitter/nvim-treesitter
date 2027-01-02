@@ -17,7 +17,7 @@
   (name) @property)
 
 (section
-  (name) @module)
+  (name) @markup.heading)
 
 (window_rule
   (name) @function.call)
@@ -32,10 +32,12 @@
 (boolean) @boolean
 
 [
-  "deg"
   (string)
   (string_literal)
 ] @string
+
+(source
+  (string) @string.special.path)
 
 (mod) @constant.builtin
 
@@ -49,6 +51,7 @@
   (legacy_hex)
   (angle)
   (hex)
+  "deg"
 ] @number
 
 [

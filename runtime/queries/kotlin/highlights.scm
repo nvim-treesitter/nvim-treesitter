@@ -51,7 +51,7 @@
 (type_identifier) @type
 
 ; '?' operator, replacement for Java @Nullable
-(nullable_type) @punctuation.special
+(nullable_type) @operator
 
 (type_alias
   (type_identifier) @type.definition)
@@ -124,23 +124,30 @@
 (setter
   "set" @keyword)
 
-(primary_constructor) @constructor
+; the keyword is not a node of its own here
+(primary_constructor) @keyword.function
 
 (secondary_constructor
-  "constructor" @constructor)
+  "constructor" @keyword.function)
 
 (constructor_invocation
   (user_type
     (type_identifier) @constructor))
 
 (anonymous_initializer
-  "init" @constructor)
+  "init" @keyword)
 
 (parameter
   (simple_identifier) @variable.parameter)
 
 (parameter_with_optional_type
   (simple_identifier) @variable.parameter)
+
+; named arguments
+(value_argument
+  (simple_identifier) @variable.parameter
+  .
+  "=")
 
 ; lambda parameters
 (lambda_literal
@@ -280,6 +287,10 @@
 
 "fun" @keyword.function
 
+; `fun interface`
+(class_declaration
+  "fun" @keyword.modifier)
+
 [
   "if"
   "else"
@@ -316,6 +327,14 @@
     (user_type
       (type_identifier) @attribute)))
 
+(annotation
+  (constructor_invocation
+    (value_arguments
+      (value_argument
+        (simple_identifier) @property
+        .
+        "="))))
+
 (file_annotation
   "@" @attribute
   "file" @attribute
@@ -343,6 +362,9 @@
 
 (import_alias
   "as" @keyword.import)
+
+(for_statement
+  "in" @keyword.repeat)
 
 [
   "!"
@@ -374,6 +396,9 @@
   ".."
   "..<"
 ] @operator
+
+(spread_expression
+  "*" @punctuation.special)
 
 [
   "("

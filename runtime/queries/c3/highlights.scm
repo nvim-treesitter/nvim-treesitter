@@ -19,6 +19,8 @@
   "."
 ] @punctuation.delimiter
 
+"..." @punctuation.special
+
 ; Constant
 (const_ident) @constant
 
@@ -216,7 +218,6 @@
   "??"
   "<<"
   ">>"
-  "..."
   "<<="
   ">>="
   "&&&"
@@ -320,6 +321,11 @@
 (func_header
   method_type: (_)
   name: (_) @function.method)
+
+(interface_func_declaration
+  (func_declaration
+    (func_header
+      name: (_) @function.method)))
 
 (macro_header
   name: (_) @function)

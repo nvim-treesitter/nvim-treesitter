@@ -1,6 +1,12 @@
 ; Keywords
 (keyword) @keyword
 
+(keyword
+  "depends" @keyword.import)
+
+(keyword
+  "optional" @keyword.modifier)
+
 ; Literals
 (number) @number
 

@@ -20,13 +20,13 @@
 ; Identifiers
 (identifier) @variable
 
-; Unused Identifiers
-((identifier) @comment
-  (#lua-match? @comment "^_"))
-
 ; Wildcard
 ((identifier) @character.special
   (#eq? @character.special "_"))
+
+; `...` in type specifications
+(identifier
+  "..." @punctuation.special)
 
 ; Comments
 (comment) @comment @spell
@@ -114,8 +114,7 @@
 (call
   target: ((identifier) @keyword.function
     (#any-of? @keyword.function
-      "def" "defdelegate" "defexception" "defguard" "defguardp" "defimpl" "defmacro" "defmacrop"
-      "defn" "defnp" "defoverridable" "defp"))
+      "def" "defdelegate" "defguard" "defguardp" "defmacro" "defmacrop" "defn" "defnp" "defp"))
   (arguments
     [
       (call
@@ -129,12 +128,13 @@
 
 (call
   target: ((identifier) @keyword.type
-    (#any-of? @keyword.type "defmodule" "defprotocol" "defstruct")))
+    (#any-of? @keyword.type "defexception" "defmodule" "defprotocol" "defstruct")))
 
 ; Kernel Keywords & Special Forms
 (call
   target: ((identifier) @keyword
-    (#any-of? @keyword "else" "quote" "receive" "super" "unquote" "unquote_splicing" "with")))
+    (#any-of? @keyword
+      "defimpl" "defoverridable" "else" "quote" "super" "unquote" "unquote_splicing" "with")))
 
 (call
   target: ((identifier) @keyword.import
@@ -142,7 +142,7 @@
 
 (call
   target: ((identifier) @keyword.conditional
-    (#any-of? @keyword.conditional "case" "cond" "if" "unless")))
+    (#any-of? @keyword.conditional "case" "cond" "if" "receive" "unless")))
 
 (call
   target: ((identifier) @keyword.repeat
@@ -154,7 +154,10 @@
 
 ; Special Constants
 ((identifier) @constant.builtin
-  (#any-of? @constant.builtin "__CALLER__" "__DIR__" "__ENV__" "__MODULE__" "__STACKTRACE__"))
+  (#eq? @constant.builtin "__DIR__"))
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "__CALLER__" "__ENV__" "__MODULE__" "__STACKTRACE__"))
 
 ; Reserved Keywords
 [
@@ -178,7 +181,11 @@
   "rescue"
 ] @keyword.exception
 
-"fn" @keyword.function
+(anonymous_function
+  [
+    "fn"
+    "end"
+  ] @keyword.function)
 
 ; Operator Keywords
 [

@@ -1,15 +1,17 @@
 (comment) @comment @spell
 
+(env) @constant
+
 [
-  (env)
   (argv)
   (block_variable)
   (placeholder)
-] @constant
-
-(value) @variable
+] @variable.builtin
 
 (keyword) @keyword
+
+((keyword) @keyword.import
+  (#eq? @keyword.import "import"))
 
 (boolean) @boolean
 
@@ -25,7 +27,16 @@
   (string_literal)
   (quoted_string_literal)
   (address)
+  (value)
 ] @string
+
+; the argument of `import` can also be the name of a snippet
+(directive
+  (keyword) @_import
+  .
+  (value) @string.special.path
+  (#eq? @_import "import")
+  (#lua-match? @string.special.path "[./*]"))
 
 [
   (matcher)

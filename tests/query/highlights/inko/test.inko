@@ -18,7 +18,7 @@ type pub async Point {
 
   fn pub mut add(n: Int) -> Int {
 # ^^ @keyword.function
-#            ^^^ @function
+#            ^^^ @function.method
 #                ^ @variable.parameter
 #                   ^^^ @type
 #                        ^^ @punctuation.delimiter

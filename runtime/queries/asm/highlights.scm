@@ -33,7 +33,15 @@
   (#lua-match? @variable.builtin "^[xyzXYZ]?[mM][mM]%d+$"))
 
 (meta
-  kind: (_) @function.builtin)
+  kind: (_) @keyword.directive)
+
+(meta
+  kind: (_) @keyword.directive.define
+  (#any-of? @keyword.directive.define ".macro" ".endm" ".purgem"))
+
+(meta
+  kind: (_) @keyword.import
+  (#any-of? @keyword.import ".include" ".incbin"))
 
 (instruction
   kind: (_) @function.builtin)

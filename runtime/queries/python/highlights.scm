@@ -13,13 +13,13 @@
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
-((identifier) @constant.builtin
-  (#lua-match? @constant.builtin "^__[a-zA-Z0-9_]*__$"))
+((identifier) @variable.builtin
+  (#lua-match? @variable.builtin "^__[a-zA-Z0-9_]*__$"))
 
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin
     ; https://docs.python.org/3/library/constants.html
-    "NotImplemented" "Ellipsis" "quit" "exit" "copyright" "credits" "license"))
+    "NotImplemented" "Ellipsis" "__debug__" "quit" "exit" "copyright" "credits" "license"))
 
 "_" @character.special ; match wildcard
 
@@ -142,7 +142,6 @@
   "or"
   "is not"
   "not in"
-  "del"
 ] @keyword.operator
 
 [
@@ -151,6 +150,7 @@
 ] @keyword.function
 
 [
+  "del"
   "exec"
   "global"
   "nonlocal"
@@ -229,6 +229,13 @@
   "continue"
 ] @keyword.repeat
 
+; `in` is also the membership test
+(for_statement
+  "in" @keyword.repeat)
+
+(for_in_clause
+  "in" @keyword.repeat)
+
 [
   "try"
   "except"
@@ -255,6 +262,28 @@
 (interpolation
   "{" @punctuation.special
   "}" @punctuation.special)
+
+; unpacking and variadic parameters
+[
+  (list_splat
+    "*" @punctuation.special)
+  (list_splat_pattern
+    "*" @punctuation.special)
+  (splat_pattern
+    [
+      "*"
+      "**"
+    ] @punctuation.special)
+  (splat_type
+    [
+      "*"
+      "**"
+    ] @punctuation.special)
+  (dictionary_splat
+    "**" @punctuation.special)
+  (dictionary_splat_pattern
+    "**" @punctuation.special)
+]
 
 (format_expression
   "{" @punctuation.special
@@ -369,6 +398,12 @@
       name: (identifier) @function.method)))
 
 (class_definition
+  body: (block
+    (decorated_definition
+      definition: (function_definition
+        name: (identifier) @function.method))))
+
+(class_definition
   superclasses: (argument_list
     (identifier) @type))
 
@@ -391,6 +426,13 @@
   (block
     (function_definition
       name: (identifier) @constructor)))
+  (#any-of? @constructor "__new__" "__init__"))
+
+((class_definition
+  (block
+    (decorated_definition
+      (function_definition
+        name: (identifier) @constructor))))
   (#any-of? @constructor "__new__" "__init__"))
 
 ; Function calls

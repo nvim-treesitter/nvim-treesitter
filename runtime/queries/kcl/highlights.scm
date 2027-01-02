@@ -43,6 +43,35 @@
   (select_suffix
     (identifier) @variable.member))
 
+(config_entry
+  .
+  (identifier) @property)
+
+(schema_expr
+  (config_expr
+    (config_entries
+      (config_entry
+        .
+        (identifier) @variable.member))))
+
+(schema_stmt
+  body: (block
+    (assign_stmt
+      .
+      (dotted_name
+        (identifier) @variable.member))))
+
+(protocol_stmt
+  (block
+    (assign_stmt
+      .
+      (dotted_name
+        (identifier) @variable.member))))
+
+(optional_attribute_declaration
+  .
+  (identifier) @variable.member)
+
 (comment) @comment @spell
 
 (string) @string
@@ -64,7 +93,7 @@
 (call_expr
   function: (selector_expr
     (select_suffix
-      (identifier) @function.call)))
+      (identifier) @function.method.call)))
 
 (integer) @number
 
@@ -97,7 +126,6 @@
   "rule"
   "schema"
   "type"
-  "mixin"
 ] @keyword.type
 
 "assert" @keyword.debug
@@ -107,7 +135,10 @@
   "import"
 ] @keyword.import
 
-"check" @keyword
+[
+  "check"
+  "mixin"
+] @keyword
 
 [
   "("
@@ -123,10 +154,11 @@
   ":"
   "."
   "?."
-  "?:"
   "?"
   "->"
 ] @punctuation.delimiter
+
+"?:" @punctuation.special
 
 (interpolation
   "${" @punctuation.special
@@ -180,6 +212,12 @@
 
 (as_expr
   "as" @keyword.operator)
+
+(for_in_clause
+  "in" @keyword.repeat)
+
+(quant_expr
+  "in" @keyword.repeat)
 
 ; second argument is a regex in all regex functions with at least two arguments
 (call_expr

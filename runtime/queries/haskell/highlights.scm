@@ -68,6 +68,8 @@
 [
   "import"
   "qualified"
+  "as"
+  "hiding"
 ] @keyword.import
 
 (foreign_export
@@ -76,22 +78,31 @@
 [
   (operator)
   (constructor_operator)
-  (all_names)
   ".."
   "="
   "|"
   "<-"
   "\\"
   "`"
-  "@"
-  "!"
-  "~"
 ] @operator
 
 (negation
   "-" @operator)
 
-(wildcard) @character.special
+; Marks on types, patterns, and type arguments
+[
+  "!"
+  "~"
+  "@"
+] @punctuation.special
+
+(as
+  "@" @operator)
+
+[
+  (wildcard)
+  (all_names)
+] @character.special
 
 (module
   (module_id) @module)
@@ -105,12 +116,8 @@
   "instance"
   "pattern"
   "family"
-  "as"
-  "hiding"
   "deriving"
   "via"
-  "stock"
-  "anyclass"
   "do"
   "mdo"
   "rec"
@@ -133,17 +140,27 @@
   "module"
 ] @keyword.type
 
+(export
+  (namespace
+    _ @keyword.import))
+
+(import_name
+  (namespace
+    _ @keyword.import))
+
+(module_export
+  "module" @keyword.import)
+
 (type_role) @keyword.modifier
+
+(deriving_strategy
+  _ @keyword.modifier)
+
+(default_signature
+  "default" @keyword.modifier)
 
 ; ----------------------------------------------------------------------------
 ; Functions and variables
-(decl/signature
-  [
-    name: (variable) @function
-    names: (binding_list
-      (variable) @function)
-  ])
-
 (decl/function
   [
     name: (variable) @function
@@ -151,62 +168,47 @@
       (variable) @function)
   ])
 
-(decl/bind
+; Names in definitions without parameters are variables, unless they have a function type (see below)
+(decl/signature
   [
-    name: (variable) @function
+    name: (variable) @variable
     names: (binding_list
-      (variable) @function)
+      (variable) @variable)
   ])
 
 (decl/bind
-  name: (variable) @variable)
+  [
+    name: (variable) @variable
+    names: (binding_list
+      (variable) @variable)
+  ])
 
-; Consider signatures (and accompanying functions)
-; with only one value on the rhs as variables
-(decl/signature
-  name: (variable) @variable
-  type: (type))
-
+; but consider a type that involves 'IO' a function
 ((decl/signature
-  name: (variable) @_name
-  type: (type))
-  .
-  (decl
-    [
-      (signature
-        name: (variable) @variable)
-      (function
-        name: (variable) @variable)
-      (bind
-        name: (variable) @variable)
-    ])
-  match: (_)
-  (#eq? @_name @variable))
-
-; but consider a type that involves 'IO' a decl/function
-(decl/signature
   name: (variable) @function
-  type: (type/apply
-    constructor: (name) @_type)
+  type: [
+    (type/apply
+      constructor: (name) @_type)
+    (context
+      type: (type/apply
+        constructor: (name) @_type))
+  ])
   (#eq? @_type "IO"))
 
 ((decl/signature
   name: (variable) @_name
-  type: (type/apply
-    constructor: (name) @_type)
-  (#eq? @_type "IO"))
+  type: [
+    (type/apply
+      constructor: (name) @_type)
+    (context
+      type: (type/apply
+        constructor: (name) @_type))
+  ])
   .
-  (decl
-    [
-      (signature
-        name: (variable) @function)
-      (function
-        name: (variable) @function)
-      (bind
-        name: (variable) @function)
-    ])
-  match: (_)
-  (#eq? @_name @function))
+  (decl/bind
+    name: (variable) @function)
+  (#eq? @_type "IO")
+  (#eq? @function @_name))
 
 ((decl/signature
   name: (variable) @function)
@@ -218,6 +220,11 @@
   name: (variable) @function
   (match
     expression: (expression/lambda)))
+
+(decl/bind
+  name: (variable) @function
+  (match
+    expression: (expression/do)))
 
 ; view patterns
 (view_pattern
@@ -392,18 +399,44 @@
   pattern: (pattern/variable) @function
   type: (function))
 
-; signatures that have a function type
+; signatures that have a function type (also after a context or `forall`)
 ; + binds that follow them
 (decl/signature
-  name: (variable) @function
-  type: (function))
+  [
+    name: (variable) @function
+    names: (binding_list
+      (variable) @function)
+  ]
+  type: [
+    (function)
+    (linear_function)
+    (context
+      type: (function))
+    (forall
+      type: [
+        (function)
+        (context
+          type: (function))
+      ])
+  ])
 
 ((decl/signature
   name: (variable) @_name
-  type: (quantified_type))
+  type: [
+    (function)
+    (linear_function)
+    (context
+      type: (function))
+    (forall
+      type: [
+        (function)
+        (context
+          type: (function))
+      ])
+  ])
   .
   (decl/bind
-    (variable) @function)
+    name: (variable) @function)
   (#eq? @function @_name))
 
 ; Treat constructor assignments (smart constructors) as functions, e.g. mkJust = Just
@@ -476,18 +509,15 @@
 
 ; Highlighting of quasiquote_body for other languages is handled by injections.scm
 ; ----------------------------------------------------------------------------
-; Exceptions/error handling
-((variable) @keyword.exception
-  (#any-of? @keyword.exception
+; Library functions that act like keywords
+((variable) @function.builtin
+  (#any-of? @function.builtin
+    ; exceptions
     "error" "undefined" "try" "tryJust" "tryAny" "catch" "catches" "catchJust" "handle" "handleJust"
     "throw" "throwIO" "throwTo" "throwError" "ioError" "mask" "mask_" "uninterruptibleMask"
     "uninterruptibleMask_" "bracket" "bracket_" "bracketOnErrorSource" "finally" "fail"
-    "onException" "expectationFailure"))
-
-; ----------------------------------------------------------------------------
-; Debugging
-((variable) @keyword.debug
-  (#any-of? @keyword.debug
+    "onException" "expectationFailure"
+    ; debugging
     "trace" "traceId" "traceShow" "traceShowId" "traceWith" "traceShowWith" "traceStack" "traceIO"
     "traceM" "traceShowM" "traceEvent" "traceEventWith" "traceEventIO" "flushEventLog" "traceMarker"
     "traceMarkerIO"))

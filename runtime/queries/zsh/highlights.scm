@@ -79,6 +79,40 @@
 (concatenation
   (word) @string)
 
+(array
+  (word) @string)
+
+(for_statement
+  (word) @string)
+
+(select_statement
+  (word) @string)
+
+(foreach_statement
+  (word) @string)
+
+(case_statement
+  value: (word) @string)
+
+(case_item
+  value: (word) @string)
+
+(expansion_default_list
+  (word) @string)
+
+(unary_expression
+  (test_operator)
+  (word) @string)
+
+(test_command
+  (binary_expression
+    (word) @string))
+
+(test_command
+  (binary_expression
+    (binary_expression
+      (word) @string)))
+
 [
   "if"
   "then"
@@ -114,6 +148,7 @@
 
 [
   "declare"
+  "export"
   "typeset"
   "readonly"
   "local"
@@ -122,8 +157,6 @@
   "unset"
   "unsetenv"
 ] @keyword
-
-"export" @keyword.import
 
 "coproc" @keyword.coroutine
 
@@ -135,8 +168,6 @@
   (#any-of? @boolean "true" "false"))
 
 (comment) @comment @spell
-
-(test_operator) @operator
 
 (command_substitution
   "$(" @punctuation.special
@@ -174,6 +205,8 @@
 (postfix_expression
   operator: _ @operator)
 
+(test_operator) @keyword.operator
+
 (function_definition
   name: (word) @function)
 
@@ -183,11 +216,15 @@
 (command_name
   (word) @function.builtin
   (#any-of? @function.builtin
-    "." ":" "alias" "bg" "bind" "builtin" "caller" "cd" "command" "compgen" "complete" "compopt"
+    ":" "alias" "bg" "bind" "builtin" "caller" "cd" "command" "compgen" "complete" "compopt"
     "coproc" "dirs" "disown" "echo" "enable" "eval" "exec" "exit" "false" "fc" "fg" "getopts" "hash"
     "help" "history" "jobs" "kill" "let" "logout" "mapfile" "popd" "printf" "pushd" "pwd" "read"
-    "readarray" "set" "shift" "shopt" "source" "suspend" "test" "time" "times" "trap" "true" "type"
-    "typeset" "ulimit" "umask" "unalias" "wait"))
+    "readarray" "set" "shift" "shopt" "suspend" "test" "time" "times" "trap" "true" "type" "typeset"
+    "ulimit" "umask" "unalias" "wait"))
+
+(command_name
+  (word) @keyword.import
+  (#any-of? @keyword.import "." "source"))
 
 (command_name
   (word) @keyword.repeat
@@ -197,18 +234,47 @@
   (word) @keyword.return
   (#eq? @keyword.return "return"))
 
+; arguments, and options starting with a dash
+(command
+  argument: (word) @string)
+
 (command
   argument: [
     (word) @variable.parameter
     (concatenation
+      .
       (word) @variable.parameter)
-  ])
+  ]
+  (#lua-match? @variable.parameter "^%-"))
+
+(command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (word) @string.special.path
+  (#any-of? @_command "." "source"))
+
+; names of variables
+(command
+  name: (command_name
+    (word) @_command)
+  argument: (word) @variable
+  (#eq? @_command "read")
+  (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
 
 (declaration_command
-  (word) @variable.parameter)
+  (word) @variable)
 
 (unset_command
-  (word) @variable.parameter)
+  (word) @variable)
+
+(declaration_command
+  (word) @variable.parameter
+  (#lua-match? @variable.parameter "^[-+]"))
+
+(unset_command
+  (word) @variable.parameter
+  (#lua-match? @variable.parameter "^%-"))
 
 (command
   argument: (word) @boolean
@@ -360,9 +426,6 @@
   (#eq? @_printf "printf")
   (#eq? @_v "-v")
   (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
-
-(case_item
-  value: (word) @variable.parameter)
 
 [
   (regex)

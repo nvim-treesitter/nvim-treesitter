@@ -89,7 +89,7 @@
   [
     "WAIT"
     "END"
-  ] @keyword)
+  ] @keyword.coroutine)
 
 (with_docker_command
   [
@@ -115,9 +115,8 @@
 [
   (double_quoted_string)
   (single_quoted_string)
+  (unquoted_string)
 ] @string
-
-(unquoted_string) @string.special
 
 (escape_sequence) @string.escape
 
@@ -139,7 +138,7 @@
   ] @variable.parameter)
 
 (options
-  (_) @property)
+  (_) @variable.parameter)
 
 "=" @operator
 
