@@ -1,75 +1,44 @@
 #!/usr/bin/env -S nvim -l
-vim.o.rtp = vim.o.rtp .. ',.'
-local util = require('nvim-treesitter.util')
+vim.opt.rtp:append('.')
 local parsers = require('nvim-treesitter.parsers')
 local tiers = require('nvim-treesitter.config').tiers
 
-local sorted_parsers = {} ---@type { name: string, parser: ParserInfo }[]
-for k, v in pairs(parsers) do
-  table.insert(sorted_parsers, { name = k, parser = v })
-end
-table.sort(sorted_parsers, function(a, b)
-  return a.name < b.name
-end)
+local QUERIES = { 'highlights', 'folds', 'indents', 'injections', 'locals' }
+local FLAGS = { injections = 'J' }
+local NBSP = '\u{a0}' -- placeholder for a missing query
 
-local generated_text = [[
-Language | Tier | Queries
--------- |:----:|:-------:
-]]
-local footnotes = ''
-
-for _, v in ipairs(sorted_parsers) do
-  local p = v.parser
-  -- language
-  if p.install_info then
-    generated_text = generated_text
-      .. '['
-      .. v.name
-      .. ']('
-      .. p.install_info.url
-      .. ')'
-      .. (p.readme_note and '[^' .. v.name .. ']' or '')
-      .. ' | '
-  else
-    generated_text = generated_text
-      .. v.name
-      .. ' (queries only)'
-      .. (p.readme_note and '[^' .. v.name .. ']' or '')
-      .. ' | '
-  end
-
+local rows = { 'Language | Tier | Queries', '-------- |:----:|:-------:' }
+local footnotes = {} ---@type string[]
+for name, p in vim.spairs(parsers) do
+  local queries = vim
+    .iter(QUERIES)
+    :map(function(q)
+      local exists = vim.uv.fs_stat(('runtime/queries/%s/%s.scm'):format(name, q))
+      return exists and (FLAGS[q] or q:sub(1, 1):upper()) or NBSP
+    end)
+    :join('')
+  rows[#rows + 1] = ('%s%s | %s | `%s`'):format(
+    p.install_info and ('[%s](%s)'):format(name, p.install_info.url) or name .. ' (queries only)',
+    p.readme_note and ('[^%s]'):format(name) or '',
+    tiers[
+      p.tier --[[@as integer]]
+    ] or '',
+    queries
+  )
   if p.readme_note then
-    footnotes = footnotes .. '[^' .. v.name .. ']: ' .. p.readme_note .. '\n'
+    footnotes[#footnotes + 1] = ('[^%s]: %s'):format(name, p.readme_note)
   end
-
-  -- tier
-  generated_text = generated_text .. (p.tier and tiers[p.tier] or '') .. ' | '
-
-  -- queries
-  generated_text = generated_text
-    .. '`'
-    .. (vim.uv.fs_stat('runtime/queries/' .. v.name .. '/highlights.scm') and 'H' or ' ')
-    .. (vim.uv.fs_stat('runtime/queries/' .. v.name .. '/folds.scm') and 'F' or ' ')
-    .. (vim.uv.fs_stat('runtime/queries/' .. v.name .. '/indents.scm') and 'I' or ' ')
-    .. (vim.uv.fs_stat('runtime/queries/' .. v.name .. '/injections.scm') and 'J' or ' ')
-    .. (vim.uv.fs_stat('runtime/queries/' .. v.name .. '/locals.scm') and 'L' or ' ')
-    .. '`\n'
 end
-generated_text = generated_text .. footnotes
+local table_text = table.concat(vim.list_extend(rows, footnotes), '\n') .. '\n'
 
 local readme = 'SUPPORTED_LANGUAGES.md'
-local readme_text = util.read_file(readme)
-
-local new_readme_text = string.gsub(
-  readme_text,
-  '<!%-%-parserinfo%-%->.*<!%-%-parserinfo%-%->',
-  '<!--parserinfo-->\n' .. generated_text .. '<!--parserinfo-->'
-)
-
-util.write_file(readme, new_readme_text)
-
-if string.find(readme_text, generated_text, 1, true) then
-  print(readme .. ' is up-to-date\n')
+local marker = '<!--parserinfo-->'
+local old = vim.fn.readblob(readme)
+local head, tail = old:match(('^(.-%s\n).*(%s.*)$'):format(vim.pesc(marker), vim.pesc(marker)))
+local new = head .. table_text .. tail
+if new == old then
+  print(readme .. ' is up-to-date')
 else
-  print('New ' .. readme .. ' was written\n')
+  vim.fn.writefile(new, readme)
+  print('New ' .. readme .. ' was written')
 end

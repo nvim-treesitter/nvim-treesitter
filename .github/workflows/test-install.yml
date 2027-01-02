@@ -1,0 +1,54 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - "lua/nvim-treesitter/install.lua"
+      - "lua/nvim-treesitter/config.lua"
+      - "lua/nvim-treesitter/health.lua"
+      - "tests/install/**"
+      - "tests/*.lua"
+      - "scripts/ci-install.sh"
+      - "Makefile"
+      - ".github/workflows/test-install.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-install-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test_install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        nvim_tag: [stable, nightly]
+    name: Install / ${{ matrix.nvim_tag }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: tree-sitter/setup-action/cli@v2
+
+      - name: Run install tests
+        if: ${{ matrix.os != 'windows-latest' }}
+        run: make tests TESTS=install NVIM_VERSION=${{ matrix.nvim_tag }}
+
+      # The tests need `make`. On Windows, check what differs there: a loaded parser can be neither
+      # overwritten nor deleted.
+      - name: Reinstall a loaded parser
+        if: ${{ matrix.os == 'windows-latest' }}
+        env:
+          NVIM_TAG: ${{ matrix.nvim_tag }}
+        run: |
+          bash ./scripts/ci-install.sh
+          nvim-win64/bin/nvim.exe -l ./tests/install/reinstall.lua
