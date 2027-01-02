@@ -71,27 +71,27 @@ class Foo {
     public function foo() {
         Bar::foo();
 //      ^^^ @type
-//           ^^^ @function.call
+//           ^^^ @function.method.call
         \Bar::foo();
 //       ^^^ @type
-//            ^^^ @function.call
+//            ^^^ @function.method.call
         Foo\Bar::foo();
 //      ^^^ @module
 //          ^^^ @type
-//               ^^^ @function.call
+//               ^^^ @function.method.call
         \Foo\Bar::foo();
 //       ^^^ @module
 //           ^^^ @type
-//                ^^^ @function.call
+//                ^^^ @function.method.call
         namespace\Bar::foo();
 //      ^^^^^^^^^ @module.builtin
 //                ^^^ @type
-//                     ^^^ @function.call
+//                     ^^^ @function.method.call
         namespace\Foo\Bar::foo();
 //      ^^^^^^^^^ @module.builtin
 //                ^^^ @module
 //                    ^^^ @type
-//                         ^^^ @function.call
+//                         ^^^ @function.method.call
         new Bar();
 //          ^^^ @constructor
         new \Bar();

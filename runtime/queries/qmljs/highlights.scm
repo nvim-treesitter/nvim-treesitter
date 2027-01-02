@@ -1,10 +1,10 @@
 ; inherits: ecma
 
-"pragma" @keyword.import
+"pragma" @keyword.directive
 
 ; Annotations
 (ui_annotation
-  "@" @operator
+  "@" @attribute
   type_name: [
     (identifier) @attribute
     (nested_identifier
@@ -54,7 +54,7 @@
   name: (identifier) @function)
 
 (ui_signal_parameter
-  (identifier) @variable)
+  (identifier) @variable.parameter)
 
 ; ui_object_definition
 (ui_object_definition
@@ -63,7 +63,29 @@
 (ui_object_definition
   type_name: (nested_identifier) @type)
 
+; Enums
+(enum_body
+  name: (identifier) @constant)
+
+(enum_assignment
+  name: (identifier) @constant)
+
 ; namespace
+(ui_object_definition
+  type_name: (nested_identifier
+    .
+    (identifier) @module))
+
+(ui_import
+  source: [
+    (identifier) @module
+    (nested_identifier
+      (identifier) @module)
+  ])
+
+(ui_import
+  alias: (identifier) @module)
+
 (nested_identifier
   (nested_identifier
     (identifier) @module))
@@ -91,12 +113,12 @@
   "<" @punctuation.bracket
   ">" @punctuation.bracket)
 
-; Variables
+; Parameters
 (required_parameter
-  (identifier) @variable)
+  pattern: (identifier) @variable.parameter)
 
 (optional_parameter
-  (identifier) @variable)
+  pattern: (identifier) @variable.parameter)
 
 ; Keywords
 [

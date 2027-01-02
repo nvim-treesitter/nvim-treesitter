@@ -23,20 +23,31 @@
 (formal_parameter
   name: (identifier) @variable.parameter)
 
+(decl_field
+  name: (identifier) @variable.member)
+
+(member_access
+  member: (identifier) @variable.member)
+
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Preprocessor directives
 [
-  (preproc_include)
-  (preproc_define)
   (preproc_ifdef)
   (preproc_ifndef)
   (preproc_else)
   (preproc_endif)
 ] @keyword.directive
 
+(preproc_include) @keyword.import
+
+(preproc_define) @keyword.directive.define
+
 (preproc_const) @constant.macro
+
+(preproc_include
+  (preproc_const) @string)
 
 ; Constant fields
 (decl_field
@@ -92,8 +103,13 @@
   "}"
 ] @punctuation.bracket
 
-; TODO: <> in decl_class
 (types
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(type_parameters
   [
     "<"
     ">"
@@ -106,10 +122,7 @@
   ";"
 ] @punctuation.delimiter
 
-[
-  "default"
-  "extends"
-] @keyword
+"extends" @keyword
 
 [
   "new"
@@ -123,6 +136,7 @@
   "else"
   "switch"
   "case"
+  "default"
 ] @keyword.conditional
 
 [
@@ -159,6 +173,15 @@
 (decl_enum
   typename: (identifier) @type)
 
+(decl_enum
+  superenum: (identifier) @type)
+
+(type_parameter
+  name: (identifier) @type)
+
+(typedef
+  alias: (identifier) @type)
+
 (type_identifier
   (identifier) @type)
 
@@ -176,6 +199,10 @@
 
 (decl_method
   name: (identifier) @function.method)
+
+(compilation_unit
+  (decl_method
+    name: (identifier) @function))
 
 (invokation
   invoked: (identifier) @function.method.call)

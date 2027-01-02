@@ -5,7 +5,7 @@ namespace Foo\Bar;
 
 use Foo\Baz as Baaz;
 //^ @keyword.import
-//          ^^ @keyword.operator
+//          ^^ @keyword.import
 
 use function Foo\foo as fooo;
 //  ^^^^^^^^ @keyword.function

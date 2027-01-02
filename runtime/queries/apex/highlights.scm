@@ -14,9 +14,14 @@
   ","
   "."
   ":"
-  "?"
   ";"
 ] @punctuation.delimiter
+
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 ; Default general color definition
 (identifier) @variable
@@ -30,10 +35,9 @@
 (method_invocation
   name: (identifier) @function.method.call)
 
-(super) @function.builtin
-
 ; Annotations
 (annotation
+  "@" @attribute
   name: (identifier) @attribute)
 
 ; Types
@@ -53,10 +57,10 @@
   name: (identifier) @constant)
 
 (type_arguments
-  "<" @punctuation.delimiter)
-
-(type_arguments
-  ">" @punctuation.delimiter)
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 (field_access
   object: (identifier) @type)
@@ -72,10 +76,9 @@
   object: (identifier) @type)
   (#lua-match? @type "^[A-Z]"))
 
-(method_declaration
-  (formal_parameters
-    (formal_parameter
-      name: (identifier) @variable.parameter)))
+(formal_parameters
+  (formal_parameter
+    name: (identifier) @variable.parameter))
 
 (constructor_declaration
   name: (identifier) @constructor)
@@ -94,7 +97,6 @@
     (trigger_event) @keyword)*)
 
 [
-  "@"
   "="
   "!="
   "<="
@@ -146,10 +148,6 @@
 (field_access
   field: (identifier) @variable.member)
 
-; Variables
-(variable_declarator
-  (identifier) @property)
-
 (field_declaration
   (modifiers
     (modifier
@@ -168,14 +166,18 @@
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")) ; SCREAM SNAKE CASE
 
-(this) @variable.builtin
+[
+  (this)
+  (super)
+] @variable.builtin
 
 ; Literals
 [
   (int)
-  (decimal)
   (currency_literal)
 ] @number
+
+(decimal) @number.float
 
 (string_literal) @string
 
@@ -194,6 +196,15 @@
   "protected"
   "public"
   "static"
+  (global)
+  (inherited_sharing)
+  (override)
+  (testMethod)
+  (transient)
+  (virtual)
+  (webservice)
+  (with_sharing)
+  (without_sharing)
 ] @keyword.modifier
 
 [
@@ -220,7 +231,10 @@
   "catch"
 ] @keyword.exception
 
-"new" @keyword.operator
+[
+  "instanceof"
+  "new"
+] @keyword.operator
 
 [
   (abstract)
@@ -228,24 +242,14 @@
   "extends"
   (final)
   "get"
-  (global)
   "implements"
-  "instanceof"
   "on"
-  (override)
   (private)
   (protected)
   (public)
   "set"
   (static)
-  (testMethod)
-  (webservice)
-  (transient)
   "trigger"
-  (virtual)
-  (with_sharing)
-  (without_sharing)
-  (inherited_sharing)
 ] @keyword
 
 [

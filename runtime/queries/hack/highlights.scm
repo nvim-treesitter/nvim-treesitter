@@ -9,10 +9,7 @@
   (qualified_identifier
     (identifier) @type))
 
-[
-  (comment)
-  (heredoc)
-] @comment @spell
+(comment) @comment @spell
 
 ((comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
@@ -26,6 +23,8 @@
   "const"
   "extends"
   "insteadof"
+  "print"
+  "echo"
 ] @keyword
 
 [
@@ -49,13 +48,24 @@
   "require_once"
 ] @keyword.import
 
+(anonymous_function_expression
+  (use_clause
+    "use" @keyword))
+
+(require_extends_clause
+  "require" @keyword)
+
+(require_implements_clause
+  "require" @keyword)
+
 [
   "new"
-  "print"
-  "echo"
   "clone"
   "as"
 ] @keyword.operator
+
+(use_clause
+  "as" @keyword.import)
 
 "return" @keyword.return
 
@@ -108,6 +118,36 @@
 (class_declaration
   name: (identifier) @type)
 
+(interface_declaration
+  name: (identifier) @type)
+
+(trait_declaration
+  name: (identifier) @type)
+
+(enum_declaration
+  name: (identifier) @type)
+
+(enum_class_declaration
+  name: (identifier) @type)
+
+(abstract_enum_class_declaration
+  name: (identifier) @type)
+
+(extends_clause
+  (type_specifier
+    (qualified_identifier
+      (identifier) @type .)))
+
+(implements_clause
+  (type_specifier
+    (qualified_identifier
+      (identifier) @type .)))
+
+(trait_use_clause
+  (type_specifier
+    (qualified_identifier
+      (identifier) @type .)))
+
 (type_parameter
   name: (identifier) @type)
 
@@ -136,7 +176,6 @@
   "/="
   "%="
   "**="
-  "==>"
   "|>"
   "??"
   "||"
@@ -179,13 +218,33 @@
 (parameter
   (variable) @variable.parameter)
 
+(property_declarator
+  name: (variable) @variable.member)
+
+(selection_expression
+  selection_operator: _
+  .
+  [
+    (identifier) @variable.member
+    (qualified_identifier
+      (identifier) @variable.member .)
+  ])
+
+(const_declarator
+  name: (identifier) @constant)
+
+(scoped_identifier
+  "::"
+  .
+  (identifier) @constant)
+
 (call_expression
   function: (qualified_identifier
     (identifier) @function.call .))
 
 (call_expression
   function: (scoped_identifier
-    (identifier) @function.call .))
+    (identifier) @function.method.call .))
 
 (call_expression
   function: (selection_expression
@@ -268,7 +327,17 @@
 (method_declaration
   name: (identifier) @function.method)
 
+((method_declaration
+  name: (identifier) @constructor)
+  (#eq? @constructor "__construct"))
+
 (type_arguments
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(type_parameters
   [
     "<"
     ">"
@@ -291,6 +360,12 @@
     ">"
   ] @tag.delimiter)
 
+(xhp_open_close
+  [
+    "<"
+    "/>"
+  ] @tag.delimiter)
+
 (xhp_close
   [
     "</"
@@ -298,13 +373,13 @@
   ] @tag.delimiter)
 
 [
-  "."
   ";"
   "::"
   ":"
   ","
   "->"
   "=>"
+  "==>"
 ] @punctuation.delimiter
 
 (qualified_identifier
@@ -341,10 +416,15 @@
 
 [
   (string)
+  (heredoc)
   (xhp_string)
 ] @string
 
 [
   (xhp_open)
+  (xhp_open_close)
   (xhp_close)
 ] @tag
+
+(xhp_attribute
+  (xhp_identifier) @tag.attribute)

@@ -30,12 +30,12 @@
       (identifier) @variable.member)))
 
 (alias_expression
-  (identifier) @label)
+  (identifier) @variable)
 
-(storage_identifier) @keyword.modifier
+(storage_identifier) @type
 
 (_
-  function_name: (identifier) @function)
+  function_name: (identifier) @function.call)
 
 (date_literal) @string.special
 
@@ -43,9 +43,12 @@
   ","
   "."
   ":"
+] @punctuation.delimiter
+
+[
   "("
   ")"
-] @punctuation.delimiter
+] @punctuation.bracket
 
 [
   "AND"
@@ -75,9 +78,10 @@
 
 [
   (int)
-  (decimal)
   (currency_literal)
 ] @number
+
+(decimal) @number.float
 
 (string_literal) @string
 

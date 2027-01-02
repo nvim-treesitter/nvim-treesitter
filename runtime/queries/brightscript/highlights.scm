@@ -21,7 +21,7 @@
   name: (identifier) @variable.parameter)
 
 ; Types
-(type_specifier) @type
+(type_specifier) @type.builtin
 
 ; Variables
 ; Base variable in variable declarator (immediate child of prefix_exp)
@@ -33,7 +33,7 @@
 ; Properties in variable declarator
 (variable_declarator
   (prefix_exp)
-  (identifier) @property)
+  (identifier) @variable.member)
 
 (multiplicative_expression
   operator: (_) @keyword.operator)
@@ -54,12 +54,28 @@
 ; All other identifiers in a chain (properties)
 (prefix_exp
   (prefix_exp)
-  (identifier) @property)
+  (identifier) @variable.member)
+
+; The object of the method or component, but not a property or key with this name
+(prefix_exp
+  .
+  (identifier
+    (m) @variable.builtin))
+
+(variable_declarator
+  .
+  (identifier
+    (m) @variable.builtin))
 
 ; Function calls
 (function_call
   function: (prefix_exp
     (identifier) @function.call))
+
+(function_call
+  function: (prefix_exp
+    (prefix_exp)
+    (identifier) @function.method.call))
 
 ; Statements
 [
@@ -68,8 +84,19 @@
   (else_if)
   (end_if)
   (then)
-  (conditional_compl_end_if)
 ] @keyword.conditional
+
+; Conditional compilation
+(conditional_compl
+  (if_start) @keyword.directive)
+
+(conditional_compl_else_if_clause
+  (else_if) @keyword.directive)
+
+(conditional_compl_else_clause
+  (else) @keyword.directive)
+
+(conditional_compl_end_if) @keyword.directive
 
 [
   (for_start)
@@ -94,7 +121,7 @@
 
 (return) @keyword.return
 
-(print) @function.builtin
+(print) @keyword
 
 (constant) @constant
 
@@ -139,6 +166,7 @@
   "."
   ","
   "?."
+  ":"
 ] @punctuation.delimiter
 
 ; Special highlights for library statements
@@ -147,11 +175,7 @@
 (library_statement
   path: (string) @module)
 
-; Array and associative array literals
-(array) @constructor
-
-(assoc_array) @constructor
-
+; Associative array literals
 (assoc_array_element
   key: (identifier) @property)
 

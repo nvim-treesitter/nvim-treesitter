@@ -51,7 +51,7 @@
     (identifier) @type))
 
 (type_name
-  "mapping" @function.builtin)
+  "mapping" @type.builtin)
 
 [
   (primitive_type)
@@ -60,6 +60,19 @@
 
 (contract_declaration
   name: (identifier) @type)
+
+(interface_declaration
+  name: (identifier) @type)
+
+(library_declaration
+  name: (identifier) @type)
+
+(inheritance_specifier
+  (user_defined_type
+    (identifier) @type))
+
+(user_defined_type_definition
+  name: (identifier) @type.definition)
 
 (struct_declaration
   name: (identifier) @type)
@@ -108,6 +121,10 @@
   (expression
     (identifier) @function.call))
 
+; after the patterns for calls, which also match the object of a method call
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "this" "super"))
+
 ; Function parameters
 (event_parameter
   name: (_) @variable.parameter)
@@ -141,7 +158,6 @@
 
 ; Keywords
 [
-  "library"
   "is"
   "assembly"
   "emit"
@@ -158,14 +174,12 @@
   "struct"
   "contract"
   "interface"
+  "library"
   "event"
 ] @keyword.type
 
 ; FIXME: update grammar
 ; (block_statement "unchecked" @keyword)
-(event_parameter
-  "indexed" @keyword)
-
 [
   "public"
   "internal"
@@ -178,6 +192,7 @@
   "abstract"
   "override"
   (virtual)
+  "indexed"
 ] @keyword.modifier
 
 [
@@ -225,6 +240,9 @@
   "import"
   "using"
 ] @keyword.import
+
+(using_directive
+  "for" @keyword.import)
 
 (import_directive
   "as" @keyword.import)

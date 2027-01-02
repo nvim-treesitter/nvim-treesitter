@@ -2,16 +2,19 @@
 
 (reference_identifier) @variable
 
+((reference_identifier) @variable.builtin
+  (#eq? @variable.builtin "this"))
+
 (member_identifier) @variable.member
 
 ; Classes
 (custom_type) @type
 
 (class_field
-  name: (identifier) @property)
+  name: (identifier) @variable.member)
 
 (struct_field
-  name: (identifier) @property)
+  name: (identifier) @variable.member)
 
 (class_definition
   name: (identifier) @type)
@@ -21,6 +24,9 @@
 
 (interface_definition
   name: (identifier) @type)
+
+(enum_definition
+  enum_name: (identifier) @type)
 
 (method_definition
   name: (identifier) @function.method)
@@ -43,12 +49,13 @@
 
 (call
   caller: (reference
-    (reference_identifier) @function.method.call))
+    (reference_identifier) @function.call))
 
 ; Primitives
-(number) @number
-
-(duration) @constant
+[
+  (number)
+  (duration)
+] @number
 
 (string) @string
 
@@ -103,6 +110,12 @@
   "]"
 ] @punctuation.bracket
 
+(template_substitution
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
 (mutable_container_type
   [
     "<"
@@ -137,6 +150,9 @@
 
 "bring" @keyword.import
 
+(import_statement
+  "as" @keyword.import)
+
 [
   "class"
   "struct"
@@ -147,6 +163,9 @@
   "for"
   "in"
 ] @keyword.repeat
+
+(new_expression
+  "in" @keyword)
 
 [
   "if"

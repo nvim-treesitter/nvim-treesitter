@@ -4,6 +4,8 @@
 [
   "@code"
   "@endcode"
+  "\\a"
+  "\\c"
 ] @keyword
 
 (identifier) @variable
@@ -20,11 +22,6 @@
 
 (emphasis) @markup.italic
 
-[
-  "\\a"
-  "\\c"
-] @tag
-
 (code_block_language) @label
 
 [
@@ -37,9 +34,10 @@
 
 [
   "<a"
-  ">"
   "</a>"
 ] @tag
+
+">" @tag.delimiter
 
 [
   "."
