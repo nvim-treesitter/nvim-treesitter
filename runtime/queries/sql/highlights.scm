@@ -9,8 +9,17 @@
   (keyword_spgist)
   (keyword_gin)
   (keyword_brin)
-  (keyword_array)
-] @function.call
+  (keyword_parquet)
+  (keyword_csv)
+  (keyword_rcfile)
+  (keyword_textfile)
+  (keyword_orc)
+  (keyword_avro)
+  (keyword_jsonfile)
+  (keyword_sequencefile)
+] @constant.builtin
+
+(keyword_array) @function.call
 
 (keyword_object_id) @function.builtin
 
@@ -65,7 +74,7 @@
   (keyword_false)
 ] @boolean
 
-(keyword_current_timestamp) @attribute
+(keyword_current_timestamp) @variable.builtin
 
 [
   (keyword_asc)
@@ -88,14 +97,6 @@
   (keyword_temporary)
   (keyword_unlogged)
   (keyword_external)
-  (keyword_parquet)
-  (keyword_csv)
-  (keyword_rcfile)
-  (keyword_textfile)
-  (keyword_orc)
-  (keyword_avro)
-  (keyword_jsonfile)
-  (keyword_sequencefile)
   (keyword_volatile)
   (keyword_unsigned)
   (keyword_auto_increment)

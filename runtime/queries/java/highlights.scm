@@ -8,6 +8,9 @@
 (method_declaration
   name: (identifier) @function.method)
 
+(annotation_type_element_declaration
+  name: (identifier) @function.method)
+
 (method_invocation
   name: (identifier) @function.method.call)
 
@@ -153,6 +156,9 @@
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
+(enum_constant
+  name: (identifier) @constant)
+
 [
   (this)
   (super)
@@ -162,6 +168,9 @@
 (annotation
   "@" @attribute
   name: (identifier) @attribute)
+
+(element_value_pair
+  key: (identifier) @property)
 
 (marker_annotation
   "@" @attribute

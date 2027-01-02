@@ -369,17 +369,6 @@
   name: (genericTpl
     entity: (identifier) @function))
 
-; foo.bar
-(declProc
-  name: (genericDot
-    rhs: (identifier) @function))
-
-; foo.bar<t>
-(declProc
-  name: (genericDot
-    rhs: (genericTpl
-      entity: (identifier) @function)))
-
 ; Treat property declarations like functions
 (declProp
   name: (identifier) @function)
@@ -423,6 +412,48 @@
 (genericTpl
   entity: (genericDot
     (identifier) @type))
+
+; -- Methods
+(declClass
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+(declSection
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+(declIntf
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+(declHelper
+  (declProc
+    name: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
+
+; foo.bar
+(declProc
+  name: (genericDot
+    rhs: [
+      (identifier) @function.method
+      (genericTpl
+        entity: (identifier) @function.method)
+    ]))
 
 ; -- Exception parameters
 (exceptionHandler

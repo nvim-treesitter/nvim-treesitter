@@ -106,6 +106,25 @@
   (assignment_expression
     left: (identifier) @variable.member))
 
+(with_initializer
+  .
+  (identifier) @variable.member)
+
+(anonymous_object_creation_expression
+  (identifier) @variable.member
+  .
+  "=")
+
+(tuple_element
+  name: (identifier) @variable.member)
+
+(argument
+  name: (identifier) @variable.parameter)
+
+(tuple_expression
+  (argument
+    name: (identifier) @variable.member))
+
 (parameter
   name: (identifier) @variable.parameter)
 
@@ -242,7 +261,7 @@
   name: (identifier) @type)
 
 (enum_member_declaration
-  name: (identifier) @variable.member)
+  name: (identifier) @constant)
 
 (operator_declaration
   type: (identifier) @type)
@@ -272,7 +291,7 @@
   name: (identifier) @constructor)
 
 (destructor_declaration
-  name: (identifier) @constructor)
+  name: (identifier) @function.method)
 
 (constructor_initializer
   "base" @constructor)
@@ -350,6 +369,14 @@
 (attribute
   name: (qualified_name
     name: (identifier) @attribute))
+
+(attribute_argument
+  name: (identifier) @variable.parameter)
+
+(attribute_argument
+  name: (identifier) @property
+  .
+  "=")
 
 (foreach_statement
   type: (identifier) @type)

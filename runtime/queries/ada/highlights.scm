@@ -116,6 +116,9 @@
 
 (numeric_literal) @number
 
+(enumeration_type_definition
+  (identifier) @constant)
+
 ; Highlight the name of subprograms
 (procedure_specification
   name: (_) @function)

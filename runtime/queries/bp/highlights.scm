@@ -41,7 +41,7 @@
 [
   (unset)
   (any)
-] @variable.builtin
+] @constant.builtin
 
 (condition
   name: (identifier) @function.builtin)

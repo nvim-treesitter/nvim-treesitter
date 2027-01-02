@@ -24,7 +24,7 @@
 
 "UNDEF" @constant.builtin
 
-"a" @variable.builtin
+"a" @constant.builtin
 
 [
   "ADD"

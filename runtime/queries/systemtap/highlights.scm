@@ -42,8 +42,12 @@
     "print" "printd" "printdln" "printf" "println" "sprint" "sprintd" "sprintdln" "sprintf"
     "sprintln"))
 
+; `$$vars`; `$foo` is a variable of the probed program
 ((identifier) @variable.builtin
-  (#lua-match? @variable.builtin "^$+[0-9A-Z_a-z]+$*$"))
+  (#lua-match? @variable.builtin "^%$%$"))
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "$return" "$return$" "$return$$"))
 
 (shebang_line) @keyword.directive
 

@@ -18,16 +18,16 @@
 ; Properties
 (ui_object_definition_binding
   name: [
-    (identifier) @property
+    (identifier) @variable.member
     (nested_identifier
-      (identifier) @property)
+      (identifier) @variable.member)
   ])
 
 (ui_binding
   name: [
-    (identifier) @property
+    (identifier) @variable.member
     (nested_identifier
-      (identifier) @property)
+      (identifier) @variable.member)
   ])
 
 ; locals query appears not working unless id: <ref> isn't a parameter.
@@ -38,10 +38,14 @@
     (identifier) @variable))
 
 (ui_property
-  name: (identifier) @property)
+  name: (identifier) @variable.member)
 
 (ui_required
-  name: (identifier) @property)
+  name: (identifier) @variable.member)
+
+(ui_object_initializer
+  (function_declaration
+    name: (identifier) @function.method))
 
 (ui_list_property_type
   [
@@ -73,7 +77,7 @@
 ; grouped properties with several levels (`a.b.c: 1`)
 (nested_identifier
   (nested_identifier
-    (identifier) @property))
+    (identifier) @variable.member))
 
 ; namespace
 (ui_object_definition

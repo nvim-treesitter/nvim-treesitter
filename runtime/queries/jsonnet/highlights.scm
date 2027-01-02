@@ -105,12 +105,24 @@
 ; Functions
 (field
   function: (fieldname
-    (id) @function))
+    (id) @function.method))
 
 (field
   function: (fieldname
     (string
-      (string_content) @function)))
+      (string_content) @function.method)))
+
+(field
+  (fieldname
+    (id) @function.method)
+  .
+  [
+    ":"
+    "::"
+    ":::"
+  ]
+  .
+  (anonymous_function))
 
 (param
   identifier: (id) @variable.parameter)
@@ -121,12 +133,19 @@
 (bind
   function: (id) @function)
 
+(bind
+  (id) @function
+  .
+  "="
+  .
+  (anonymous_function))
+
 ; Function call
 (functioncall
   (fieldaccess
-    last: (id) @function.call)?
+    last: (id) @function.method.call)?
   (fieldaccess_super
-    (id) @function.call)?
+    (id) @function.method.call)?
   (id)? @function.call
   "("
   (args

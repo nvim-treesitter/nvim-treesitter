@@ -98,6 +98,10 @@
 (classProperty
   (identifier) @property)
 
+(classBody
+  (classProperty
+    (identifier) @variable.member))
+
 (objectProperty
   (identifier) @property)
 
@@ -242,4 +246,4 @@
 (newExpr
   (declaredType
     (qualifiedIdentifier
-      (identifier) @constructor .)))
+      (identifier) @type .)))

@@ -270,6 +270,10 @@
 (const_declarator
   name: (identifier) @constant)
 
+(enumerator
+  .
+  (identifier) @constant)
+
 (scoped_identifier
   "::"
   .

@@ -56,6 +56,10 @@
 
 (attribute) @attribute
 
+(attribute_argument
+  .
+  (identifier) @property)
+
 (namespace_declaration
   (symbol) @module)
 
@@ -87,7 +91,7 @@
   (identifier) @function)
 
 (destructor_declaration
-  (identifier) @function)
+  (identifier) @function.method)
 
 (creation_method_declaration
   (symbol
@@ -149,6 +153,10 @@
     (identifier) @variable.member))
 
 (field_declaration
+  (identifier) @variable.member)
+
+(member_initializer
+  .
   (identifier) @variable.member)
 
 [

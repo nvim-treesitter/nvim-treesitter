@@ -254,6 +254,9 @@
     (simple_name) @constructor)
   (#eq? @constructor @_class_name))
 
+(enum_member
+  (simple_name) @constant)
+
 (key_expression) @property
 
 ; Functions, methods calls and properties access

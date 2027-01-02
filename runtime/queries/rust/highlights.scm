@@ -48,6 +48,20 @@
 (function_signature_item
   (identifier) @function)
 
+(impl_item
+  (declaration_list
+    (function_item
+      name: (identifier) @function.method)))
+
+(trait_item
+  (declaration_list
+    [
+      (function_item
+        name: (identifier) @function.method)
+      (function_signature_item
+        name: (identifier) @function.method)
+    ]))
+
 (parameter
   (identifier) @variable.parameter)
 

@@ -113,6 +113,10 @@
     (lower_pattern
       (lower_case_identifier) @variable.parameter)))
 
+(record_pattern
+  (lower_pattern
+    (lower_case_identifier) @variable.member))
+
 ; Functions
 ;----------
 (value_declaration
@@ -134,6 +138,16 @@
   name: (lower_case_identifier) @function
   typeExpression: (type_expression
     (arrow)))
+
+((type_annotation
+  name: (lower_case_identifier) @_name
+  typeExpression: (type_expression
+    (arrow)))
+  .
+  (value_declaration
+    functionDeclarationLeft: (function_declaration_left
+      (lower_case_identifier) @function))
+  (#eq? @function @_name))
 
 (port_annotation
   name: (lower_case_identifier) @function
@@ -200,7 +214,7 @@
   name: (lower_case_identifier) @variable.member)
 
 (field
-  name: (lower_case_identifier) @property)
+  name: (lower_case_identifier) @variable.member)
 
 (type_declaration
   (union_variant

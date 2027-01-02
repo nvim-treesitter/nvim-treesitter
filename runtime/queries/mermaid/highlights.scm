@@ -135,7 +135,7 @@
   (flowchart_direction_rl)
   (flowchart_direction_tb)
   (flowchart_direction_bt)
-] @constant
+] @constant.builtin
 
 [
   (flow_link_arrow)

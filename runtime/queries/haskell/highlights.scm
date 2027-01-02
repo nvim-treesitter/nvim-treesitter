@@ -161,13 +161,6 @@
 
 ; ----------------------------------------------------------------------------
 ; Functions and variables
-(decl/signature
-  [
-    name: (variable) @function
-    names: (binding_list
-      (variable) @function)
-  ])
-
 (decl/function
   [
     name: (variable) @function
@@ -175,62 +168,47 @@
       (variable) @function)
   ])
 
-(decl/bind
+; Names in definitions without parameters are variables, unless they have a function type (see below)
+(decl/signature
   [
-    name: (variable) @function
+    name: (variable) @variable
     names: (binding_list
-      (variable) @function)
+      (variable) @variable)
   ])
 
 (decl/bind
-  name: (variable) @variable)
+  [
+    name: (variable) @variable
+    names: (binding_list
+      (variable) @variable)
+  ])
 
-; Consider signatures (and accompanying functions)
-; with only one value on the rhs as variables
-(decl/signature
-  name: (variable) @variable
-  type: (type))
-
+; but consider a type that involves 'IO' a function
 ((decl/signature
-  name: (variable) @_name
-  type: (type))
-  .
-  (decl
-    [
-      (signature
-        name: (variable) @variable)
-      (function
-        name: (variable) @variable)
-      (bind
-        name: (variable) @variable)
-    ])
-  match: (_)
-  (#eq? @_name @variable))
-
-; but consider a type that involves 'IO' a decl/function
-(decl/signature
   name: (variable) @function
-  type: (type/apply
-    constructor: (name) @_type)
+  type: [
+    (type/apply
+      constructor: (name) @_type)
+    (context
+      type: (type/apply
+        constructor: (name) @_type))
+  ])
   (#eq? @_type "IO"))
 
 ((decl/signature
   name: (variable) @_name
-  type: (type/apply
-    constructor: (name) @_type)
-  (#eq? @_type "IO"))
+  type: [
+    (type/apply
+      constructor: (name) @_type)
+    (context
+      type: (type/apply
+        constructor: (name) @_type))
+  ])
   .
-  (decl
-    [
-      (signature
-        name: (variable) @function)
-      (function
-        name: (variable) @function)
-      (bind
-        name: (variable) @function)
-    ])
-  match: (_)
-  (#eq? @_name @function))
+  (decl/bind
+    name: (variable) @function)
+  (#eq? @_type "IO")
+  (#eq? @function @_name))
 
 ((decl/signature
   name: (variable) @function)
@@ -242,6 +220,11 @@
   name: (variable) @function
   (match
     expression: (expression/lambda)))
+
+(decl/bind
+  name: (variable) @function
+  (match
+    expression: (expression/do)))
 
 ; view patterns
 (view_pattern
@@ -416,18 +399,44 @@
   pattern: (pattern/variable) @function
   type: (function))
 
-; signatures that have a function type
+; signatures that have a function type (also after a context or `forall`)
 ; + binds that follow them
 (decl/signature
-  name: (variable) @function
-  type: (function))
+  [
+    name: (variable) @function
+    names: (binding_list
+      (variable) @function)
+  ]
+  type: [
+    (function)
+    (linear_function)
+    (context
+      type: (function))
+    (forall
+      type: [
+        (function)
+        (context
+          type: (function))
+      ])
+  ])
 
 ((decl/signature
   name: (variable) @_name
-  type: (quantified_type))
+  type: [
+    (function)
+    (linear_function)
+    (context
+      type: (function))
+    (forall
+      type: [
+        (function)
+        (context
+          type: (function))
+      ])
+  ])
   .
   (decl/bind
-    (variable) @function)
+    name: (variable) @function)
   (#eq? @function @_name))
 
 ; Treat constructor assignments (smart constructors) as functions, e.g. mkJust = Just

@@ -312,6 +312,24 @@
 (function_declaration
   function: (identifier) @function)
 
+(class_definition
+  body: (closure
+    [
+      (function_definition
+        function: (identifier) @function.method)
+      (function_declaration
+        function: (identifier) @function.method)
+    ]))
+
+(unary_op
+  "new"
+  (function_call
+    function: [
+      (identifier) @type
+      (dotted_identifier
+        (identifier) @type .)
+    ]))
+
 (annotation) @attribute
 
 (annotation

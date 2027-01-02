@@ -143,6 +143,12 @@
 (parameter_with_optional_type
   (simple_identifier) @variable.parameter)
 
+; named arguments
+(value_argument
+  (simple_identifier) @variable.parameter
+  .
+  "=")
+
 ; lambda parameters
 (lambda_literal
   (lambda_parameters
@@ -320,6 +326,14 @@
   (constructor_invocation
     (user_type
       (type_identifier) @attribute)))
+
+(annotation
+  (constructor_invocation
+    (value_arguments
+      (value_argument
+        (simple_identifier) @property
+        .
+        "="))))
 
 (file_annotation
   "@" @attribute

@@ -61,10 +61,10 @@
 
 (object_value
   (object_field
-    (name) @property))
+    (name) @variable.member))
 
 (enum_value
-  (name) @property)
+  (name) @constant)
 
 ; Variable Definitions and Arguments
 ;-----------------------------------
@@ -110,10 +110,10 @@
 (comment) @comment @spell
 
 (directive_location
-  (executable_directive_location) @type.builtin)
+  (executable_directive_location) @constant.builtin)
 
 (directive_location
-  (type_system_directive_location) @type.builtin)
+  (type_system_directive_location) @constant.builtin)
 
 ; Keywords
 ;----------

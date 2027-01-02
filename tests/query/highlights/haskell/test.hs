@@ -201,11 +201,9 @@ intVal = 5
 
 intFun :: Int -> Int
 intFun = 5
--- ^ @function
 
 undefinedFun :: Int -> Int
 undefinedFun = undefined
--- ^ @function
 
 mbInt :: Maybe Int
 -- ^ @variable

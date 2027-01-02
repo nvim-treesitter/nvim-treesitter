@@ -145,6 +145,10 @@
 (call_expression
   function: (identifier) @function.call)
 
+(selector_call_expression
+  (_
+    function: (identifier) @function.method.call))
+
 ; Types
 (type
   (identifier) @type)

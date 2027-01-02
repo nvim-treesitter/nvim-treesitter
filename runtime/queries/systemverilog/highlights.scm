@@ -399,6 +399,15 @@ port_name: (simple_identifier) @variable
     "new" @keyword.operator)
 ]
 
+; enum members
+(enum_name_declaration
+  .
+  (simple_identifier) @constant)
+
+; fields in '{a: 1}
+(assignment_pattern
+  (simple_identifier) @variable.member)
+
 ; declaration
 (task_body_declaration
   .
@@ -540,9 +549,19 @@ port_name: (simple_identifier) @variable
 (method_call_body
   name: (simple_identifier) @function.call)
 
+(method_call
+  "."
+  (method_call_body
+    name: (simple_identifier) @function.method.call))
+
 (tf_call
   (hierarchical_identifier
     (simple_identifier) @function.call .))
+
+(tf_call
+  (hierarchical_identifier
+    "."
+    (simple_identifier) @function.method.call .))
 
 ; instance
 (module_instantiation
@@ -621,6 +640,32 @@ c_name: (c_identifier) @function
 
 (function_prototype
   name: (simple_identifier) @function)
+
+; methods
+(class_method
+  [
+    (function_declaration
+      (function_body_declaration
+        name: (simple_identifier) @function.method))
+    (task_declaration
+      (task_body_declaration
+        name: (simple_identifier) @function.method))
+    (function_prototype
+      name: (simple_identifier) @function.method)
+    (task_prototype
+      name: (simple_identifier) @function.method)
+  ])
+
+; out-of-block definition (`function void C::foo()`)
+(function_body_declaration
+  (class_scope)
+  .
+  name: (simple_identifier) @function.method)
+
+(task_body_declaration
+  (class_scope)
+  .
+  name: (simple_identifier) @function.method)
 
 (type_assignment
   name: (simple_identifier) @type.definition)

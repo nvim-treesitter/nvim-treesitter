@@ -19,6 +19,10 @@
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
+(enum_field
+  .
+  (identifier) @constant)
+
 ; Includes
 "use" @keyword.import
 

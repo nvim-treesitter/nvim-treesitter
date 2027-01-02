@@ -178,7 +178,6 @@
   ">>>"
   "!"
   "!="
-  "$"
   "="
   "=="
   "*"
@@ -197,17 +196,10 @@
 (identifier) @variable
 
 [
-  "exit"
-  "success"
-  "failure"
   (this)
   (super)
+  (dollar)
 ] @variable.builtin
-
-(linkage_attribute
-  "("
-  _ @variable.builtin
-  ")")
 
 ; Modules
 (module_fqn
@@ -275,6 +267,10 @@
   .
   (identifier) @type .)
 
+(new_expression
+  (type
+    (identifier) @type .))
+
 [
   (auto)
   (void)
@@ -309,6 +305,10 @@
 (function_declaration
   (identifier) @function)
 
+(aggregate_body
+  (function_declaration
+    (identifier) @function.method))
+
 (call_expression
   (identifier) @function.call)
 
@@ -317,9 +317,15 @@
     (identifier) @function.call .))
 
 (call_expression
+  (type
+    "."
+    .
+    (identifier) @function.method.call .))
+
+(call_expression
   (property_expression
     (call_expression)
-    (identifier) @function.call .))
+    (identifier) @function.method.call .))
 
 ; Parameters
 (parameter
@@ -393,7 +399,21 @@
 [
   (null)
   (special_keyword)
+  "exit"
+  "success"
+  "failure"
 ] @constant.builtin
+
+(linkage_attribute
+  [
+    "C"
+    "++"
+    "D"
+    "Objective"
+    "-"
+    "System"
+    "Windows"
+  ] @constant.builtin)
 
 ; Comments
 (comment) @comment @spell

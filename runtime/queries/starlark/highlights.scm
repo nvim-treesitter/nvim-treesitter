@@ -10,8 +10,8 @@
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
-((identifier) @constant.builtin
-  (#lua-match? @constant.builtin "^__[a-zA-Z0-9_]*__$"))
+((identifier) @variable.builtin
+  (#lua-match? @variable.builtin "^__[a-zA-Z0-9_]*__$"))
 
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin

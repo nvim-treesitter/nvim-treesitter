@@ -216,6 +216,22 @@
 (external_function
   name: _ @function)
 
+(class_body
+  (method
+    name: _ @function.method))
+
+(trait_body
+  (method
+    name: _ @function.method))
+
+(implement_trait_body
+  (method
+    name: _ @function.method))
+
+(reopen_class_body
+  (method
+    name: _ @function.method))
+
 (argument
   name: _ @variable.parameter)
 

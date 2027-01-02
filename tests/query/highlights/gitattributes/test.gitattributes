@@ -19,7 +19,7 @@ vendor/** linguist-vendored=true
 #   ^^ @string.special
 #     ^ @punctuation.bracket
 #       ^ @punctuation.bracket
-#        ^^^^^^^^^ @constant
+#        ^^^^^^^^^ @constant.builtin
 #                 ^ @punctuation.bracket
 #                   ^ @operator
 #                    ^^^^^^^^^^ @variable.parameter

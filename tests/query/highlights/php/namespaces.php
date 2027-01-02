@@ -93,22 +93,22 @@ class Foo {
 //                    ^^^ @type
 //                         ^^^ @function.method.call
         new Bar();
-//          ^^^ @constructor
+//          ^^^ @type
         new \Bar();
-//           ^^^ @constructor
+//           ^^^ @type
         new Foo\Bar();
 //          ^^^ @module
-//              ^^^ @constructor
+//              ^^^ @type
         new \Foo\Bar();
 //           ^^^ @module
-//               ^^^ @constructor
+//               ^^^ @type
         new namespace\Bar();
 //          ^^^^^^^^^ @module.builtin
-//                    ^^^ @constructor
+//                    ^^^ @type
         new namespace\Foo\Bar();
 //          ^^^^^^^^^ @module.builtin
 //                    ^^^ @module
-//                        ^^^ @constructor
+//                        ^^^ @type
         BAZ;
 //      ^^^ @constant
         \BAZ;

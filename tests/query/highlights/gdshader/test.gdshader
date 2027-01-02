@@ -2,8 +2,8 @@ shader_type spatial;
 
 render_mode unshaded, wireframe;
 // <- @keyword
-//          ^^^^^^^^ @keyword
-//                    ^^^^^^^^^ @keyword
+//          ^^^^^^^^ @constant.builtin
+//                    ^^^^^^^^^ @constant.builtin
 
 /** My Doc comment*/
 //^^^^^^^^^^^^^^^^^^ @comment.documentation

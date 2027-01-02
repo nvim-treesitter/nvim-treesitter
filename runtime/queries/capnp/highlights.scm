@@ -50,13 +50,17 @@
 ; Properties
 (property) @property
 
+(struct_shorthand
+  (property) @variable.member)
+
 ; Parameters
 [
   (param_identifier)
   (return_identifier)
 ] @variable.parameter
 
-(annotation_target) @variable.parameter.builtin
+(annotation_target
+  _ @constant.builtin)
 
 ; Constants
 [
@@ -73,6 +77,9 @@
   (extend_type)
   (type_identifier)
 ] @type
+
+(group
+  (type_identifier) @variable.member)
 
 ; Attributes
 [

@@ -382,7 +382,7 @@
   (service_platform)
   (try_construct_fail_action)
   (data_representation_mask)
-] @constant
+] @constant.builtin
 
 (anno_name) @attribute.builtin
 

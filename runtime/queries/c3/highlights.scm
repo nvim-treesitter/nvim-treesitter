@@ -322,6 +322,11 @@
   method_type: (_)
   name: (_) @function.method)
 
+(interface_func_declaration
+  (func_declaration
+    (func_header
+      name: (_) @function.method)))
+
 (macro_header
   name: (_) @function)
 

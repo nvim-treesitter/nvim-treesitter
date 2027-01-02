@@ -171,11 +171,10 @@
     (qualified_variable
       (variable) @function.call)))
 
-(row_field
-  (field_name) @variable.member)
-
-(record_field
-  (field_name) @variable.member)
+[
+  (field_name)
+  (field_pun)
+] @variable.member
 
 (record_accessor
   (variable) @variable.member)
@@ -183,23 +182,58 @@
 (exp_record_access
   field: (variable) @variable.member)
 
-(signature
-  name: (variable) @function)
+; Names in definitions without parameters are variables, unless they have a function type
+; (possibly after a constraint)
+((signature
+  name: (variable) @function
+  (type_infix
+    [
+      (type_operator) @_arrow
+      (type_infix
+        (type_operator) @_arrow)
+    ]))
+  (#any-of? @_arrow "->" "→" "~>"))
+
+((signature
+  name: (variable) @_name
+  (type_infix
+    [
+      (type_operator) @_arrow
+      (type_infix
+        (type_operator) @_arrow)
+    ]))
+  .
+  (function
+    name: (variable) @function)
+  (#any-of? @_arrow "->" "→" "~>")
+  (#eq? @function @_name))
+
+((foreign_import
+  (variable) @function
+  (type_infix
+    [
+      (type_operator) @_arrow
+      (type_infix
+        (type_operator) @_arrow)
+    ]))
+  (#any-of? @_arrow "->" "→" "~>"))
 
 (kind_declaration
   (class_name) @type)
 
 (function
-  name: (variable) @function)
+  name: (variable) @function
+  .
+  (patterns))
 
-(foreign_import
-  (variable) @function)
+(function
+  name: (variable) @function
+  .
+  "="
+  .
+  (exp_lambda))
 
-(class_instance
-  (instance_name) @function)
-
-(derive_declaration
-  (instance_name) @function)
+(instance_name) @variable
 
 ; true or false
 ((variable) @boolean

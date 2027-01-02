@@ -226,7 +226,7 @@
   name: (_) @module)
 
 (operator_definition
-  name: (_) @function.macro)
+  name: (_) @function)
 
 (pcal_macro_decl
   name: (identifier) @function.macro)
@@ -241,11 +241,11 @@
   name: (identifier) @function)
 
 (recursive_declaration
-  (identifier) @function.macro)
+  (identifier) @function)
 
 (recursive_declaration
   (operator_declaration
-    name: (_) @function.macro))
+    name: (_) @function))
 
 ; Constants and variables
 (constant_declaration

@@ -121,13 +121,13 @@
 ] @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
-((python_identifier) @constant.builtin
-  (#lua-match? @constant.builtin "^__[a-zA-Z0-9_]*__$"))
+((python_identifier) @variable.builtin
+  (#lua-match? @variable.builtin "^__[a-zA-Z0-9_]*__$"))
 
 ((python_identifier) @constant.builtin
   (#any-of? @constant.builtin
     ; https://docs.python.org/3/library/constants.html
-    "NotImplemented" "Ellipsis" "quit" "exit" "copyright" "credits" "license"))
+    "NotImplemented" "Ellipsis" "__debug__" "quit" "exit" "copyright" "credits" "license"))
 
 ((assignment
   left: (python_identifier) @type.definition

@@ -24,6 +24,11 @@
 (struct_field
   name: (identifier) @variable.member)
 
+(struct_literal_member
+  (identifier) @variable.member)
+
+(enum_field) @constant
+
 (class_definition
   name: (identifier) @type)
 

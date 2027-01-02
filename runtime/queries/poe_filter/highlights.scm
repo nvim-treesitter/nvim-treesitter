@@ -28,18 +28,14 @@
   (influence)
   (colour)
   (shape)
+  (sockets)
+  (disable)
+  "Temp"
 ] @constant.builtin
-
-(sockets) @variable.builtin
 
 (number) @number
 
 (boolean) @boolean
-
-[
-  (disable)
-  "Temp"
-] @constant
 
 (comment) @comment @spell
 

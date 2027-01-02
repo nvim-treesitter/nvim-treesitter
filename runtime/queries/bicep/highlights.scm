@@ -29,7 +29,13 @@
 
 (call_expression
   function: (member_expression
-    property: (property_identifier) @function.call))
+    property: (property_identifier) @function.method.call))
+
+(call_expression
+  function: (member_expression
+    object: (identifier) @_namespace
+    property: (property_identifier) @function.call)
+  (#any-of? @_namespace "az" "sys"))
 
 (user_defined_function
   name: (identifier) @function)

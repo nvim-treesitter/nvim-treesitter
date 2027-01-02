@@ -8,10 +8,9 @@
   "resumed>"
 ] @keyword
 
-[
-  (errorName)
-  (errorDescription)
-] @keyword.exception
+(errorName) @constant.builtin
+
+(errorDescription) @keyword.exception
 
 (syscall) @function.builtin
 

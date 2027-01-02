@@ -22,11 +22,12 @@
   (polyvar_identifier)
 ] @constructor
 
-(record_type_field
-  (property_identifier) @variable.member)
-
-(record_field
-  (property_identifier) @property)
+[
+  (record_type_field
+    (property_identifier) @variable.member)
+  (record_field
+    (property_identifier) @variable.member)
+]
 
 (object
   (field
@@ -50,6 +51,11 @@
     (value_identifier) @variable.member))
 
 (record_pattern
+  (value_identifier) @variable.member)
+
+(record_pattern
+  ":"
+  .
   (value_identifier) @variable)
 
 (labeled_argument
@@ -115,6 +121,8 @@
 
 (parameter
   (record_pattern
+    ":"
+    .
     (value_identifier) @variable.parameter))
 
 ((value_identifier) @character.special

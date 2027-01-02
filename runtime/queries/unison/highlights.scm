@@ -131,6 +131,15 @@
   param: (_))
 
 (term_definition
+  name: (regular_identifier) @function
+  .
+  "="
+  .
+  (block_term
+    .
+    (literal_function)))
+
+(term_definition
   param: (regular_identifier) @variable.parameter)
 
 ; Punctuation

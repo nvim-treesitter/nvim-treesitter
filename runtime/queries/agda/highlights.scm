@@ -17,7 +17,31 @@
 
 (function_name
   (atom
-    (qid) @function))
+    (qid) @variable))
+
+; Names with a function type
+(function
+  (lhs
+    (function_name
+      (atom
+        (qid) @function)))
+  .
+  (rhs
+    ":"
+    .
+    (expr
+      [
+        "→"
+        "->"
+      ])))
+
+; (but constructors look like functions regardless of their type)
+(data
+  (function
+    (lhs
+      (function_name
+        (atom
+          (qid) @function)))))
 
 (field_name) @variable.member
 

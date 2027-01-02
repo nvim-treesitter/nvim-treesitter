@@ -239,6 +239,9 @@
   (const_element
     (name) @constant))
 
+(enum_case
+  name: (name) @constant)
+
 ; Types
 [
   (primitive_type)
@@ -435,11 +438,11 @@
 
 (object_creation_expression
   [
-    (name) @constructor
+    (name) @type
     (qualified_name
-      (name) @constructor)
+      (name) @type)
     (relative_name
-      (name) @constructor)
+      (name) @type)
   ])
 
 ; Parameters

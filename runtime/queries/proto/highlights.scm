@@ -5,6 +5,11 @@
   (identifier)
   (identifier) @variable.member)
 
+; only the name of an enum member is possible here
+(constant
+  (full_ident
+    (identifier) @constant .))
+
 (package
   (full_ident
     (identifier) @module))

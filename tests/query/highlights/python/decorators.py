@@ -10,6 +10,7 @@ class Data:
 #   ^ @attribute
 #    ^^^^^^^^ @attribute.builtin
     def foo(self) -> str:
+#       ^^^ @function.method
         return self._foo
 
 

@@ -58,6 +58,9 @@
 ; Literals
 (bool) @boolean
 
+(bool
+  "fail" @constant.builtin)
+
 (integer) @number
 
 (float) @number.float

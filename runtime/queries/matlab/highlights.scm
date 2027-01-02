@@ -159,6 +159,10 @@
 (function_call
   name: (identifier) @function.call)
 
+(field_expression
+  field: (function_call
+    name: (identifier) @function.method.call))
+
 (handle_operator
   (identifier) @function)
 

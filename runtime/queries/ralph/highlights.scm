@@ -6,6 +6,11 @@
 (enum_field
   (type_identifier) @constant)
 
+(enum_field_selector
+  "."
+  .
+  (type_identifier) @constant)
+
 (identifier) @variable
 
 [
@@ -18,6 +23,14 @@
 (var_declaration) @variable
 
 (struct_field
+  (identifier) @variable.member)
+
+(ident_selector
+  (identifier) @variable.member)
+
+(assignment_target
+  "."
+  .
   (identifier) @variable.member)
 
 (arg_def
@@ -48,7 +61,7 @@
     [
       (identifier)
       "!"
-    ] @function))
+    ] @function.method))
 
 (call_expression
   (func_id
@@ -71,6 +84,10 @@
     "@"
     (identifier)
   ] @attribute)
+
+(annotation_field
+  .
+  (identifier) @property)
 
 (map_def
   (identifier) @variable.member)

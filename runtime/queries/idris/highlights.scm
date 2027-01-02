@@ -326,8 +326,20 @@
 (exp_record_access
   field: (_) @variable.member)
 
+(record_update
+  (field_name) @variable.member)
+
+; Names in definitions without parameters are variables, unless they have a function type
 (signature
-  name: (loname) @function)
+  name: (loname) @variable)
+
+(signature
+  name: (loname) @function
+  (arrow_separator
+    [
+      "->"
+      "→"
+    ]))
 
 (function
   (lhs
@@ -335,7 +347,34 @@
       subject: [
         (loname)
         (caname)
-      ] @function)))
+      ] @function
+      .
+      (patterns))))
+
+(function
+  (lhs
+    (funvar
+      subject: (loname) @function))
+  .
+  (rhs
+    .
+    "="
+    .
+    (exp_lambda)))
+
+((signature
+  name: (loname) @_name
+  (arrow_separator
+    [
+      "->"
+      "→"
+    ]))
+  .
+  (function
+    (lhs
+      (funvar
+        subject: (loname) @function)))
+  (#eq? @function @_name))
 
 (data
   name: (data_name) @type)

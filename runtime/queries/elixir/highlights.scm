@@ -20,10 +20,6 @@
 ; Identifiers
 (identifier) @variable
 
-; Unused Identifiers
-((identifier) @comment
-  (#lua-match? @comment "^_"))
-
 ; Wildcard
 ((identifier) @character.special
   (#eq? @character.special "_"))
@@ -158,7 +154,10 @@
 
 ; Special Constants
 ((identifier) @constant.builtin
-  (#any-of? @constant.builtin "__CALLER__" "__DIR__" "__ENV__" "__MODULE__" "__STACKTRACE__"))
+  (#eq? @constant.builtin "__DIR__"))
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "__CALLER__" "__ENV__" "__MODULE__" "__STACKTRACE__"))
 
 ; Reserved Keywords
 [

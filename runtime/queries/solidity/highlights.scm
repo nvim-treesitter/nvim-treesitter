@@ -92,6 +92,10 @@
 (function_definition
   name: (identifier) @function)
 
+(contract_body
+  (function_definition
+    name: (identifier) @function.method))
+
 (modifier_definition
   name: (identifier) @function)
 

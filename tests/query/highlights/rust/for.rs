@@ -6,6 +6,7 @@ impl Drop for Foo {
 // <- @keyword.type
     //     ^ @keyword
    fn drop(&mut self) {}
+   // ^^^^ @function.method
 }
 
 fn main() {

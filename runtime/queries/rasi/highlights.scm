@@ -26,7 +26,7 @@
   (orientation_value)
   (cursor_value)
   "inherit"
-] @keyword
+] @constant.builtin
 
 (url_image
   "url" @function.builtin)
@@ -111,7 +111,7 @@
   "#" @punctuation.special)
 
 (named_color
-  (identifier) @string.special)
+  (identifier) @constant.builtin)
 
 (named_color
   "/" @operator)

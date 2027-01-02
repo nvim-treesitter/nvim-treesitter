@@ -1,11 +1,12 @@
 (comment) @comment @spell
 
+(env) @constant
+
 [
-  (env)
   (argv)
   (block_variable)
   (placeholder)
-] @constant
+] @variable.builtin
 
 (value) @variable
 

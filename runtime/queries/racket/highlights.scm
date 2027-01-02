@@ -660,8 +660,16 @@
 ((symbol) @boolean
   (#any-of? @boolean "true" "false"))
 
+; These are also in the generated list of variables above
 ((symbol) @constant.builtin
-  (#eq? @constant.builtin "null"))
+  (#any-of? @constant.builtin
+    "null" "empty" "empty-sequence" "empty-stream" "eof" "pi" "pi.f" "block-device-type-bits"
+    "character-device-type-bits" "directory-type-bits" "fifo-type-bits" "file-type-bits"
+    "group-execute-bit" "group-permission-bits" "group-read-bit" "group-write-bit"
+    "other-execute-bit" "other-permission-bits" "other-read-bit" "other-write-bit"
+    "regular-file-type-bits" "set-group-id-bit" "set-user-id-bit" "socket-type-bits" "sticky-bit"
+    "symbolic-link-type-bits" "user-execute-bit" "user-permission-bits" "user-read-bit"
+    "user-write-bit"))
 
 ;------------------------------------------------------------------;;
 ;                       Specific keywords                          ;;
@@ -758,6 +766,14 @@
   .
   (symbol) @keyword.exception
   (#any-of? @keyword.exception "with-handlers" "with-handlers*"))
+
+((symbol) @variable.builtin
+  (#any-of? @variable.builtin "this" "this%"))
+
+(list
+  .
+  (symbol) @function.builtin
+  (#eq? @function.builtin "super"))
 
 ;------------------------------------------------------------------;;
 ;                          Special cases                           ;;

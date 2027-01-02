@@ -1,8 +1,6 @@
 ; highlights.scm
 (comment) @comment @spell
 
-"variable" @variable.parameter
-
 ; built-in named values (palette presets, special colour names).
 ; `bgnd` and `background` are gnuplot synonyms for the same colour; both are
 ; separate literals in the grammar, so both need naming here.
@@ -11,6 +9,8 @@
   "black"
   "bgnd"
   "background"
+  ; colour or size taken from the data (`lc variable`)
+  "variable"
 ] @constant.builtin
 
 (identifier) @variable
@@ -116,6 +116,7 @@
   "attr" @property)
 
 ; -----------------------------------------------------------------------
+; Names of options and settings
 [
   ; Terminal output path
   "name"
@@ -132,49 +133,16 @@
   "skip"
   "expand"
   "title"
-  ; set/show/unset option heads (alias "opt") and option-body suboption
-  ; keywords (alias "arg") — distinct clause families, same visual group
+  ; set/show/unset option heads (alias "opt"), option-body suboption
+  ; keywords (alias "arg"), and set style options (alias "st_opt") —
+  ; distinct clause families, same visual group
   "opt"
   "arg"
-] @variable.member
-
-; -----------------------------------------------------------------------
-; Option keywords
-[
-  ; coordinate systems / axes
-  "axes_opts"
-  ; time units (set xdata time / timefmt)
-  ; smooth subtypes still emitted as own token (value-modes csplines/bezier/… → "mod")
-  "closed"
-  "between"
-  "above"
-  "below"
+  "st_opt"
+  "size"
+  "separator"
   ; plot / datafile misc
-  "pixels"
   "whiskerbars"
-  "beginning"
-  "long"
-  ; positioning / key
-  "base"
-  "begin"
-  "center"
-  "end"
-  ; pm3d / 3d options
-  "clip1in"
-  "clip4in"
-  "c2c"
-  "retrace"
-  ; data separators
-  "whitespace"
-  "tab"
-  "comma"
-  ; palette stack
-  "push"
-  "pop"
-  ; flip binary axes
-  "flipx"
-  "flipy"
-  "flipz"
   ; binary datafile modifiers
   "binary"
   "format"
@@ -185,70 +153,33 @@
   "dx"
   "dy"
   "level"
+  "endian"
   "matrix"
-  "columnheaders"
-  "rowheaders"
-  "nonuniform"
-  "sparse"
-  "volatile"
-  "noautoscale"
   "zsort"
   "mask"
   "sharpen"
-  "transpose"
-  ; endian options (binary)
-  "endian"
-  "little"
-  "big"
-  "swap"
-  "swab"
-  "middle"
-  "pdp"
-  ; fit modifiers
-  "unitweights"
-  "errors"
   ; command-argument keywords (exit forms, pause mouse)
   ; the `pause` end conditions themselves are `mod` tier
   "message"
   "status"
   "mouse"
-  ; history command options
-  "append"
-  "quiet"
-  "numbers"
-  "trim"
-  "full"
-  ; pixmap
-  ; coordinate axis-family prefix (the coord systems first/second/graph/screen/
-  ; character/polar are aliased to (coord) -> @keyword.directive below)
-  "axis"
-  ; position direction aliases
-  "cen"
-  "lef"
-  "rig"
+  ; fit modifiers
+  "errors"
   ; geometry / arrow options
   "angle"
   "length"
-  "head"
   ; offset / scale
   "offset"
   "scale"
-  ; orientation
-  ; angle units
   ; contour / palette / axis
   "range"
   "missing"
   "interpolate"
   ; rotation
   "rotate"
-  ; border / extend / range modifiers
-  "restore"
   ; pm3d
   "scanorder"
   "position"
-  ; histogram subtypes
-  ; smooth additions
-  ; key/label placement
   ; fill pattern
   "pattern"
   ; data / fit extras
@@ -256,20 +187,8 @@
   "datablocks"
   "commentschars"
   "functions"
-  ; save changes
-  "changes"
-  ; misc
-  ; coordinate planes / walls
   ; colorspec
   "rgbcolor"
-  ; tics
-  ; set size
-  ; set fit
-  "default"
-  ; label / style
-  ; set view
-  "map"
-  ; set theta direction
   ; palette model / presets / cubehelix options
   "model"
   ; pm3d / lighting
@@ -279,13 +198,6 @@
   "spec2"
   "rot_x"
   "rot_z"
-  "Phong"
-  ; dgrid3d subtype (gauss/… value-modes → "mod")
-  ; contour / cntrparam
-  ; tics axes / modifiers
-  ; text / font / encoding
-  ; fill / size style
-  "empty"
   ; layout / spacing / multiplot
   "layout"
   "spacing"
@@ -294,58 +206,122 @@
   "point"
   ; tics keyword (grid / paxis — covers xtics, ytics, ztics contexts)
   "tics"
-  ; histogram fill style
-  ; jitter options
-  ; key command options
   ; paxis label keyword (key("label",3) with default aka="label")
   "label"
-  ; polar coordinate system and grid option
-  ; polar grid axis ranges
   ; ellipses style
   "units"
   ; stats output prefix
   "prefix"
-  ; palette formula option
-  ; grid mode
-  ; datafile option
   ; textbox / multiplot margins (anonymous "margins" string)
   "margins"
-  ; datafile lc/fc palette shorthand
-  "palette"
-  ; set fit quiet / results / verbose / brief
-] @variable.member
+] @property
 
 ; -----------------------------------------------------------------------
-; Presentation / style attributes
+; Values of options
 [
-  "size"
-  "monochrome"
-  "color"
+  ; coordinate systems / axes
+  "axes_opts"
+  ; coordinate axis-family prefix (the coord systems first/second/graph/screen/
+  ; character/polar are aliased to (coord) -> @keyword.modifier above)
+  "axis"
+  ; smooth subtypes still emitted as own token (value-modes csplines/bezier/… → "mod")
+  "closed"
+  "between"
+  "above"
+  "below"
+  ; plot styles (`with lines`)
+  "plt_st"
+  ; plot / datafile misc
+  "pixels"
+  "beginning"
+  "long"
+  ; positioning / key
+  "base"
+  "begin"
+  "center"
+  "end"
+  "cen"
+  "lef"
+  "rig"
+  ; pm3d / 3d options
+  "c2c"
+  "retrace"
+  "Phong"
+  ; data separators
+  "whitespace"
+  "tab"
+  "comma"
+  ; palette stack
+  "push"
+  "pop"
+  ; endian options (binary)
+  "little"
+  "big"
+  "swap"
+  "swab"
+  "middle"
+  "pdp"
+  ; arrow heads
+  "head"
+  ; border / extend / range modifiers
+  "restore"
+  ; save changes
+  "changes"
+  ; set fit
+  "default"
+  ; set view
+  "map"
+  ; fill / line style modes
+  "empty"
+  "solid"
   "transparent"
+  ; datafile lc/fc palette shorthand
+  "palette"
   ; palette colour models (set palette model)
   "RGB"
   "CMY"
   "HSV"
-  "nobackground"
-  "separator"
-  (hull)
-  "units_opt"
-  ; fill / line style modes
-  "solid"
-  ; page orientation
   ; terminal options
+  "monochrome"
+  "color"
   "animate"
   "input"
-  ; point type names (ps/tikz terminals)
-  ; key alignment (capitalised)
-  ; layer / style misc
-  "st_opt"
-  "plt_st"
-] @attribute
+  (hull)
+  "units_opt"
+] @constant.builtin
 
 ; binary filetype= value (png/jpg/gif/bin parsed as identifier in field)
 (binary_options
-  filetype: (identifier) @attribute)
+  filetype: (identifier) @constant.builtin)
+
+; -----------------------------------------------------------------------
+; Words that switch something on or off
+[
+  ; flip binary axes
+  "flipx"
+  "flipy"
+  "flipz"
+  ; matrix / binary datafile modifiers
+  "columnheaders"
+  "rowheaders"
+  "nonuniform"
+  "sparse"
+  "transpose"
+  "volatile"
+  "noautoscale"
+  ; fit modifiers
+  "unitweights"
+  ; history command options
+  "append"
+  "quiet"
+  "numbers"
+  "trim"
+  "full"
+  ; pm3d / 3d options
+  "clip1in"
+  "clip4in"
+  "nobackground"
+] @keyword.modifier
 
 ; -----------------------------------------------------------------------
 ; Macro / datablock identifiers

@@ -40,6 +40,9 @@
 (union_type_case
   (identifier) @constructor)
 
+(enum_type_case
+  (identifier) @constant)
+
 ; Names bound in the pattern of a match rule
 (rule
   pattern: (_) @variable)
@@ -84,7 +87,7 @@
   (_) @constant.macro)
 
 (field_initializer
-  field: (_) @property)
+  field: (_) @variable.member)
 
 (record_fields
   (record_field
@@ -100,6 +103,15 @@
   (access_modifier)
   .
   (_) @variable)
+
+; Values with a function type or a lambda
+((value_declaration_left
+  (identifier_pattern) @function)
+  .
+  _
+  .
+  _ @_type_or_value
+  (#kind-eq? @_type_or_value "function_type" "fun_expression" "function_expression"))
 
 (function_declaration_left
   .
@@ -131,12 +143,6 @@
   (typed_pattern
     (_pattern) @variable.parameter
     (_type) @type))
-
-(argument_patterns
-  (record_pattern
-    (field_pattern
-      .
-      (long_identifier) @variable.parameter)))
 
 (argument_patterns
   (array_pattern
@@ -171,6 +177,24 @@
   (_) @function.call
   .
   (_) @variable)
+
+; `new Foo(1)`, `new Foo<int>()`, `{ new IFoo with ... }`
+(prefixed_expression
+  "new"
+  .
+  (application_expression
+    .
+    [
+      (long_identifier_or_op) @type
+      (typed_expression
+        .
+        (long_identifier_or_op) @type)
+    ]))
+
+(object_expression
+  "new"
+  .
+  (_) @type)
 
 (dot_expression
   base: [

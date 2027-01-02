@@ -79,6 +79,13 @@
 (type_parameter
   "const" @keyword.modifier)
 
+; enum members
+(enum_body
+  name: (property_identifier) @constant)
+
+(enum_assignment
+  name: (property_identifier) @constant)
+
 ; types
 (type_identifier) @type
 

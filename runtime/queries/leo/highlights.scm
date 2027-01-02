@@ -170,7 +170,7 @@
   (self_caller)
   (self_signer)
   (network_id)
-] @constant.builtin
+] @variable.builtin
 
 (free_function_call
   (locator

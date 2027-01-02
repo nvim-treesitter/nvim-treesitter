@@ -106,7 +106,7 @@
 (app
   name: (var) @function.call)
 
-(method) @function.method
+(method) @variable.member
 
 (method_app
   name: (var) @function.method.call)

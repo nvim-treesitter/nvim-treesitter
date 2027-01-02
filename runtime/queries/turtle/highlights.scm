@@ -13,7 +13,7 @@
 
 (blank_node_label) @variable
 
-"a" @variable.builtin
+"a" @constant.builtin
 
 (integer) @number
 

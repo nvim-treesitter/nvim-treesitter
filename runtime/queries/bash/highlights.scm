@@ -189,17 +189,17 @@
 (command
   name: (command_name
     (word) @_command)
-  argument: (word) @string.special
+  argument: (word) @constant.builtin
   (#eq? @_command "trap")
-  (#any-of? @string.special "EXIT" "DEBUG" "RETURN" "ERR"))
+  (#any-of? @constant.builtin "EXIT" "DEBUG" "RETURN" "ERR"))
 
 ; trap -l
 (command
   name: (command_name
     (word) @_command)
-  argument: (word) @string.special
+  argument: (word) @constant.builtin
   (#any-of? @_command "trap" "kill")
-  (#any-of? @string.special
+  (#any-of? @constant.builtin
     "SIGHUP" "SIGINT" "SIGQUIT" "SIGILL" "SIGTRAP" "SIGABRT" "SIGBUS" "SIGFPE" "SIGKILL" "SIGUSR1"
     "SIGSEGV" "SIGUSR2" "SIGPIPE" "SIGALRM" "SIGTERM" "SIGSTKFLT" "SIGCHLD" "SIGCONT" "SIGSTOP"
     "SIGTSTP" "SIGTTIN" "SIGTTOU" "SIGURG" "SIGXCPU" "SIGXFSZ" "SIGVTALRM" "SIGPROF" "SIGWINCH"

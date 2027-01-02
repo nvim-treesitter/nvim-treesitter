@@ -34,16 +34,16 @@
 ; {{ .Values.test }}
 (selector_expression
   operand: (field
-    name: (identifier) @constant.builtin
+    name: (identifier) @variable.builtin
     (#set! priority 110)
-    (#any-of? @constant.builtin
+    (#any-of? @variable.builtin
       "Values" "Chart" "Release" "Capabilities" "Files" "Subcharts" "Template"))
   (field_identifier))
 
 ; {{ $.Values.test }}
 (selector_expression
   operand: (variable)
-  field: (field_identifier) @constant.builtin
+  field: (field_identifier) @variable.builtin
   (#set! priority 110)
-  (#any-of? @constant.builtin
+  (#any-of? @variable.builtin
     "Values" "Chart" "Release" "Capabilities" "Files" "Subcharts" "Template"))

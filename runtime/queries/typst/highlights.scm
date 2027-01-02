@@ -104,6 +104,10 @@
     item: (ident) @function))
 
 (let
+  pattern: (ident) @function
+  value: (lambda))
+
+(let
   pattern: (call
     (group
       [

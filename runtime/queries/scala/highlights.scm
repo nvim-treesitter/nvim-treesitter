@@ -11,12 +11,6 @@
 (trait_definition
   name: (identifier) @type)
 
-(full_enum_case
-  name: (identifier) @type)
-
-(simple_enum_case
-  name: (identifier) @type)
-
 ; variables
 (class_parameter
   name: (identifier) @variable.parameter)
@@ -328,6 +322,11 @@
 (annotation) @attribute
 
 (annotation
+  arguments: (arguments
+    (assignment_expression
+      left: (identifier) @property)))
+
+(annotation
   "@" @attribute
   name: [
     (type_identifier) @attribute
@@ -391,6 +390,12 @@
 
 ((identifier) @type
   (#lua-match? @type "^[A-Z]"))
+
+(simple_enum_case
+  name: (identifier) @constant)
+
+(full_enum_case
+  name: (identifier) @constant)
 
 ((call_expression
   function: [

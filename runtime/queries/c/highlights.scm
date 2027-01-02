@@ -210,10 +210,15 @@
 (case_statement
   value: (identifier) @constant)
 
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "stderr" "stdin" "stdout"))
+
+((identifier) @variable.parameter.builtin
+  (#eq? @variable.parameter.builtin "__VA_ARGS__"))
+
 ((identifier) @constant.builtin
   ; format-ignore
   (#any-of? @constant.builtin
-    "stderr" "stdin" "stdout"
     "__FILE__" "__LINE__" "__DATE__" "__TIME__"
     "__STDC__" "__STDC_VERSION__" "__STDC_HOSTED__"
     "__cplusplus" "__OBJC__" "__ASSEMBLER__"
@@ -223,13 +228,16 @@
     "__clang_version__" "__clang_literal_encoding__"
     "__clang_wide_literal_encoding__"
     "__FUNCTION__" "__func__" "__PRETTY_FUNCTION__"
-    "__VA_ARGS__" "__VA_OPT__"))
+    "__VA_OPT__"))
+
+(preproc_def
+  (preproc_arg) @variable.builtin
+  (#any-of? @variable.builtin "stderr" "stdin" "stdout"))
 
 (preproc_def
   (preproc_arg) @constant.builtin
   ; format-ignore
   (#any-of? @constant.builtin
-    "stderr" "stdin" "stdout"
     "__FILE__" "__LINE__" "__DATE__" "__TIME__"
     "__STDC__" "__STDC_VERSION__" "__STDC_HOSTED__"
     "__cplusplus" "__OBJC__" "__ASSEMBLER__"
@@ -239,7 +247,7 @@
     "__clang_version__" "__clang_literal_encoding__"
     "__clang_wide_literal_encoding__"
     "__FUNCTION__" "__func__" "__PRETTY_FUNCTION__"
-    "__VA_ARGS__" "__VA_OPT__"))
+    "__VA_OPT__"))
 
 (attribute_specifier
   (argument_list

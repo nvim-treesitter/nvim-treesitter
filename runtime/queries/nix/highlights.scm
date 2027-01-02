@@ -169,9 +169,13 @@ function: (select_expression
 ; constants
 (variable_expression
   name: (identifier) @constant.builtin
-  (#any-of? @constant.builtin
+  (#eq? @constant.builtin "null"))
+
+(variable_expression
+  name: (identifier) @variable.builtin
+  (#any-of? @variable.builtin
     ; nix eval --impure --expr 'with builtins; filter (x: !(isFunction builtins.${x} || isBool builtins.${x})) (attrNames builtins)'
-    "builtins" "currentSystem" "currentTime" "langVersion" "nixPath" "nixVersion" "null" "storeDir"))
+    "builtins" "currentSystem" "currentTime" "langVersion" "nixPath" "nixVersion" "storeDir"))
 
 ; function definition
 (binding

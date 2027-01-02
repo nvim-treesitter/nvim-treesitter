@@ -103,25 +103,6 @@
     (identifier) @keyword.import)
   (#any-of? @keyword.import "require" "require_relative" "load"))
 
-; Function definitions
-(alias
-  (identifier) @function)
-
-(setter
-  (identifier) @function)
-
-(method
-  name: [
-    (identifier) @function
-    (constant) @type
-  ])
-
-(singleton_method
-  name: [
-    (identifier) @function
-    (constant) @type
-  ])
-
 (class
   name: (constant) @type)
 
@@ -153,6 +134,41 @@
 
 ((constant) @type
   (#not-lua-match? @type "^[A-Z0-9_]+$"))
+
+; Function definitions (after the patterns for constants, since `def Integer(x)` is valid)
+(method
+  name: [
+    (identifier)
+    (constant)
+  ] @function)
+
+(singleton_method
+  name: [
+    (identifier)
+    (constant)
+  ] @function.method)
+
+(setter
+  (identifier) @function.method)
+
+(alias
+  (identifier) @function.method)
+
+; in a class or module, but also in `Struct.new do … end`
+(body_statement
+  (method
+    name: [
+      (identifier)
+      (constant)
+    ] @function.method))
+
+; `private def foo`
+(argument_list
+  (method
+    name: [
+      (identifier)
+      (constant)
+    ] @function.method))
 
 [
   (self)

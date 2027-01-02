@@ -13,25 +13,6 @@
 
 ; Keywords
 [
-  "flags"
-  "define"
-  "cond"
-  "label"
-  "variable"
-  "yych"
-  "state"
-  "yybm"
-  "cgoto"
-  "api"
-  "tags"
-  "indent"
-  "yyfill"
-  "eof"
-  "sentinel"
-  "condprefix"
-  "condenumprefix"
-  "startlabel"
-  "posix-captures"
   "max"
   "maxnmatch"
   "mtags"
@@ -52,8 +33,6 @@
   "error"
   "functions"
   "free-form"
-  "format"
-  "separator"
 ] @constant.builtin
 
 (linedir) @keyword.directive
@@ -92,7 +71,33 @@
 
 (label) @label
 
-(option_name) @constant.builtin
+[
+  "flags"
+  "define"
+  "cond"
+  "label"
+  "variable"
+  "yych"
+  "state"
+  "yybm"
+  "cgoto"
+  "api"
+  "tags"
+  "indent"
+  "yyfill"
+  "eof"
+  "sentinel"
+  "condprefix"
+  "condenumprefix"
+  "startlabel"
+  "posix-captures"
+  "format"
+  "separator"
+  (option_name)
+] @property
+
+(set_header
+  "header" @property)
 
 ((option_name) @constant.macro
   (#lua-match? @constant.macro "^YY"))

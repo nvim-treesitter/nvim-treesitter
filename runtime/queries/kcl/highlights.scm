@@ -43,6 +43,35 @@
   (select_suffix
     (identifier) @variable.member))
 
+(config_entry
+  .
+  (identifier) @property)
+
+(schema_expr
+  (config_expr
+    (config_entries
+      (config_entry
+        .
+        (identifier) @variable.member))))
+
+(schema_stmt
+  body: (block
+    (assign_stmt
+      .
+      (dotted_name
+        (identifier) @variable.member))))
+
+(protocol_stmt
+  (block
+    (assign_stmt
+      .
+      (dotted_name
+        (identifier) @variable.member))))
+
+(optional_attribute_declaration
+  .
+  (identifier) @variable.member)
+
 (comment) @comment @spell
 
 (string) @string
@@ -64,7 +93,7 @@
 (call_expr
   function: (selector_expr
     (select_suffix
-      (identifier) @function.call)))
+      (identifier) @function.method.call)))
 
 (integer) @number
 

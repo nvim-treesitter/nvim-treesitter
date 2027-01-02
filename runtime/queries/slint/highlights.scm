@@ -54,6 +54,11 @@
 (function_call
   name: (_) @function.call)
 
+(member_access
+  member: (expression
+    (function_call
+      name: (_) @function.method.call)))
+
 ; definitions
 (callback
   name: (_) @function)
@@ -126,10 +131,10 @@
 
 ; Properties, Variables and Constants:
 (property
-  name: (simple_identifier) @property)
+  name: (simple_identifier) @variable.member)
 
 (binding_alias
-  name: (simple_identifier) @property)
+  name: (simple_identifier) @variable.member)
 
 (binding
   name: (simple_identifier) @property)

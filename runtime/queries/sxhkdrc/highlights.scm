@@ -1,4 +1,4 @@
-(modifier) @keyword
+(modifier) @constant.builtin
 
 (operator) @operator
 

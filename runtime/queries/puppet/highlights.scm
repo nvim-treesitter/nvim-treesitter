@@ -93,18 +93,7 @@
   (class_identifier
     (identifier) @function.call .))
 
-(defined_resource_type
-  "define"
-  .
-  (identifier) @function)
-
 ; Methods
-(defined_resource_type
-  "define"
-  .
-  (class_identifier
-    (identifier) @function.method .))
-
 (function_call
   (field_expression
     "."
@@ -120,6 +109,17 @@
   (identifier) @type)
 
 (class_definition
+  (class_identifier
+    (identifier) @type .))
+
+(defined_resource_type
+  "define"
+  .
+  (identifier) @type)
+
+(defined_resource_type
+  "define"
+  .
   (class_identifier
     (identifier) @type .))
 

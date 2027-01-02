@@ -30,8 +30,7 @@
 (template_definition
   name: (identifier) @function)
 
-; Use constructor coloring for special functions
-"main" @constructor
+"main" @variable.builtin
 
 ; Invocations
 (call_expression

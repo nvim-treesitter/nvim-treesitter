@@ -10,11 +10,16 @@
 
 ; Function
 (function_definition
-  (identifier) @function)
+  (identifier) @function.method)
 
 ; Fields
 (field
   (identifier) @variable.member)
+
+(struct_literal
+  (identifier) @variable.member
+  .
+  "=")
 
 ; Parameters
 (function_definition
@@ -86,7 +91,7 @@
 
 ; Namespace
 (namespace_declaration
-  (namespace_scope) @string.special)
+  (namespace_scope) @constant.builtin)
 
 (namespace_declaration
   (namespace_scope)

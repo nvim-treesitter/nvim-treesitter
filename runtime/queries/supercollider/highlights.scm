@@ -20,7 +20,7 @@
   name: (identifier) @variable)
 
 (environment_var
-  name: (identifier) @variable.builtin)
+  name: (identifier) @variable)
 
 (builtin_var) @variable.builtin
 

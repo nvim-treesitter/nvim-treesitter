@@ -41,6 +41,9 @@
   "@" @attribute
   name: (identifier) @attribute)
 
+(annotation_key_value
+  key: (identifier) @property)
+
 ; Types
 (interface_declaration
   name: (identifier) @type)
@@ -162,6 +165,12 @@
 
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$")) ; SCREAM SNAKE CASE
+
+; `new Account(Name = 'x')`
+(object_creation_expression
+  arguments: (argument_list
+    (assignment_expression
+      left: (identifier) @variable.member)))
 
 ; SOQL functions are usually upper case
 [

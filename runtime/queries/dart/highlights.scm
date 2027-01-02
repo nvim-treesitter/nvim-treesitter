@@ -123,9 +123,6 @@
 (enum_declaration
   name: (identifier) @type)
 
-(enum_constant
-  name: (identifier) @type)
-
 (void_type) @type.builtin
 
 ((scoped_identifier
@@ -186,6 +183,26 @@
 
 (conditional_assignable_selector
   (identifier) @variable.member)
+
+(record_field
+  (label
+    (identifier) @variable.member))
+
+; `x: y` and `:x` in record and object patterns
+([
+  "("
+  ","
+]
+  .
+  [
+    ((identifier) @variable.member
+      .
+      ":")
+    (":"
+      .
+      (_
+        (identifier) @variable.member .))
+  ])
 
 ; method calls
 ((selector
@@ -364,22 +381,31 @@
     (const_builtin) @keyword.modifier)
   (const_object_expression
     (const_builtin) @keyword.modifier)
-  (list_literal
-    (const_builtin) @keyword.modifier)
-  (set_or_map_literal
-    (const_builtin) @keyword.modifier)
-  (record_literal
-    (const_builtin) @keyword.modifier)
   (formal_parameter
     (final_builtin
       "final" @keyword.modifier))
 ]
+
+; `const [1]`, `const <int>{}`, etc.
+(_
+  .
+  (const_builtin) @keyword.modifier
+  .
+  [
+    "["
+    "{"
+    "("
+    (type_arguments)
+  ])
 
 ; when used as an identifier:
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin
     "abstract" "as" "covariant" "deferred" "dynamic" "export" "external" "factory" "Function" "get"
     "implements" "import" "interface" "library" "operator" "mixin" "part" "set" "static" "typedef"))
+
+(enum_constant
+  name: (identifier) @constant)
 
 (symbol_literal
   (identifier) @string.special.symbol)
@@ -393,6 +419,12 @@
     (scoped_identifier
       name: (identifier) @attribute)
   ])
+
+(annotation
+  (arguments
+    (named_argument
+      (label
+        (identifier) @property))))
 
 (dotted_identifier_list
   (identifier) @module)

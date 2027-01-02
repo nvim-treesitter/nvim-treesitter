@@ -261,6 +261,61 @@
     name: (identifier) @function)
 ]
 
+; Names without parameters are variables, unless they have a function type
+([
+  (def
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (opaque
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (axiom
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (instance
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+  (local_definition
+    name: (identifier) @variable
+    .
+    ":"
+    .
+    type: _ @_type)
+]
+  (#not-lua-match? @_type "→")
+  (#not-lua-match? @_type "%->")
+  (#not-lua-match? @_type "^∀")
+  (#not-lua-match? @_type "^forall"))
+
+; ... or the value is a function
+([
+  (def
+    name: (identifier) @variable
+    .
+    ":="
+    .
+    body: _ @_body)
+  (local_definition
+    name: (identifier) @variable
+    .
+    ":="
+    .
+    body: _ @_body)
+]
+  (#not-kind-eq? @_body "fun"))
+
 (initialize
   name: (identifier) @variable)
 

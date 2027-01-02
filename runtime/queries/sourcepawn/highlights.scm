@@ -18,6 +18,9 @@
 (field_access
   field: (identifier) @variable.member)
 
+(struct_field_value
+  field: (identifier) @variable.member)
+
 ; Function calls
 (call_expression
   function: (identifier) @function.call)

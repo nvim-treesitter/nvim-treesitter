@@ -68,7 +68,6 @@
 "..." @punctuation.special
 
 [
-  (line)
   ;"async"
   "const"
   "defer"
@@ -97,7 +96,10 @@
   (true)
 ] @boolean
 
-(void) @constant.builtin
+[
+  (void)
+  (line)
+] @constant.builtin
 
 [
   "("

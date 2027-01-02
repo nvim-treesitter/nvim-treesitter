@@ -18,6 +18,16 @@
 
 (nil) @constant.builtin
 
+; Fields
+(field
+  key: (identifier) @variable.member)
+
+(index
+  key: (identifier) @variable.member)
+
+(table_entry
+  key: (identifier) @property)
+
 (number) @number
 
 (string) @string

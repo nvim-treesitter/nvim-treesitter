@@ -148,7 +148,13 @@
 
 (value_argument
   name: (value_argument_label
-    (simple_identifier) @variable.member))
+    (simple_identifier) @variable.parameter))
+
+(tuple_expression
+  name: (simple_identifier) @variable.member)
+
+(tuple_type_item
+  name: (simple_identifier) @variable.member)
 
 (import_declaration
   [
@@ -187,11 +193,19 @@
 (enum_entry
   "case" @keyword)
 
+(enum_entry
+  name: (simple_identifier) @constant)
+
 (modifiers
   (attribute
     "@" @attribute
     (user_type
       (type_identifier) @attribute)))
+
+(attribute
+  (simple_identifier) @property
+  .
+  ":")
 
 ; Function calls, but not subscripts (`foo[0]`), which are the same node
 (call_expression

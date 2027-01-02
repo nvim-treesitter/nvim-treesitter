@@ -75,7 +75,7 @@ contract Ballot {
     // May only be called by `chairperson`.
     function giveRightToVote(address voter) external {
 //  ^ @keyword.function
-//           ^ @function
+//           ^ @function.method
 //                                   ^ @variable.parameter
         // If the first argument of `require` evaluates
         // to `false`, execution terminates and all

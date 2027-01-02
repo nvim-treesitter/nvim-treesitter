@@ -53,6 +53,13 @@
 (function_definition
   name: (identifier) @function)
 
+(definition
+  (identifier) @function
+  .
+  "="
+  .
+  (lambda))
+
 (function_names) @function
 
 (function_call

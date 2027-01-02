@@ -107,6 +107,9 @@
 ; ---
 (self) @variable.builtin
 
+(storage
+  "storage" @variable.builtin)
+
 (field_initializer
   (field_identifier) @variable.member)
 
@@ -239,13 +242,15 @@
 [
   "struct"
   "enum"
-  "storage"
   "configurable"
   "type"
   "trait"
   "impl"
   "abi"
 ] @keyword.type
+
+(storage_item
+  "storage" @keyword.type)
 
 (abstract_type
   "impl" @keyword)
@@ -337,3 +342,26 @@
 
 (function_signature_item
   name: (identifier) @function)
+
+(impl_item
+  (declaration_list
+    (function_item
+      name: (identifier) @function.method)))
+
+(trait_item
+  (declaration_list
+    [
+      (function_item
+        name: (identifier) @function.method)
+      (function_signature_item
+        name: (identifier) @function.method)
+    ]))
+
+(abi_item
+  (declaration_list
+    [
+      (function_item
+        name: (identifier) @function.method)
+      (function_signature_item
+        name: (identifier) @function.method)
+    ]))

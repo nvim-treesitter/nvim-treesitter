@@ -25,13 +25,12 @@
 ] @string.special
 
 ; Types
-([
-  (let_binding
-    (label) @type)
-  (union_type_entry
-    (label) @type)
-]
+((let_binding
+  (label) @type)
   (#lua-match? @type "^%u"))
+
+(union_type_entry
+  (label) @constant)
 
 ((primitive_expression
   .
@@ -39,16 +38,39 @@
     (label) @type) .)
   (#lua-match? @type "^%u"))
 
+; Functions
+(let_binding
+  (label) @function
+  .
+  (assign_operator)
+  .
+  (expression
+    .
+    (lambda_expression)))
+
+(let_binding
+  (label) @function
+  .
+  (type_operator)
+  .
+  (expression
+    .
+    [
+      (forall_expression)
+      (function_type)
+    ]))
+
 ; Parameters
 (lambda_expression
   label: (label) @variable.parameter)
 
 ; Fields
-(record_literal_entry
-  (label) @property)
-
-(record_type_entry
-  (label) @variable.member)
+[
+  (record_literal_entry
+    (label) @variable.member)
+  (record_type_entry
+    (label) @variable.member)
+]
 
 (selector
   (selector_dot)

@@ -44,13 +44,29 @@
 
 (let_binding
   pattern: (value_name) @function
+  type: [
+    (function_type)
+    (polymorphic_type
+      (function_type))
+  ])
+
+(let_binding
+  pattern: (value_name) @function
   body: [
     (fun_expression)
     (function_expression)
   ])
 
 (value_specification
-  (value_name) @function)
+  (value_name) @variable)
+
+(value_specification
+  (value_name) @function
+  type: [
+    (function_type)
+    (polymorphic_type
+      (function_type))
+  ])
 
 (external
   (value_name) @function)

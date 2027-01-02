@@ -4,6 +4,7 @@
 Type=Application
 # <- @property
 #   ^ @operator
+#    ^^^^^^^^^^^ @constant.builtin
 Name[de]=Beispiel
 # <- @property
 #    ^^ @string.special

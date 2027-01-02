@@ -210,10 +210,10 @@
 
 ; Builtins
 (builtin_directive
-  (identifier) @variable.builtin)
+  (identifier) @constant.builtin)
 
 (lang_directive
-  (identifier) @variable.builtin)
+  (identifier) @constant.builtin)
 
 [
   "ap"
@@ -235,6 +235,20 @@
 
 (extern_function_statement
   (identifier) @function)
+
+(impl_item
+  (block
+    (function_definition
+      (identifier) @function.method)))
+
+(trait_item
+  (declaration_list
+    [
+      (function_definition
+        (identifier) @function.method)
+      (function_signature
+        (identifier) @function.method)
+    ]))
 
 (call_expression
   function: (identifier) @function.call)
@@ -297,16 +311,16 @@
   (#any-of? @constant.builtin "Some" "None" "Ok" "Err"))
 
 ; Constructors
-(unary_expression
-  "new"
-  (call_expression
-    .
-    (identifier) @constructor))
-
 ((call_expression
   .
   (identifier) @constructor)
   (#lua-match? @constructor "^%u"))
+
+(unary_expression
+  "new"
+  (call_expression
+    .
+    (identifier) @type))
 
 ; Attributes
 (attribute_item

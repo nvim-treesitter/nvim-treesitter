@@ -157,6 +157,9 @@
 (memberPredicate
   name: (predicateName) @function.method)
 
+(qualifiedRhs
+  name: (predicateName) @function.method.call)
+
 (classlessPredicate
   name: (predicateName) @function)
 

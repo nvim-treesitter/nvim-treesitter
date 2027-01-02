@@ -207,6 +207,21 @@
 (end_module_procedure_statement
   (name) @function)
 
+; type-bound procedures
+(derived_type_procedures
+  (procedure_statement
+    [
+      (method_name) @function.method
+      (binding
+        (binding_name
+          (identifier) @function.method))
+    ]))
+
+(generic_statement
+  (binding_list
+    (binding_name
+      (identifier) @function.method)))
+
 (subroutine_call
   (identifier) @function.call)
 
@@ -356,6 +371,19 @@
 ; Properties
 (derived_type_member_expression
   (type_member) @variable.member)
+
+(subroutine_call
+  (derived_type_member_expression
+    (type_member) @function.method.call))
+
+; Enumerators
+(enumerator_statement
+  [
+    (identifier) @constant
+    (init_declarator
+      .
+      (identifier) @constant)
+  ])
 
 ; Operators
 [

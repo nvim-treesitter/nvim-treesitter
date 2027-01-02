@@ -62,6 +62,12 @@
   (container_field
     name: (identifier) @constant))
 
+(error_set_declaration
+  (identifier) @constant)
+
+(error_type
+  (identifier) @constant)
+
 ; Names in type positions
 (variable_declaration
   type: [
@@ -155,10 +161,25 @@
 
 (call_expression
   function: (field_expression
-    member: (identifier) @function.call))
+    member: (identifier) @function.method.call))
 
 (function_declaration
   name: (identifier) @function)
+
+[
+  (struct_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+  (enum_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+  (union_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+  (opaque_declaration
+    (function_declaration
+      name: (identifier) @function.method))
+]
 
 ; Modules
 ((builtin_identifier) @keyword.import
@@ -179,7 +200,7 @@
   (#eq? @variable.parameter.builtin "_"))
 
 (calling_convention
-  (identifier) @variable.builtin)
+  (identifier) @constant.builtin)
 
 ; Keywords
 [

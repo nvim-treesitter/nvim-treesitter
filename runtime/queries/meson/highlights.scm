@@ -68,6 +68,20 @@
 (normal_command
   command: (identifier) @function.call)
 
+(expression_statement
+  "."
+  .
+  (normal_command
+    command: (identifier) @function.method.call))
+
+(expression_statement
+  "."
+  .
+  (expression_statement
+    .
+    (normal_command
+      command: (identifier) @function.method.call)))
+
 (pair
   key: (identifier) @property)
 

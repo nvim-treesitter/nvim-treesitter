@@ -103,11 +103,12 @@
 (multiline_string) @string
 
 ; Constants
-(strength_value) @constant
+[
+  (strength_value)
+  (flag)
+] @constant.builtin
 
 (bool) @boolean
-
-(flag) @constant
 
 ; Special Params
 (code_value) @variable.parameter

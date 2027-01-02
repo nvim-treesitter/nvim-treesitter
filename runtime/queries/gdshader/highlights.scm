@@ -127,8 +127,8 @@
   value: (identifier) @constant)
 
 (shader_type_statement
-  (shader_type) @keyword
-  (#any-of? @keyword "spatial" "canvas_item" "particles" "sky" "fog"))
+  (shader_type) @constant.builtin
+  (#any-of? @constant.builtin "spatial" "canvas_item" "particles" "sky" "fog"))
 
 ; The render mode statement must directly follow the shader type: without the anchor, the
 ; match keeps the shader type captured (and all later captures waiting) until the file ends.
@@ -139,8 +139,8 @@
   (#eq? @_shader_type "spatial")
   .
   (render_mode_statement
-    (render_mode) @keyword)
-  (#any-of? @keyword
+    (render_mode) @constant.builtin)
+  (#any-of? @constant.builtin
     "blend_mix" "blend_add" "blend_sub" "blend_mul" "blend_premul_alpha" "depth_draw_opaque"
     "depth_draw_always" "depth_draw_never" "depth_prepass_alpha" "depth_test_disabled"
     "sss_mode_skin" "cull_back" "cull_front" "cull_disabled" "unshaded" "wireframe"
@@ -157,8 +157,8 @@
   (#eq? @_shader_type "canvas_item")
   .
   (render_mode_statement
-    (render_mode) @keyword)
-  (#any-of? @keyword
+    (render_mode) @constant.builtin)
+  (#any-of? @constant.builtin
     "blend_mix" "blend_add" "blend_sub" "blend_mul" "blend_premul_alpha" "blend_disabled" "unshaded"
     "light_only" "skip_vertex_transform" "world_vertex_coords"))
 
@@ -169,8 +169,8 @@
   (#eq? @_shader_type "particles")
   .
   (render_mode_statement
-    (render_mode) @keyword)
-  (#any-of? @keyword "keep_data" "disable_force" "disable_velocity" "collision_use_scale"))
+    (render_mode) @constant.builtin)
+  (#any-of? @constant.builtin "keep_data" "disable_force" "disable_velocity" "collision_use_scale"))
 
 ; sky
 (source_file
@@ -179,8 +179,8 @@
   (#eq? @_shader_type "sky")
   .
   (render_mode_statement
-    (render_mode) @keyword)
-  (#any-of? @keyword "use_half_res_pass" "use_quarter_res_pass" "disable_fog"))
+    (render_mode) @constant.builtin)
+  (#any-of? @constant.builtin "use_half_res_pass" "use_quarter_res_pass" "disable_fog"))
 
 ; fog has no render modes
 (identifier) @variable

@@ -210,6 +210,12 @@
 (func1op_call_expression
   function: _ @function.builtin)
 
+[
+  "__FILE__"
+  "__LINE__"
+  "__PACKAGE__"
+] @constant.builtin
+
 ; this was a regex for the CLI
 ([
   (function)

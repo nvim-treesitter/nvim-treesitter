@@ -29,6 +29,11 @@
   .
   (identifier) @keyword.modifier)
 
+; getter=isFoo
+(property_attribute
+  "="
+  (identifier) @function.method)
+
 ; Keywords
 [
   "@autoreleasepool"
@@ -232,7 +237,7 @@
 "^" @operator
 
 ; Literals
-(platform) @string.special
+(platform) @constant.builtin
 
 (version_number) @string.special
 

@@ -218,25 +218,25 @@
         (identifier) @function.call))
     ; dot accessor
     (dot_expression
-      right: (identifier) @function.call)
+      right: (identifier) @function.method.call)
     (dot_expression
       right: (accent_quoted
-        (identifier) @function.call))
+        (identifier) @function.method.call))
     ; both
     (bracket_expression
       left: (dot_expression
-        right: (identifier) @function.call))
+        right: (identifier) @function.method.call))
     (bracket_expression
       left: (dot_expression
         right: (accent_quoted
-          (identifier) @function.call)))
+          (identifier) @function.method.call)))
   ])
 
 (dot_generic_call
   function: [
-    (identifier) @function.call
+    (identifier) @function.method.call
     (accent_quoted
-      (identifier) @function.call)
+      (identifier) @function.method.call)
   ])
 
 ; generalized_string is a function call
@@ -272,9 +272,9 @@
     (curly_construction)
   ]
   right: [
-    (identifier) @function.call
+    (identifier) @function.method.call
     (accent_quoted
-      (identifier) @function.call)
+      (identifier) @function.method.call)
   ])
 
 ; NOTE: will double capture as @function.call if it also has argument_list

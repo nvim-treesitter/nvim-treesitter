@@ -6,6 +6,8 @@
 
 (bool_literal) @boolean
 
+(texel_format) @constant.builtin
+
 (type_declaration) @type
 
 (type_declaration
@@ -39,7 +41,6 @@
   "let"
   "var"
   "override"
-  (texel_format)
 ] @keyword
 
 [
@@ -147,10 +148,16 @@
   ] @punctuation.bracket)
 
 (attribute
-  [
-    "@"
-    (identifier)
-  ] @attribute)
+  "@" @attribute
+  .
+  (identifier) @attribute)
+
+(attribute
+  "@"
+  .
+  (identifier) @_name
+  (identifier) @constant.builtin
+  (#any-of? @_name "builtin" "interpolate"))
 
 [
   (line_comment)
