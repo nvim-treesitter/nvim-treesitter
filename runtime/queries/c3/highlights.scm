@@ -108,7 +108,6 @@
   "$for"
   "$foreach"
   "$if"
-  "$include"
   "$reflect"
   "$stringify"
   "$switch"
@@ -125,7 +124,10 @@
 
 "return" @keyword.return
 
-"import" @keyword.import
+[
+  "import"
+  "$include"
+] @keyword.import
 
 [
   "bitstruct"
@@ -238,12 +240,6 @@
     "?"
     "???"
     ":"
-  ] @keyword.conditional.ternary)
-
-(elvis_orelse_expr
-  [
-    "?:"
-    "??"
   ] @keyword.conditional.ternary)
 
 ; Literal

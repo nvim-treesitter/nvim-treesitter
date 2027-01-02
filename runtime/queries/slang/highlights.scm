@@ -168,11 +168,6 @@
     name: (identifier) @constructor))
   (#lua-match? @constructor "^%u"))
 
-((call_expression
-  function: (field_expression
-    field: (field_identifier) @constructor))
-  (#lua-match? @constructor "^%u"))
-
 ; constructing a type in an initializer list: Constructor ():  **SuperType (1)**
 ((field_initializer
   (field_identifier) @constructor
@@ -202,11 +197,9 @@
 
 [
   "decltype"
-  "explicit"
   "friend"
   "using"
   "requires"
-  "constexpr"
 ] @keyword
 
 (using_declaration
@@ -237,6 +230,8 @@
   "final"
   "virtual"
   "override"
+  "explicit"
+  "constexpr"
 ] @keyword.modifier
 
 [
@@ -254,6 +249,12 @@
   "and"
   "or"
 ] @keyword.operator
+
+(default_method_clause
+  "default" @keyword)
+
+(delete_method_clause
+  "delete" @keyword)
 
 "<=>" @operator
 
@@ -281,8 +282,6 @@
   "uniform"
   "shared"
   "groupshared"
-  "discard"
-  "cbuffer"
   "row_major"
   "column_major"
   "globallycoherent"
@@ -300,6 +299,10 @@
   "triangle"
 ] @keyword.modifier
 
+"discard" @keyword
+
+"cbuffer" @keyword.type
+
 ((identifier) @variable.builtin
   (#lua-match? @variable.builtin "^SV_"))
 
@@ -311,26 +314,27 @@
     "]"
   ] @attribute)
 
+(hlsl_attribute
+  (call_expression
+    function: (identifier) @attribute))
+
+"This" @type.builtin
+
 [
   "var"
   "let"
-  "This"
-] @type.builtin
-
-[
   "extension"
   "property"
-  "associatedtype"
   "where"
+  "get"
+  "set"
 ] @keyword
+
+"associatedtype" @keyword.type
 
 "__init" @constructor
 
-[
-  "__subscript"
-  "get"
-  "set"
-] @function.builtin
+"__subscript" @function.builtin
 
 (interface_requirements
   (identifier) @type)
@@ -353,4 +357,4 @@
 ] @keyword.import
 
 (property_declaration
-  (identifier) @property)
+  (identifier) @variable.member)

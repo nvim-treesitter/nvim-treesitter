@@ -25,17 +25,15 @@
 
 ; Storageclasses
 [
-  "@autoreleasepool"
-  "@synthesize"
-  "@dynamic"
   "volatile"
   (protocol_qualifier)
 ] @keyword.modifier
 
 ; Keywords
 [
-  "@protocol"
-  "@interface"
+  "@autoreleasepool"
+  "@synthesize"
+  "@dynamic"
   "@implementation"
   "@compatibility_alias"
   "@property"
@@ -43,7 +41,15 @@
   "@defs"
   "availability"
   "@end"
+  "asm"
+  "__asm"
+  "__asm__"
 ] @keyword
+
+[
+  "@protocol"
+  "@interface"
+] @keyword.type
 
 (class_declaration
   "@" @keyword.type
@@ -66,7 +72,12 @@
   "__typeof"
   "typeof"
   "in"
+  "__real"
+  "__imag"
 ] @keyword.operator
+
+(protocol_qualifier
+  "in" @keyword.modifier)
 
 [
   "@synchronized"
@@ -94,7 +105,6 @@
   "@available"
   "__builtin_available"
   "va_arg"
-  "asm"
 ] @function.builtin
 
 (method_definition
@@ -150,37 +160,6 @@
   ]) @attribute
 
 ; Macros
-(type_qualifier
-  [
-    "_Complex"
-    "_Nonnull"
-    "_Nullable"
-    "_Nullable_result"
-    "_Null_unspecified"
-    "__autoreleasing"
-    "__block"
-    "__bridge"
-    "__bridge_retained"
-    "__bridge_transfer"
-    "__complex"
-    "__kindof"
-    "__nonnull"
-    "__nullable"
-    "__ptrauth_objc_class_ro"
-    "__ptrauth_objc_isa_pointer"
-    "__ptrauth_objc_super_pointer"
-    "__strong"
-    "__thread"
-    "__unsafe_unretained"
-    "__unused"
-    "__weak"
-  ]) @function.macro
-
-[
-  "__real"
-  "__imag"
-] @function.macro
-
 ((call_expression
   function: (identifier) @function.macro)
   (#eq? @function.macro "testassert"))
@@ -231,11 +210,6 @@
 (property_attribute
   (identifier) @constant
   "="?)
-
-[
-  "__asm"
-  "__asm__"
-] @constant.macro
 
 ; Properties
 (property_implementation

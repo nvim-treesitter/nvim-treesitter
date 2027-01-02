@@ -115,13 +115,33 @@
   "*"
   "~"
   "^"
-  "@"
   "++"
   "--"
 ] @operator
 
+(type_declaration
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(variable_qualifier
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(bitcast_expression
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
 (attribute
-  (identifier) @attribute)
+  [
+    "@"
+    (identifier)
+  ] @attribute)
 
 [
   (line_comment)

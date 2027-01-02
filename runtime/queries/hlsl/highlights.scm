@@ -7,8 +7,6 @@
   "uniform"
   "shared"
   "groupshared"
-  "discard"
-  "cbuffer"
   "row_major"
   "column_major"
   "globallycoherent"
@@ -26,6 +24,10 @@
   "triangle"
 ] @keyword.modifier
 
+"discard" @keyword
+
+"cbuffer" @keyword.type
+
 ((identifier) @variable.builtin
   (#lua-match? @variable.builtin "^SV_"))
 
@@ -36,3 +38,7 @@
     "["
     "]"
   ] @attribute)
+
+(hlsl_attribute
+  (call_expression
+    function: (identifier) @attribute))

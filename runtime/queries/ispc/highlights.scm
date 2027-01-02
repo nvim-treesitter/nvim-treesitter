@@ -1,8 +1,6 @@
 ; inherits: c
 
 [
-  "soa"
-  "task"
   "launch"
   "unmasked"
   "template"
@@ -31,7 +29,12 @@
 [
   "varying"
   "uniform"
+  "soa"
+  "task"
 ] @keyword.modifier
+
+(type_qualifier
+  "unmasked" @keyword.modifier)
 
 "__regcall" @attribute
 

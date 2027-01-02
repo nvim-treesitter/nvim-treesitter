@@ -33,14 +33,20 @@
   "!is"
 ] @keyword.operator
 
+(import_alias
+  "as" @keyword.import)
+
 [
   "match"
   "if"
-  "$if"
   "else"
-  "$else"
   "select"
 ] @keyword.conditional
+
+[
+  "$if"
+  "$else"
+] @keyword.directive
 
 [
   "for"
@@ -58,6 +64,9 @@
   "shared"
   "static"
 ] @keyword.modifier
+
+(global_var_declaration
+  "__global" @keyword)
 
 [
   "pub"
@@ -192,6 +201,13 @@
     "vmemset" "vstring" "vstring_literal" "vstring_literal_with_len" "vstring_with_len" "vstrlen"
     "vstrlen_char" "winapi_lasterr_str"))
 
+; Built-in types, some of which are also names of built-in functions
+((type_reference_expression
+  (identifier) @type.builtin)
+  (#any-of? @type.builtin
+    "any" "bool" "byte" "char" "f32" "f64" "i8" "i16" "i32" "i64" "i128" "int" "isize" "rune"
+    "string" "u8" "u16" "u32" "u64" "u128" "usize" "voidptr"))
+
 ; Operators
 [
   "++"
@@ -261,13 +277,14 @@
   (raw_string_literal)
   (interpreted_string_literal)
   (string_interpolation)
-  (rune_literal)
 ] @string
 
+(rune_literal) @character
+
 (string_interpolation
-  (interpolation_opening) @punctuation.bracket
+  (interpolation_opening) @punctuation.special
   (interpolation_expression)
-  (interpolation_closing) @punctuation.bracket)
+  (interpolation_closing) @punctuation.special)
 
 (escape_sequence) @string.escape
 
@@ -276,9 +293,10 @@
   (false)
 ] @boolean
 
-(nil) @constant.builtin
-
-(none) @variable.builtin
+[
+  (nil)
+  (none)
+] @constant.builtin
 
 ; Comments
 [

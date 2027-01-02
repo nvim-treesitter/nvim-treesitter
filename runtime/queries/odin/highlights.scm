@@ -15,12 +15,10 @@
 [
   "foreign"
   "defer"
-  "cast"
-  "transmute"
-  "auto_cast"
   "map"
   "bit_set"
   "matrix"
+  "where"
 ] @keyword
 
 [
@@ -49,9 +47,6 @@
   "when"
   "switch"
   "case"
-  "where"
-  "or_break"
-  "or_continue"
   (fallthrough_statement)
 ] @keyword.conditional
 
@@ -71,7 +66,21 @@
   "do"
   "continue"
   "break"
+  "or_break"
+  "or_continue"
 ] @keyword.repeat
+
+(if_statement
+  "do" @keyword.conditional)
+
+(else_if_clause
+  "do" @keyword.conditional)
+
+(else_clause
+  "do" @keyword.conditional)
+
+(when_statement
+  "do" @keyword.conditional)
 
 ; Variables
 (identifier) @variable
@@ -311,6 +320,9 @@
   "or_else"
   "in"
   "not_in"
+  "cast"
+  "transmute"
+  "auto_cast"
 ] @keyword.operator
 
 ; Punctuation

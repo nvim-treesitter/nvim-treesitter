@@ -179,6 +179,10 @@
 ((identifier) @character.special
   (#eq? @character.special "_"))
 
+(parameter
+  name: (identifier) @variable.parameter.builtin
+  (#eq? @variable.parameter.builtin "_"))
+
 (calling_convention
   (identifier) @variable.builtin)
 
@@ -192,6 +196,12 @@
   "const"
   "var"
 ] @keyword
+
+(pointer_type
+  "const" @keyword.modifier)
+
+(slice_type
+  "const" @keyword.modifier)
 
 [
   "struct"
@@ -312,6 +322,9 @@
   "?"
   ".."
 ] @operator
+
+(switch_case
+  "..." @operator)
 
 ; Literals
 (character) @character

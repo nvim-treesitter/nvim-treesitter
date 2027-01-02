@@ -29,7 +29,10 @@
     "interrupts" "noInterrupts"))
 
 ((identifier) @type.builtin
-  (#any-of? @type.builtin "Serial" "SPI" "Stream" "Wire" "Keyboard" "Mouse" "String"))
+  (#any-of? @type.builtin "Stream" "String"))
+
+((identifier) @variable.builtin
+  (#any-of? @variable.builtin "Serial" "SPI" "Wire" "Keyboard" "Mouse"))
 
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin "HIGH" "LOW" "INPUT" "OUTPUT" "INPUT_PULLUP" "LED_BUILTIN"))

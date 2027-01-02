@@ -139,8 +139,9 @@
   "]"
   "{"
   "}"
-  "#"
 ] @punctuation.bracket
+
+"#" @punctuation.special
 
 (type_arguments
   [
@@ -221,7 +222,6 @@
 [
   "as"
   "mod"
-  "abi"
   "impl"
   "where"
   "for"
@@ -247,6 +247,9 @@
   "abi"
 ] @keyword.function
 
+(abi_item
+  "abi" @keyword.type)
+
 [
   (mutable_specifier)
   "ref"
@@ -254,12 +257,6 @@
   "move"
   "pub"
 ] @keyword.modifier
-
-(reference_type
-  "&" @keyword.modifier)
-
-(self_parameter
-  "&" @keyword.modifier)
 
 ; -------
 ; Guess Other Types

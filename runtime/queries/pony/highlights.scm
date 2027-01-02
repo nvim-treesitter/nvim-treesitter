@@ -3,7 +3,6 @@
 
 ; Keywords
 [
-  "primitive"
   "embed"
   "let"
   "var"
@@ -13,6 +12,7 @@
   "recover"
   "object"
   "where"
+  "is"
 ] @keyword
 
 [
@@ -22,16 +22,17 @@
   "interface"
   "trait"
   "actor"
+  "primitive"
 ] @keyword.type
+
+(recover_statement
+  "end" @keyword)
 
 "fun" @keyword.function
 
 "be" @keyword.coroutine
 
-[
-  "in"
-  "is"
-] @keyword.operator
+"in" @keyword.operator
 
 "return" @keyword.return
 
@@ -84,6 +85,13 @@
 (do_block
   "end" @keyword.repeat)
 
+(with_statement
+  (do_block
+    [
+      "do"
+      "end"
+    ] @keyword))
+
 (repeat_statement
   "end" @keyword.repeat)
 
@@ -97,8 +105,13 @@
 (try_statement
   "end" @keyword.exception)
 
-(recover_statement
-  "end" @keyword.exception)
+(try_statement
+  (else_block
+    "else" @keyword.exception))
+
+(try_statement
+  (then_block
+    "then" @keyword.exception))
 
 ; Attributes
 (annotation) @attribute
@@ -118,7 +131,7 @@
 
 ; Constructors
 (constructor
-  "new" @keyword.operator
+  "new" @keyword
   (identifier) @constructor)
 
 ; Methods

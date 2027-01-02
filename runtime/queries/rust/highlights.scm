@@ -49,10 +49,10 @@
   (identifier) @function)
 
 (parameter
-  [
-    (identifier)
-    "_"
-  ] @variable.parameter)
+  (identifier) @variable.parameter)
+
+(parameter
+  "_" @variable.parameter.builtin)
 
 (parameter
   (ref_pattern
@@ -75,7 +75,7 @@
 
 (call_expression
   function: (field_expression
-    field: (field_identifier) @function.call))
+    field: (field_identifier) @function.method.call))
 
 (generic_function
   function: (identifier) @function.call)
@@ -86,7 +86,7 @@
 
 (generic_function
   function: (field_expression
-    field: (field_identifier) @function.call))
+    field: (field_identifier) @function.method.call))
 
 ; Assume other uppercase names are enum constructors
 ((field_identifier) @constant
@@ -194,18 +194,18 @@
 (macro_definition
   "macro_rules!" @function.macro)
 
-; Attribute macros
+; Attributes
 (attribute_item
   (attribute
-    (identifier) @function.macro))
+    (identifier) @attribute))
 
 (inner_attribute_item
   (attribute
-    (identifier) @function.macro))
+    (identifier) @attribute))
 
 (attribute
   (scoped_identifier
-    (identifier) @function.macro .))
+    (identifier) @attribute .))
 
 ; Derive macros (assume all arguments are types)
 ; (attribute
@@ -246,7 +246,6 @@
   "as" @keyword.import)
 
 [
-  "default"
   "impl"
   "let"
   "move"
@@ -279,16 +278,23 @@
   "static"
   "dyn"
   "extern"
+  "default"
 ] @keyword.modifier
+
+(extern_crate_declaration
+  [
+    "extern"
+    (crate)
+  ] @keyword.import)
 
 (const_item
   "const" @keyword)
 
 (lifetime
-  "'" @keyword.modifier)
-
-(lifetime
-  (identifier) @attribute)
+  [
+    "'"
+    (identifier)
+  ] @attribute)
 
 (lifetime
   (identifier) @attribute.builtin
@@ -466,8 +472,8 @@
   (#eq? @_identifier "panic"))
 
 (macro_invocation
-  macro: (identifier) @_identifier @keyword.exception
-  "!" @keyword.exception
+  macro: (identifier) @_identifier @keyword.debug
+  "!" @keyword.debug
   (#contains? @_identifier "assert"))
 
 (macro_invocation

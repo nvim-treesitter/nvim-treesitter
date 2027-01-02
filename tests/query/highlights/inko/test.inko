@@ -28,7 +28,7 @@ type pub async Point {
 #            ^^^ @keyword.operator
 #                ^^^^ @boolean
       Stdout.new.print('a\n')
-#                ^^^^^ @function
+#                ^^^^^ @function.method.call
 #                      ^^ @string
 #                        ^^ @string.escape
     }

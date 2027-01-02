@@ -1,7 +1,4 @@
 [
-  "assert_eq"
-  "assert_neq"
-  "block"
   "console"
   "const"
   "let"
@@ -11,7 +8,11 @@
   "then"
 ] @keyword
 
-"assert" @keyword.debug
+[
+  "assert"
+  "assert_eq"
+  "assert_neq"
+] @keyword.debug
 
 [
   "record"
@@ -29,9 +30,11 @@
   "public"
 ] @keyword.modifier
 
-"self" @variable.builtin
-
-"network" @variable.builtin
+[
+  "block"
+  "network"
+  "self"
+] @variable.builtin
 
 "async" @keyword.coroutine
 
@@ -112,6 +115,9 @@
   "||="
 ] @operator
 
+(locator
+  "/" @punctuation.delimiter)
+
 (comment) @comment @spell
 
 (boolean_literal) @boolean
@@ -143,17 +149,20 @@
 (struct_component_initializer
   (identifier) @variable.member)
 
+(type) @type
+
 [
-  (type)
   (boolean_type)
   (integer_type)
+  (signed_type)
+  (unsigned_type)
   (field_type)
   (group_type)
   (scalar_type)
   (address_type)
   (signature_type)
   (string_type)
-] @type
+] @type.builtin
 
 [
   (block_height)
@@ -165,25 +174,25 @@
 
 (free_function_call
   (locator
-    (identifier) @function))
+    (identifier) @function.call))
 
 (associated_function_call
   (named_type
     (identifier
-      (constant_identifier) @function)))
+      (constant_identifier) @type)))
 
 (associated_function_call
   (identifier) @function.call)
 
 (record_type
   (locator
-    (identifier) @variable.member))
+    (identifier) @type))
 
 (transition_declaration
-  name: (identifier) @function.builtin)
+  name: (identifier) @function)
 
 (finalizer
-  name: (identifier) @function.builtin)
+  name: (identifier) @function)
 
 (free_function_call
   (identifier) @function.call)
@@ -192,7 +201,7 @@
   name: (identifier) @function)
 
 (inline_declaration
-  name: (identifier) @function.macro)
+  name: (identifier) @function)
 
 (method_call
   .

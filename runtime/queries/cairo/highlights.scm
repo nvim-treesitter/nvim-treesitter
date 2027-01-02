@@ -93,15 +93,14 @@
 ; Keywords
 [
   ; 0.x
-  "using"
   "let"
   "const"
   "local"
+  "tempvar"
   "rel"
   "abs"
   "dw"
   "alloc_locals"
-  (inst_ret)
   "with_attr"
   "with"
   "call"
@@ -110,8 +109,6 @@
   "impl"
   "implicits"
   "of"
-  "ref"
-  "mut"
 ] @keyword
 
 [
@@ -120,6 +117,7 @@
   "namespace"
   "type"
   "trait"
+  "using"
 ] @keyword.type
 
 [
@@ -128,7 +126,10 @@
   "end"
 ] @keyword.function
 
-"return" @keyword.return
+[
+  "return"
+  (inst_ret)
+] @keyword.return
 
 [
   "cast"
@@ -137,8 +138,9 @@
 ] @keyword.operator
 
 [
-  "tempvar"
   "extern"
+  "ref"
+  "mut"
 ] @keyword.modifier
 
 [
@@ -149,18 +151,14 @@
 
 "loop" @keyword.repeat
 
-[
-  "static_assert"
-  "nopanic"
-] @keyword.exception
+"nopanic" @keyword.exception
 
-"assert" @keyword.debug
+[
+  "assert"
+  "static_assert"
+] @keyword.debug
 
 ; Fields
-(implicit_arguments
-  (typed_identifier
-    (identifier) @variable.member))
-
 (member_expression
   "."
   (identifier) @variable.member)
@@ -179,6 +177,10 @@
   (identifier) @variable.member)
 
 ; Parameters
+(implicit_arguments
+  (typed_identifier
+    (identifier) @variable.parameter))
+
 (arguments
   (typed_identifier
     (identifier) @variable.parameter))
@@ -235,7 +237,7 @@
 
 (call_expression
   function: (field_expression
-    field: (field_identifier) @function.call))
+    field: (field_identifier) @function.method.call))
 
 "jmp" @function.builtin
 
@@ -304,11 +306,11 @@
   (identifier) @attribute)
 
 (attribute_item
-  (identifier) @function.macro)
+  (identifier) @attribute)
 
 (attribute_item
   (scoped_identifier
-    (identifier) @function.macro .))
+    (identifier) @attribute .))
 
 ; Labels
 (label
