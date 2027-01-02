@@ -6,10 +6,15 @@
 [
   "^"
   "="
-  ":"
 ] @operator
 
-"->" @punctuation.delimiter
+[
+  ":"
+  "->"
+] @punctuation.delimiter
+
+(ratio
+  ":" @operator)
 
 [
   "#"
@@ -50,12 +55,7 @@
 [
   "contentReference"
   "insert"
-  "and"
-  "or"
-  "contains"
   "named"
-  "only"
-  "obeys"
   "valueset"
   "codes"
   "from"
@@ -64,6 +64,14 @@
   "where"
   "system"
   "exactly"
+] @keyword
+
+[
+  "and"
+  "or"
+  "contains"
+  "only"
+  "obeys"
 ] @keyword.operator
 
 ; Types

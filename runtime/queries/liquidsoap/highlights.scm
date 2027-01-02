@@ -2,6 +2,12 @@
 
 (op) @operator
 
+(coerce
+  (op) @punctuation.delimiter)
+
+((op) @keyword.operator
+  (#eq? @keyword.operator "mod"))
+
 [
   "and"
   "or"
@@ -14,7 +20,7 @@
   "def_end"
 ] @keyword.function
 
-(let_decoration) @keyword.coroutine
+(let_decoration) @keyword.modifier
 
 [
   "open"
@@ -46,6 +52,9 @@
   "try_end"
 ] @keyword.exception
 
+(try
+  "do" @keyword.exception)
+
 (inline_if
   [
     "?"
@@ -62,8 +71,9 @@
   "%endif"
   "%argsof"
   "%typeof"
-  "%include"
 ] @keyword.directive
+
+"%include" @keyword.import
 
 (encoder_name) @constant.builtin
 

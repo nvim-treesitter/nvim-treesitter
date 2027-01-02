@@ -3,15 +3,13 @@
   "by"
   "extends"
   "from"
-  "implies"
-  "in"
+  "instanceof"
   "order"
   "select"
   "where"
-  (predicate)
-  (result)
-  (specialId)
 ] @keyword
+
+(predicate) @keyword.function
 
 [
   "newtype"
@@ -21,9 +19,14 @@
 
 [
   "and"
+  "implies"
+  "in"
   "not"
   "or"
 ] @keyword.operator
+
+(instance_of
+  "instanceof" @keyword.operator)
 
 [
   "avg"
@@ -33,12 +36,12 @@
   "exists"
   "max"
   "min"
-  "instanceof"
   "rank"
   "sum"
   "strictconcat"
   "strictcount"
   "strictsum"
+  (specialId)
 ] @function.builtin
 
 "import" @keyword.import
@@ -65,8 +68,9 @@
 ] @boolean
 
 [
-  (this)
+  (result)
   (super)
+  (this)
 ] @variable.builtin
 
 [
@@ -102,6 +106,18 @@
   "]"
 ] @punctuation.bracket
 
+(module
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(moduleInstantiation
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
 [
   ","
   "|"
@@ -124,7 +140,7 @@
   name: (className) @type.definition)
 
 (importModuleExpr
-  qualName: (simpleId) @variable)
+  qualName: (simpleId) @module)
 
 (varName) @variable
 
@@ -135,10 +151,10 @@
 (string) @string
 
 (aritylessPredicateExpr
-  (literalId) @function)
+  (literalId) @function.call)
 
 (memberPredicate
-  name: (predicateName) @function)
+  name: (predicateName) @function.method)
 
 (classlessPredicate
   name: (predicateName) @function)

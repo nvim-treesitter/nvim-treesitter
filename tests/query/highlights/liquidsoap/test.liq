@@ -1,5 +1,5 @@
 %include "lib.liq"
-# <- @keyword.directive
+# <- @keyword.import
 #        ^^^^^^^^^ @string
 
 let limit = 10

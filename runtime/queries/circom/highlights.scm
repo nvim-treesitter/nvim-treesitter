@@ -13,12 +13,7 @@
 
 ; Include
 ; -----------
-[
-  "public"
-  "signal"
-  "var"
-  "include"
-] @keyword.import
+"include" @keyword.import
 
 ; Literals
 ; --------
@@ -48,17 +43,22 @@
 
 ; Members
 (member_expression
-  property: (property_identifier) @property)
+  property: (property_identifier) @variable.member)
 
 ; Tokens
 ; -------
 ; Keywords
 [
+  "component"
+  "signal"
+  "var"
+] @keyword
+
+[
   "input"
   "output"
   "public"
-  "component"
-] @keyword
+] @keyword.modifier
 
 [
   "for"

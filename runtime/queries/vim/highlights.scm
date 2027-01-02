@@ -183,10 +183,10 @@
   "abort"
   "dict"
   "closure"
-] @keyword
+] @keyword.modifier
 
 (heredoc
-  (parameter) @keyword)
+  (parameter) @keyword.modifier)
 
 ; Highlight groups
 [
@@ -211,7 +211,6 @@
   "cluster"
   "sync"
   "list"
-  "include"
   "case"
   "spell"
   "conceal"
@@ -228,6 +227,8 @@
   "grouphere"
   "groupthere"
 ] @keyword
+
+"include" @keyword.import
 
 [
   "minlines"

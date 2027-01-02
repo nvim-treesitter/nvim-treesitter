@@ -29,7 +29,7 @@
 "null" @constant.builtin
 
 (_
-  option_key: _ @constant.builtin)
+  option_key: _ @property)
 
 (verbosity_option
   level: _ @constant.builtin)

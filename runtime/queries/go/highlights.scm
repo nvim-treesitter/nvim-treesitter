@@ -7,6 +7,9 @@
 (type_spec
   name: (type_identifier) @type.definition)
 
+(type_alias
+  name: (type_identifier) @type.definition)
+
 (field_identifier) @variable.member
 
 (identifier) @variable
@@ -18,6 +21,9 @@
 
 (variadic_parameter_declaration
   (identifier) @variable.parameter)
+
+(type_parameter_declaration
+  name: (identifier) @type)
 
 (label_name) @label
 

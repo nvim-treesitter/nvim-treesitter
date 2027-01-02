@@ -1,21 +1,24 @@
 (identifier) @variable
 
-(let_keyword) @keyword
+(property_identifier
+  "."
+  .
+  (identifier) @variable.member)
+
+[
+  (let_keyword)
+  (sub_operator)
+  (to_operator)
+] @keyword
 
 (function_call
   (identifier) @function.call)
 
-[
-  (type_cast_function)
-  (to_scalar_function)
-  (between_function)
-  (datatable_function)
-] @function.call
+(datatable_function) @function.call
+
+(to_scalar_function) @function.builtin
 
 (typed_parameter
-  (identifier) @variable.parameter)
-
-(function_arguments
   (identifier) @variable.parameter)
 
 [
@@ -24,10 +27,10 @@
   (operator)
   (range_operator)
   (join_operator)
-  (sub_operator)
-  (to_operator)
   (mv_apply_operator)
   (sort_keyword)
+  (between_function)
+  (type_cast_function)
 ] @keyword.operator
 
 (string) @string
@@ -40,7 +43,7 @@
 
 (comment) @comment @spell
 
-(type) @type
+(type) @type.builtin
 
 (join_types) @keyword.modifier
 

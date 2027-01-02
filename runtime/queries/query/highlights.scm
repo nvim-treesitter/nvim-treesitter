@@ -19,7 +19,7 @@
 
 (negated_field
   "!" @operator
-  (identifier) @property)
+  (identifier) @variable.member)
 
 (comment) @comment @spell
 
@@ -58,8 +58,8 @@
   (#lua-match? @number "^[-+]?%d+$"))
 
 ((parameters
-  (identifier) @number)
-  (#lua-match? @number "^[-+]?%d+%.%d+$"))
+  (identifier) @number.float)
+  (#lua-match? @number.float "^[-+]?%d+%.%d+$"))
 
 ((program
   .

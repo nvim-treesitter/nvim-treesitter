@@ -22,10 +22,6 @@
   "+"
   "*"
   "?"
-  ; TODO: inaccessible node
-  ; =>
-  "=>@L"
-  "=>@R"
   "="
   "&"
 ] @operator
@@ -48,10 +44,10 @@
 
 (bare_symbol
   (macro
-    (macro_id) @type.definition))
+    (macro_id) @type))
 
 (bare_symbol
-  (identifier) @type.definition)
+  (identifier) @type)
 
 (nonterminal_name
   (macro_id) @type.definition)
@@ -60,7 +56,7 @@
   (identifier) @type.definition)
 
 (nonterminal
-  (type_ref) @type.builtin)
+  (type_ref) @type)
 
 [
   "("
@@ -78,10 +74,14 @@
   ":"
   "::"
   ","
+  ; TODO: inaccessible node
+  ; =>
+  "=>@L"
+  "=>@R"
 ] @punctuation.delimiter
 
 (lifetime
-  "'" @keyword.modifier)
+  "'" @attribute)
 
 (lifetime
   (identifier) @attribute)
@@ -95,4 +95,4 @@
 (regex_literal) @string.regexp
 
 (annotation
-  (id) @function.macro)
+  (id) @attribute)

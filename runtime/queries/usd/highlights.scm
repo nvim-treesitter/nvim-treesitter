@@ -8,8 +8,6 @@
 
 (comment) @comment @spell
 
-(custom) @function.builtin
-
 (float) @number.float
 
 (integer) @number
@@ -23,9 +21,10 @@
 (string) @string
 
 [
+  (custom)
   (uniform)
   (varying)
-] @function.builtin
+] @keyword.modifier
 
 [
   (display_unit)

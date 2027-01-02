@@ -50,4 +50,4 @@
   ","
 ] @punctuation.delimiter
 
-(any_character) @variable.builtin
+(any_character) @character.special

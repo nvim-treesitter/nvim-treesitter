@@ -61,15 +61,26 @@
 ] @boolean
 
 ; Special references
+(null) @constant.builtin
+
+(star
+  "*" @character.special)
+
 [
-  (null)
-  (star)
   (parent)
   (this)
-] @constant.builtin
+] @variable.builtin
 
 ; Identifiers
 (identifier) @variable
+
+(attribute_access
+  [
+    "."
+    "->"
+  ]
+  .
+  (identifier) @variable.member)
 
 ; Parameters
 (parameter
@@ -78,7 +89,7 @@
 
 ; Function calls
 (function_call
-  (identifier) @function)
+  (identifier) @function.call)
 
 (order_function
   "order" @function.builtin)

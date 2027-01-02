@@ -30,9 +30,10 @@
 
 (metric_name) @type
 
-(range_selection) @type
-
-(subquery_range_selection) @type
+[
+  (range_selection)
+  (subquery_range_selection)
+] @number
 
 (label_name) @variable.member
 

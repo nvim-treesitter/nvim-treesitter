@@ -4,6 +4,8 @@
   "let"
   "mut"
   "const"
+  "alias"
+  "export-env"
 ] @keyword
 
 [
@@ -15,6 +17,7 @@
 [
   "loop"
   "while"
+  "for"
 ] @keyword.repeat
 
 "def" @keyword.function
@@ -30,18 +33,12 @@
 "module" @keyword.type
 
 [
-  "alias"
-  "export-env"
   "export"
   "extern"
 ] @keyword.modifier
 
 (decl_use
   module: (unquoted) @module)
-
-(ctrl_for
-  "for" @keyword
-  "in" @keyword)
 
 ; ---
 ; literals
@@ -64,7 +61,7 @@
     (hex_digit) @number
   ]) @number
 
-(val_bool) @constant.builtin
+(val_bool) @boolean
 
 (val_nothing) @constant.builtin
 
@@ -72,9 +69,9 @@
 
 arg_str: (val_string) @variable.parameter
 
-file_path: (val_string) @variable.parameter
+file_path: (val_string) @string.special.path
 
-(val_date) @number
+(val_date) @string.special
 
 (inter_escape_sequence) @string.escape
 
@@ -169,6 +166,9 @@ file_path: (val_string) @variable.parameter
   "not"
 ] @keyword.operator
 
+(ctrl_for
+  "in" @keyword.repeat)
+
 ; ---
 ; punctuation
 [
@@ -259,6 +259,9 @@ key: (identifier) @property
 
 (cmd_identifier) @function
 
+(command
+  head: (cmd_identifier) @function.call)
+
 ; generated with Nu 0.108.0
 ; > help commands
 ;   | where $it.command_type == built-in and $it.category != core
@@ -290,13 +293,21 @@ key: (identifier) @property
 
 (command
   head: (cmd_identifier) @keyword.repeat
-  (#any-of? @keyword.repeat "break" "continue" "return"))
+  (#any-of? @keyword.repeat "break" "continue"))
+
+(command
+  head: (cmd_identifier) @keyword.return
+  (#eq? @keyword.return "return"))
 
 (command
   head: (cmd_identifier) @keyword
   .
   arg_str: (val_string) @keyword.import
   (#any-of? @keyword "overlay" "error"))
+
+(command
+  head: (cmd_identifier) @keyword.exception
+  (#eq? @keyword.exception "error"))
 
 (command
   head: (cmd_identifier) @_cmd
@@ -306,7 +317,7 @@ key: (identifier) @property
 
 (command
   "^" @punctuation.delimiter
-  head: (_) @function)
+  head: (_) @function.call)
 
 "where" @function.builtin
 
@@ -315,7 +326,7 @@ key: (identifier) @property
     "."
     "?"
     "!"
-  ] @punctuation.delimiter) @variable.parameter
+  ] @punctuation.delimiter) @variable.member
 
 (stmt_let
   (identifier) @variable)
@@ -326,8 +337,8 @@ key: (identifier) @property
   [
     (identifier) @variable
     "in" @variable.parameter.builtin
-    "nu" @module
-    "env" @constant
+    "nu" @variable.builtin
+    "env" @variable.builtin
   ])
 
 ; ---
@@ -344,10 +355,7 @@ key: (identifier) @property
   ] @type.builtin)
 
 (collection_type
-  key: (_) @variable.parameter)
-
-(collection_type
-  ":" @punctuation.special)
+  key: (_) @variable.member)
 
 (composite_type
   "oneof" @type.builtin)
