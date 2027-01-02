@@ -29,8 +29,9 @@
   "+"
   "&&"
   "/"
-  ":"
 ] @operator
+
+":" @punctuation.delimiter
 
 [
   "("

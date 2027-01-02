@@ -166,8 +166,10 @@
 (_
   (identifier) @function
   "="
-  (lambda_expression
-    "@" @string.special.symbol))
+  (lambda_expression))
+
+(lambda_expression
+  "@" @keyword.function)
 
 (call_expression
   [

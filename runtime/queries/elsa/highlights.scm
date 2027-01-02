@@ -18,10 +18,11 @@
 
 ; Operators
 [
-  "\\"
   "="
   (step)
 ] @operator
+
+"\\" @keyword.function
 
 ; Punctuation
 [

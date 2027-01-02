@@ -1,6 +1,9 @@
 (date) @string.special
 
-(account) @type
+[
+  (account)
+  (currency)
+] @type
 
 (amount) @number
 
@@ -9,8 +12,6 @@
 (compound_amount) @number
 
 (amount_tolerance) @number
-
-(currency) @property
 
 (key) @property
 

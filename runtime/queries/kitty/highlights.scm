@@ -22,7 +22,11 @@
 
 (boolean) @boolean
 
-(color) @constant
+(color) @number
+
+; named colors
+(color
+  _ @constant)
 
 (string) @string
 

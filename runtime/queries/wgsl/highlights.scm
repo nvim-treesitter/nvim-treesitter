@@ -37,7 +37,6 @@
 
 [
   "discard"
-  "fallthrough"
   "let"
   "var"
   "override"
@@ -101,6 +100,7 @@
   "switch"
   "case"
   "default"
+  "fallthrough"
 ] @keyword.conditional
 
 [

@@ -232,6 +232,9 @@
   ":"
 ] @operator
 
+(lambda
+  "@" @keyword.function)
+
 (not_operator
   "~" @operator)
 

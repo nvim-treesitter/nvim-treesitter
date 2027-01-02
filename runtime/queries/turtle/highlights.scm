@@ -1,6 +1,6 @@
 (string) @string
 
-(lang_tag) @type
+(lang_tag) @label
 
 [
   "_:"

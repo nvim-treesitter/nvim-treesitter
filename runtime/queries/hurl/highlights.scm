@@ -116,7 +116,7 @@
   (xml_comment)
 ] @comment @spell
 
-(method) @type.builtin
+(method) @keyword
 
 ((request
   (value_string) @string.special.url)

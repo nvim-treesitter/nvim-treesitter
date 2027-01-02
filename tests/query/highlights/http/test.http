@@ -14,7 +14,7 @@ GET {{ENDPOINT}}/users HTTP/1.1
 
 ### GET USERS by Offset
 GET {{ENDPOINT}}/users?offset=30 HTTP/1.1
-# <- @function.method
+# <- @keyword
 
 ### POST login
 POST {{ENDPOINT}}/auth/login HTTP/1.1

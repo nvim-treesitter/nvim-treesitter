@@ -1,5 +1,5 @@
 POST https://example.org/api/{{id}}
-# <- @type.builtin
+# <- @keyword
 #    ^^^^^^^^^^^^^^^^^^^^^^^^ @string.special.url
 #                              ^^ @variable
 Content-Type: application/json

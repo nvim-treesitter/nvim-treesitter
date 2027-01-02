@@ -137,7 +137,7 @@ The valid captures are listed below.
 
 @module            ; modules or namespaces
 @module.builtin    ; built-in modules or namespaces
-@label             ; GOTO and other labels (e.g. `label:` in C), including heredoc labels
+@label             ; GOTO and other labels (e.g. `label:` in C), including heredoc labels and language tags (e.g. `@en` in `"chat"@en` in Turtle)
 ```
 
 #### Literals
@@ -153,10 +153,10 @@ The valid captures are listed below.
 @string.special.path    ; filenames without quotes
 
 @character              ; character literals
-@character.special      ; special characters (e.g. wildcards, including `_` in patterns and `*` in imports)
+@character.special      ; special characters (e.g. wildcards, including `_` in patterns and `*` in imports, or flags in format specifiers, e.g. `!r` in `{x!r}` in Python)
 
 @boolean                ; boolean literals
-@number                 ; numeric literals, including units (e.g. `px` in `10px`)
+@number                 ; numeric literals, including units (e.g. `px` in `10px`) and hex colors (e.g. `#fff`)
 @number.float           ; floating-point number literals
 ```
 
@@ -192,7 +192,7 @@ The valid captures are listed below.
 ```query
 @keyword                   ; keywords not fitting into specific categories (including declarations like `let` / `var` / `const`)
 @keyword.coroutine         ; keywords that start, suspend, or wait for concurrent work (e.g. `go` in Go, `async/await` in Python; not locks)
-@keyword.function          ; keywords that define a function or anything else that can be called (e.g. `func` in Go, `def` in Python, `fun`, `lambda`, `macro`, `constructor`)
+@keyword.function          ; keywords that define a function or anything else that can be called (e.g. `func` in Go, `def` in Python, `fun`, `lambda`, `macro`, `constructor`, including symbols that start a lambda, e.g. `\` in Haskell)
 @keyword.operator          ; operators that are English words, i.e., take operands and yield a value (e.g. `and` / `or`, `new`, `typeof`, `as` for casts)
 @keyword.import            ; keywords for including or exporting modules (e.g. `import` / `from` in Python, `use` in Rust, `using` in C#), including all other keywords in these statements (e.g. `as`, `hiding`)
 @keyword.type              ; keywords that declare or extend namespaces and composite types (e.g. `struct`, `enum`, `interface`, `type` / `typedef`, `extension`, `module` / `namespace` declarations)
@@ -202,7 +202,7 @@ The valid captures are listed below.
 @keyword.debug             ; keywords related to debugging (e.g. `assert`, `debugger`)
 @keyword.exception         ; keywords related to exceptions (e.g. `throw` / `catch`)
 
-@keyword.conditional         ; keywords related to conditionals (e.g. `if` / `else`, `switch` / `case` / `default`)
+@keyword.conditional         ; keywords related to conditionals (e.g. `if` / `else`, `switch` / `case` / `default` / `fallthrough`)
 @keyword.conditional.ternary ; ternary operator (e.g. `?` / `:`)
 
 @keyword.directive         ; preprocessor directives, shebangs, and other instructions to the compiler, assembler, or parser (e.g. pragmas, `<!DOCTYPE>`)

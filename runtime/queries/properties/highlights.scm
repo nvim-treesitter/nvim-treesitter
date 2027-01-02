@@ -26,10 +26,10 @@
   (secret) @string.special)
 
 (property
-  [
-    "="
-    ":"
-  ] @operator)
+  "=" @operator)
+
+(property
+  ":" @punctuation.delimiter)
 
 [
   "${"

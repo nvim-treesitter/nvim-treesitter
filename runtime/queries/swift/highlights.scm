@@ -270,7 +270,7 @@
   "switch" @keyword.conditional)
 
 (switch_entry
-  "fallthrough" @keyword)
+  "fallthrough" @keyword.conditional)
 
 (switch_entry
   (default_keyword) @keyword.conditional)

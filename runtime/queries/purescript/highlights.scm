@@ -62,10 +62,11 @@
   "|"
   "<-"
   "←"
-  "\\"
   "`"
   "@"
 ] @operator
+
+"\\" @keyword.function
 
 (exp_negation
   "-" @operator)

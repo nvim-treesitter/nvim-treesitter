@@ -60,7 +60,7 @@ body: (_
   (identifier) @variable)
 
 (wildcard
-  (flag) @variable.parameter.builtin)
+  (flag) @character.special)
 
 ; builtin variables
 ((identifier) @variable.builtin

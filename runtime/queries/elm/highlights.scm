@@ -164,9 +164,10 @@
 [
   (operator_identifier)
   (eq)
-  (backslash)
   "::"
 ] @operator
+
+(backslash) @keyword.function
 
 ; Modules
 ;--------

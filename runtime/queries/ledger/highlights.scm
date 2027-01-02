@@ -17,7 +17,7 @@
   (interval)
 ] @string.special
 
-(commodity) @markup.raw
+(commodity) @type
 
 (option) @variable.parameter
 

@@ -29,6 +29,7 @@
   "else"
   "if"
   "switch"
+  (fallthrough_statement)
 ] @keyword.conditional
 
 "import" @keyword.import
@@ -73,7 +74,6 @@
   "defer"
   "do"
   "extends"
-  (fallthrough_statement)
   ;"get"
   ;"match"
   ;"set"
