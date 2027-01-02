@@ -142,10 +142,10 @@
 
 "->" @punctuation.delimiter
 
-[
-  (fill_char)
-  (alignment)
-] @character.special
+(fill_char) @character.special
+
+(alignment
+  _ @character.special)
 
 (escape) @string.escape
 
