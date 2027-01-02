@@ -37,6 +37,18 @@
 (var_declaration
   name: (identifier) @variable)
 
+(template_body
+  [
+    (val_definition
+      pattern: (identifier) @variable.member)
+    (var_definition
+      pattern: (identifier) @variable.member)
+    (val_declaration
+      name: (identifier) @variable.member)
+    (var_declaration
+      name: (identifier) @variable.member)
+  ])
+
 ; function definitions
 (function_declaration
   name: (identifier) @function)
@@ -306,7 +318,6 @@
   "do"
   "for"
   "while"
-  "yield"
 ] @keyword.repeat
 
 "def" @keyword.function
@@ -372,7 +383,10 @@
   "finally"
 ] @keyword.exception
 
-"return" @keyword.return
+[
+  "return"
+  "yield"
+] @keyword.return
 
 [
   (comment)

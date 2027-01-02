@@ -182,8 +182,6 @@
   "@page"
   "@font-feature-values"
   "@at-root"
-  "@error"
-  "@extend"
   (at_keyword)
   (margin_at_keyword)
   (font_feature_value_keyword)
@@ -193,6 +191,10 @@
   "@debug"
   "@warn"
 ] @keyword.debug
+
+"@error" @keyword.exception
+
+"@extend" @keyword
 
 (keyframe_block
   [

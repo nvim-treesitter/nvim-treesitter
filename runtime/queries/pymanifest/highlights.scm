@@ -4,7 +4,7 @@
 
 (glob) @character.special
 
-(linebreak) @character.special
+(linebreak) @punctuation.special
 
 (char_sequence) @string.special
 

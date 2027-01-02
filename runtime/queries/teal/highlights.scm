@@ -247,7 +247,7 @@
   "|" @operator)
 
 (function_type
-  "function" @type)
+  "function" @keyword.function)
 
 ; The rest of it
 (var_declaration

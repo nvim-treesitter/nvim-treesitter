@@ -272,7 +272,7 @@
   ] @keyword.repeat)
 
 (range_attribute_designator
-  "range" @keyword.repeat)
+  "range" @attribute.builtin)
 
 (raise_statement
   "with" @keyword.exception)

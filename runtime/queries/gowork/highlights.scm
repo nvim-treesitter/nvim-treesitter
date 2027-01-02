@@ -12,4 +12,4 @@
 [
   (version)
   (go_version)
-] @string
+] @string.special

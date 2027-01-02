@@ -250,7 +250,7 @@
 
 ; global declaration
 (ambient_declaration
-  "global" @module)
+  "global" @module.builtin)
 
 ; function signatures
 (function_signature

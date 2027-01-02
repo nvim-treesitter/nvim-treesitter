@@ -100,14 +100,11 @@
       member: (symbol_fragment) @function .)
   ])
 
-; NOTE: The macro name is highlighted as @variable because it
-; gives a nicer contrast instead of everything being the same
-; color. Rust queries use this workaround too for `macro_rules!`.
 (macro_form
   name: [
-    (symbol) @variable
+    (symbol) @function.macro
     (multi_symbol
-      member: (symbol_fragment) @variable .)
+      member: (symbol_fragment) @function.macro .)
   ])
 
 ((symbol) @variable.parameter.builtin

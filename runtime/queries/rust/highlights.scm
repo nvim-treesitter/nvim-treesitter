@@ -201,7 +201,10 @@
   (#any-of? @constant.builtin "Some" "None" "Ok" "Err"))
 
 ; Macro definitions
-(metavariable) @function.macro
+(metavariable) @variable.parameter
+
+((metavariable) @module
+  (#eq? @module "$crate"))
 
 ; Attributes
 (attribute_item

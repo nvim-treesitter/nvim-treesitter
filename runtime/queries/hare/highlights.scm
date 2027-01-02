@@ -132,17 +132,6 @@
 (size_expression
   "size" @function.builtin)
 
-((function_declaration
-  "fn"
-  .
-  (identifier) @constructor)
-  (#eq? @constructor "init"))
-
-((call_expression
-  .
-  (identifier) @constructor)
-  (#eq? @constructor "init"))
-
 ; Parameters
 (parameter
   (_) @variable.parameter

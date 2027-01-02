@@ -27,6 +27,26 @@
   name: (identifier) @type) @_obj_ref
   (#not-has-parent? @_obj_ref invocation))
 
+(create_function
+  (object_reference
+    name: (identifier) @function)
+  .
+  (function_arguments))
+
+(create_procedure
+  (object_reference
+    name: (identifier) @function))
+
+(drop_function
+  (object_reference
+    name: (identifier) @function))
+
+(create_trigger
+  (object_reference
+    name: (identifier) @function.call)
+  .
+  "(")
+
 (cte
   .
   (identifier) @type)
@@ -35,7 +55,7 @@
   argument: (identifier) @variable.member)
 
 (relation
-  alias: (identifier) @variable)
+  alias: (identifier) @type)
 
 (field
   name: (identifier) @variable.member)
@@ -120,6 +140,7 @@
   (keyword_when)
   (keyword_then)
   (keyword_else)
+  (keyword_if)
 ] @keyword.conditional
 
 [
@@ -163,7 +184,6 @@
   (keyword_use)
   (keyword_include)
   (keyword_for)
-  (keyword_if)
   (keyword_exists)
   (keyword_column)
   (keyword_columns)

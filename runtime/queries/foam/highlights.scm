@@ -6,7 +6,7 @@
   keyword: (identifier) @property)
 
 (dict
-  key: (identifier) @type)
+  key: (identifier) @property)
 
 ; Macros
 (macro

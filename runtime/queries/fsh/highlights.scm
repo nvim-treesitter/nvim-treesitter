@@ -54,7 +54,7 @@
   "XPath"
   "Target"
   "Expression"
-] @keyword
+] @property
 
 ; Rule Keywords
 [

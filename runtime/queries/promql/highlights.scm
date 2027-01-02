@@ -28,7 +28,7 @@
 
 (string_literal) @string
 
-(metric_name) @type
+(metric_name) @variable
 
 [
   (range_selection)
@@ -51,6 +51,6 @@
   ]
   (label_value) @string)
 
-(function_name) @function.call
+(function_name) @function.builtin
 
 (comment) @comment @spell

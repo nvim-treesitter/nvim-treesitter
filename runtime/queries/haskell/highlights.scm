@@ -455,7 +455,20 @@
 
 ; ----------------------------------------------------------------------------
 ; Types
-(name) @type
+[
+  (name)
+  (type/variable)
+  (type_param/variable)
+] @type
+
+(annotated
+  (variable) @type)
+
+(inferred
+  (variable) @type)
+
+(fundep
+  (variable) @type)
 
 (type/unit) @type
 

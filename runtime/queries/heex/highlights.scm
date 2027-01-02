@@ -11,10 +11,7 @@
 
 [
   "%>"
-  "--%>"
-  "<%!--"
   "<%"
-  "<%#"
   "<%%="
   "<%="
   "{"
@@ -29,6 +26,9 @@
 
 ; HEEx comments are highlighted as such
 (comment) @comment @spell
+
+(comment
+  "%>" @comment)
 
 ; HEEx tags and slots are highlighted as HTML
 [

@@ -3,7 +3,7 @@
     subLayers = [
     # <- @property
         @./model_sub.usda@ (offset = 1)
-        # <- @string.special.url
+        # <- @string.special.path
         #                   ^ @property
     ]
 )

@@ -234,6 +234,14 @@
 (when_expression
   "when" @keyword.conditional.ternary)
 
+(next_statement
+  (when_expression
+    "when" @keyword.conditional))
+
+(exit_statement
+  (when_expression
+    "when" @keyword.conditional))
+
 (else_expression
   "else" @keyword.conditional.ternary)
 
@@ -386,10 +394,10 @@
   component: (_) @module)
 
 (_
-  configuration: (_) @property)
+  configuration: (_) @module)
 
 (_
-  architecture: (_) @property)
+  architecture: (_) @module)
 
 (_
   function: (_) @function)

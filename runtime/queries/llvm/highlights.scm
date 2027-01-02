@@ -29,13 +29,13 @@
 [
   "catch"
   "filter"
+  "unwind"
+  "cleanup"
 ] @keyword.exception
 
 [
   "to"
-  "unwind"
   "from"
-  "cleanup"
 ] @keyword
 
 [
@@ -99,7 +99,6 @@
   "uselistorder_bb"
   "module"
   "asm"
-  "unwind"
   "global"
   "constant"
   "alias"
@@ -178,12 +177,12 @@
 [
   ","
   ":"
+  "x"
 ] @punctuation.delimiter
 
 [
   "="
   "|"
-  "x"
 ] @operator
 
 "..." @punctuation.special

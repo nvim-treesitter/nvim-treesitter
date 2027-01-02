@@ -21,9 +21,6 @@
 [
   "foreign"
   "defer"
-  "map"
-  "bit_set"
-  "matrix"
   "where"
 ] @keyword
 
@@ -142,14 +139,13 @@
 (overloaded_procedure_declaration
   (identifier) @function)
 
-(call_expression
-  function: (identifier) @function.call)
-
-(selector_call_expression
-  (_
-    function: (identifier) @function.method.call))
-
 ; Types
+[
+  "map"
+  "bit_set"
+  "matrix"
+] @type.builtin
+
 (type
   (identifier) @type)
 
@@ -245,10 +241,13 @@
   "{"
   (identifier) @constant)
 
-; Macros
-((call_expression
-  function: (identifier) @function.macro)
-  (#lua-match? @function.macro "^_*[A-Z][A-Z0-9_]*$"))
+; Calls (after the pattern for constants)
+(call_expression
+  function: (identifier) @function.call)
+
+(selector_call_expression
+  (_
+    function: (identifier) @function.method.call))
 
 ; Attributes
 (attribute

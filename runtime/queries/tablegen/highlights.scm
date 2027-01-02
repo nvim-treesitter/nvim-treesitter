@@ -41,9 +41,10 @@
   ] @keyword.repeat)
 
 ; Variables
-(identifier) @variable
-
-(var) @variable.builtin
+[
+  (identifier)
+  (var)
+] @variable
 
 ; Parameters
 (template_arg

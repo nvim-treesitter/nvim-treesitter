@@ -21,9 +21,9 @@
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 (substitution
-  (key) @function
-  "::" @punctuation.special
-  (secret) @constant.macro)
+  (key) @function.call
+  "::" @punctuation.delimiter
+  (secret) @string.special)
 
 (property
   [
@@ -34,17 +34,15 @@
 [
   "${"
   "}"
+  "\\"
 ] @punctuation.special
 
 (substitution
-  ":" @punctuation.special)
+  ":" @punctuation.delimiter)
 
 [
   "["
   "]"
 ] @punctuation.bracket
 
-[
-  "."
-  "\\"
-] @punctuation.delimiter
+"." @punctuation.delimiter

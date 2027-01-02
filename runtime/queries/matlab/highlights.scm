@@ -100,22 +100,23 @@
   name: (identifier) @variable.member)
 
 ; Types
+((identifier) @type
+  (#lua-match? @type "^_*[A-Z][a-zA-Z0-9_]+$"))
+
+((identifier) @constant
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+
 (class_definition
   name: (identifier) @type)
 
 (superclasses
   (property_name
-    "."
-    .
     (identifier) @type .))
 
 (superclass
   "."
   .
   (identifier) @type .)
-
-((identifier) @type
-  (#lua-match? @type "^_*[A-Z][a-zA-Z0-9_]+$"))
 
 ; Constants
 ; After the pattern for types, since these names can have the same case
@@ -164,10 +165,10 @@
     name: (identifier) @function.method.call))
 
 (handle_operator
-  (identifier) @function)
+  (identifier) @function.call)
 
 (validation_functions
-  (identifier) @function)
+  (identifier) @function.call)
 
 (command
   (command_name) @function.call)

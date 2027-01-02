@@ -56,7 +56,7 @@
 
 (fieldName) @variable.member
 
-(anonymousField) @variable.member
+(anonymousField) @type
 
 ; Functions
 (handlerValue) @function.method

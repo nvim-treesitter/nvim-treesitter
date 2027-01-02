@@ -19,6 +19,9 @@
   (operator)
 ] @operator
 
+(port
+  (operator) @punctuation.delimiter)
+
 [
   ","
   ";"

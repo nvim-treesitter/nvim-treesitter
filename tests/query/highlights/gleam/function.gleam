@@ -63,19 +63,19 @@ fn replace(
 // ^^^^^^^ @function
 //        ^ @punctuation.bracket
   in string: String,
-  // <- @label
+  // <- @variable.parameter
   // ^^^^^^ @variable.parameter
   //       ^ @punctuation.delimiter
   //         ^^^^^^ @type
   //               ^ @punctuation.delimiter
   each pattern: String,
-  // <- @label
+  // <- @variable.parameter
   //   ^^^^^^^ @variable.parameter
   //          ^ @punctuation.delimiter
   //            ^^^^^^ @type
   //                  ^ @punctuation.delimiter
   with replacement: String,
-  // <- @label
+  // <- @variable.parameter
   //   ^^^^^^^^^^^ @variable.parameter
   //              ^ @punctuation.delimiter
   //                ^^^^^^ @type
@@ -84,15 +84,15 @@ fn replace(
   replace(in: "A,B,C", each: ",", with: " ")
   // <- @function.call
   //     ^ @punctuation.bracket
-  //      ^^ @label
+  //      ^^ @variable.parameter
   //        ^ @punctuation.delimiter
   //          ^^^^^^^ @string
   //                 ^ @punctuation.delimiter
-  //                   ^^^^ @label
+  //                   ^^^^ @variable.parameter
   //                       ^ @punctuation.delimiter
   //                         ^^^ @string
   //                            ^ @punctuation.delimiter
-  //                              ^^^^ @label
+  //                              ^^^^ @variable.parameter
   //                                  ^ @punctuation.delimiter
   //                                    ^^^ @string
   //                                       ^ @punctuation.bracket

@@ -21,7 +21,7 @@
   "#"
 ] @operator
 
-(command) @function.builtin
+(command) @function.call
 
 (number) @number
 

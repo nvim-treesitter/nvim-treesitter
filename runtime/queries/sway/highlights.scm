@@ -19,34 +19,39 @@
 ; -------
 ; Paths
 ; -------
-(use_declaration
-  argument: (identifier) @module)
-
 (use_wildcard
-  (identifier) @module)
+  [
+    (identifier) @module
+    (scoped_identifier
+      name: (identifier) @module)
+  ])
 
 (mod_item
   name: (identifier) @module)
 
 (scoped_use_list
-  path: (identifier)? @module)
-
-(use_list
-  (identifier) @module)
-
-(use_as_clause
-  path: (identifier)? @module
-  alias: (identifier) @module)
+  path: [
+    (identifier) @module
+    (scoped_identifier
+      name: (identifier) @module)
+  ])
 
 ; ---
 ; Remaining Paths
 ; ---
 (scoped_identifier
-  path: (identifier)? @module
-  name: (identifier) @module)
+  path: [
+    (identifier) @module
+    (scoped_identifier
+      name: (identifier) @module)
+  ])
 
 (scoped_type_identifier
-  path: (identifier) @module)
+  path: [
+    (identifier) @module
+    (scoped_identifier
+      name: (identifier) @module)
+  ])
 
 [
   "*"

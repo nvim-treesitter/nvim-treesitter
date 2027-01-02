@@ -108,7 +108,7 @@
   ] @property)
 
 (help_statement
-  (help_selector) @property)
+  (help_selector) @number)
 
 ; Operators
 [

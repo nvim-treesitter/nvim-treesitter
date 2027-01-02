@@ -67,7 +67,7 @@
   name: (_) @function)
 
 (callback_event
-  name: (simple_identifier) @function.call)
+  name: (simple_identifier) @function)
 
 (component
   id: (_) @variable)

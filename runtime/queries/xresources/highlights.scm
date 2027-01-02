@@ -44,8 +44,6 @@
 (elifdef_directive
   condition: (identifier) @constant.macro)
 
-(expansion) @markup.raw
-
 (component) @variable.member
 
 (components
@@ -54,6 +52,7 @@
 [
   (string)
   (resource_value)
+  (expansion)
 ] @string
 
 (escape_sequence) @string.escape

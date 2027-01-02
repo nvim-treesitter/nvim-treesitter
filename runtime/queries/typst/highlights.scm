@@ -190,13 +190,13 @@
   (blob) @markup.raw.block)
 
 ; refs and labels
-(label) @markup.link.label
+(label) @label
 
 (label
   [
     "<"
     ">"
-  ] @markup.link.label)
+  ] @label)
 
 (ref) @markup.link
 

@@ -11,7 +11,6 @@
 [
   "alias"
   "set"
-  "shell"
 ] @keyword
 
 [
@@ -103,12 +102,11 @@
   (#set! priority 90))
 
 ; Ref: https://just.systems/man/en/chapter_26.html
-;(setting (identifier) @error)
 (setting
-  (identifier) @constant.builtin
-  (#any-of? @constant.builtin
-    "allow-duplicate-recipes" "dotenv-filename" "dotenv-load" "dotenv-path" "export" "fallback"
-    "ignore-comments" "positional-arguments" "tempdir" "windows-powershell" "windows-shell"))
+  [
+    (identifier)
+    "shell"
+  ] @property)
 
 (recipe
   (attribute

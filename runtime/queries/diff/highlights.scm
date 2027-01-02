@@ -17,7 +17,7 @@
 (location) @attribute
 
 (command
-  "diff" @function
+  "diff" @function.call
   (argument) @variable.parameter)
 
 (filename) @string.special.path
@@ -49,7 +49,7 @@
   (similarity)
   (dissimilarity)
   (file_change)
-] @label
+] @keyword
 
 (index
   "index" @keyword)
@@ -67,7 +67,7 @@
     "GIT"
     "binary"
     "patch"
-  ] @label)
+  ] @keyword)
 
 (binary_hunk
   [

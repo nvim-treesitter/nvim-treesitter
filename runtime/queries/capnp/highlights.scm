@@ -111,7 +111,7 @@
 
 (boolean) @boolean
 
-(data_hex) @string.special.symbol
+(data_hex) @string.special
 
 ; Punctuation
 "*" @character.special

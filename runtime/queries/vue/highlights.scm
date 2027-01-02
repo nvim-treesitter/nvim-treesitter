@@ -29,19 +29,14 @@
 
 (directive_name) @tag.attribute
 
-; Accessing a component object's field
-(":"
+; `:foo`, `.foo`, and `@click` (like onclick in HTML)
+([
+  ":"
+  "."
+  "@"
+]
   .
-  (directive_value) @variable.member)
-
-("."
-  .
-  (directive_value) @property)
-
-; @click is like onclick for HTML
-("@"
-  .
-  (directive_value) @function.method)
+  (directive_value) @tag.attribute)
 
 ; Used in v-slot, declaring position the element should be put in
 ("#"
@@ -49,7 +44,11 @@
   (directive_value) @variable)
 
 (directive_attribute
-  (quoted_attribute_value) @punctuation.special)
+  (quoted_attribute_value
+    [
+      "\""
+      "'"
+    ] @punctuation.special))
 
 (directive_modifier) @function.method
 

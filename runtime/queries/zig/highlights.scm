@@ -5,9 +5,6 @@
 (parameter
   name: (identifier) @variable.parameter)
 
-(payload
-  (identifier) @variable.parameter)
-
 ; Types
 ((identifier) @type
   (#lua-match? @type "^_*[A-Z]"))
@@ -32,7 +29,6 @@
 
 [
   "null"
-  "unreachable"
   "undefined"
 ] @constant.builtin
 
@@ -211,6 +207,7 @@
   "error"
   "const"
   "var"
+  "unreachable"
 ] @keyword
 
 (pointer_type

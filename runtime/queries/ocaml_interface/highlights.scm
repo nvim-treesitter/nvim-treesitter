@@ -13,6 +13,7 @@
   (type_constructor)
   (block_access_type)
   (kind_name)
+  (type_variable)
 ] @type
 
 ((type_constructor) @type.builtin
@@ -27,10 +28,7 @@
 
 ; Variables
 ;----------
-[
-  (value_name)
-  (type_variable)
-] @variable
+(value_name) @variable
 
 (value_pattern) @variable.parameter
 
@@ -103,7 +101,7 @@
 
 ; Labels
 ; ------
-(label_name) @label
+(label_name) @variable.parameter
 
 ; Constants
 ;----------

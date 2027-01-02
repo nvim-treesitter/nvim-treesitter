@@ -8,11 +8,9 @@
   "pre"
   "rc"
   "+incompatible"
+  (hash_version)
+  (hash)
 ] @string.special
-
-(hash_version) @attribute
-
-(hash) @string.special.symbol
 
 [
   (number)

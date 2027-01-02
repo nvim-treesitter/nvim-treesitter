@@ -164,7 +164,7 @@
   name: (predicateName) @function)
 
 (charpred
-  (className) @function)
+  (className) @constructor)
 
 [
   (line_comment)

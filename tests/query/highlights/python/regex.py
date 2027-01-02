@@ -16,4 +16,4 @@ re_test = re.compile(
 )
 # interpolation
 print("foo %s bar %d" % ("arg1", 2))
-#          ^ @character
+#          ^ @string.special

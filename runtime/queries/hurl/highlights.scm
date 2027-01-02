@@ -109,7 +109,7 @@
 
 (regex) @string.regexp
 
-(multiline_string_type) @type
+(multiline_string_type) @label
 
 [
   (comment)

@@ -1,7 +1,5 @@
 (date) @string.special
 
-(txn) @attribute
-
 (account) @type
 
 (amount) @number
@@ -52,6 +50,7 @@
   (pushmeta)
   (popmeta)
   (option)
+  (txn)
 ] @keyword
 
 [

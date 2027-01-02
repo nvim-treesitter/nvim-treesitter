@@ -90,7 +90,7 @@
 
 "operator" @keyword.function
 
-"static_assert" @function.builtin
+"static_assert" @keyword.debug
 
 (call_expression
   (qualified_identifier

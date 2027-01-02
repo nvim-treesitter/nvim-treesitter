@@ -39,7 +39,7 @@
   (event_detail_value) @string)
 
 (log_level_setting
-  (component) @type)
+  (component) @property)
 
 (log_level_setting
   (log_level) @constant)

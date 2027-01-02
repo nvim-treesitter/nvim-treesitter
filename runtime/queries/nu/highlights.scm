@@ -379,7 +379,9 @@ key: (identifier) @property
 
 ; ---
 ; types
-(flat_type) @type
+(flat_type) @type.builtin
+
+name: (flat_type) @type
 
 (list_type
   "list" @type.builtin)

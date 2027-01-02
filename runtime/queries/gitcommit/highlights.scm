@@ -6,7 +6,15 @@
 
 (branch) @markup.link
 
-(change) @keyword
+(new) @diff.plus
+
+(deleted) @diff.minus
+
+[
+  (modified)
+  (renamed)
+  (typechange)
+] @diff.delta
 
 (filepath) @string.special.path
 
@@ -38,7 +46,7 @@
 (message) @spell
 
 (trailer
-  (token) @label)
+  (token) @property)
 
 (breaking_change
   (token) @comment.error)

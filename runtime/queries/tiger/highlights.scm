@@ -7,6 +7,12 @@
 ((type_identifier) @type.builtin
   (#any-of? @type.builtin "int" "string" "Object"))
 
+(type_declaration
+  name: (identifier) @type.definition)
+
+(class_declaration
+  name: (identifier) @type.definition)
+
 ((identifier) @variable.builtin
   (#eq? @variable.builtin "self"))
 

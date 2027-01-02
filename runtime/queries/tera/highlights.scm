@@ -166,7 +166,7 @@
     "starting_with" "ending_with" "containing" "matching"))
 
 (filter_expression
-  filter: (identifier) @function.method.call)
+  filter: (identifier) @function.call)
 
 ; Namespaces
 ;-----------

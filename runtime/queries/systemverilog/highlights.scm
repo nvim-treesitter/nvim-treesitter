@@ -18,7 +18,6 @@
   "posedge"
   "negedge"
   "bind"
-  "expect"
   "coverpoint"
   "cross"
   "force"
@@ -177,7 +176,6 @@
   "->"
   "=>"
   "*>"
-  ".*"
   (unary_operator)
   (inc_or_dec_operator)
   (queue_dimension)
@@ -188,6 +186,7 @@
     "*" @character.special)
   (event_control
     "*" @character.special)
+  ".*" @character.special
 ]
 
 [
@@ -234,8 +233,6 @@
   "inout"
   "signed"
   "unsigned"
-  "cover"
-  "assume"
   "automatic"
   "static"
   "pure"
@@ -262,7 +259,12 @@
 (unique_priority
   _ @keyword.modifier)
 
-"assert" @keyword.debug
+[
+  "assert"
+  "assume"
+  "cover"
+  "expect"
+] @keyword.debug
 
 [
   "include"
@@ -380,7 +382,7 @@ port_name: (simple_identifier) @variable
 (local_parameter_declaration
   (list_of_param_assignments
     (param_assignment
-      (simple_identifier) @variable.parameter)))
+      (simple_identifier) @constant)))
 
 ; function builtin
 [
@@ -444,7 +446,7 @@ port_name: (simple_identifier) @variable
 
 (covergroup_declaration
   .
-  name: (simple_identifier) @constructor)
+  name: (simple_identifier) @type)
 
 (package_declaration
   .
@@ -457,11 +459,11 @@ port_name: (simple_identifier) @variable
 (interface_declaration
   .
   [
-    (simple_identifier) @constructor
+    (simple_identifier) @type
     (interface_nonansi_header
-      (simple_identifier) @constructor)
+      (simple_identifier) @type)
     (interface_ansi_header
-      (simple_identifier) @constructor)
+      (simple_identifier) @type)
   ])
 
 (module_declaration
@@ -572,7 +574,7 @@ port_name: (simple_identifier) @variable
 
 (sequence_instance
   (hierarchical_identifier
-    (simple_identifier) @module))
+    (simple_identifier) @function.call .))
 
 (udp_instantiation
   (simple_identifier) @constructor)
@@ -734,7 +736,12 @@ c_name: (c_identifier) @function
 
 (text_macro_definition
   (text_macro_name
-    (simple_identifier) @keyword.directive))
+    (simple_identifier) @constant.macro))
+
+(text_macro_definition
+  (text_macro_name
+    (simple_identifier) @function.macro
+    "("))
 
 (text_macro_usage) @keyword.directive
 

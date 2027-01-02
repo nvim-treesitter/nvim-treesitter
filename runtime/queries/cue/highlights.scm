@@ -11,7 +11,7 @@
   [
     "."
     "_"
-  ] @punctuation.special)
+  ] @character.special)
 
 [
   (attr_path)

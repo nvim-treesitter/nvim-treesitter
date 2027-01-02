@@ -2,11 +2,12 @@
 [
   "as"
   "let"
-  "panic"
   "todo"
   "use"
   "const"
 ] @keyword
+
+"panic" @keyword.exception
 
 "type" @keyword.type
 
@@ -147,10 +148,10 @@
 (function_call
   arguments: (arguments
     (argument
-      label: (label) @label)))
+      label: (label) @variable.parameter)))
 
 (function_parameter
-  label: (label)? @label
+  label: (label)? @variable.parameter
   name: (identifier) @variable.parameter)
 
 ; Records
@@ -212,12 +213,6 @@
 
 ; Constructors
 (constructor_name) @type @constructor
-
-([
-  (type_identifier)
-  (constructor_name)
-] @constant.builtin
-  (#any-of? @constant.builtin "Ok" "Error"))
 
 ; Booleans
 ((constructor_name) @boolean

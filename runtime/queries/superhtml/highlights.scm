@@ -41,4 +41,4 @@
   "<!"
 ] @tag.delimiter
 
-"=" @punctuation.delimiter
+"=" @operator

@@ -33,7 +33,7 @@
 (assignment
   alias: (field) @variable.member)
 
-alias: (identifier) @variable.member
+alias: (identifier) @variable
 
 (comment) @comment @spell
 

@@ -250,12 +250,12 @@
 
 (char_literal) @character
 
-(bytes_literal) @number
-
 ; String
 (string_literal) @string
 
 (raw_string_literal) @string
+
+(bytes_literal) @string
 
 ; Escape Sequence
 (escape_sequence) @string.escape

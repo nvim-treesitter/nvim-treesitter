@@ -1,5 +1,5 @@
 type int = int
-/*   ^ @variable */
+/*   ^ @type.definition */
 /*         ^ @type.builtin */
 
 type int_array = array of int

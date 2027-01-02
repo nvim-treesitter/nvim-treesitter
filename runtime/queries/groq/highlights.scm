@@ -1,5 +1,5 @@
 ; Keywords
-"select" @keyword
+"select" @keyword.conditional
 
 [
   "asc"

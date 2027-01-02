@@ -1,6 +1,12 @@
 ; General syntax
 (command_name) @function.call @nospell
 
+((command_name) @string.escape
+  (#any-of? @string.escape "\\%" "\\&" "\\_" "\\#" "\\$"))
+
+((command_name) @punctuation.bracket
+  (#any-of? @punctuation.bracket "\\{" "\\}"))
+
 (caption
   command: _ @function.call)
 
@@ -42,9 +48,9 @@
 
 (math_delimiter
   left_command: _ @punctuation.delimiter
-  left_delimiter: _ @punctuation.delimiter
+  left_delimiter: _ @punctuation.bracket
   right_command: _ @punctuation.delimiter
-  right_delimiter: _ @punctuation.delimiter)
+  right_delimiter: _ @punctuation.bracket)
 
 [
   "["
@@ -153,7 +159,7 @@
 (label_definition
   command: _ @function.macro
   name: (curly_group_label
-    (_) @markup.link @nospell))
+    (_) @label @nospell))
 
 (label_reference_range
   command: _ @function.macro

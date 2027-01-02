@@ -207,6 +207,8 @@
   (def_eq)
   (gets)
   (set_in)
+  (bullet_conj)
+  (bullet_disj)
 ] @operator
 
 [
@@ -335,14 +337,13 @@
   "."
   "!"
   ";"
-  (bullet_conj)
-  (bullet_disj)
   (placeholder)
   (all_map_to)
   (case_arrow)
   (case_box)
   (label_as)
   (maps_to)
+  (single_line)
 ] @punctuation.delimiter
 
 (prev_func_val) @variable.builtin
@@ -403,8 +404,6 @@
 (block_comment_text) @comment @spell
 
 (comment) @comment @spell
-
-(single_line) @comment
 
 (_
   label: (identifier) @label)

@@ -142,6 +142,13 @@
   ")")
   (#not-has-ancestor? @function member_declaration))
 
+(function_declaration
+  "::"
+  .
+  (_) @function.method
+  .
+  "(")
+
 (call_expression
   function: (identifier) @function.call)
 

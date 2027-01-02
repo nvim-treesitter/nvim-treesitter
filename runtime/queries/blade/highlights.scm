@@ -7,13 +7,13 @@
 ] @tag
 
 [
-  (php_tag)
-  (php_end_tag)
   "("
   ")"
 ] @punctuation.bracket
 
 [
+  (php_tag)
+  (php_end_tag)
   "{{"
   "}}"
   "{!!"

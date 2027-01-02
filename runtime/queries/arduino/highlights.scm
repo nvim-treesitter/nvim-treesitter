@@ -38,11 +38,6 @@
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin "HIGH" "LOW" "INPUT" "OUTPUT" "INPUT_PULLUP" "LED_BUILTIN"))
 
-(function_definition
-  (function_declarator
-    declarator: (identifier) @function.builtin)
-  (#any-of? @function.builtin "loop" "setup"))
-
 (call_expression
   function: (primitive_type) @function.builtin)
 

@@ -162,7 +162,7 @@
 ((identifier) @type
   (#lua-match? @type "^_?[%u].*[%l]")) ; catch Classes or IClasses not CLASSES
 
-"Function" @type
+"Function" @type.builtin
 
 ; constructors
 (constructor_signature
@@ -335,15 +335,17 @@
   "yield"
 ] @keyword.return
 
-; Built in identifiers:
-; alone these are marked as keywords
-[
-  "get"
-  "implements"
-  "set"
-] @keyword
+"implements" @keyword
 
-"operator" @keyword.function
+; these tokens are also children of identifiers
+(getter_signature
+  "get" @keyword)
+
+(setter_signature
+  "set" @keyword)
+
+(operator_signature
+  "operator" @keyword.function)
 
 [
   "async"
@@ -398,11 +400,11 @@
     (type_arguments)
   ])
 
-; when used as an identifier:
-((identifier) @variable.builtin
-  (#any-of? @variable.builtin
-    "abstract" "as" "covariant" "deferred" "dynamic" "export" "external" "factory" "Function" "get"
-    "implements" "import" "interface" "library" "operator" "mixin" "part" "set" "static" "typedef"))
+([
+  (identifier)
+  (type_identifier)
+] @type.builtin
+  (#eq? @type.builtin "dynamic"))
 
 (enum_constant
   name: (identifier) @constant)

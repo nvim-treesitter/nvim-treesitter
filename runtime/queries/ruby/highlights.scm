@@ -66,7 +66,6 @@
   "while"
   "break"
   "redo"
-  "retry"
   "next"
 ] @keyword.repeat
 
@@ -81,6 +80,7 @@
 [
   "rescue"
   "ensure"
+  "retry"
 ] @keyword.exception
 
 ; Function calls

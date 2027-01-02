@@ -24,20 +24,12 @@
 (tag
   (attributes
     (attribute
-      (attribute_name) @tag.attribute
+      (attribute_name) @tag.attribute)))
+
+(tag
+  (attributes
+    (attribute
       "=" @operator)))
-
-((tag
-  (attributes
-    (attribute
-      (attribute_name) @keyword)))
-  (#lua-match? @keyword "^[:@]"))
-
-((tag
-  (attributes
-    (attribute
-      (attribute_name) @keyword)))
-  (#lua-match? @keyword "^v%-"))
 
 (quoted_attribute_value) @string
 
@@ -87,7 +79,7 @@
 
 (filter
   ":" @punctuation.special
-  (filter_name) @function.method.call)
+  (filter_name) @function.call)
 
 (filter
   (attributes

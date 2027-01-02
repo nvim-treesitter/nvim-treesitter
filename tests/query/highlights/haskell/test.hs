@@ -51,9 +51,9 @@ mkAQualified x = SomeModule.A x
 
 class Ord a => PartialOrd a
     -- ^ @type
-       -- ^ @variable
+       -- ^ @type
                 -- ^ @type
-                       -- ^ @variable
+                       -- ^ @type
 
 instance Ord ADT where
       -- ^ @type
@@ -109,9 +109,9 @@ scopedTypeParam (f :: Int -> Int) = someFunc x
 
 someInfix :: Integral a => a -> Double
             -- ^ @type
-                   -- ^ @variable
+                   -- ^ @type
                       -- ^ @punctuation.delimiter
-                        -- ^ @variable
+                        -- ^ @type
                               -- ^ @type
 someInfix x = fromIntegral x `myAdd` floatVal
                 -- ^ @function.call

@@ -251,7 +251,7 @@
 
 (attribute_specifier
   (argument_list
-    (identifier) @variable.builtin))
+    (identifier) @attribute))
 
 (call_expression
   function: (identifier) @function.call)
@@ -293,7 +293,7 @@
 (function_declarator
   declarator: (parenthesized_declarator
     (pointer_declarator
-      declarator: (field_identifier) @function)))
+      declarator: (field_identifier) @variable.member)))
 
 (preproc_function_def
   name: (identifier) @function.macro)

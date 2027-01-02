@@ -236,6 +236,14 @@
 (for_in_clause
   "in" @keyword.repeat)
 
+(for_statement
+  (else_clause
+    "else" @keyword.repeat))
+
+(while_statement
+  (else_clause
+    "else" @keyword.repeat))
+
 [
   "try"
   "except"
