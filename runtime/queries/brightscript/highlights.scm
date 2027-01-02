@@ -189,9 +189,6 @@
 ; Special highlights for library statements
 (library_statement) @keyword.import
 
-(library_statement
-  path: (string) @module)
-
 ; Associative array literals
 (assoc_array_element
   key: (identifier) @property)

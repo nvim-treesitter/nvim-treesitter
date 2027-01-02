@@ -19,7 +19,7 @@
 (marker_op) @keyword.operator
 
 ; options
-(option) @function
+(option) @variable.parameter
 
 "=" @operator
 

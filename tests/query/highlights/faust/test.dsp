@@ -1,6 +1,6 @@
 import("stdfaust.lib");
 // <- @keyword.import
-//     ^^^^^^^^^^^^^^ @string.special.path
+//     ^^^^^^^^^^^^^^ @string
 
 declare name "test";
 // <- @keyword

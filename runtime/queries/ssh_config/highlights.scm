@@ -61,6 +61,10 @@
 
 "Include" @keyword.import
 
+(parameter
+  "Include"
+  (pattern) @string.special.path)
+
 (host_declaration
   argument: _ @module)
 

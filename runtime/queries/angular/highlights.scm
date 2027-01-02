@@ -11,7 +11,10 @@
 
 (string) @string
 
-(number) @number
+[
+  (number)
+  (unit)
+] @number
 
 (pipe_call
   name: (identifier) @function.call)

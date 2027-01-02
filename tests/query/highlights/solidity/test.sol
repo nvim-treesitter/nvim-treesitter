@@ -8,6 +8,7 @@ pragma solidity >=0.7.0 <0.9.0;
 
 import * as something from "anotherFile";
 // ^     ^            ^ @keyword.import
+//                         ^ @string
 
 /// @title Voting with delegation.
 // <- @comment

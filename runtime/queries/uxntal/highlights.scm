@@ -30,8 +30,8 @@
 ((identifier) @function.call
   (#lua-match? @function.call "^:"))
 
-; Keywords
-(opcode) @keyword
+; Instructions
+(opcode) @function.builtin
 
 ; Labels
 (label

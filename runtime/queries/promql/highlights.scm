@@ -24,7 +24,7 @@
   ")"
 ] @punctuation.bracket
 
-(float_literal) @number.float
+(float_literal) @number
 
 (string_literal) @string
 

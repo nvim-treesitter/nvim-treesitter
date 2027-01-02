@@ -7,9 +7,10 @@
   (false)
 ] @boolean
 
-(number) @number
-
-(unit) @keyword
+[
+  (number)
+  (unit)
+] @number
 
 (string) @string
 

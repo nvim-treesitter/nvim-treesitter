@@ -512,7 +512,7 @@
     "strict_types"
     "ticks"
     "encoding"
-  ] @variable.parameter)
+  ] @property)
 
 ; Basic tokens
 [

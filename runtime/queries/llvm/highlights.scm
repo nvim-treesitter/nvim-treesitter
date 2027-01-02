@@ -24,7 +24,7 @@
           (local_var) @variable.parameter)))))
 
 (_
-  inst_name: _ @keyword.operator)
+  inst_name: _ @function.builtin)
 
 [
   "catch"

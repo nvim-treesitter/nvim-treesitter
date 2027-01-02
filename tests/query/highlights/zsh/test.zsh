@@ -43,7 +43,7 @@ echo "Hello"
 
 cd /home/user
 #^ @function.call @function.builtin @number
-#  ^^^^^^^^^^ @variable.parameter @number
+#  ^^^^^^^^^^ @string @number
 
 ls -la
 #^ @function.call @number
@@ -84,7 +84,7 @@ done
 while read line; do
 #^^^^ @keyword.repeat
 #     ^^^^ @function.call @function.builtin @number
-#          ^^^^ @variable.parameter @number
+#          ^^^^ @variable @number
 #              ^ @punctuation.delimiter
 #                ^^ @keyword.repeat
     echo "$line"
@@ -133,6 +133,7 @@ esac
 arr=(one two three)
 #^^ @variable @constant
 #  ^ @operator
+#    ^^^ @string
 #   ^ @punctuation.bracket
 #                 ^ @punctuation.bracket
 
@@ -192,10 +193,10 @@ diff <(ls dir1) <(ls dir2)
 #    ^ @punctuation.special
 #     ^ @punctuation.special
 #      ^^ @function.call @number
-#         ^^^^ @variable.parameter @number
+#         ^^^^ @string @number
 #                ^^ @punctuation.special
 #                  ^^ @function.call @number
-#                     ^^^^ @variable.parameter @number
+#                     ^^^^ @string @number
 #                        ^ @punctuation.special @punctuation.bracket
 
 # Test commands
@@ -303,18 +304,18 @@ exec 3> file.txt
 # ZSH-specific features
 setopt AUTO_CD
 #^^^^^ @function.call @number
-#      ^^^^^^^ @variable.parameter @number
+#      ^^^^^^^ @string @number
 
 autoload -U compinit
 #^^^^^^^ @function.call @number
 #        ^^ @variable.parameter @number
-#           ^^^^^^^^ @variable.parameter @number
+#           ^^^^^^^^ @string @number
 
 # Associative arrays
 typeset -A hash
 #^^^^^^ @keyword
 #       ^^ @variable.parameter @number
-#          ^^^^ @variable.parameter @constant
+#          ^^^^ @variable @constant
 
 hash[key]="value"
 #^^^ @variable @constant

@@ -7,4 +7,4 @@
 
 (directive_name) @type
 
-(directive_params) @variable.parameter
+(directive_params) @string

@@ -4,7 +4,7 @@
 ] @property
 
 (_
-  section_header: _ @module)
+  section_header: _ @markup.heading)
 
 [
   "\\"
@@ -60,12 +60,11 @@
 [
   (integer)
   (status)
+  (json_number)
+  (duration_unit)
 ] @number
 
-[
-  (float)
-  (json_number)
-] @number.float
+(float) @number.float
 
 [
   ":"
@@ -99,7 +98,6 @@
   "hex,"
   (version)
   (certificate_attribute)
-  (duration_unit)
 ] @string.special
 
 [

@@ -132,11 +132,6 @@
 ; -------------
 (escape_sequence) @string.escape
 
-; string.special.path
-; -------------------
-(import
-  name: (string) @string.special.path)
-
 ; boolean
 ; -------
 (boolean) @boolean
@@ -308,7 +303,7 @@
 
 ; asm-specific
 ; ------------
-(tvm_instruction) @function.call
+(tvm_instruction) @function.builtin
 
 (asm_integer) @number
 

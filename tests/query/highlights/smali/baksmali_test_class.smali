@@ -111,7 +111,7 @@
 #                          ^^^^^^ @constructor
     .registers 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-#   ^^^^^^^^^^^^^ @keyword.operator
+#   ^^^^^^^^^^^^^ @function.builtin
 #                  ^^ @variable.parameter.builtin
     return-void
 #   ^^^^^^^^^^^ @keyword.return

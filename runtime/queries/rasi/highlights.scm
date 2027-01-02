@@ -80,12 +80,9 @@
   (angle_unit)
   (integer_distance_unit)
   (float_distance_unit)
-] @string
+] @number
 
 (percentage) @number
-
-(percentage
-  "%" @string)
 
 (global_selector) @character.special
 

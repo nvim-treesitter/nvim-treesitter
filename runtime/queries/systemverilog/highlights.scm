@@ -287,6 +287,7 @@
   (unbased_unsized_literal)
   (unsigned_number)
   "1step"
+  (time_unit)
 ] @number
 
 (fixed_point_number) @number.float
@@ -294,7 +295,6 @@
 [
   (net_type)
   (integer_vector_type)
-  (time_unit)
   (integer_atom_type)
   (non_integer_type)
   "string"
@@ -724,10 +724,10 @@ c_name: (c_identifier) @function
 ] @keyword.directive
 
 (include_compiler_directive
-  (quoted_string) @string.special.path)
-
-(include_compiler_directive
-  (system_lib_string) @string)
+  [
+    (quoted_string)
+    (system_lib_string)
+  ] @string)
 
 (default_nettype_compiler_directive
   (default_nettype_value) @type.builtin)

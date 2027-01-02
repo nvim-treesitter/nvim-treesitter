@@ -1,6 +1,9 @@
 (comment) @comment @spell
 
-(value) @variable
+(value) @string
+
+((value) @variable
+  (#lua-match? @variable "^%$"))
 
 [
   (location_modifier)

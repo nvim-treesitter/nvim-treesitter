@@ -357,9 +357,10 @@
 
 (library_constant_debug) @constant.builtin
 
-(unit) @keyword.modifier
-
-(library_constant_unit) @keyword.modifier
+[
+  (unit)
+  (library_constant_unit)
+] @number
 
 (label) @label
 

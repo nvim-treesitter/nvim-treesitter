@@ -48,10 +48,7 @@
 (type_name
   "mapping" @type.builtin)
 
-[
-  (primitive_type)
-  (number_unit)
-] @type.builtin
+(primitive_type) @type.builtin
 
 (contract_declaration
   name: (identifier) @type)
@@ -270,10 +267,6 @@
 
 (import_directive
   "from" @keyword.import)
-
-((import_directive
-  source: (string) @string.special.path)
-  (#offset! @string.special.path 0 1 0 -1))
 
 ; Punctuation
 [

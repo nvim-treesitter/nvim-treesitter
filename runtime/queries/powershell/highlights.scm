@@ -310,11 +310,12 @@
 ; Parameters and call arguments
 ;------------------------------
 (command_elements
-  (generic_token) @variable.parameter)
+  (generic_token) @string)
 
-(switch_parameter) @variable.parameter.builtin
-
-(command_parameter) @variable.parameter
+[
+  (switch_parameter)
+  (command_parameter)
+] @variable.parameter
 
 (script_parameter
   (variable) @variable.parameter)

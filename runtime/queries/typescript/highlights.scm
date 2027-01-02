@@ -2,9 +2,6 @@
 
 "require" @keyword.import
 
-(import_require_clause
-  source: (string) @string.special.url)
-
 [
   "implements"
   "asserts"

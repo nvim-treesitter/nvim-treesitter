@@ -8,7 +8,7 @@
 (string) @string
 
 (instruction
-  opcode: _ @function.call)
+  opcode: _ @function.builtin)
 
 "null" @constant.builtin
 

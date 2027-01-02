@@ -77,14 +77,10 @@
 ; Arguments of some commands
 ((command
   name: (command_name) @keyword
-  arguments: (arguments) @constant)
-  (#any-of? @keyword "norm" "norma" "normal"))
-
-((command
-  name: (command_name) @keyword
   arguments: (arguments) @string)
   (#any-of? @keyword
-    "colo" "color" "colors" "colorsc" "colorsch" "colorsche" "colorschem" "colorscheme"))
+    "norm" "norma" "normal" "colo" "color" "colors" "colorsc" "colorsch" "colorsche" "colorschem"
+    "colorscheme"))
 
 ((command
   name: (command_name) @keyword

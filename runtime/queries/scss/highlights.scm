@@ -330,11 +330,12 @@
 (color_value
   (hex_color) @number)
 
-(integer_value) @number
+[
+  (integer_value)
+  (unit)
+] @number
 
 (float_value) @number.float
-
-(unit) @type
 
 (boolean_value) @boolean
 

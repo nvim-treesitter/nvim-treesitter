@@ -82,7 +82,6 @@
   ":"
   "."
   (optional_access)
-  (optional_field)
 ] @punctuation.delimiter
 
 [
@@ -127,7 +126,10 @@
     "or"
   ] @keyword.operator)
 
-".." @punctuation.special
+[
+  ".."
+  (optional_field)
+] @punctuation.special
 
 [
   (wildcard_pattern)
@@ -337,9 +339,6 @@
 
 (package_ref
   (string) @string.special.url)
-
-(import_file_expr
-  (string) @string.special.path)
 
 (const_pattern
   (string_pattern_capture)) @string

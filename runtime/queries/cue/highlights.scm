@@ -164,9 +164,7 @@
 
 (float) @number.float
 
-(si_unit
-  (float)
-  (_) @string.special.symbol)
+(multiplier) @number
 
 (boolean) @boolean
 

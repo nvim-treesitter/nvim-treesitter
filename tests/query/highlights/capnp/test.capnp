@@ -28,7 +28,7 @@ using Cxx = import "c++.capnp";
 #     ^^^ @type
 #         ^ @operator
 #           ^^^^^^ @keyword.import
-#                  ^^^^^^^^^^^ @string.special.path
+#                  ^^^^^^^^^^^ @string
 
 # Use a namespace likely to cause trouble if the generated code doesn't use fully-qualified
 # names for stuff in the capnproto namespace.

@@ -30,6 +30,9 @@
   "use"
 ] @keyword.import
 
+(include_statement
+  (filename) @string)
+
 (included_items
   "only" @keyword.import)
 

@@ -12,8 +12,6 @@
   "using"
 ] @keyword.import
 
-(import_path) @string.special.path
-
 ; Keywords
 "extends" @keyword
 
@@ -98,6 +96,7 @@
   (concatenated_string)
   (block_text)
   (namespace)
+  (import_path)
 ] @string
 
 (namespace) @string.special

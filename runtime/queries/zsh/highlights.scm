@@ -79,6 +79,40 @@
 (concatenation
   (word) @string)
 
+(array
+  (word) @string)
+
+(for_statement
+  (word) @string)
+
+(select_statement
+  (word) @string)
+
+(foreach_statement
+  (word) @string)
+
+(case_statement
+  value: (word) @string)
+
+(case_item
+  value: (word) @string)
+
+(expansion_default_list
+  (word) @string)
+
+(unary_expression
+  (test_operator)
+  (word) @string)
+
+(test_command
+  (binary_expression
+    (word) @string))
+
+(test_command
+  (binary_expression
+    (binary_expression
+      (word) @string)))
+
 [
   "if"
   "then"
@@ -200,18 +234,47 @@
   (word) @keyword.return
   (#eq? @keyword.return "return"))
 
+; arguments, and options starting with a dash
+(command
+  argument: (word) @string)
+
 (command
   argument: [
     (word) @variable.parameter
     (concatenation
+      .
       (word) @variable.parameter)
-  ])
+  ]
+  (#lua-match? @variable.parameter "^%-"))
+
+(command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (word) @string.special.path
+  (#any-of? @_command "." "source"))
+
+; names of variables
+(command
+  name: (command_name
+    (word) @_command)
+  argument: (word) @variable
+  (#eq? @_command "read")
+  (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
 
 (declaration_command
-  (word) @variable.parameter)
+  (word) @variable)
 
 (unset_command
-  (word) @variable.parameter)
+  (word) @variable)
+
+(declaration_command
+  (word) @variable.parameter
+  (#lua-match? @variable.parameter "^[-+]"))
+
+(unset_command
+  (word) @variable.parameter
+  (#lua-match? @variable.parameter "^%-"))
 
 (command
   argument: (word) @boolean
@@ -363,9 +426,6 @@
   (#eq? @_printf "printf")
   (#eq? @_v "-v")
   (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
-
-(case_item
-  value: (word) @variable.parameter)
 
 [
   (regex)

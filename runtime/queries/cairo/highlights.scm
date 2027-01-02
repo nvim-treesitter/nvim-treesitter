@@ -102,7 +102,6 @@
   "alloc_locals"
   "with_attr"
   "with"
-  "call"
   "nondet"
   ; 1.0
   "implicits"
@@ -261,7 +260,10 @@
   function: (field_expression
     field: (field_identifier) @function.method.call))
 
-"jmp" @function.builtin
+[
+  "jmp"
+  "call"
+] @function.builtin
 
 ; Types
 (struct_definition

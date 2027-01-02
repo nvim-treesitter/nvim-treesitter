@@ -22,6 +22,9 @@
 
 (file) @string.special.path
 
+(import
+  (file) @string)
+
 [
   (quality)
   (rarity)

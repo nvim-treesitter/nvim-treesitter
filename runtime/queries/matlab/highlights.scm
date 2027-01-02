@@ -175,7 +175,10 @@
 ((command_name) @keyword.import
   (#eq? @keyword.import "import"))
 
-(command_argument) @variable.parameter
+(command_argument) @string
+
+((command_argument) @variable.parameter
+  (#lua-match? @variable.parameter "^%-"))
 
 (return_statement) @keyword.return
 

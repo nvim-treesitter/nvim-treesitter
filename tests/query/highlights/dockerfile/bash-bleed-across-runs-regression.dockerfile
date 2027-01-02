@@ -4,7 +4,7 @@ FROM python AS base
 RUN pip install requests && \
 # <- @keyword
 #     ^^^ @function.call
-#         ^^^ @variable.parameter
+#         ^^^ @string
   echo all done
 # ^^^^ @function.call
 

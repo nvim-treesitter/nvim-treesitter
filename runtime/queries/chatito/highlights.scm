@@ -19,7 +19,7 @@ eq: _ @operator
 ] @punctuation.special
   (#set! conceal ""))
 
-"%" @character.special
+"%" @number
 
 [
   "?"

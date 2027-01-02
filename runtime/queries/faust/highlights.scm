@@ -28,8 +28,8 @@
   (fstring)
 ] @string
 
-(_
-  filename: (string) @string.special.path)
+(soundfile
+  (string) @string.special.path)
 
 (int) @number
 

@@ -334,11 +334,11 @@
 ; File inclusion commands
 (class_include
   command: _ @keyword.import
-  path: (curly_group_path) @string)
+  path: (curly_group_path) @string.special.path)
 
 (package_include
   command: _ @keyword.import
-  paths: (curly_group_path_list) @string)
+  paths: (curly_group_path_list) @string.special.path)
 
 (latex_include
   command: _ @keyword.import
@@ -355,7 +355,7 @@
 
 (bibstyle_include
   command: _ @keyword.import
-  path: (curly_group_path) @string)
+  path: (curly_group_path) @string.special.path)
 
 (bibtex_include
   command: _ @keyword.import
@@ -379,7 +379,7 @@
 
 (tikz_library_import
   command: _ @keyword.import
-  paths: (curly_group_path_list) @string)
+  paths: (curly_group_path_list) @string.special.path)
 
 ; Turn spelling off for whole nodes
 [

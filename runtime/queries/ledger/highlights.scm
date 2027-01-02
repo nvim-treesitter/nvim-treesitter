@@ -17,11 +17,13 @@
   (interval)
 ] @string.special
 
-[
-  (commodity)
-  (option)
-  (option_value)
-] @markup.raw
+(commodity) @markup.raw
+
+(option) @variable.parameter
+
+(option_value) @string
+
+(filename) @string.special.path
 
 (account) @variable.member
 

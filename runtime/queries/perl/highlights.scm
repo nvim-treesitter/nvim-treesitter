@@ -160,7 +160,7 @@
   (regexp_content)
 ] @string.regexp
 
-(autoquoted_bareword) @string.special
+(autoquoted_bareword) @string
 
 (use_statement
   (package) @type)

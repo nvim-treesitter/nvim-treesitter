@@ -84,12 +84,25 @@
 
 "," @punctuation.delimiter
 
+; Unquoted strings
+(word) @string
+
+(file_redirect
+  destination: [
+    (word) @string.special.path
+    (concatenation
+      (word) @string.special.path)
+  ])
+
 ; Commands
 (command
   argument: [
     (word) @variable.parameter
-    (#lua-match? @variable.parameter "^[-]")
-  ])
+    (concatenation
+      .
+      (word) @variable.parameter)
+  ]
+  (#lua-match? @variable.parameter "^[-]"))
 
 (command_substitution
   "$" @punctuation.special)
@@ -113,6 +126,39 @@
 (command
   name: (word) @keyword.import
   (#any-of? @keyword.import "." "source"))
+
+(command
+  name: (word) @_name
+  .
+  argument: [
+    (word) @string.special.path
+    (concatenation
+      (word) @string.special.path)
+  ]
+  (#any-of? @_name "." "source"))
+
+; names of variables (`set foo`, `set -gx foo`, `read foo bar`)
+(command
+  name: (word) @_name
+  .
+  argument: (word) @variable
+  (#eq? @_name "set")
+  (#lua-match? @variable "^[%w_]+$"))
+
+(command
+  name: (word) @_name
+  argument: (word) @_option
+  .
+  argument: (word) @variable
+  (#eq? @_name "set")
+  (#lua-match? @_option "^%-")
+  (#lua-match? @variable "^[%w_]+$"))
+
+(command
+  name: (word) @_name
+  argument: (word) @variable
+  (#eq? @_name "read")
+  (#lua-match? @variable "^[%a_][%w_]*$"))
 
 ; test and [ commands (after the general patterns for command names and options)
 ((command
@@ -140,9 +186,10 @@
 
 (function_definition
   name: [
-    (word)
-    (concatenation)
-  ] @function)
+    (word) @function
+    (concatenation
+      (word) @function)
+  ])
 
 (function_definition
   option: [

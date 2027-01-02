@@ -50,6 +50,9 @@
 (attribute
   name: (identifier) @nospell @property)
 
+(attribute_value
+  (identifier) @nospell @string)
+
 (system_property
   (identifier) @nospell @property)
 

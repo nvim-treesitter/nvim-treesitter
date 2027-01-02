@@ -257,9 +257,6 @@
   (verbatim_string)
 ] @spell @string
 
-(fsi_directive_decl
-  (string) @string.special.path)
-
 (char) @character
 
 (compiler_directive_decl) @keyword.directive

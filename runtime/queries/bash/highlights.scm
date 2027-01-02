@@ -70,6 +70,34 @@
 (concatenation
   (word) @string)
 
+(array
+  (word) @string)
+
+(for_statement
+  value: (word) @string)
+
+(case_statement
+  value: (word) @string)
+
+(case_item
+  value: (word) @string)
+
+(expansion
+  (word) @string)
+
+(unary_expression
+  (test_operator)
+  (word) @string)
+
+(test_command
+  (binary_expression
+    (word) @string))
+
+(test_command
+  (binary_expression
+    (binary_expression
+      (word) @string)))
+
 [
   "if"
   "then"
@@ -178,12 +206,33 @@
   (word) @keyword.return
   (#eq? @keyword.return "return"))
 
+; arguments, and options starting with a dash
+(command
+  argument: (word) @string)
+
 (command
   argument: [
     (word) @variable.parameter
     (concatenation
+      .
       (word) @variable.parameter)
-  ])
+  ]
+  (#lua-match? @variable.parameter "^%-"))
+
+(command
+  name: (command_name
+    (word) @_command)
+  .
+  argument: (word) @string.special.path
+  (#any-of? @_command "." "source"))
+
+; names of variables
+(command
+  name: (command_name
+    (word) @_command)
+  argument: (word) @variable
+  (#eq? @_command "read")
+  (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
 
 ; help trap
 (command
@@ -281,9 +330,6 @@
   (#eq? @_printf "printf")
   (#eq? @_v "-v")
   (#lua-match? @variable "^[a-zA-Z_][a-zA-Z0-9_]*$"))
-
-(case_item
-  value: (word) @variable.parameter)
 
 [
   (regex)

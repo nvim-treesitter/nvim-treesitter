@@ -111,7 +111,4 @@
 (menu
   name: (string) @markup.heading)
 
-(source
-  (string) @string.special.path)
-
 (comment) @comment @spell

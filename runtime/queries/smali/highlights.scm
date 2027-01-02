@@ -117,17 +117,14 @@
   (jmp_label)
 ] @label
 
-; Operators
-(opcode) @keyword.operator
+; Instructions
+(opcode) @function.builtin
 
 ((opcode) @keyword.return
   (#lua-match? @keyword.return "^return"))
 
 ((opcode) @keyword.conditional
   (#lua-match? @keyword.conditional "^if"))
-
-((opcode) @keyword.conditional
-  (#lua-match? @keyword.conditional "^cmp"))
 
 ((opcode) @keyword.exception
   (#lua-match? @keyword.exception "^throw"))
