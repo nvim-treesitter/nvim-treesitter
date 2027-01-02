@@ -1,0 +1,12 @@
+<style>
+p { color: red; }
+/* <- @css */
+/*  ^^^^^ @css */
+</style>
+<script>
+const a = 1;
+// <- @javascript
+//    ^ @javascript
+</script>
+<p>Text</p>
+   <!-- <- !@javascript -->

@@ -10,11 +10,16 @@ vim.cmd.syntax('off')
 vim.filetype.add({
   extension = {
     conf = 'hocon',
+    editorconfig = 'editorconfig',
     enforce = 'enforce',
+    k = 'kcl',
     mli = 'ocaml_interface',
+    mly = 'menhir',
     php_only = 'php_only',
+    superhtml = 'superhtml',
     vrl = 'vrl',
     w = 'wing',
+    xresources = 'xresources',
   },
 })
 
