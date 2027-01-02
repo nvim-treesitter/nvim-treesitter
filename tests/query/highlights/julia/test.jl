@@ -1,6 +1,6 @@
 function load_data(::Symbol; ::Int) :: Tuple
 # <- @keyword.function
-#        ^ @function.call
+#        ^ @function
 #                 ^ @punctuation.bracket
 #                  ^^ @operator
 #                    ^ @type.builtin

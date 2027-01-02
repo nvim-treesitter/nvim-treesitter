@@ -70,7 +70,7 @@
   pin: (file_identifier) @property)
 
 (probe
-  namespace: (wildcard_identifier) @variable)
+  namespace: (wildcard_identifier) @module)
 
 (probe
   mode: (watchpoint_mode) @property)
@@ -122,7 +122,7 @@
 "import" @keyword.import
 
 (field_expression
-  field: (identifier) @property)
+  field: (identifier) @variable.member)
 
 (call_expression
   function: (identifier) @function.call)

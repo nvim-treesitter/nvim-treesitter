@@ -14,7 +14,7 @@
 (version) @number
 
 ; markers
-(marker_var) @attribute
+(marker_var) @variable.builtin
 
 (marker_op) @keyword.operator
 

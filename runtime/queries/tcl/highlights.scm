@@ -1,12 +1,12 @@
 (comment) @comment @spell
 
 (command
-  name: (simple_word) @function)
+  name: (simple_word) @function.call)
 
 "proc" @keyword.function
 
 (procedure
-  name: (_) @variable)
+  name: (_) @function)
 
 (set
   (simple_word) @variable)
@@ -25,8 +25,9 @@
 (command
   name: (simple_word) @function.builtin
   (#any-of? @function.builtin
-    "cd" "exec" "exit" "incr" "info" "join" "puts" "regexp" "regsub" "split" "subst" "trace"
-    "source"))
+    "append" "cd" "dict" "eval" "exec" "exit" "incr" "info" "join" "lappend" "lassign" "lindex"
+    "linsert" "list" "llength" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch" "lset" "lsort"
+    "puts" "regexp" "regsub" "source" "split" "subst" "trace" "unset"))
 
 (command
   name: (simple_word) @keyword.return
@@ -38,7 +39,7 @@
 
 (command
   name: (simple_word) @keyword.conditional
-  (#eq? @keyword.conditional "switch"))
+  (#any-of? @keyword.conditional "default" "switch"))
 
 (command
   name: (simple_word) @keyword.repeat
@@ -46,18 +47,15 @@
 
 (command
   name: (simple_word) @keyword
-  (#any-of? @keyword
-    "append" "default" "dict" "eval" "global" "lappend" "lassign" "lindex" "linsert" "list"
-    "llength" "lmap" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch" "lset" "lsort" "package"
-    "unset" "variable"))
+  (#any-of? @keyword "global" "lmap" "package" "variable"))
+
+"set" @keyword
 
 [
   "error"
   "on"
-  "set"
-] @keyword
-
-"try" @keyword.exception
+  "try"
+] @keyword.exception
 
 "namespace" @keyword.type
 
@@ -114,8 +112,9 @@
   "}"
   "["
   "]"
-  ";"
-] @punctuation.delimiter
+] @punctuation.bracket
+
+";" @punctuation.delimiter
 
 ((simple_word) @number
   (#lua-match? @number "^[0-9]+$"))

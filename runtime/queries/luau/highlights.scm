@@ -163,14 +163,12 @@
 "..." @variable.builtin
 
 ((identifier) @module.builtin
-  (#any-of? @module.builtin "_G" "debug" "io" "jit" "math" "os" "package" "string" "table" "utf8"))
-
-((identifier) @keyword.coroutine
-  (#eq? @keyword.coroutine "coroutine"))
+  (#any-of? @module.builtin
+    "_G" "coroutine" "debug" "io" "jit" "math" "os" "package" "string" "table" "utf8"))
 
 ; Tables
 (field
-  name: (identifier) @variable.member)
+  name: (identifier) @property)
 
 (dot_index_expression
   field: (identifier) @variable.member)
@@ -208,6 +206,10 @@
 
 (method_index_expression
   method: (identifier) @function.method.call)
+
+(function_declaration
+  name: (method_index_expression
+    method: (identifier) @function.method))
 
 (function_call
   (identifier) @function.builtin
@@ -252,6 +254,12 @@
   "{"
   "}"
 ] @punctuation.bracket
+
+(interpolation
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
 
 (variable_list
   attribute: (attribute

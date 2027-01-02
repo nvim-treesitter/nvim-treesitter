@@ -110,7 +110,7 @@ function: (extract_operator
 
 (call
   function: (namespace_operator
-    rhs: (identifier) @function))
+    rhs: (identifier) @function.call))
 
 ; Keywords
 (function_definition
@@ -146,6 +146,9 @@ function: (extract_operator
   (inf)
   (nan)
   (na)
+] @constant.builtin
+
+[
   (dots)
   (dot_dot_i)
-] @constant.builtin
+] @variable.parameter.builtin

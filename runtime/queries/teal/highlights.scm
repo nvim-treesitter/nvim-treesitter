@@ -29,7 +29,7 @@
   ] @constructor)
 
 (varargs
-  "..." @constant.builtin)
+  "..." @variable.parameter.builtin)
 
 [
   ","
@@ -70,6 +70,9 @@
 
 (label) @label
 
+(goto
+  (identifier) @label)
+
 ; Global isn't a real keyword, but it gets special treatment in these places
 (var_declaration
   "global" @keyword)
@@ -94,6 +97,9 @@
   (op) @operator)
 
 "=" @operator
+
+((op) @keyword.operator
+  (#any-of? @keyword.operator "and" "is" "not" "or"))
 
 "as" @keyword.operator
 
@@ -120,32 +126,30 @@
   (#eq? @variable.builtin "self"))
 
 (typeargs
-  "<" @punctuation.bracket
-  .
-  (_) @variable.parameter
-  .
-  (","
-    .
-    (_) @variable.parameter)*
-  .
-  ">" @punctuation.bracket)
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(typearg
+  name: (identifier) @type)
 
 (function_call
-  (identifier) @function
+  (identifier) @function.call
   .
   (arguments))
 
 (function_call
   (index
     (_)
-    key: (identifier) @function)
+    key: (identifier) @function.call)
   .
   (arguments))
 
 (function_call
   (method_index
     (_)
-    key: (identifier) @function)
+    key: (identifier) @function.method.call)
   .
   (arguments))
 
@@ -176,9 +180,9 @@
 (record_body
   (typedef
     .
-    "type" @keyword
+    "type" @keyword.type
     .
-    name: (identifier) @type
+    name: (identifier) @type.definition
     .
     "="))
 
@@ -194,10 +198,10 @@
   name: (identifier) @type)
 
 (type_declaration
-  "type" @keyword)
+  "type" @keyword.type)
 
 (type_declaration
-  (identifier) @type)
+  (identifier) @type.definition)
 
 (simple_type
   name: (identifier) @type)

@@ -77,15 +77,21 @@
   "|"
 ] @punctuation.bracket
 
+(interpolation
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
+(import
+  "*" @character.special)
+
 (identifier) @variable
 
 (import_module
   (identifier) @module)
 
 (import_item
-  (identifier) @module)
-
-(export
   (identifier) @module)
 
 (chain
@@ -125,10 +131,10 @@
   name: (identifier) @variable.member)
 
 (entry_inline
-  key: (identifier) @variable.member)
+  key: (identifier) @property)
 
 (entry_block
-  key: (identifier) @variable.member)
+  key: (identifier) @property)
 
 (self) @variable.builtin
 

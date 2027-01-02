@@ -2,7 +2,7 @@
 
 (dir_sep) @punctuation.delimiter
 
-(glob) @punctuation.special
+(glob) @character.special
 
 (linebreak) @character.special
 

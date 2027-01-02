@@ -147,7 +147,10 @@
     (identifier) @variable.parameter))
 
 ; Literals
-(none) @constant.builtin
+[
+  (none)
+  (ellipsis)
+] @constant.builtin
 
 [
   (true)
@@ -295,13 +298,12 @@
   "."
   ":"
   ";"
-  (ellipsis)
   "->"
 ] @punctuation.delimiter
 
 ; Starlark-specific
 ; Assertion calls
-(assert_keyword) @keyword
+(assert_keyword) @keyword.debug
 
 (assert_builtin) @function.builtin
 

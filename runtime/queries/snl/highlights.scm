@@ -53,6 +53,9 @@
 
 "#define" @keyword.directive.define
 
+((preproc_directive) @keyword.directive.define
+  (#eq? @keyword.directive.define "#undef"))
+
 "#include" @keyword.import
 
 [
@@ -136,7 +139,7 @@
   [
     "{"
     "}"
-  ] @string.special)
+  ] @punctuation.special)
 
 (parameter_expansion
   (identifier) @constant)
@@ -145,10 +148,9 @@
 
 (null) @constant.builtin
 
-[
-  (number_literal)
-  (char_literal)
-] @number
+(number_literal) @number
+
+(char_literal) @character
 
 ((preproc_arg) @function.macro
   (#set! "priority" 90))
@@ -169,7 +171,7 @@
   name: (identifier) @function.macro)
 
 (field_expression
-  field: (identifier) @property)
+  field: (identifier) @variable.member)
 
 (type_qualifier) @keyword.modifier
 

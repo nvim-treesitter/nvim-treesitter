@@ -13,6 +13,10 @@
   (directive
     name: _ @keyword))
 
+(module
+  (directive
+    name: "include" @keyword.import))
+
 ; Subordinate directives (eg. input, output)
 body: (_
   (directive
@@ -23,7 +27,7 @@ body: (_
   name: (identifier) @type)
 
 (module_definition
-  name: (identifier) @type)
+  name: (identifier) @module)
 
 (checkpoint_definition
   name: (identifier) @type)
@@ -46,6 +50,12 @@ body: (_
   "with" @keyword)
 
 ; Wildcard names
+(wildcard
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
 (wildcard
   (identifier) @variable)
 

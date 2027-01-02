@@ -10,7 +10,7 @@ module App
 #       ^^^^^ @type
 #                  ^^^^ @type
     include Enumerable
-#   ^^^^^^^ @function.method
+#   ^^^^^^^ @keyword
 #           ^^^^^^^^^^ @type
     attr_reader name: String
 #   ^^^^^^^^^^^ @keyword

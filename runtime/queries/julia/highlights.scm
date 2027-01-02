@@ -33,6 +33,48 @@
   (identifier) @function.call
   (#any-of? @_pipe "|>" ".|>"))
 
+; Function definitions
+(function_definition
+  (signature
+    [
+      (call_expression
+        .
+        [
+          (identifier) @function
+          (field_expression
+            (identifier) @function .)
+        ])
+      (typed_expression
+        .
+        (call_expression
+          .
+          [
+            (identifier) @function
+            (field_expression
+              (identifier) @function .)
+          ]))
+      (where_expression
+        .
+        (call_expression
+          .
+          [
+            (identifier) @function
+            (field_expression
+              (identifier) @function .)
+          ]))
+      (where_expression
+        .
+        (typed_expression
+          .
+          (call_expression
+            .
+            [
+              (identifier) @function
+              (field_expression
+                (identifier) @function .)
+            ])))
+    ]))
+
 ; Macros
 (macro_identifier
   "@" @function.macro
@@ -228,7 +270,7 @@
     "module"
     "baremodule"
     "end"
-  ] @keyword.import)
+  ] @keyword.type)
 
 (export_statement
   "export" @keyword.import)
@@ -281,12 +323,10 @@
 (arrow_function_expression
   "->" @punctuation.delimiter)
 
-[
-  "."
-  "..."
-] @punctuation.special
+"..." @punctuation.special
 
 [
+  "."
   ","
   ";"
   "::"

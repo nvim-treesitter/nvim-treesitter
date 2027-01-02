@@ -71,15 +71,14 @@
   ";"
   ","
   ":"
-  "="
 ] @punctuation.delimiter
 
 ; =============================================================================
 ; @operator              ; symbolic operators (e.g. `+` / `*`)
-(operator) @operator
-
-(assignment
-  "=" @operator)
+[
+  (operator)
+  "="
+] @operator
 
 ; =============================================================================
 ; @punctuation.bracket   ; brackets (e.g. `()` / `{}` / `[]`)
@@ -139,6 +138,10 @@
 ; =============================================================================
 ; @character            ; character literals
 (char_literal) @character
+
+; =============================================================================
+; @character.special    ; special characters (e.g. wildcards)
+(blank_identifier) @character.special
 
 ; =============================================================================
 ; @boolean              ; boolean literals
@@ -387,22 +390,22 @@
   "const"
   "let"
   "var"
-  "concept"
   "asm"
   "bind"
   "defer"
   "do"
   "mixin"
   "static"
-  "tuple"
   "block"
   "using"
   "discard"
 ] @keyword
 
 [
+  "concept"
   "enum"
   "object"
+  "tuple"
   "type"
 ] @keyword.type
 
@@ -489,6 +492,11 @@
 (import_from_statement
   "from" @keyword.import)
 
+(import_statement
+  (expression_list
+    (infix_expression
+      operator: "as" @keyword.import)))
+
 (except_clause
   "except" @keyword.import)
 
@@ -548,7 +556,18 @@
 
 ; NOTE: this is consistent with other generic types like `seq[int]`
 ; but inconsistent with multiline tuple declaration,
-; where `tuple` is captured as @keyword
+; where `tuple` is captured as @keyword.type
+; generic types when declaring
+(generic_parameter_list
+  (parameter_declaration
+    (symbol_declaration_list
+      (symbol_declaration
+        name: [
+          (identifier) @type
+          (accent_quoted
+            (identifier) @type)
+        ]))))
+
 ; =============================================================================
 ; @variable.parameter        ; parameters of a function
 ; named parameters when calling
@@ -571,37 +590,6 @@
           (accent_quoted
             (identifier) @variable.parameter)
         ]))))
-
-; NOTE: needs to be after @type
-; generic types when declaring
-(generic_parameter_list
-  (parameter_declaration
-    (symbol_declaration_list
-      (symbol_declaration
-        name: [
-          (identifier) @variable.parameter
-          (accent_quoted
-            (identifier) @variable.parameter)
-        ]))))
-
-; for loop variables
-(for
-  left: (symbol_declaration_list
-    (symbol_declaration
-      name: [
-        (identifier) @variable.parameter
-        (accent_quoted
-          (identifier) @variable.parameter)
-      ])))
-
-((tuple_deconstruct_declaration
-  (symbol_declaration
-    name: [
-      (identifier) @variable.parameter
-      (accent_quoted
-        (identifier) @variable.parameter)
-    ])) @_tuple_decons
-  (#has-ancestor? @_tuple_decons for))
 
 (concept_declaration
   parameters: (parameter_list
@@ -747,8 +735,6 @@
 
 ; =============================================================================
 ; @variable.builtin ; built-in variable names (e.g. `this`)
-(blank_identifier) @variable.builtin
-
 ((identifier) @variable.builtin
   (#eq? @variable.builtin "result"))
 
