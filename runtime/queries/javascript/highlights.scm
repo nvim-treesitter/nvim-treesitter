@@ -54,3 +54,5 @@
 
 ; punctuation
 (optional_chain) @punctuation.delimiter
+
+"using" @keyword

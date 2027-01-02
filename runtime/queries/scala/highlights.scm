@@ -193,7 +193,7 @@
   "derives"
   "uses"
   "forSome"
-  ; `macro` not implemented yet
+  "macro"
   "val"
   "var"
   "with"
@@ -338,6 +338,9 @@
   "export"
   "package"
 ] @keyword.import
+
+(as_renamed_identifier
+  "as" @keyword.import)
 
 [
   "try"

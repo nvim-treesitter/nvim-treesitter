@@ -28,7 +28,11 @@
   (yul_hex_number)
 ] @number
 
-(yul_boolean) @boolean
+[
+  (yul_boolean)
+  (true)
+  (false)
+] @boolean
 
 ; Variables
 [
@@ -176,6 +180,7 @@
   "error"
   "fallback"
   "receive"
+  (unchecked)
 ] @keyword
 
 [
@@ -187,8 +192,9 @@
   "event"
 ] @keyword.type
 
-; FIXME: update grammar
-; (block_statement "unchecked" @keyword)
+(user_defined_type_definition
+  "type" @keyword.type)
+
 [
   "public"
   "internal"
@@ -209,6 +215,7 @@
   "storage"
   "calldata"
   "constant"
+  "transient"
 ] @keyword.modifier
 
 [
@@ -249,6 +256,12 @@
 (using_directive
   "for" @keyword.import)
 
+(using_directive
+  "global" @keyword.modifier)
+
+(using_alias
+  "as" @keyword.import)
+
 (import_directive
   "as" @keyword.import)
 
@@ -279,8 +292,7 @@
   "."
   ","
   ":"
-  ; FIXME: update grammar
-  ; (semicolon)
+  ";"
   "->"
   "=>"
 ] @punctuation.delimiter
