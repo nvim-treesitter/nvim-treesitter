@@ -154,7 +154,7 @@ return {
   },
   c_sharp = {
     install_info = {
-      revision = 'v0.25.1',
+      revision = 'v0.25.2',
       url = 'https://github.com/tree-sitter/tree-sitter-c-sharp',
     },
     tier = 1,
@@ -203,7 +203,7 @@ return {
   },
   cmake = {
     install_info = {
-      revision = 'v0.7.7',
+      revision = 'v0.7.8',
       url = 'https://github.com/uyha/tree-sitter-cmake',
     },
     tier = 1,
