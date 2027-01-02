@@ -125,6 +125,12 @@
 ] @keyword.operator
 
 [
+  "struct"
+  "union"
+  "enum"
+] @keyword.type
+
+[
   "if"
   "else"
 ] @keyword.conditional

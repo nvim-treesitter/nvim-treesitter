@@ -7,6 +7,9 @@
   "methods"
   "persistent"
   "properties"
+  "spmd"
+  "get."
+  "set."
 ] @keyword
 
 "enumeration" @keyword.type

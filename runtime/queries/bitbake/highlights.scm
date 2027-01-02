@@ -5,6 +5,7 @@
   "require"
   "export"
   "import"
+  "INHERIT"
 ] @keyword.import
 
 ; Keywords
@@ -87,6 +88,7 @@
 [
   "before"
   "after"
+  "fakeroot"
 ] @keyword.modifier
 
 [

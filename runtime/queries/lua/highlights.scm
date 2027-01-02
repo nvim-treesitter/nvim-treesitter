@@ -7,6 +7,15 @@
   "local"
 ] @keyword
 
+[
+  (variable_declaration
+    "global" @keyword)
+  (implicit_variable_declaration
+    "global" @keyword)
+  (function_declaration
+    "global" @keyword)
+]
+
 (break_statement) @keyword.repeat
 
 (do_statement

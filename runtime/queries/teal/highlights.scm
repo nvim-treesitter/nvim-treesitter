@@ -60,6 +60,8 @@
   (goto)
   "do"
   "end"
+  "is"
+  "where"
 ] @keyword
 
 (label) @label
@@ -112,6 +114,16 @@
 
 (anon_function
   "function" @keyword.function)
+
+(macroexp_statement
+  "macroexp" @keyword.function
+  .
+  (identifier) @function)
+
+(interface_declaration
+  "interface" @keyword.type
+  .
+  (identifier) @type)
 
 (function_body
   "end" @keyword.function)
