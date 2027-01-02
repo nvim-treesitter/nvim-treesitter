@@ -130,11 +130,11 @@
       (identifier) @function.call)
     (identifier) @function.call
   ])
-  (#not-any-of? @function.call "if" "yield"))
+  (#not-any-of? @function.call "if" "unless" "yield"))
 
 ((helper_invocation
   helper: (identifier) @keyword.conditional)
-  (#eq? @keyword.conditional "if"))
+  (#any-of? @keyword.conditional "if" "unless"))
 
 ((helper_invocation
   helper: (identifier) @keyword)

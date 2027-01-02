@@ -165,6 +165,16 @@
     (identifier) @constructor))
   (#lua-match? @constructor "^%u"))
 
+; the name of the class, with any number of scopes before it (`ns::Foo::Foo`)
+((qualified_identifier
+  scope: [
+    (namespace_identifier) @_class
+    (template_type
+      name: (type_identifier) @_class)
+  ]
+  name: (identifier) @constructor)
+  (#eq? @constructor @_class))
+
 ((call_expression
   function: (identifier) @constructor)
   (#lua-match? @constructor "^%u"))

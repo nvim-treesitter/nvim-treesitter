@@ -161,6 +161,10 @@
   (attribute_modifier)
 ] @attribute
 
+(module_attribute
+  (qualified_identifier
+    (identifier) @attribute .))
+
 [
   "="
   "??="

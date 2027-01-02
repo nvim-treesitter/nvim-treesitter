@@ -349,6 +349,12 @@
     "abstract" "as" "covariant" "deferred" "dynamic" "export" "external" "factory" "Function" "get"
     "implements" "import" "interface" "library" "operator" "mixin" "part" "set" "static" "typedef"))
 
+; after the pattern for capitalized identifiers
+(annotation
+  "@" @attribute
+  name: (scoped_identifier
+    name: (identifier) @attribute))
+
 (dotted_identifier_list
   (identifier) @module)
 

@@ -88,6 +88,15 @@
   (#not-has-ancestor? @module record_declaration)
   (#has-ancestor? @module namespace_declaration file_scoped_namespace_declaration))
 
+(qualified_name
+  name: (generic_name
+    (identifier) @type))
+
+(invocation_expression
+  function: (member_binding_expression
+    name: (generic_name
+      (identifier) @function.method.call)))
+
 (invocation_expression
   (identifier) @function.method.call)
 
@@ -348,6 +357,10 @@
 
 (attribute
   name: (identifier) @attribute)
+
+(attribute
+  name: (qualified_name
+    name: (identifier) @attribute))
 
 (foreach_statement
   type: (identifier) @type)

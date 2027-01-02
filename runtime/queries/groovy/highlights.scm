@@ -228,6 +228,9 @@
 (type_with_generics
   (identifier) @type)
 
+(array_type
+  (identifier) @type)
+
 (type_with_generics
   (generics
     (identifier) @type))

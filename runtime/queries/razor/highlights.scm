@@ -87,6 +87,15 @@
   (#not-has-ancestor? @module record_declaration)
   (#has-ancestor? @module namespace_declaration))
 
+(qualified_name
+  name: (generic_name
+    (identifier) @type))
+
+(invocation_expression
+  function: (member_binding_expression
+    name: (generic_name
+      (identifier) @function.method.call)))
+
 (invocation_expression
   (identifier) @function.method.call)
 
@@ -347,6 +356,10 @@
 
 (attribute
   name: (identifier) @attribute)
+
+(attribute
+  name: (qualified_name
+    name: (identifier) @attribute))
 
 (foreach_statement
   type: (identifier) @type)
@@ -807,6 +820,26 @@
 
 (razor_typeparam_directive
   name: (identifier) @type)
+
+(razor_using_directive
+  "at_using"
+  .
+  (identifier) @module)
+
+(razor_using_directive
+  "static"
+  (identifier) @type)
+
+; alias
+(razor_using_directive
+  (identifier) @type.definition
+  .
+  "=")
+
+(razor_using_directive
+  "="
+  .
+  (identifier) @type)
 
 ((qualified_name
   (identifier) @module)

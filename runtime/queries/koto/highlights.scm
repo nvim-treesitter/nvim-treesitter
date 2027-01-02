@@ -101,6 +101,23 @@
 (chain
   start: (identifier) @function.call)
 
+(chain
+  (lookup
+    (identifier) @function.method.call)
+  .
+  (call_args))
+
+; calls without parentheses
+(call
+  .
+  (identifier) @function.call)
+
+(call
+  .
+  (chain
+    (lookup
+      (identifier) @function.method.call) .))
+
 [
   (true)
   (false)
@@ -140,6 +157,11 @@
 
 (arg
   (identifier) @variable.parameter)
+
+(arg
+  (map
+    (variable
+      (identifier) @variable.parameter)))
 
 (ellipsis) @variable.parameter
 

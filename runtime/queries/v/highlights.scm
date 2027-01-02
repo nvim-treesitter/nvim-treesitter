@@ -120,6 +120,9 @@
 ; Labels
 (label_reference) @label
 
+(label_definition
+  (identifier) @label)
+
 ; Fields
 (selector_expression
   field: (reference_expression

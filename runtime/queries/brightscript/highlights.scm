@@ -125,6 +125,14 @@
 
 (constant) @constant
 
+(conditional_compl
+  (prefix_exp
+    (identifier) @constant.macro))
+
+(conditional_compl_else_if_clause
+  (prefix_exp
+    (identifier) @constant.macro))
+
 ; Operators
 [
   "="

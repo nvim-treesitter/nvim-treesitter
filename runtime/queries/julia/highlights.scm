@@ -75,6 +75,48 @@
             ])))
     ]))
 
+; `f(x) = 1`
+(assignment
+  .
+  [
+    (call_expression
+      .
+      [
+        (identifier) @function
+        (field_expression
+          (identifier) @function .)
+      ])
+    (typed_expression
+      .
+      (call_expression
+        .
+        [
+          (identifier) @function
+          (field_expression
+            (identifier) @function .)
+        ]))
+    (where_expression
+      .
+      (call_expression
+        .
+        [
+          (identifier) @function
+          (field_expression
+            (identifier) @function .)
+        ]))
+    (where_expression
+      .
+      (typed_expression
+        .
+        (call_expression
+          .
+          [
+            (identifier) @function
+            (field_expression
+              (identifier) @function .)
+          ])))
+  ])
+
 ; Macros
 (macro_identifier
   "@" @function.macro

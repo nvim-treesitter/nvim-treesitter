@@ -55,5 +55,10 @@ namespace Test
 //                 ^^^^^ @keyword.coroutine
 //                       ^^^^ @function.method.call
         }
+
+        [System.Obsolete]
+//              ^^^^^^^^ @attribute
+        private System.Collections.Generic.List<int> list;
+//                                         ^^^^ @type
     }
 }

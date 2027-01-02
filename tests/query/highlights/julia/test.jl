@@ -30,3 +30,9 @@ g(x::T where T, ::S where S) = x
 #            ^ @type
 #                 ^ @type
 #                         ^ @type
+
+double(x) = 2x
+# <- @function
+half(x::Int)::Float64 = div(x, 2)
+# <- @function
+#                       ^^^ @function.call

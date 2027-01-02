@@ -148,6 +148,24 @@
 (member_expression
   property: (_) @variable.member)
 
+; calls with options (`a.g{value: 1}()`)
+(call_expression
+  .
+  (expression
+    (struct_expression
+      .
+      (expression
+        (member_expression
+          property: (identifier) @function.method.call)))))
+
+(call_expression
+  .
+  (expression
+    (struct_expression
+      .
+      (expression
+        (identifier) @function.call))))
+
 (call_struct_argument
   name: (_) @variable.member)
 

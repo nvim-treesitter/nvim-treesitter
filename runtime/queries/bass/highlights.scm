@@ -134,6 +134,27 @@
 ((symbol) @keyword.function
   (#eq? @keyword.function "op"))
 
+; (op params scope body)
+((list
+  .
+  (symbol) @_op
+  .
+  [
+    (symbol) @variable.parameter
+    (cons
+      (symbol) @variable.parameter)
+  ])
+  (#eq? @_op "op"))
+
+((list
+  .
+  (symbol) @_op
+  .
+  (_)
+  .
+  (symbol) @variable.parameter)
+  (#eq? @_op "op"))
+
 ((symbol) @keyword.repeat
   (#eq? @keyword.repeat "for"))
 

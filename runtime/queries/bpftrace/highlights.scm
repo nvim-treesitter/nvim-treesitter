@@ -81,6 +81,11 @@
 ; Types
 (type_specifier) @type
 
+(offsetof_expression
+  "("
+  .
+  (identifier) @type)
+
 (integer_type) @type.builtin
 
 [
