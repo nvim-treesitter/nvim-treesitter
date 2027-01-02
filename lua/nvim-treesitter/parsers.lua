@@ -1632,7 +1632,7 @@ return {
   },
   razor = {
     install_info = {
-      revision = 'd4664e409caaea12f73c9525484e3cf88b1cf718',
+      revision = '397be7c2f607a7c739f71a9caaa899c1bbc03a82',
       url = 'https://github.com/tris203/tree-sitter-razor',
     },
     tier = 2,
