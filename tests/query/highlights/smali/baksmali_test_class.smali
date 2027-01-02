@@ -1,13 +1,13 @@
 .class public Lbaksmali/test/class;
-# <- @keyword
+# <- @keyword.type
 #      ^^^^^^ @keyword.modifier
 .super Ljava/lang/Object;
 #      ^ @character.special
-#       ^^^^ @type.builtin
+#       ^^^^ @module.builtin
 #           ^ @punctuation.delimiter
 
 .source "baksmali_test_class.smali"
-# <- @keyword.import
+# <- @keyword
 
 .implements Lsome/interface;
 .implements Lsome/other/interface;
@@ -15,10 +15,10 @@
 
 .annotation build Lsome/annotation;
 #           ^^^^^ @keyword.modifier
-#                  ^^^^ @type
+#                  ^^^^ @module
 #                                 ^ @punctuation.delimiter
     value1 = "test"
-#   ^^^^^^ @variable.member
+#   ^^^^^^ @property
 #          ^ @operator
 #            ^^^^^^ @string
     value2 = .subannotation Lsome/annotation;
@@ -107,7 +107,7 @@
 
 .method public constructor <init>()V
 # <- @keyword.function
-#              ^^^^^^^^^^^ @constructor
+#              ^^^^^^^^^^^ @keyword.modifier
 #                          ^^^^^^ @constructor
     .registers 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -232,9 +232,9 @@
     nop
 
     .source "somefile.java"
-#   ^^^^^^^ @keyword.import
+#   ^^^^^^^ @keyword
     .line 101
-#         ^^^ @string.special
+#         ^^^ @number
 
     nop
 

@@ -32,10 +32,10 @@
   name: (identifier) @function)
 
 (field_definition
-  name: (identifier) @property)
+  name: (identifier) @variable.member)
 
 (map_specifier
-  key: (identifier) @property)
+  key: (identifier) @variable.member)
 
 (integer) @number
 

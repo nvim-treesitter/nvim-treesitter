@@ -10,7 +10,7 @@ class Box<T> {
   //                             ^ @variable.parameter
   //        ^ @keyword.function
   // ^ @keyword.modifier
-  //                    ^ @function.method
+  //                    ^ @constructor
     $this->data = $data;
   }
 

@@ -7,7 +7,7 @@ class Foo {
 //    ^   @type
 //        ^ @punctuation.bracket
   name: str;
-//^    @property
+//^    @variable.member
 //      ^   @type.builtin
 //         ^ @punctuation.delimiter
   new(name:  str) {

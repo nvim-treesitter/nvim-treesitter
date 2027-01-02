@@ -42,10 +42,7 @@
 (field_version) @label
 
 ; Methods
-[
-  (annotation_definition_identifier)
-  (method_identifier)
-] @function.method
+(method_identifier) @function.method
 
 ; Fields
 (field_identifier) @variable.member
@@ -79,6 +76,7 @@
 
 ; Attributes
 [
+  (annotation_definition_identifier)
   (annotation_identifier)
   (attribute)
 ] @attribute
@@ -109,11 +107,9 @@
 (data_hex) @string.special.symbol
 
 ; Punctuation
-[
-  "*"
-  "$"
-  ":"
-] @punctuation.special
+"$" @punctuation.special
+
+"*" @character.special
 
 [
   "{"
@@ -134,6 +130,7 @@
   "."
   ","
   ";"
+  ":"
   "->"
 ] @punctuation.delimiter
 

@@ -255,9 +255,9 @@
   name: (_) @constant.macro)
 
 (preproc_call
-  directive: (preproc_directive) @_u
+  directive: (preproc_directive) @keyword.directive.define
   argument: (_) @constant.macro
-  (#eq? @_u "#undef"))
+  (#eq? @keyword.directive.define "#undef"))
 
 (preproc_ifdef
   name: (identifier) @constant.macro)

@@ -14,7 +14,7 @@ class A {
 //         ^^^ @function.method.call
     self::foo();
 //  ^^^^ @variable.builtin
-//        ^^^ @function.call
+//        ^^^ @function.method.call
     static::foo();
 //  ^^^^^^ @variable.builtin
     parent::foo();

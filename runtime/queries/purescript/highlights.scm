@@ -34,6 +34,7 @@
   (qualified_module) ; grabs the `.` (dot), ex: import System.IO
   "."
   "->"
+  "→"
   "=>"
   "⇒"
   "::"
@@ -60,13 +61,16 @@
   "|"
   "<="
   "⇐"
-  "→"
   "<-"
   "←"
   "\\"
   "`"
   "@"
 ] @operator
+
+; Arrows in types are parsed as operators
+((type_operator) @punctuation.delimiter
+  (#any-of? @punctuation.delimiter "->" "→" "=>" "⇒"))
 
 (qualified_module
   (module) @constructor)
@@ -89,7 +93,6 @@
   "instance"
   "derive"
   "foreign"
-  "data"
   "as"
   "hiding"
   "do"
@@ -102,6 +105,7 @@
 ] @keyword
 
 [
+  "data"
   "type"
   "newtype"
   "class"
@@ -129,13 +133,13 @@
 (exp_apply
   .
   (exp_name
-    (variable) @function))
+    (variable) @function.call))
 
 (exp_apply
   .
   (exp_name
     (qualified_variable
-      (variable) @function)))
+      (variable) @function.call)))
 
 (row_field
   (field_name) @variable.member)
@@ -150,7 +154,7 @@
   (variable) @variable.member)
 
 (signature
-  name: (variable) @type)
+  name: (variable) @function)
 
 (kind_declaration
   (class_name) @type)

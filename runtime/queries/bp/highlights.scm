@@ -35,22 +35,18 @@
 (module
   type: (identifier) @function.call)
 
-(module
-  (property
-    field: (identifier) @variable.parameter))
+(property
+  field: (identifier) @property)
 
 [
   (unset)
-  (default)
   (any)
 ] @variable.builtin
 
 (condition
   name: (identifier) @function.builtin)
 
-(map_expression
-  (property
-    field: (identifier) @property))
-
 (select_expression
   "select" @keyword.conditional)
+
+(default) @keyword.conditional

@@ -1,9 +1,9 @@
-(bare_key) @property
-
 [
-  (string)
+  (bare_key)
   (quoted_key)
-] @string
+] @property
+
+(string) @string
 
 (boolean) @boolean
 

@@ -4,36 +4,43 @@
   (shebang)
 ] @keyword.directive
 
-[
-  (import)
-  (module)
-] @keyword.import
+(import) @keyword.import
 
 [
   (alias)
   (asm)
-  (class)
-  (delegate)
-  (delete)
-  (enum)
-  (interface)
   (invariant)
   (mixin)
   (pragma)
-  (struct)
   (template)
-  (union)
   (unittest)
   (version)
   (with)
   (traits)
   (vector)
   (parameters_)
-  (default)
   (goto)
 ] @keyword
 
-(function) @keyword.function
+[
+  (class)
+  (enum)
+  (interface)
+  (module)
+  (struct)
+  (union)
+] @keyword.type
+
+(manifest_constant
+  (enum) @keyword)
+
+(foreach_type
+  (enum) @keyword)
+
+[
+  (delegate)
+  (function)
+] @keyword.function
 
 (synchronized) @keyword.coroutine
 
@@ -42,6 +49,7 @@
   (else)
   (switch)
   (case)
+  (default)
 ] @keyword.conditional
 
 [
@@ -53,6 +61,12 @@
   (continue)
   (break)
 ] @keyword.repeat
+
+(function_body
+  (do) @keyword)
+
+(function_literal
+  (do) @keyword)
 
 (return) @keyword.return
 
@@ -80,6 +94,7 @@
 
 [
   (cast)
+  (delete)
   (new)
   (in)
   (is)
@@ -111,6 +126,21 @@
 
 (parameter_attribute
   (out) @keyword.modifier)
+
+; Contracts
+[
+  (in_contract_expression
+    (in) @keyword)
+  (in_statement
+    (in) @keyword)
+  (out_contract_expression
+    (out) @keyword)
+  (out_statement
+    (out) @keyword)
+]
+
+(scope_guard_statement
+  (scope) @keyword)
 
 [
   (debug)
@@ -159,7 +189,6 @@
   "^^="
   "~"
   "~="
-  "@"
 ] @operator
 
 ; Variables
@@ -184,7 +213,10 @@
 
 ; Attributes
 (at_attribute
-  (identifier) @attribute)
+  [
+    "@"
+    (identifier)
+  ] @attribute)
 
 ; Constants
 (enum_member

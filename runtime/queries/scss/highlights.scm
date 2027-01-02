@@ -104,9 +104,14 @@
 
 (argument_name) @variable.parameter
 
+(parameter
+  (variable_name) @variable.parameter)
+
+(rest_parameter
+  (variable_name) @variable.parameter)
+
 [
   (feature_name)
-  (identifier)
   (property_name)
 ] @property
 
@@ -136,7 +141,10 @@
 [
   (function_name)
   (mixin_name)
-] @function
+] @function.call
+
+(visibility_parameters
+  (identifier) @function)
 
 (function_statement
   (name) @function)
@@ -149,6 +157,9 @@
   (keyword_query)
   (feature_value)
 ] @constant.builtin
+
+(map_pair
+  key: (plain_value) @property)
 
 (keyframes_name) @variable
 
@@ -171,14 +182,17 @@
   "@page"
   "@font-feature-values"
   "@at-root"
-  "@debug"
   "@error"
   "@extend"
-  "@warn"
   (at_keyword)
   (margin_at_keyword)
   (font_feature_value_keyword)
 ] @keyword.directive
+
+[
+  "@debug"
+  "@warn"
+] @keyword.debug
 
 [
   (to)

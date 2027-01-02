@@ -5,7 +5,6 @@
   "panic"
   "todo"
   "use"
-  "echo"
   "const"
 ] @keyword
 
@@ -23,8 +22,11 @@
   "if"
 ] @keyword.conditional
 
-; Exceptions
-"assert" @keyword.debug
+; Debugging
+[
+  "assert"
+  "echo"
+] @keyword.debug
 
 ; Punctuation
 [
@@ -86,13 +88,23 @@
 ] @comment.documentation @spell
 
 ; Unused Identifiers
-[
-  (discard)
-  (hole)
-] @comment
+(discard) @comment
+
+; Wildcards
+(hole) @character.special
+
+((discard) @character.special
+  (#eq? @character.special "_"))
+
+; Attributes
+(attribute
+  name: (identifier) @attribute)
 
 ; Modules & Imports
 (module) @module
+
+(module
+  "/" @punctuation.delimiter)
 
 (import
   alias: ((identifier) @module)?)
@@ -197,4 +209,4 @@
 ; Pipe Operator
 (binary_expression
   operator: "|>"
-  right: (identifier) @function)
+  right: (identifier) @function.call)

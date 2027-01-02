@@ -30,7 +30,6 @@
 [
   (local)
   (tailstrict)
-  "function"
 ] @keyword
 
 "error" @keyword.exception
@@ -95,11 +94,11 @@
 
 ; Fields
 (fieldname
-  (id) @variable.member)
+  (id) @property)
 
 (fieldname
   (string
-    (string_content) @variable.member))
+    (string_content) @property))
 
 ; Functions
 (field

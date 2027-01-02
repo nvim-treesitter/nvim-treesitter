@@ -33,10 +33,7 @@
   "=>"
 ] @punctuation.delimiter
 
-[
-  (ellipsis)
-  "?"
-] @punctuation.special
+(ellipsis) @punctuation.special
 
 [
   "for"
@@ -49,6 +46,12 @@
   "else"
   "endif"
 ] @keyword.conditional
+
+(conditional
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 [
   (quoted_template_start) ; "
@@ -72,7 +75,7 @@
 
 (bool_lit) @boolean
 
-(null_lit) @constant
+(null_lit) @constant.builtin
 
 (comment) @comment @spell
 
@@ -89,10 +92,10 @@
         (identifier) @type))))
 
 (function_call
-  (identifier) @function)
+  (identifier) @function.call)
 
 (attribute
-  (identifier) @variable.member)
+  (identifier) @property)
 
 ; { key: val }
 ;
@@ -100,13 +103,10 @@
 (object_elem
   key: (expression
     (variable_expr
-      (identifier) @variable.member)))
+      (identifier) @property)))
 
-; var.foo, data.bar
-;
-; first element in get_attr is a variable.builtin or a reference to a variable.builtin
+; foo.bar
 (expression
-  (variable_expr
-    (identifier) @variable.builtin)
+  (variable_expr)
   (get_attr
     (identifier) @variable.member))

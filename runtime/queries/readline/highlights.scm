@@ -42,7 +42,7 @@
 
 (key_literal) @character
 
-(function_name) @function
+(function_name) @function.builtin
 
 [
   (bell_variable)

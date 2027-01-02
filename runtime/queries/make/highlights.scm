@@ -43,7 +43,7 @@
 ] @keyword.import
 
 (override_directive
-  "override" @keyword)
+  "override" @keyword.modifier)
 
 (include_directive
   [
@@ -54,7 +54,7 @@
     (word) @string.special.path))
 
 (variable_assignment
-  name: (word) @string.special.symbol
+  name: (word) @variable
   [
     "?="
     ":="
@@ -65,12 +65,12 @@
   ] @operator)
 
 (shell_assignment
-  name: (word) @string.special.symbol
+  name: (word) @variable
   "!=" @operator)
 
 (define_directive
   "define" @keyword
-  name: (word) @string.special.symbol
+  name: (word) @variable
   [
     "="
     ":="
@@ -88,16 +88,25 @@
     ".VARIABLES" "MAKEARGS" "MAKEFILE_LIST" "MAKEFLAGS" "MAKE_RESTARTS" "MAKE_TERMERR"
     "MAKE_TERMOUT" "SHELL"))
 
-; Use string to match bash
 (variable_reference
-  (word) @string) @operator
+  (word) @variable)
+
+(variable_reference
+  [
+    "$"
+    "$$"
+    "("
+    ")"
+    "{"
+    "}"
+  ] @punctuation.special)
 
 (shell_function
   [
     "$"
     "("
     ")"
-  ] @operator
+  ] @punctuation.special
   "shell" @function.builtin)
 
 (function_call
@@ -105,26 +114,32 @@
     "$"
     "("
     ")"
-  ] @operator)
+  ] @punctuation.special)
 
 (substitution_reference
   [
     "$"
+    "$$"
     "("
     ")"
-  ] @operator)
+    "{"
+    "}"
+  ] @punctuation.special)
 
 (automatic_variable
   "$"
-  _ @character.special
+  _ @variable.builtin
   (#set! priority 105))
 
 (automatic_variable
   [
     "$"
+    "$$"
     "("
     ")"
-  ] @operator
+    "{"
+    "}"
+  ] @punctuation.special
   (#set! priority 105))
 
 (recipe_line

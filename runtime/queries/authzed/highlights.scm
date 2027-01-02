@@ -1,18 +1,28 @@
-(identifier) @function
+(identifier) @variable
+
+(definition
+  name: (identifier) @type)
+
+(caveat
+  name: (identifier) @function)
+
+(parameter_declaration
+  name: (identifier) @variable.parameter)
+
+(generic_type
+  base_type: (identifier) @type)
 
 (block
   (relation
-    (relation_literal) @function.builtin
     (identifier) @constant))
 
 (block
   (permission
-    (permission_literal) @variable.builtin
     (identifier) @type))
 
 ; relations
 (rel_expression
-  (identifier) @property)
+  (identifier) @type)
 
 (relation
   (rel_expression
@@ -25,12 +35,15 @@
   (identifier) @property)
 
 (call_expression
+  function: (identifier) @function.call)
+
+(call_expression
   function: (selector_expression
     operand: (identifier) @constant
-    field: (field_identifier) @function.method))
+    field: (field_identifier) @function.method.call))
 
 (perm_expression
-  (stabby) @operator
+  (stabby)
   .
   (identifier) @function)
 
@@ -43,6 +56,11 @@
 ] @operator
 
 [
+  (stabby)
+  (hash_literal)
+] @punctuation.delimiter
+
+[
   (true)
   (false)
 ] @boolean
@@ -52,9 +70,8 @@
 [
   (caveat_literal)
   (definition_literal)
+  (relation_literal)
+  (permission_literal)
 ] @keyword
 
-[
-  (hash_literal)
-  (comment)
-] @comment @spell
+(comment) @comment @spell

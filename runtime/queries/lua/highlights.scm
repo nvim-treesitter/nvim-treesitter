@@ -113,10 +113,8 @@
   (#eq? @variable.builtin "self"))
 
 ((identifier) @module.builtin
-  (#any-of? @module.builtin "_G" "debug" "io" "jit" "math" "os" "package" "string" "table" "utf8"))
-
-((identifier) @keyword.coroutine
-  (#eq? @keyword.coroutine "coroutine"))
+  (#any-of? @module.builtin
+    "_G" "coroutine" "debug" "io" "jit" "math" "os" "package" "string" "table" "utf8"))
 
 (variable_list
   (attribute

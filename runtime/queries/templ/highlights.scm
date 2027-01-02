@@ -7,7 +7,7 @@
   (tag_start)
   (tag_end)
   (self_closing_tag)
-  (style_element)
+  "style"
 ] @tag
 
 (doctype) @constant
@@ -18,10 +18,7 @@
 (attribute
   value: (quoted_attribute_value) @string)
 
-[
-  (element_text)
-  (style_element_text)
-] @string.special
+(element_text) @spell
 
 (css_identifier) @function
 
@@ -31,14 +28,26 @@
 (css_property
   value: (css_property_value) @string)
 
-[
-  (expression)
-  (script_go_expression)
-  (dynamic_class_attribute_value)
-] @function.method
+(expression
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
+(script_go_expression
+  [
+    "{{"
+    "}}"
+  ] @punctuation.special)
+
+(dynamic_class_attribute_value
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
 
 (component_import
-  name: (component_identifier) @function)
+  name: (component_identifier) @function.call)
 
 (component_render) @function.call
 
@@ -59,3 +68,12 @@
   "css"
   "script"
 ] @keyword
+
+(script_tag_start
+  "script" @tag)
+
+(script_tag_end
+  "script" @tag)
+
+(self_closing_script_tag
+  "script" @tag)

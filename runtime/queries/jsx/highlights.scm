@@ -30,6 +30,14 @@
 (jsx_self_closing_element
   name: (identifier) @tag.builtin)
 
+; Handle names with a namespace - <svg:a xlink:href="x">
+(jsx_namespace_name
+  (identifier) @tag)
+
+(jsx_attribute
+  (jsx_namespace_name
+    (identifier) @tag.attribute))
+
 (jsx_opening_element
   ((identifier) @tag
     (#lua-match? @tag "^[A-Z]")))

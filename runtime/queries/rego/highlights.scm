@@ -10,12 +10,19 @@
   (every)
   (some)
   (in)
-  (not)
-  (if)
   (contains)
-  (else)
   (default)
 ] @keyword
+
+(module
+  (as) @keyword.import)
+
+(not) @keyword.operator
+
+[
+  (if)
+  (else)
+] @keyword.conditional
 
 "null" @constant.builtin
 
@@ -46,11 +53,7 @@
 
 (expr_call
   func_name: (fn_name
-    (var) @function .))
-
-(expr_call
-  func_arguments: (fn_args
-    (expr) @variable.parameter))
+    (var) @function.call .))
 
 (rule_args
   (term) @variable.parameter)
@@ -66,20 +69,4 @@
 
 (rule
   (rule_head
-    (var) @function.method))
-
-(rule
-  (rule_head
-    (term
-      (ref
-        (var) @module)))
-  (rule_body
-    (query
-      (literal
-        (expr
-          (expr_infix
-            (expr
-              (term
-                (ref
-                  (var)) @_output))))))
-    (#eq? @_output @module)))
+    (var) @function))

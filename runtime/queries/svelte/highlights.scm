@@ -31,7 +31,7 @@
 [
   "{"
   "}"
-] @punctuation.bracket
+] @punctuation.special
 
 [
   "#"

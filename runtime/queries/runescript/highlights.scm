@@ -75,12 +75,9 @@
   ")"
   "{"
   "}"
-] @punctuation.bracket
-
-[
   "["
   "]"
-] @punctuation.special
+] @punctuation.bracket
 
 [
   "*"
@@ -100,10 +97,7 @@
 (arithmetic
   "%" @operator)
 
-[
-  (def_type_keyword)
-  (switch_type_keyword)
-] @keyword.modifier
+(def_type_keyword) @keyword
 
 "return" @keyword.return
 
@@ -114,6 +108,7 @@
   "if"
   "else"
   "case"
+  (switch_type_keyword)
 ] @keyword.conditional
 
 "calc" @keyword

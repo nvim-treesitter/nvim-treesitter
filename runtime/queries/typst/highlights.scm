@@ -75,14 +75,50 @@
 
 (bool) @boolean
 
-(ident) @constant
+(ident) @variable
+
+(field
+  field: (ident) @variable.member)
 
 ; name-value pairs
 (tagged
-  field: (ident) @variable.member)
+  field: (ident) @property)
 
 (call
   item: (ident) @function.call)
+
+(call
+  item: (field
+    field: (ident) @function.method.call))
+
+; definitions
+(let
+  pattern: (call
+    item: (ident) @function))
+
+(let
+  pattern: (call
+    (group
+      [
+        (ident) @variable.parameter
+        (tagged
+          field: (ident) @variable.parameter)
+        (elude
+          (ident) @variable.parameter)
+      ])))
+
+(lambda
+  pattern: [
+    (ident) @variable.parameter
+    (group
+      [
+        (ident) @variable.parameter
+        (tagged
+          field: (ident) @variable.parameter)
+        (elude
+          (ident) @variable.parameter)
+      ])
+  ])
 
 ; text
 (text) @spell

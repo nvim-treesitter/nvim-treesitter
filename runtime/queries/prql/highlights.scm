@@ -86,7 +86,7 @@ alias: (identifier) @variable.member
   (keyword_sum)
   (keyword_stddev)
   (keyword_rank)
-] @function
+] @function.builtin
 
 [
   (keyword_side)
@@ -129,6 +129,6 @@ alias: (identifier) @variable.member
 
 (variable
   (keyword_let)
-  name: (identifier) @constant)
+  name: (identifier) @variable)
 
 (keyword_null) @constant.builtin

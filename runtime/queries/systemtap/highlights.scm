@@ -72,7 +72,6 @@
   ".="
   "/"
   "/="
-  ":"
   "<"
   "<<"
   "<<<"
@@ -96,9 +95,19 @@
 
 [
   ","
+  ":"
   (null_statement)
   "->"
 ] @punctuation.delimiter
+
+(probe_point
+  "." @punctuation.delimiter)
+
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 [
   "%{"

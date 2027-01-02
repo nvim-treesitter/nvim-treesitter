@@ -125,12 +125,12 @@ The valid captures are listed below.
 @variable                    ; various variable names
 @variable.builtin            ; built-in variable names (e.g. `this`)
 @variable.parameter          ; parameters of a function
-@variable.parameter.builtin  ; special parameters (e.g. `_` as a parameter name, `it`)
+@variable.parameter.builtin  ; special parameters (e.g. `_` as a parameter name, and implicit ones like `it` in Kotlin or `value` in C# setters)
 @variable.member             ; object and struct fields (declarations and accesses)
 
 @constant          ; constant identifiers
 @constant.builtin  ; built-in constant values (e.g. `nil` / `null` / `undefined`)
-@constant.macro    ; constants defined by the preprocessor
+@constant.macro    ; constants defined by the preprocessor (including in conditions, e.g. `#ifdef FOO`)
 
 @module            ; modules or namespaces
 @module.builtin    ; built-in modules or namespaces
@@ -150,7 +150,7 @@ The valid captures are listed below.
 @string.special.path    ; filenames
 
 @character              ; character literals
-@character.special      ; special characters (e.g. wildcards, including `_` in patterns)
+@character.special      ; special characters (e.g. wildcards, including `_` in patterns and `*` in imports)
 
 @boolean                ; boolean literals
 @number                 ; numeric literals
@@ -160,7 +160,7 @@ The valid captures are listed below.
 #### Types
 
 ```query
-@type             ; type or class definitions and annotations
+@type             ; type or class definitions and annotations, including type parameters (e.g. `T` in `Foo<T>`)
 @type.builtin     ; built-in types
 @type.definition  ; identifiers in type definitions (e.g. `typedef <type> <identifier>` in C)
 
@@ -203,7 +203,7 @@ The valid captures are listed below.
 @keyword.conditional.ternary ; ternary operator (e.g. `?` / `:`)
 
 @keyword.directive         ; various preprocessor directives & shebangs
-@keyword.directive.define  ; preprocessor definition directives
+@keyword.directive.define  ; preprocessor definition directives (e.g. `#define` / `#undef`)
 ```
 
 #### Punctuation
@@ -297,6 +297,9 @@ Mainly for markup languages.
 #### Conventions
 
 * Capture keywords by their role in the language, not by their spelling. For example, `const x = 1` is `@keyword` (like `let`), but `const int` in C is `@keyword.modifier`; `using` that brings names into scope is `@keyword.import`, but a `using` resource declaration in C# is `@keyword`; `new Foo()` is `@keyword.operator`, but `new` in a declaration is `@keyword`.
+  The same holds for words with several roles: `in` is `@keyword.operator` in `x in xs`, but `@keyword.modifier` in `interface Foo<in T>`; `default` is `@keyword.conditional` in a `switch`, but `@keyword.modifier` for a method in a Java interface. Use the most common role for the general pattern and nested patterns for the others.
+* Distinguish definitions from uses, and functions from methods: `@function` and `@function.method` are only for the name in a definition, `@function.call` and `@function.method.call` for calls. Functions defined in the body of a class (or interface, trait, etc.) are methods, and so are calls on an object (`x.foo()`).
+* Capture struct and object fields as `@variable.member` in declarations and accesses, even if the language calls them properties; `@property` is for keys in key/value pairs.
 * Capture arrows (`->`, `=>`, `<-`, …) according to one of two categories:
   - Arrows that *separate parts of a construct* are `@punctuation.delimiter`, like `.` and `:` in the same roles in other languages. These are arrows for member access (`p->x`), return and function types (`-> T`, `a -> b`), match and case arms (`pattern => expr`), lambda and clause bodies (`x => x + 1`), and key–value pairs (`"key" => value`).
   - Arrows that *operate on values* are `@operator`, like `=`. These are arrows for assignment and binding (`x <- 1`, `x <- action` in `do` blocks), channel operations (`ch <- v`), pipes, logical implication, and relations.
@@ -324,6 +327,9 @@ Captures can be restricted according to node contents using [predicates](https:/
 >
 > Every pattern with a predicate costs one call per matching node, so the number of such patterns for a frequent node (e.g. `identifier`) matters more than the kind of predicate; see [Performance](#performance).
 
+>[!TIP]
+> Use `#has-ancestor?` only for nodes that can be nested at any depth (e.g. names in the patterns of a parameter); otherwise, list the possible parents. It walks up the tree for every matching node.
+
 Besides those provided by Neovim, nvim-treesitter also implements
 
 ```query
@@ -345,7 +351,13 @@ Captures can be assigned a priority to control precedence of highlights via the
 set priorities between `90` and `120`, to avoid conflict with other sources of highlighting (such as diagnostics or LSP semantic tokens).
 
 >[!TIP]
-> Precedence is also influenced by pattern order in a query file. If possible, try to achieve the correct result by reordering patterns before resorting to explicit priorities.
+> Precedence is also influenced by pattern order in a query file: if several patterns capture the same node, the last one wins. Put general patterns (e.g. `(identifier) @variable`, lists of all keywords) before specific ones. If possible, try to achieve the correct result by reordering patterns before resorting to explicit priorities.
+
+>[!NOTE]
+> Captures on a node usually take precedence over those on its parents, regardless of pattern order. A capture on a parent is therefore only visible where its children have none. The exception is nodes that start at the same position: if the pattern for the parent also has to match a later sibling (e.g. `(call . (_) @function.call . (argument_list))`), the capture on the parent can win.
+
+>[!IMPORTANT]
+> The tests in `tests/query/highlights` check that a node has the expected capture, not that this capture wins. Use `:Inspect` to verify what is actually visible.
 
 #### Performance
 
@@ -376,6 +388,28 @@ Neovim returns captures in document order, so a pattern that has captured a node
 * Do not use a wildcard as parent (`(_ "{" (varname) "}")`); list the possible parent nodes. Leave out a parent that is not needed to identify the child.
 * Avoid repeated captures (`(comment)+ @comment.documentation`) for nodes that can occur in long runs.
 * Merge patterns that differ only in the words of an `#eq?` or `#any-of?` predicate, unless another pattern for the same node lies between them.
+
+Loading a query takes time as well, which delays opening the first file of a language. Lists of sibling nodes are expensive for nodes that occur in many places, such as expressions; use a wildcard with `#kind-eq?` instead:
+```query
+; bad: takes 600 ms to load in Idris
+((exp_name) @function.call
+  .
+  [
+    (exp_name)
+    (literal)
+    ; ... 16 more
+  ])
+
+; good: 20 ms
+((exp_name) @function.call
+  .
+  _ @_next
+  (#kind-eq? @_next "exp_name" "literal"))
+```
+Also leave out parents that are not needed to identify the child. To measure the time, run this in a new session:
+```vim
+:lua local t = vim.uv.hrtime(); vim.treesitter.query.get('idris', 'highlights'); print((vim.uv.hrtime() - t) / 1e6)
+```
 
 ### Injections
 

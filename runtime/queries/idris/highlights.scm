@@ -46,15 +46,18 @@
 [
   (comma)
   (colon)
-  (pat_op)
   (tuple_operator)
+  "."
   "->"
+  "→"
   "=>"
   "⇒"
 ] @punctuation.delimiter
 
-(pat_name
+; Only names in the patterns of a function or lambda are parameters
+((pat_name
   (loname) @variable.parameter)
+  (#has-ancestor? @variable.parameter patterns lambda_args))
 
 ; ------------------------------------------------------------------------------
 ; Types
@@ -71,20 +74,17 @@
   "of"
 ] @keyword.conditional
 
-[
-  "import"
-  "parameters"
-] @keyword.import
+"import" @keyword.import
+
+(wildcard) @character.special
 
 [
   (operator)
+  (pat_op)
   (equal)
-  (wildcard)
-  "."
   "|"
   "<="
   "⇐"
-  "→"
   "<-"
   "←"
   "\\"
@@ -101,31 +101,43 @@
   (caname) @module)
 
 (import
-  (caname) @module)
+  [
+    (caname) @module
+    (qualified_caname
+      (caname) @module)
+  ])
 
 (module
-  (caname) @module)
+  [
+    (caname) @module
+    (qualified_caname
+      (caname) @module)
+  ])
+
+(namespace
+  name: [
+    (caname) @module
+    (qualified_caname
+      (caname) @module)
+  ])
 
 [
   "let"
   "in"
-] @keyword
-
-[
   (where)
   "rewrite"
-  "interface"
   "implementation"
   "using"
-  "record"
-  "as"
+  "parameters"
   "do"
   (forall)
   (fixity)
   (impossible)
-  (with)
-  (proof)
-] @keyword.operator
+  "with"
+  "proof"
+] @keyword
+
+"as" @keyword.operator
 
 [
   (visibility)
@@ -134,6 +146,8 @@
 
 [
   "data"
+  "interface"
+  "record"
   "module"
   "namespace"
 ] @keyword.type
@@ -194,17 +208,109 @@
   (pragma_World)
   (pragma_MkWorld)
   (pragma_syntactic)
-] @label
+] @keyword.directive
 
 ; ------------------------------------------------------------------------------
 ; Functions and variables
-(exp_name
+; Applications are flat (`f x y`): a name is called if it is followed by an argument, ...
+; (alternatives instead of `#kind-eq?` would make this query take half a second to load)
+((exp_name
   (loname) @function.call)
+  .
+  _ @_next
+  (#kind-eq? @_next
+    "exp_name" "literal" "string" "triple_quote_string" "unit" "wildcard" "hole" "exp_list"
+    "exp_list_comprehension" "exp_tuple" "exp_braces" "exp_explicit_impl" "exp_quasiquotation"
+    "type_braces" "record_update" "exp_do" "exp_lambda" "exp_case"))
+
+((exp_name
+  (loname) @function.call)
+  .
+  _ @_next
+  (#any-of? @_next "(" "$" "!" "?"))
+
+(exp_ticked
+  (exp_name
+    (loname) @function.call))
+
+; ... unless it is an argument itself
+([
+  ")"
+  (exp_name)
+  (literal)
+  (string)
+  (triple_quote_string)
+  (unit)
+  (wildcard)
+  (hole)
+  (exp_list)
+  (exp_list_comprehension)
+  (exp_tuple)
+  (exp_braces)
+  (exp_explicit_impl)
+  (exp_quasiquotation)
+  (type_braces)
+  (record_update)
+]
+  .
+  (exp_name
+    (loname) @variable))
+
+; The anchors above skip the tokens in comprehensions (`[x | x <- f xs]`)
+(exp_list_comprehension
+  (exp_name
+    (loname) @variable)
+  .
+  "|")
+
+(exp_list_comprehension
+  "<-"
+  .
+  (exp_name
+    (loname) @function.call)
+  .
+  [
+    "("
+    (exp_name)
+    (literal)
+    (string)
+    (exp_list)
+    (exp_tuple)
+  ])
 
 (constructor
   "constructor" @keyword.function
   .
   (caname) @constructor)
+
+(data
+  [
+    "="
+    "|"
+  ]
+  .
+  (exp_name
+    (caname) @constructor))
+
+(data_body
+  (signature
+    name: (caname) @constructor))
+
+(pat_name
+  (caname) @constructor)
+
+; Module prefix in patterns (e.g. `L.Bar`)
+((pat_name
+  (caname) @module)
+  .
+  (pat_op) @punctuation.delimiter
+  (#eq? @punctuation.delimiter "."))
+
+((caname) @boolean
+  (#any-of? @boolean "True" "False"))
+
+(record_field
+  (loname) @variable.member)
 
 (exp_record_access
   field: (_) @variable.member)
@@ -222,6 +328,9 @@
 
 (data
   name: (data_name) @type)
+
+(record_name
+  (caname) @type)
 
 (interface_head
   name: (interface_name) @type)

@@ -1,9 +1,9 @@
 ; inherits: wgsl
 
-[
-  "virtual"
-  "override"
-] @keyword.modifier
+"virtual" @keyword.modifier
+
+(function_declaration
+  "override" @keyword.modifier)
 
 [
   "#import"

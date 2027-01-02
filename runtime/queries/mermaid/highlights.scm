@@ -22,18 +22,13 @@
   "properties"
   "details"
   "title"
-  "loop"
   "rect"
-  "opt"
-  "alt"
-  "else"
   "par"
   "and"
   "end"
   (sequence_stmt_autonumber)
   (note_placement_left)
   (note_placement_right)
-  "class"
   "state "
   "dateformat"
   "inclusiveenddates"
@@ -46,6 +41,16 @@
   "direction"
   "subgraph"
 ] @keyword
+
+"class" @keyword.type
+
+"loop" @keyword.repeat
+
+[
+  "opt"
+  "alt"
+  "else"
+] @keyword.conditional
 
 (comment) @comment @spell
 
@@ -89,24 +94,31 @@
   "&"
 ] @operator
 
-(sequence_actor) @variable.member
+[
+  (sequence_actor)
+  (state_name)
+  (flow_vertex_id)
+] @variable
 
-(class_name) @variable.member
-
-(state_name) @variable.member
+[
+  (class_name)
+  (er_entity_name)
+] @type
 
 (gantt_task_text) @variable.member
 
 [
   (class_annotation_line)
   (class_stmt_annotation)
-  (class_generics)
   (state_annotation_fork)
   (state_annotation_join)
   (state_annotation_choice)
 ] @attribute
 
-(directive) @keyword.import
+(class_generics
+  "~" @punctuation.bracket)
+
+(directive) @keyword.directive
 
 (pie_label) @string
 
@@ -118,8 +130,6 @@
   (flowchart_direction_tb)
   (flowchart_direction_bt)
 ] @constant
-
-(flow_vertex_id) @variable.member
 
 [
   (flow_link_arrow)
@@ -233,8 +243,6 @@
   (er_reltype_non_identifying)
   (er_reltype_identifying)
 ] @operator
-
-(er_entity_name) @variable.member
 
 (er_attribute_type) @type
 

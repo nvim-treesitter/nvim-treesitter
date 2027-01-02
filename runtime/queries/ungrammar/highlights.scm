@@ -11,12 +11,9 @@
 [
   "="
   "|"
-] @operator
-
-[
   "*"
   "?"
-] @keyword.repeat
+] @operator
 
 ":" @punctuation.delimiter
 

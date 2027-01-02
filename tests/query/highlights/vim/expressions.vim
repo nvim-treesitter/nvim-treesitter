@@ -17,7 +17,7 @@ function! s:Foo(arg, ...) abort
 "           ^^^ @function
 "               ^^^ @variable.parameter
 "                    ^^^ @punctuation.special
-"                         ^^^^^ @keyword
+"                         ^^^^^ @keyword.modifier
 
 echo list->map({_, v -> v * 2}) &sw $HOME @a
 "          ^^^ @function.method.call

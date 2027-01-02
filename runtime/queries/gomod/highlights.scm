@@ -5,6 +5,7 @@
   "toolchain"
   "exclude"
   "retract"
+  "tool"
 ] @keyword
 
 "module" @keyword.type
@@ -14,8 +15,6 @@
 (comment) @comment @spell
 
 (module_path) @string.special.url
-
-(tool_directive) @keyword.directive
 
 (tool) @string.special.url
 

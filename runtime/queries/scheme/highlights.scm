@@ -18,10 +18,11 @@
 ; copied from ../clojure/highlights.scm
 ([
   (comment)
-  (directive)
   (sexp_comment)
 ] @comment
   (#set! priority 105))
+
+(directive) @keyword.directive
 
 (escape_sequence) @string.escape
 
@@ -49,7 +50,17 @@
 ; procedure
 (list
   .
-  (symbol) @function)
+  (symbol) @function.call)
+
+; `(define (name args) body)`
+(list
+  .
+  (symbol) @_f
+  .
+  (list
+    .
+    (symbol) @function)
+  (#lua-match? @_f "^define"))
 
 ; special forms
 (list
@@ -62,7 +73,7 @@
   (symbol) @_f
   .
   (list
-    (symbol) @variable)
+    (symbol) @variable.parameter)
   (#any-of? @_f "lambda" "λ"))
 
 (list
@@ -80,18 +91,34 @@
   (#any-of? @operator "+" "-" "*" "/" "=" "<=" ">=" "<" ">"))
 
 ; keyword
-(keyword) @keyword
+(keyword) @string.special.symbol
 
 ((symbol) @keyword
   (#any-of? @keyword
-    "define" "lambda" "λ" "begin" "do" "define-syntax" "and" "or" "if" "cond" "case" "when"
-    "unless" "else" "=>" "let" "let*" "let-syntax" "let-values" "let*-values" "letrec" "letrec*"
-    "letrec-syntax" "set!" "syntax-rules" "identifier-syntax" "quote" "unquote" "quote-splicing"
-    "quasiquote" "unquote-splicing" "delay" "assert" "library" "export" "import" "rename" "only"
-    "except" "prefix"))
+    "define" "begin" "define-syntax" "=>" "let" "let*" "let-syntax" "let-values" "let*-values"
+    "letrec" "letrec*" "letrec-syntax" "set!" "syntax-rules" "identifier-syntax" "quote" "unquote"
+    "quote-splicing" "quasiquote" "unquote-splicing" "delay" "rename" "only" "except" "prefix"))
 
 ((symbol) @keyword.conditional
-  (#any-of? @keyword.conditional "if" "cond" "case" "when" "unless"))
+  (#any-of? @keyword.conditional "if" "cond" "case" "when" "unless" "else"))
+
+((symbol) @keyword.function
+  (#any-of? @keyword.function "lambda" "λ"))
+
+((symbol) @keyword.operator
+  (#any-of? @keyword.operator "and" "or"))
+
+((symbol) @keyword.repeat
+  (#eq? @keyword.repeat "do"))
+
+((symbol) @keyword.debug
+  (#eq? @keyword.debug "assert"))
+
+((symbol) @keyword.type
+  (#eq? @keyword.type "library"))
+
+((symbol) @keyword.import
+  (#any-of? @keyword.import "import" "export"))
 
 ; quote
 (quote

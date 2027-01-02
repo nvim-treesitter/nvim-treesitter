@@ -4,8 +4,6 @@
   "end"
   "generate"
   "endgenerate"
-  (module_keyword)
-  "endmodule"
   "program"
   "endprogram"
   "package"
@@ -14,11 +12,8 @@
   "endchecker"
   "config"
   "endconfig"
-  "pure"
   "extends"
   "implements"
-  "super"
-  (class_item_qualifier)
   "parameter"
   "localparam"
   "defparam"
@@ -56,25 +51,20 @@
   "endprimitive"
   "wait"
   "wait_order"
-  "const"
   "constraint"
   "unique"
-  "do"
+  "disable"
   "genvar"
-  "inside"
-  "rand"
-  "randc"
-  "event"
   "global"
-  "ref"
   "initial"
   "final"
-  (unique_priority)
   (bins_keyword)
   (always_keyword)
 ] @keyword
 
 [
+  (module_keyword)
+  "endmodule"
   "class"
   "endclass"
   "interface"
@@ -100,6 +90,7 @@
   "foreach"
   "repeat"
   "forever"
+  "do"
   "while"
   "break"
   "continue"
@@ -111,7 +102,7 @@
     [
       "begin"
       "end"
-    ] @keyword.conditional))
+    ] @keyword.repeat))
 
 ; foreach
 (loop_statement
@@ -121,7 +112,7 @@
         [
           "begin"
           "end"
-        ] @keyword.conditional))))
+        ] @keyword.repeat))))
 
 ; repeat forever while
 (loop_statement
@@ -132,7 +123,7 @@
           [
             "begin"
             "end"
-          ] @keyword.conditional)))))
+          ] @keyword.repeat)))))
 
 [
   "if"
@@ -141,6 +132,17 @@
   (case_keyword)
   "endcase"
 ] @keyword.conditional
+
+[
+  (case_item
+    "default" @keyword.conditional)
+  (case_inside_item
+    "default" @keyword.conditional)
+  (case_pattern_item
+    "default" @keyword.conditional)
+  (case_generate_item
+    "default" @keyword.conditional)
+]
 
 [
   "="
@@ -180,6 +182,13 @@
   (queue_dimension)
 ] @operator
 
+[
+  (package_import_item
+    "*" @character.special)
+  (event_control
+    "*" @character.special)
+]
+
 "#" @constructor
 
 [
@@ -209,6 +218,7 @@
 [
   "or"
   "and"
+  "inside"
 ] @keyword.operator
 
 [
@@ -219,14 +229,23 @@
   "unsigned"
   "cover"
   "assume"
-  "disable"
   "automatic"
   "static"
+  "pure"
+  "rand"
+  "randc"
+  "const"
+  "ref"
+  (class_item_qualifier)
   (dpi_function_import_property)
   (dpi_task_import_property)
   "virtual"
   "extern"
 ] @keyword.modifier
+
+; "unique" is also a constraint
+(unique_priority
+  _ @keyword.modifier)
 
 "assert" @keyword.debug
 
@@ -257,9 +276,10 @@
 [
   (integral_number)
   (unbased_unsized_literal)
-  (fixed_point_number)
   (unsigned_number)
 ] @number
+
+(fixed_point_number) @number.float
 
 [
   (net_type)
@@ -269,10 +289,17 @@
   (non_integer_type)
   "string"
   "void"
+  "event"
 ] @type.builtin
 
 (data_type
-  (simple_identifier) @type.builtin)
+  (simple_identifier) @type)
+
+; modport of a virtual interface
+(data_type
+  "."
+  .
+  (simple_identifier) @variable.member)
 
 ; variable
 (list_of_variable_decl_assignments
@@ -280,9 +307,6 @@
     name: (simple_identifier) @variable))
 
 (hierarchical_identifier
-  (simple_identifier) @variable)
-
-(tf_port_item
   (simple_identifier) @variable)
 
 port_name: (simple_identifier) @variable
@@ -294,12 +318,6 @@ port_name: (simple_identifier) @variable
   (simple_identifier) @variable)
 
 (net_lvalue
-  (simple_identifier) @variable)
-
-(sequence_port_item
-  (simple_identifier) @variable)
-
-(property_port_item
   (simple_identifier) @variable)
 
 (net_decl_assignment
@@ -316,12 +334,6 @@ port_name: (simple_identifier) @variable
 (named_port_connection
   port_name: (simple_identifier) @variable.member)
 
-(ordered_port_connection
-  (expression
-    (primary
-      (hierarchical_identifier
-        (simple_identifier) @variable.member))))
-
 (coverage_option
   (simple_identifier) @variable.member)
 
@@ -331,9 +343,21 @@ port_name: (simple_identifier) @variable
     (expression) @variable.builtin
     (#eq? @variable.builtin "this")))
 
-(implicit_class_handle) @variable.builtin
+[
+  (implicit_class_handle)
+  "super"
+] @variable.builtin
 
 ; variable.parameter
+(tf_port_item
+  (simple_identifier) @variable.parameter)
+
+(sequence_port_item
+  (simple_identifier) @variable.parameter)
+
+(property_port_item
+  (simple_identifier) @variable.parameter)
+
 (named_parameter_assignment
   (simple_identifier) @variable.parameter)
 
@@ -356,6 +380,13 @@ port_name: (simple_identifier) @variable
   (array_or_queue_method_name)
   "new"
 ] @function.builtin
+
+[
+  (class_new
+    "new" @keyword.operator)
+  (dynamic_array_new
+    "new" @keyword.operator)
+]
 
 ; declaration
 (task_body_declaration
@@ -385,11 +416,11 @@ port_name: (simple_identifier) @variable
 
 (class_declaration
   .
-  name: (simple_identifier) @constructor)
+  name: (simple_identifier) @type)
 
 (interface_class_declaration
   .
-  name: (simple_identifier) @constructor)
+  name: (simple_identifier) @type)
 
 (covergroup_declaration
   .
@@ -397,7 +428,7 @@ port_name: (simple_identifier) @variable
 
 (package_declaration
   .
-  name: (simple_identifier) @constructor)
+  name: (simple_identifier) @module)
 
 (checker_declaration
   .
@@ -516,11 +547,11 @@ port_name: (simple_identifier) @variable
 (udp_instantiation
   (simple_identifier) @constructor)
 
-(ansi_port_declaration
-  (interface_port_header
-    interface_name: (simple_identifier) @variable
-    modport_name: (simple_identifier) @variable.member)
-  port_name: (simple_identifier) @variable)
+(interface_port_header
+  interface_name: (simple_identifier) @type)
+
+(interface_port_header
+  modport_name: (simple_identifier) @variable.member)
 
 ; bind
 (bind_directive
@@ -540,14 +571,20 @@ port_name: (simple_identifier) @variable
   name: (simple_identifier) @label)
 
 (cover_cross
-  name: (simple_identifier) @module)
+  name: (simple_identifier) @label)
 
 (list_of_cross_items
-  (simple_identifier) @constructor)
+  (simple_identifier) @variable)
 
 ;package
 (package_import_item
-  (simple_identifier) @constructor)
+  .
+  (simple_identifier) @module)
+
+(package_import_item
+  "::"
+  .
+  (simple_identifier) @variable)
 
 ; label
 (seq_block
@@ -566,16 +603,7 @@ c_name: (c_identifier) @function
 
 ; type def
 (class_type
-  (simple_identifier) @constructor)
-
-(class_type
-  (simple_identifier)
   (simple_identifier) @type)
-
-(data_type
-  (class_scope
-    (class_type
-      (simple_identifier) @constructor)))
 
 (task_prototype
   name: (simple_identifier) @function)
@@ -587,10 +615,10 @@ c_name: (c_identifier) @function
   name: (simple_identifier) @type.definition)
 
 (interface_class_type
-  (simple_identifier) @type.definition)
+  (simple_identifier) @type)
 
 (package_scope
-  (simple_identifier) @constructor)
+  (simple_identifier) @module)
 
 (data_declaration
   (type_declaration
@@ -602,10 +630,13 @@ c_name: (c_identifier) @function
 (constraint_declaration
   (simple_identifier) @constructor)
 
+; class or package in front of `::`
 (method_call
   (primary
     (hierarchical_identifier
-      (simple_identifier) @constructor)))
+      (simple_identifier) @constructor))
+  .
+  "::")
 
 (string_literal
   (quoted_string) @string)
@@ -617,17 +648,20 @@ c_name: (c_identifier) @function
 ; directive
 [
   "`define"
+  "`undef"
+  (undefineall_compiler_directive)
+] @keyword.directive.define
+
+[
   "`default_nettype"
   (resetall_compiler_directive)
   "`timescale"
-  "`undef"
-  (undefineall_compiler_directive)
   "`ifdef"
   "`ifndef"
   "`elsif"
   "`endif"
   "`else"
-] @keyword.directive.define
+] @keyword.directive
 
 (include_compiler_directive
   (quoted_string) @string.special.path)
@@ -645,7 +679,7 @@ c_name: (c_identifier) @function
 (text_macro_usage) @keyword.directive
 
 (ifdef_condition
-  (simple_identifier) @keyword.directive)
+  (simple_identifier) @constant.macro)
 
 (undefine_compiler_directive
-  (simple_identifier) @keyword.directive)
+  (simple_identifier) @constant.macro)

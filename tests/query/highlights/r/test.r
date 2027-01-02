@@ -37,7 +37,7 @@ add <- function(a, b = 1, ...) {
 #        ^ @keyword.function
 #               ^ @variable.parameter
 #                  ^ @variable.parameter
-#                         ^ @constant.builtin
+#                         ^ @variable.parameter.builtin
   return(a + b)
 # ^ @keyword.return
 }

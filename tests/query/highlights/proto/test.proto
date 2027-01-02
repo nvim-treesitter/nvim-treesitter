@@ -1,11 +1,11 @@
 syntax = "proto2";
 //       ^^^^^^^^ @string.special
 package sls.asfd.asfd;
-//      ^^^ @variable
+//      ^^^ @module
 //         ^ @punctuation.delimiter
-//          ^^^^ @variable.member
+//          ^^^^ @module
 //              ^ @punctuation.delimiter
-//               ^^^^ @variable.member
+//               ^^^^ @module
 //                   ^ @punctuation.delimiter
 
 import "github.com/gogo/protobuf/gogoproto/gogo.proto";
@@ -30,13 +30,13 @@ message LogContent
 //<- @keyword.type
 {
     required string Key = 1;
-//           ^^^^^^ @type
-//                  ^^^ @property
+//           ^^^^^^ @type.builtin
+//                  ^^^ @variable.member
 //                      ^ @operator
 //                        ^ @number
     required string Value = 2;
-//           ^^^^^^ @type
-//                  ^^^^^ @property
+//           ^^^^^^ @type.builtin
+//                  ^^^^^ @variable.member
     required CustomType Value = 2;
 //  ^^^^^^^^ @keyword.modifier
 //           ^^^^^^^^^^ @type

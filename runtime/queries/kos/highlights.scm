@@ -13,6 +13,9 @@
 
 (property_identifier) @property
 
+(refinement
+  property: (property_identifier) @variable.member)
+
 [
   (string_literal)
   (string_literal_begin)
@@ -51,7 +54,6 @@
 
 [
   "catch"
-  "defer"
   "throw"
   "try"
 ] @keyword.exception
@@ -67,6 +69,7 @@
   (line)
   ;"async"
   "const"
+  "defer"
   "do"
   "extends"
   (fallthrough_statement)
@@ -133,6 +136,12 @@
   "="
   "?"
 ] @operator
+
+((comparison_operator) @keyword.operator
+  (#any-of? @keyword.operator "in" "instanceof" "propertyof"))
+
+((unary_operator) @keyword.operator
+  (#any-of? @keyword.operator "typeof" "delete"))
 
 (conditional_expression
   [

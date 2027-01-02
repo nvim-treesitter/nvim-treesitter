@@ -2,7 +2,7 @@
 
 (null) @constant.builtin
 
-(timestamp) @constant
+(timestamp) @string.special
 
 (closure_variables
   (ident) @variable.parameter)
@@ -33,7 +33,7 @@
 
 (ident) @variable
 
-(noop) @variable.builtin
+(noop) @character.special
 
 (function_call
   (ident) @function.call)
@@ -48,7 +48,7 @@
 (query
   (path
     [
-      (field) @variable
+      (field) @variable.member
       (string) @string
       (index) @number
       "." @punctuation.delimiter

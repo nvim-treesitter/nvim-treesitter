@@ -1,5 +1,5 @@
 module app;
-// <- @keyword.import
+// <- @keyword.type
 //     ^^^ @module
 
 import std.stdio;
@@ -7,7 +7,7 @@ import std.stdio;
 //     ^^^ @module
 
 struct Point
-// <- @keyword
+// <- @keyword.type
 //     ^^^^^ @type
 {
     int x = 1;

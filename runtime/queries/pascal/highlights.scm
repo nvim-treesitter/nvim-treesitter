@@ -9,16 +9,31 @@
   (kVar)
   (kThreadvar)
   (kConst)
-  (kConstref)
   (kResourcestring)
-  (kOut)
-  (kType)
   (kLabel)
-  (kExports)
   (kProperty)
   (kRead)
   (kWrite)
   (kImplements)
+  (kArray)
+  (kFile)
+  (kSet)
+  (kOf)
+  (kHelper)
+  (kInherited)
+  (kGeneric)
+  (kSpecialize)
+  (kReference)
+  (kImplementation)
+  (kInitialization)
+  (kFinalization)
+  (kCase)
+  (kWith)
+  (kGoto)
+] @keyword
+
+[
+  (kType)
   (kClass)
   (kInterface)
   (kObject)
@@ -26,33 +41,27 @@
   (kObjcclass)
   (kObjccategory)
   (kObjcprotocol)
-  (kArray)
-  (kFile)
-  (kString)
-  (kSet)
-  (kOf)
-  (kHelper)
-  (kInherited)
-  (kGeneric)
-  (kSpecialize)
+] @keyword.type
+
+; "interface" section of a unit
+(interface
+  (kInterface) @keyword)
+
+[
   (kFunction)
   (kProcedure)
   (kConstructor)
   (kDestructor)
   (kOperator)
-  (kReference)
-  (kImplementation)
-  (kInitialization)
-  (kFinalization)
+] @keyword.function
+
+[
   (kTry)
   (kExcept)
   (kFinally)
   (kRaise)
   (kOn)
-  (kCase)
-  (kWith)
-  (kGoto)
-] @keyword
+] @keyword.exception
 
 [
   (kFor)
@@ -64,11 +73,25 @@
   (kUntil)
 ] @keyword.repeat
 
+(with
+  (kDo) @keyword)
+
+(exceptionHandler
+  (kDo) @keyword.exception)
+
+; "reference to function"
+(declProcRef
+  (kTo) @keyword)
+
 [
   (kIf)
   (kThen)
   (kElse)
 ] @keyword.conditional
+
+; "case" is also used for variant parts of records
+(case
+  (kCase) @keyword.conditional)
 
 [
   (kPublished)
@@ -83,16 +106,8 @@
 [
   (kPacked)
   (kAbsolute)
-] @keyword.modifier
-
-(kUses) @keyword.import
-
-; -- Attributes
-[
-  (kDefault)
-  (kIndex)
-  (kNodefault)
-  (kStored)
+  (kConstref)
+  (kOut)
   (kStatic)
   (kVirtual)
   (kAbstract)
@@ -103,13 +118,46 @@
   (kReintroduce)
   (kInline)
   (kForward)
+  (kExternal)
+] @keyword.modifier
+
+(declArg
+  [
+    (kVar)
+    (kConst)
+  ] @keyword.modifier)
+
+; class methods, properties, and variables
+[
+  (declProc
+    (kClass) @keyword.modifier)
+  (declProp
+    (kClass) @keyword.modifier)
+  (declVars
+    (kClass) @keyword.modifier)
+  (declConsts
+    (kClass) @keyword.modifier)
+]
+
+[
+  (kUses)
+  (kExports)
+] @keyword.import
+
+(kString) @type.builtin
+
+; -- Attributes
+[
+  (kDefault)
+  (kIndex)
+  (kNodefault)
+  (kStored)
   (kStdcall)
   (kCdecl)
   (kCppdecl)
   (kPascal)
   (kRegister)
   (kMwpascal)
-  (kExternal)
   (kName)
   (kMessage)
   (kDeprecated)
@@ -158,13 +206,12 @@
   ";"
   ","
   ":"
+  (kDot)
   (kEndDot)
 ] @punctuation.delimiter
 
-".." @punctuation.special
-
 [
-  (kDot)
+  ".."
   (kAdd)
   (kSub)
   (kMul)
@@ -183,6 +230,24 @@
   (kAt)
   (kHat)
 ] @operator
+
+[
+  (genericTpl
+    [
+      (kLt)
+      (kGt)
+    ] @punctuation.bracket)
+  (typerefTpl
+    [
+      (kLt)
+      (kGt)
+    ] @punctuation.bracket)
+  (exprTpl
+    [
+      (kLt)
+      (kGt)
+    ] @punctuation.bracket)
+]
 
 [
   (kOr)
@@ -330,7 +395,7 @@
 
 ; -- Template parameters
 (genericArg
-  name: (identifier) @variable.parameter)
+  name: (identifier) @type)
 
 (genericArg
   type: (typeref) @type)
@@ -366,10 +431,9 @@
 (typeref) @type
 
 ; -- Constant usage
-[
-  (caseLabel)
-  (label)
-] @constant
+(caseLabel) @constant
+
+(label) @label
 
 (procAttribute
   (identifier) @constant)
@@ -420,45 +484,45 @@
 ; detect all calls)
 ; foobar
 (exprCall
-  entity: (identifier) @function)
+  entity: (identifier) @function.call)
 
 ; foobar<t>
 (exprCall
   entity: (exprTpl
-    entity: (identifier) @function))
+    entity: (identifier) @function.call))
 
 ; foo.bar
 (exprCall
   entity: (exprDot
-    rhs: (identifier) @function))
+    rhs: (identifier) @function.method.call))
 
 ; foo.bar<t>
 (exprCall
   entity: (exprDot
     rhs: (exprTpl
-      entity: (identifier) @function)))
+      entity: (identifier) @function.method.call)))
 
-(inherited) @function
+(inherited) @function.method.call
 
 ; -- Heuristic for procedure/function calls without parentheses
 ; (If a statement consists only of an identifier, assume it's a procedure)
 ; (This will still not match all procedure calls, and also may produce false
 ; positives in rare cases, but only for nonsensical code)
 (statement
-  (identifier) @function)
+  (identifier) @function.call)
 
 (statement
   (exprDot
-    rhs: (identifier) @function))
+    rhs: (identifier) @function.method.call))
 
 (statement
   (exprTpl
-    entity: (identifier) @function))
+    entity: (identifier) @function.call))
 
 (statement
   (exprDot
     rhs: (exprTpl
-      entity: (identifier) @function)))
+      entity: (identifier) @function.method.call)))
 
 ; -- Break, Continue & Exit
 ; (Not ideal: ideally, there would be a way to check if these special

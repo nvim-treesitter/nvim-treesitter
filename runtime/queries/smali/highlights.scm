@@ -1,21 +1,45 @@
 ; Types
 (class_identifier
-  (identifier) @type)
+  (identifier) @module)
+
+(class_identifier
+  (identifier) @type
+  .
+  ";")
 
 (primitive_type) @type.builtin
 
 ((class_identifier
   .
-  (identifier) @_first @type.builtin
-  (identifier) @type.builtin)
+  (identifier) @_first @module.builtin
+  (identifier) @module.builtin)
   (#any-of? @_first "android" "dalvik" "java" "kotlinx"))
 
 ((class_identifier
   .
-  (identifier) @_first @type.builtin
+  (identifier) @_first
+  (identifier) @type.builtin
   .
-  (identifier) @_second @type.builtin
-  (identifier) @type.builtin)
+  ";")
+  (#any-of? @_first "android" "dalvik" "java" "kotlinx"))
+
+((class_identifier
+  .
+  (identifier) @_first @module.builtin
+  .
+  (identifier) @_second @module.builtin
+  (identifier) @module.builtin)
+  (#eq? @_first "com")
+  (#any-of? @_second "android" "google"))
+
+((class_identifier
+  .
+  (identifier) @_first
+  .
+  (identifier) @_second
+  (identifier) @type.builtin
+  .
+  ";")
   (#eq? @_first "com")
   (#any-of? @_second "android" "google"))
 
@@ -68,12 +92,10 @@
 ((method_identifier) @constructor
   (#any-of? @constructor "<init>" "<clinit>"))
 
-"constructor" @constructor
-
 ; Fields
 (field_identifier) @variable.member
 
-(annotation_key) @variable.member
+(annotation_key) @property
 
 ((field_identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
@@ -110,17 +132,15 @@
 ((opcode) @keyword.exception
   (#lua-match? @keyword.exception "^throw"))
 
-((opcode) @comment
-  (#eq? @comment "nop")) ; haha, anyone get it? ;)
-
 [
   "="
   ".."
 ] @operator
 
 ; Keywords
+".class" @keyword.type
+
 [
-  ".class"
   ".super"
   ".implements"
   ".field"
@@ -133,6 +153,7 @@
   ".end param"
   ".parameter"
   ".end parameter"
+  ".source"
   ".line"
   ".locals"
   ".local"
@@ -150,8 +171,6 @@
   (epilogue_directive)
 ] @keyword
 
-".source" @keyword.import
-
 [
   ".method"
   ".end method"
@@ -168,7 +187,7 @@
 (source_directive
   (string
     "\""
-    _ @string.special.url
+    _ @string.special.path
     "\""))
 
 (escape_sequence) @string.escape
@@ -192,7 +211,10 @@
 ; Misc
 (annotation_visibility) @keyword.modifier
 
-(access_modifier) @keyword.modifier
+[
+  (access_modifier)
+  "constructor"
+] @keyword.modifier
 
 (array_type
   "[" @punctuation.special)
@@ -215,9 +237,6 @@
   "/"
   "->"
 ] @punctuation.delimiter
-
-(line_directive
-  (number) @string.special)
 
 ; Comments
 (comment) @comment @spell

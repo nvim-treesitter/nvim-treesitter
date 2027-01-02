@@ -18,7 +18,7 @@
 
 (term) @constant
 
-(aura) @constant.builtin
+(aura) @type.builtin
 
 (lineComment) @comment @spell
 
@@ -27,6 +27,9 @@
 (date) @string.special
 
 (mold) @string.special.symbol
+
+((mold) @type.builtin
+  (#any-of? @type.builtin "?" "^" "*"))
 
 (specialIndex) @number
 

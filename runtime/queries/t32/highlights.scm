@@ -155,9 +155,10 @@
   subroutine: (identifier) @function.call)
 
 ; Variables, constants and labels
-(macro) @variable.builtin
-
-(symbol) @variable
+[
+  (macro)
+  (symbol)
+] @variable
 
 (argument_list
   (identifier) @constant.builtin)

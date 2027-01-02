@@ -83,6 +83,11 @@
   "undef"
 ] @keyword
 
+; without operand
+(undef_expression
+  .
+  "undef" @constant.builtin .)
+
 (_
   operator: _ @operator)
 
@@ -173,7 +178,7 @@
   name: (bareword) @function)
 
 (method_declaration_statement
-  name: (bareword) @function)
+  name: (bareword) @function.method)
 
 (attribute_name) @attribute
 
@@ -359,7 +364,7 @@
       (autoquoted_bareword)
       (_
         (string_content))
-    ] @variable.member
+    ] @property
     .
     "=>"
     (_))
@@ -368,7 +373,7 @@
       (autoquoted_bareword)
       (_
         (string_content))
-    ] @variable.member
+    ] @property
     .
     "=>"
     (_))

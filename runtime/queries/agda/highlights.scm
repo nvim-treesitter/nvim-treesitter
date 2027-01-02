@@ -19,15 +19,22 @@
   (atom
     (qid) @function))
 
-(field_name) @function
+(field_name) @variable.member
+
+(generalize
+  (signature
+    (field_name) @variable))
 
 [
   (data_name)
   (record_name)
-] @constructor
+] @type
 
 ; Set
-(SetN) @type.builtin
+[
+  (SetN)
+  "Prop"
+] @type.builtin
 
 (expr
   .
@@ -37,7 +44,10 @@
   (#any-of? @boolean "true" "false" "True" "False"))
 
 ; Imports and Module Declarations
-"import" @keyword.import
+[
+  "import"
+  "open"
+] @keyword.import
 
 (module_name) @module
 
@@ -49,14 +59,11 @@
 ; Keywords
 [
   "where"
-  "data"
   "rewrite"
   "postulate"
   "tactic"
-  "Prop"
   "quote"
   "renaming"
-  "open"
   "in"
   "hiding"
   "constructor"
@@ -75,6 +82,7 @@
 ] @keyword.modifier
 
 [
+  "data"
   "record"
   "module"
 ] @keyword.type

@@ -11,7 +11,7 @@
   "black"
   "bgnd"
   "background"
-] @variable.parameter.builtin
+] @constant.builtin
 
 (identifier) @variable
 
@@ -28,12 +28,15 @@
 
 [
   "="
-  ","
-  ":"
   ; datablock heredoc (`$data << EOD`) and the left-shift operator share one
   ; token, so this capture covers both roles
   "<<"
 ] @operator
+
+[
+  ","
+  ":"
+] @punctuation.delimiter
 
 ; open range end — `set xrange [*:*]`, `array A[*]`: a wildcard, not a product
 "*" @character.special
@@ -53,6 +56,9 @@
 ; Commands
 "cmd" @keyword
 
+("cmd" @keyword.repeat
+  (#any-of? @keyword.repeat "break" "continue"))
+
 ; pseudo plot-elements: they fill an element slot but name no data source
 [
   "newhistogram"
@@ -66,7 +72,7 @@
   "inverse"
   "sample"
   "kw_fn"
-] @keyword.function
+] @keyword
 
 "kw_cond" @keyword.conditional
 
@@ -86,14 +92,14 @@
 "flag" @keyword.directive
 
 ; enumerated VALUES / modes (alias "mod")
-"mod" @constant
+"mod" @constant.builtin
 
 ; binary rotate= angle-unit suffixes (rotate=90deg / rotate=0.5 pi);
 ; the attached form 0.5pi folds into the number token instead
 [
   "degrees"
   "pi"
-] @constant
+] @constant.builtin
 
 ; plot/splot ELEMENT modifiers (alias "attr") — @property
 ; (title/notitle/with/using/index/every/axes/smooth in a plot command;
@@ -336,7 +342,7 @@
 ; Macro / datablock identifiers
 (macro) @function.macro
 
-(datablock) @module
+(datablock) @variable
 
 [
   (datablock_start)
@@ -427,10 +433,7 @@
 ; -----------------------------------------------------------------------
 ; Array definitions
 (def_array
-  "array" @keyword.function)
-
-(array
-  (identifier) @function)
+  "array" @keyword)
 
 ; -----------------------------------------------------------------------
 ; Literals

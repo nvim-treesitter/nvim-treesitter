@@ -1,5 +1,5 @@
 -module(test).
-%^^^^^^ @keyword.import
+%^^^^^^ @keyword.type
 %       ^^^^ @module
 -export([add/2]).
 %^^^^^^ @keyword.import
@@ -7,7 +7,7 @@
 %            ^ @number
 
 -define(LIMIT, 10).
-%^^^^^^ @keyword.directive
+%^^^^^^ @keyword.directive.define
 %       ^^^^^ @constant.macro
 %              ^^ @number
 
@@ -16,14 +16,14 @@ add(X, Y) when X > 1.5, is_integer(Y) ->
 %   ^ @variable
 %         ^^^^ @keyword.conditional
 %                  ^^^ @number.float
-%                       ^^^^^^^^^^ @function
+%                       ^^^^^^^^^^ @function.call
     case X of
 %   ^^^^ @keyword.conditional
 %          ^^ @keyword.conditional
         ok -> io:format("~p\n", [Y]);
-%       ^^ @constant
+%       ^^ @string.special.symbol
 %          ^^ @punctuation.delimiter
-%                ^^^^^^ @function
+%                ^^^^^^ @function.call
 %                       ^^^^^^ @string
         true -> ?LIMIT
 %       ^^^^ @boolean

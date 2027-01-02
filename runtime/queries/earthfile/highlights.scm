@@ -14,7 +14,6 @@
   "BUILD"
   "CACHE"
   "CMD"
-  "COMMAND"
   "COPY"
   "DO"
   "ENTRYPOINT"
@@ -22,7 +21,6 @@
   "EXPOSE"
   "FROM DOCKERFILE"
   "FROM"
-  "FUNCTION"
   "GIT CLONE"
   "HEALTHCHECK"
   "HOST"
@@ -45,6 +43,11 @@
   "VOLUME"
   "WORKDIR"
 ] @keyword
+
+[
+  "COMMAND"
+  "FUNCTION"
+] @keyword.function
 
 (healthcheck_command
   "NONE" @constant.builtin)
@@ -102,8 +105,9 @@
 [
   (target_ref)
   (target_artifact)
-  (function_ref)
 ] @function
+
+(function_ref) @function.call
 
 (target
   (identifier) @function)

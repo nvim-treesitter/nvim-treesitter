@@ -22,20 +22,21 @@
 
 (filename) @string.special.path
 
+; Constants
+((symbol) @constant
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+
 ; Functions
 (call_expression
   function: (symbol) @function.call)
 
 ((call_expression
-  function: (symbol) @keyword.directive)
-  (#eq? @keyword.directive "DEFINED"))
-
-((call_expression
   function: (symbol) @function.builtin)
   (#any-of? @function.builtin
     "ABSOLUTE" "ALIAS" "ADDR" "ALIGN" "ALIGNOF" "BASE" "BLOCK" "CHIP" "DATA_SEGMENT_ALIGN"
-    "DATA_SEGMENT_END" "DATA_SEGMENT_RELRO_END" "END" "LENGTH" "LOADADDR" "LOG2CEIL" "MAX" "MIN"
-    "NEXT" "ORIGIN" "SEGMENT_START" "SIZEOF" "BYTE" "FILL" "LONG" "SHORT" "QUAD" "SQUAD" "WORD"))
+    "DATA_SEGMENT_END" "DATA_SEGMENT_RELRO_END" "DEFINED" "END" "LENGTH" "LOADADDR" "LOG2CEIL" "MAX"
+    "MIN" "NEXT" "ORIGIN" "SEGMENT_START" "SIZEOF" "BYTE" "FILL" "LONG" "SHORT" "QUAD" "SQUAD"
+    "WORD"))
 
 [
   "KEEP"
@@ -64,10 +65,6 @@
   "len"
   "l"
 ] @variable.member
-
-; Constants
-((symbol) @constant
-  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
 ; Labels
 (entry_command
@@ -100,8 +97,8 @@
 ] @label
   (#lua-match? @label "^%."))
 
-; Exceptions
-"ASSERT" @keyword.exception
+; Assertions
+"ASSERT" @keyword.debug
 
 [
   "/DISCARD/"

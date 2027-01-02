@@ -41,15 +41,13 @@
   (carg)
   (narg)
   (macro_arg)
-] @variable.builtin
-
-[
-  (control_mnemonic)
   (address_register)
   (data_register)
   (float_register)
   (named_register)
-] @keyword
+] @variable.builtin
+
+(control_mnemonic) @keyword
 
 (repeat
   (control_mnemonic) @keyword.repeat)

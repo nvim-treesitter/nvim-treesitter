@@ -81,7 +81,7 @@ fun name(arg1,
     arg1.prop[arg1](arg1)[void] = true
     # ^ variable
     #   ^ punctuation.delimiter
-    #    ^ property
+    #    ^ variable.member
     #        ^ punctuation.bracket
     #         ^ variable
     #             ^ punctuation.bracket

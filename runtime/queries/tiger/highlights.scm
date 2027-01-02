@@ -1,10 +1,7 @@
-; Built-ins {{{
-((function_call
-  function: (identifier) @function.builtin)
-  (#any-of? @function.builtin
-    "chr" "concat" "exit" "flush" "getchar" "not" "ord" "print" "print_err" "print_int" "size"
-    "strcmp" "streq" "substring"))
+; Fallback for the more specific patterns below
+(identifier) @variable
 
+; Built-ins {{{
 ((type_identifier) @type.builtin
   (#any-of? @type.builtin "int" "string" "Object"))
 
@@ -80,7 +77,13 @@
 ; }}}
 ; Functions and methods {{{
 (function_call
-  function: (identifier) @function)
+  function: (identifier) @function.call)
+
+((function_call
+  function: (identifier) @function.builtin)
+  (#any-of? @function.builtin
+    "chr" "concat" "exit" "flush" "getchar" "not" "ord" "print" "print_err" "print_int" "size"
+    "strcmp" "streq" "substring"))
 
 (function_declaration
   name: (identifier) @function)
@@ -89,7 +92,7 @@
   name: (identifier) @function)
 
 (method_call
-  method: (identifier) @function.method)
+  method: (identifier) @function.method.call)
 
 (method_declaration
   name: (identifier) @function.method)
@@ -119,8 +122,6 @@
 (type_identifier) @type
 
 (field_identifier) @variable.member
-
-(identifier) @variable
 
 ; }}}
 ; vim: sw=2 foldmethod=marker

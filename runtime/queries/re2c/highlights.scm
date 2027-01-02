@@ -40,12 +40,6 @@
   "getstate"
 ] @keyword
 
-[
-  "*"
-  "+"
-  "?"
-] @keyword.repeat
-
 ; Constants
 [
   "ignore"
@@ -62,7 +56,7 @@
   "separator"
 ] @constant.builtin
 
-(linedir) @constant.macro
+(linedir) @keyword.directive
 
 ; Operators
 [
@@ -72,19 +66,24 @@
   "|"
   "\\"
   "^"
+  "*"
+  "+"
+  "?"
 ] @operator
 
+; Wildcards
 [
   "."
   (default)
-  (end_of_input)
-] @constant.macro
-
-(field_expression
-  "." @operator)
+] @character.special
 
 (condition
-  (any) @constant.macro)
+  (any) @character.special)
+
+(end_of_input) @constant.macro
+
+(field_expression
+  "." @punctuation.delimiter)
 
 ; Names
 (name) @type
@@ -137,7 +136,7 @@
   (#offset! @type 0 1 0 -1))
 
 (set_header
-  value: (dstring) @string.special)
+  value: (dstring) @string.special.path)
 
 ; Punctuation
 [

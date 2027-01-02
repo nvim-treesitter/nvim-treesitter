@@ -12,3 +12,7 @@ int main()
   //             ^ @function.call
   return 0;
 }
+
+ns::Foo::Foo() {}
+//  ^^^ @type
+//       ^^^ @constructor

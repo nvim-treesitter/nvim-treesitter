@@ -41,7 +41,7 @@
 
 (selector_expr
   (select_suffix
-    (identifier) @property))
+    (identifier) @variable.member))
 
 (comment) @comment @spell
 
@@ -175,6 +175,9 @@
   "in"
   "is"
 ] @keyword.operator
+
+(as_expr
+  "as" @keyword.operator)
 
 ; second argument is a regex in all regex functions with at least two arguments
 (call_expr

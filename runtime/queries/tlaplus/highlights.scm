@@ -5,7 +5,6 @@
   "ASSUMPTION"
   "AXIOM"
   "BY"
-  "CASE"
   "CHOOSE"
   "CONSTANT"
   "CONSTANTS"
@@ -13,24 +12,17 @@
   "DEF"
   "DEFINE"
   "DEFS"
-  "ELSE"
   "EXCEPT"
-  "EXTENDS"
   "HAVE"
   "HIDE"
-  "IF"
   "IN"
   "INSTANCE"
-  "LAMBDA"
   "LEMMA"
   "LET"
-  "LOCAL"
-  "MODULE"
   "NEW"
   "OBVIOUS"
   "OMITTED"
   "ONLY"
-  "OTHER"
   "PICK"
   "PROOF"
   "PROPOSITION"
@@ -42,7 +34,6 @@
   "SUFFICES"
   "TAKE"
   "TEMPORAL"
-  "THEN"
   "THEOREM"
   "USE"
   "VARIABLE"
@@ -51,17 +42,8 @@
   "WITH"
   "WITNESS"
   (address)
-  (all_map_to)
-  (assign)
-  (case_arrow)
-  (case_box)
-  (def_eq)
   (exists)
   (forall)
-  (gets)
-  (label_as)
-  (maps_to)
-  (set_in)
   (temporal_exists)
   (temporal_forall)
 ] @keyword
@@ -74,10 +56,8 @@
   "call"
   "define"
   "end"
-  "fair"
   "goto"
   "macro"
-  "or"
   "process"
   (pcal_skip)
   "variable"
@@ -89,25 +69,46 @@
 
 "assert" @keyword.debug
 
-"procedure" @keyword.function
+[
+  "LAMBDA"
+  "procedure"
+] @keyword.function
+
+"EXTENDS" @keyword.import
+
+"MODULE" @keyword.type
+
+[
+  "LOCAL"
+  "fair"
+] @keyword.modifier
 
 "await" @keyword.coroutine
 
 (pcal_with
-  "=" @keyword)
+  "=" @operator)
 
 (pcal_process
-  "=" @keyword)
+  "=" @operator)
 
 [
+  "CASE"
+  "ELSE"
+  "IF"
+  "OTHER"
+  "THEN"
   "if"
   "then"
   "else"
   "elsif"
   (pcal_end_if)
   "either"
+  "or"
   (pcal_end_either)
 ] @keyword.conditional
+
+(case_proof_step
+  "CASE" @keyword)
 
 [
   "while"
@@ -115,48 +116,51 @@
   (pcal_end_while)
 ] @keyword.repeat
 
+(pcal_with
+  "do" @keyword)
+
 (pcal_return) @keyword.return
 
 "print" @function.macro
 
 ; Literals
 (binary_number
-  (format) @keyword)
+  (format) @number)
 
 (binary_number
   (value) @number)
 
 (boolean) @boolean
 
-(boolean_set) @type
+(boolean_set) @type.builtin
 
 (hex_number
-  (format) @keyword)
+  (format) @number)
 
 (hex_number
   (value) @number)
 
-(int_number_set) @type
+(int_number_set) @type.builtin
 
 (nat_number) @number
 
-(nat_number_set) @type
+(nat_number_set) @type.builtin
 
 (octal_number
-  (format) @keyword)
+  (format) @number)
 
 (octal_number
   (value) @number)
 
 (real_number) @number.float
 
-(real_number_set) @type
+(real_number_set) @type.builtin
 
 (string) @string
 
 (escape_char) @string.escape
 
-(string_set) @type
+(string_set) @type.builtin
 
 ; Namespaces
 (extends
@@ -190,11 +194,26 @@
 
 (postfix_op_symbol) @operator
 
+[
+  (assign)
+  (def_eq)
+  (gets)
+  (set_in)
+] @operator
+
+[
+  (domain)
+  (enabled)
+  (powerset)
+  (unchanged)
+  (union)
+] @keyword.operator
+
 (function_definition
   name: (identifier) @function)
 
 (module_definition
-  name: (_) @keyword.import)
+  name: (_) @module)
 
 (operator_definition
   name: (_) @function.macro)
@@ -206,7 +225,7 @@
   name: (identifier) @function.macro)
 
 (pcal_proc_decl
-  name: (identifier) @function.macro)
+  name: (identifier) @function)
 
 (pcal_process
   name: (identifier) @function)
@@ -234,13 +253,13 @@
 
 ("."
   .
-  (identifier) @attribute)
+  (identifier) @variable.member)
 
 (record_literal
-  (identifier) @attribute)
+  (identifier) @variable.member)
 
 (set_of_records
-  (identifier) @attribute)
+  (identifier) @variable.member)
 
 (variable_declaration
   (identifier) @variable)
@@ -308,9 +327,15 @@
   ";"
   (bullet_conj)
   (bullet_disj)
-  (prev_func_val)
   (placeholder)
+  (all_map_to)
+  (case_arrow)
+  (case_box)
+  (label_as)
+  (maps_to)
 ] @punctuation.delimiter
+
+(prev_func_val) @variable.builtin
 
 ; Proofs
 (assume_prove

@@ -22,7 +22,7 @@ namespace Test
 
         public string Name { get; set; }
 //             ^^^^^^ @type.builtin
-//                    ^^^^ @property
+//                    ^^^^ @variable.member
 //                           ^^^ @keyword
 
         public async Task<int> Run(string arg, double x = 1.5)
@@ -55,5 +55,10 @@ namespace Test
 //                 ^^^^^ @keyword.coroutine
 //                       ^^^^ @function.method.call
         }
+
+        [System.Obsolete]
+//              ^^^^^^^^ @attribute
+        private System.Collections.Generic.List<int> list;
+//                                         ^^^^ @type
     }
 }

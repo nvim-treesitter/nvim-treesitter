@@ -31,7 +31,7 @@ endtry
 function! s:Foo(a) abort
 " <- @keyword.function
 "           ^^^ @function
-"                  ^^^^^ @keyword
+"                  ^^^^^ @keyword.modifier
 endfunction
 " <- @keyword.function
 

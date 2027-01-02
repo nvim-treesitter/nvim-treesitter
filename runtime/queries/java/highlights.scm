@@ -11,8 +11,6 @@
 (method_invocation
   name: (identifier) @function.method.call)
 
-(super) @function.builtin
-
 ; Parameters
 (formal_parameter
   name: (identifier) @variable.parameter)
@@ -31,7 +29,6 @@
 ; Operators
 [
   "+"
-  ":"
   "++"
   "-"
   "--"
@@ -82,10 +79,13 @@
   name: (identifier) @type)
 
 (constructor_declaration
-  name: (identifier) @type)
+  name: (identifier) @constructor)
 
 (compact_constructor_declaration
-  name: (identifier) @type)
+  name: (identifier) @constructor)
+
+(record_pattern
+  (identifier) @type)
 
 (type_identifier) @type
 
@@ -104,6 +104,31 @@
 ((field_access
   object: (identifier) @type)
   (#lua-match? @type "^[A-Z]"))
+
+; Modules
+(scoped_identifier
+  (identifier) @module)
+
+(package_declaration
+  (identifier) @module)
+
+(module_declaration
+  name: (identifier) @module)
+
+(requires_module_directive
+  module: (identifier) @module)
+
+(exports_module_directive
+  (identifier) @module)
+
+(opens_module_directive
+  (identifier) @module)
+
+; imported field or method
+(import_declaration
+  "static"
+  (scoped_identifier
+    name: (identifier) @variable))
 
 (scoped_identifier
   (identifier) @type
@@ -128,7 +153,10 @@
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
-(this) @variable.builtin
+[
+  (this)
+  (super)
+] @variable.builtin
 
 ; Annotations
 (annotation
@@ -170,12 +198,14 @@
   "default"
   "extends"
   "implements"
-  "instanceof"
   "@interface"
   "permits"
   "to"
   "with"
 ] @keyword
+
+(wildcard
+  (super) @keyword)
 
 "assert" @keyword.debug
 
@@ -209,7 +239,10 @@
 ] @keyword.modifier
 
 (modifiers
-  "synchronized" @keyword.modifier)
+  [
+    "default"
+    "synchronized"
+  ] @keyword.modifier)
 
 [
   "transient"
@@ -221,7 +254,10 @@
   "yield"
 ] @keyword.return
 
-"new" @keyword.operator
+[
+  "instanceof"
+  "new"
+] @keyword.operator
 
 ; Conditionals
 [
@@ -231,12 +267,6 @@
   "case"
   "when"
 ] @keyword.conditional
-
-(ternary_expression
-  [
-    "?"
-    ":"
-  ] @keyword.conditional.ternary)
 
 (wildcard
   "?" @character.special)
@@ -271,9 +301,16 @@
   "."
   "..."
   ","
+  ":"
   "->"
   "::"
 ] @punctuation.delimiter
+
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 [
   "{"
@@ -319,6 +356,12 @@
 
 ; Labels
 (labeled_statement
+  (identifier) @label)
+
+(break_statement
+  (identifier) @label)
+
+(continue_statement
   (identifier) @label)
 
 ; Comments

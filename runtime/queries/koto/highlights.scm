@@ -77,6 +77,15 @@
   "|"
 ] @punctuation.bracket
 
+(interpolation
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
+(import
+  "*" @character.special)
+
 (identifier) @variable
 
 (import_module
@@ -85,15 +94,29 @@
 (import_item
   (identifier) @module)
 
-(export
-  (identifier) @module)
-
 (chain
   (lookup
     (identifier)) @variable.member)
 
 (chain
   start: (identifier) @function.call)
+
+(chain
+  (lookup
+    (identifier) @function.method.call)
+  .
+  (call_args))
+
+; calls without parentheses
+(call
+  .
+  (identifier) @function.call)
+
+(call
+  .
+  (chain
+    (lookup
+      (identifier) @function.method.call) .))
 
 [
   (true)
@@ -125,15 +148,20 @@
   name: (identifier) @variable.member)
 
 (entry_inline
-  key: (identifier) @variable.member)
+  key: (identifier) @property)
 
 (entry_block
-  key: (identifier) @variable.member)
+  key: (identifier) @property)
 
 (self) @variable.builtin
 
 (arg
   (identifier) @variable.parameter)
+
+(arg
+  (map
+    (variable
+      (identifier) @variable.parameter)))
 
 (ellipsis) @variable.parameter
 

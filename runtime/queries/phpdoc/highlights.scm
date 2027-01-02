@@ -24,13 +24,14 @@
   (variable_name) @variable.parameter)
 
 [
-  (primitive_type)
   (named_type)
   (optional_type)
 ] @type
 
+(primitive_type) @type.builtin
+
 (array_type
-  "array" @type)
+  "array" @type.builtin)
 
 (union_type) @nospell
 
@@ -54,7 +55,7 @@
   [
     "<"
     ">"
-  ] @keyword
+  ] @punctuation.bracket
   (#eq? @_tag_name "@author"))
 
 (text) @spell

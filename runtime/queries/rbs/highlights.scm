@@ -21,6 +21,9 @@
   "attr_accessor"
   "end"
   "alias"
+  "include"
+  "extend"
+  "prepend"
 ] @keyword
 
 "use" @keyword.import
@@ -38,15 +41,12 @@
 (interface_decl
   "end" @keyword.type)
 
+(module_decl
+  "end" @keyword.type)
+
 "def" @keyword.function
 
 ; Members of declaration
-[
-  "include"
-  "extend"
-  "prepend"
-] @function.method
-
 (visibility) @keyword.modifier
 
 (comment) @comment @spell
@@ -85,7 +85,7 @@
 ] @variable.member
 
 (alias_member
-  (method_name) @function)
+  (method_name) @function.method)
 
 (class_name
   (constant) @type)
@@ -99,12 +99,19 @@
 (alias_name
   (identifier) @type)
 
-(type_variable) @constant
+(type_alias_decl
+  (alias_name
+    (identifier) @type.definition))
+
+(type_variable) @type
 
 (namespace
   (constant) @module)
 
 (builtin_type) @type.builtin
+
+(builtin_type
+  "class" @type.builtin)
 
 (const_name
   (constant) @constant)
@@ -115,7 +122,7 @@
 [
   (generics_unchecked)
   (generics_variance)
-] @keyword
+] @keyword.modifier
 
 ; Standard Arguments
 (parameter
@@ -161,6 +168,9 @@
   (block_operator)
   (optional_block_operator)
 ] @operator
+
+(use_clause
+  "*" @character.special)
 
 ; Punctuation
 [

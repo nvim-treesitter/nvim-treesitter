@@ -1,8 +1,5 @@
 ; Keywords
-[
-  "@module"
-  "@package"
-] @keyword.import @nospell
+"@module" @keyword.import @nospell
 
 [
   "@class"
@@ -59,6 +56,7 @@
   "@public"
   "@protected"
   "@private"
+  "@package"
   "(exact)"
   "(key)"
 ] @keyword.modifier @nospell
@@ -71,9 +69,9 @@
   "self"
 ] @variable.builtin @nospell
 
-; Macros
+; Type definitions
 (alias_annotation
-  (identifier) @function.macro @nospell)
+  (identifier) @type.definition @nospell)
 
 ; Parameters
 (param_annotation
@@ -186,12 +184,9 @@
 ; Comments
 (comment) @comment @spell
 
+; The first word of a description
 (at_comment
-  (identifier) @type @nospell
-  (_) @comment @spell)
+  (identifier) @comment @nospell)
 
 (class_at_comment
-  (identifier) @type @nospell
-  ("extends"?
-    (identifier)? @type @nospell)
-  (_) @comment @spell)
+  (identifier) @comment @nospell)

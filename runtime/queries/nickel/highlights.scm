@@ -109,6 +109,10 @@
 
 (multstr_end) @string
 
+(annot_atom
+  doc: (static_string
+    (_) @string.documentation))
+
 [
   (interpolation_start)
   (interpolation_end)
@@ -129,14 +133,15 @@
     .
     (record_operand
       (atom
-        (ident))) @function))
+        (ident))) @function.call))
 
 ; application where the head terms is a record field path: foo.bar.function arg1 arg2 arg3
 (applicative
   t1: (applicative
     .
     (record_operand
-      (record_operation_chain)) @function))
+      (record_operation_chain
+        id: (ident) @function.call))))
 
 (str_chunks) @string
 
@@ -148,4 +153,5 @@
     (applicative
       .
       (record_operand
-        (record_operation_chain) @function))))
+        (record_operation_chain
+          id: (ident) @function.call)))))

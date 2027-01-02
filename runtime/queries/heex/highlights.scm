@@ -1,9 +1,7 @@
 ; HEEx delimiters
 [
-  "-->"
   "/>"
   "<!"
-  "<!--"
   "<"
   "</"
   "</:"
@@ -49,7 +47,7 @@
 ; HEEx components are highlighted as modules and function calls
 (component_name
   [
-    (module) @type
+    (module) @module
     (function) @function
     "." @punctuation.delimiter
   ])

@@ -23,7 +23,7 @@ add x y = if x > 1 then x else y
 
 main : IO ()
 main = do
---     ^^ @keyword.operator
+--     ^^ @keyword
   putStrLn "a\n"
 --         ^^^^^ @string
 
@@ -35,6 +35,6 @@ sign x = case x of
 --  ^^ @punctuation.delimiter
 --     ^^^ @character
   _ => let c = 'c' in c
---^ @operator
+--^ @character.special
 --     ^^^ @keyword
 --                 ^^ @keyword

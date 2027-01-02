@@ -21,7 +21,7 @@
   (pointer)
 ] @number
 
-(value) @label
+(value) @constant
 
 (string) @string
 
@@ -32,6 +32,7 @@
   "&&"
   "=="
   "=>"
+  "~"
 ] @operator
 
 ; Punctuation
@@ -39,7 +40,6 @@
   "+++"
   "---"
   "..."
-  "~"
 ] @punctuation.special
 
 [

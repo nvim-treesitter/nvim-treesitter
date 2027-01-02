@@ -67,7 +67,7 @@ fi
 
 for i in {1..10}; do
 #^^ @keyword.repeat
-#      ^^ @keyword.conditional
+#      ^^ @keyword.repeat
 #        ^ @punctuation.bracket
 #         ^ @number
 #          ^^ @operator

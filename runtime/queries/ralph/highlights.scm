@@ -1,11 +1,16 @@
 (type_identifier) @type
 
+(constant_var_def
+  (type_identifier) @constant)
+
+(enum_field
+  (type_identifier) @constant)
+
 (identifier) @variable
 
-[
-  (primitive_type)
-  (alph_token_id)
-] @type.builtin
+(primitive_type) @type.builtin
+
+(alph_token_id) @constant.builtin
 
 (var_declaration) @variable
 
@@ -19,7 +24,8 @@
   (identifier) @variable.parameter)
 
 (struct_constructor_field
-  (identifier) @variable.parameter)
+  .
+  (identifier) @variable.member)
 
 [
   (hex_num)
@@ -34,11 +40,28 @@
   (address)
 ] @constant.builtin
 
-(func_id
-  [
-    (identifier)
-    "!"
-  ] @function)
+(func
+  (func_id
+    [
+      (identifier)
+      "!"
+    ] @function))
+
+(call_expression
+  (func_id
+    [
+      (identifier)
+      "!"
+    ] @function.call))
+
+(call_expression
+  "."
+  .
+  (func_id
+    [
+      (identifier)
+      "!"
+    ] @function.method.call))
 
 (annotation
   [
@@ -47,7 +70,7 @@
   ] @attribute)
 
 (map_def
-  (identifier) @variable.parameter)
+  (identifier) @variable.member)
 
 "fn" @keyword.function
 

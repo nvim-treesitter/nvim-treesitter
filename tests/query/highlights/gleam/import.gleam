@@ -1,7 +1,7 @@
 import gleam/io
 // <- @keyword.import
 //     ^ @module
-//          ^ @operator
+//          ^ @punctuation.delimiter
 //           ^ @module
 
 import cat as kitten
@@ -13,7 +13,7 @@ import cat as kitten
 import animal/cat.{Cat, stroke}
 // <- @keyword.import
 //     ^ @module
-//           ^ @operator
+//           ^ @punctuation.delimiter
 //               ^ @punctuation.delimiter
 //                ^ @punctuation.bracket
 //                 ^^^ @type

@@ -22,7 +22,13 @@
 (environment_var
   name: (identifier) @variable.builtin)
 
-(builtin_var) @constant.builtin
+(builtin_var) @variable.builtin
+
+(builtin_var
+  [
+    "inf"
+    "nil"
+  ] @constant.builtin)
 
 ; Functions
 (function_definition
@@ -59,22 +65,17 @@
 (symbol) @string.special.symbol
 
 ; Conditionals
-[
-  "?"
-  "!?"
-  "??"
-] @keyword.conditional
-
 ((function_call
   name: (_) @keyword.conditional)
-  (#any-of? @keyword.conditional "if" "while" "case" "switch" "try" "protect"))
+  (#any-of? @keyword.conditional "if" "case" "switch"))
 
 ((function_call
   name: (_) @keyword.repeat)
-  (#any-of? @keyword.repeat "for" "forBy"))
+  (#any-of? @keyword.repeat "for" "forBy" "while"))
 
-; Duplication operator
-"!" @keyword.repeat
+((function_call
+  name: (_) @keyword.exception)
+  (#any-of? @keyword.exception "try" "protect"))
 
 ; Operators
 [
@@ -106,6 +107,12 @@
   "++"
   "+/+"
   ".."
+  ; Nil checks
+  "?"
+  "!?"
+  "??"
+  ; Duplication
+  "!"
 ] @operator
 
 ; Keywords

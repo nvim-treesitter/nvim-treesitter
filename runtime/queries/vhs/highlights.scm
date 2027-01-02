@@ -36,7 +36,7 @@
   "WindowBar"
   "WindowBarSize"
   "CursorBlink"
-] @type
+] @property
 
 "@" @operator
 

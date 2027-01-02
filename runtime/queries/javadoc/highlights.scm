@@ -30,7 +30,7 @@
   (identifier) @type)
 
 (method
-  (identifier) @function)
+  (identifier) @function.method)
 
 (member
   (identifier) @variable.member)
@@ -56,12 +56,10 @@
 
 (code) @nospell @markup.raw
 
-[
-  "="
-  ":"
-] @operator
+"=" @operator
 
 [
+  ":"
   "/"
   "."
   ","

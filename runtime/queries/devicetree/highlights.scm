@@ -5,9 +5,7 @@
   (dtsi_include)
 ] @keyword.import
 
-(preproc_def) @constant.macro
-
-(preproc_function_def) @function.macro
+"#define" @keyword.directive.define
 
 [
   (memory_reservation)
@@ -23,6 +21,12 @@
 (integer_literal) @number
 
 (identifier) @variable
+
+(preproc_def
+  name: (identifier) @constant.macro)
+
+(preproc_function_def
+  name: (identifier) @function.macro)
 
 (node
   (identifier) @module)

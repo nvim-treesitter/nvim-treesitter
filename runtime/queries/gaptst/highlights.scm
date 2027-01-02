@@ -3,17 +3,14 @@
 [
   "#@local"
   "#@exec"
-] @keyword
+  "#@if"
+  "#@else"
+  "#@fi"
+] @keyword.directive
 
 [
   "gap> "
   "> "
 ] @keyword.debug
-
-[
-  "#@if"
-  "#@else"
-  "#@fi"
-] @keyword.conditional
 
 (comment) @comment @spell

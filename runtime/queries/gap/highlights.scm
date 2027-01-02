@@ -131,12 +131,12 @@
 ; Keywords
 [
   "atomic"
+  "local"
   (quit_statement)
 ] @keyword
 
 [
   "function"
-  "local"
   "end"
 ] @keyword.function
 
@@ -168,6 +168,12 @@
   (break_statement)
   (continue_statement)
 ] @keyword.repeat
+
+(atomic_statement
+  [
+    "do"
+    "od"
+  ] @keyword)
 
 [
   "if"

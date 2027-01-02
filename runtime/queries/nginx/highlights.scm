@@ -24,6 +24,9 @@
   (constant)
   (level)
   (connection_method)
+] @constant.builtin
+
+[
   (var)
   (condition)
 ] @variable.builtin

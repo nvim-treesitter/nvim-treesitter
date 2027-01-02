@@ -18,6 +18,10 @@
 
 (tag_name) @tag
 
+(namespace_selector
+  (tag_name) @module
+  "|")
+
 (class_name) @type
 
 (id_name) @constant
@@ -27,7 +31,7 @@
   (feature_name)
 ] @property
 
-(function_name) @function
+(function_name) @function.call
 
 [
   "~"

@@ -38,7 +38,7 @@
 
 (future_import_statement
   "from" @keyword.import
-  "__future__" @constant.builtin)
+  "__future__" @module.builtin)
 
 (import_from_statement
   "from" @keyword.import)
@@ -255,7 +255,10 @@
     (python_identifier) @variable.parameter))
 
 ; Literals
-(none) @constant.builtin
+[
+  (none)
+  (ellipsis)
+] @constant.builtin
 
 [
   (true)
@@ -354,7 +357,6 @@
   ";"
   "."
   ","
-  (ellipsis)
   "->"
 ] @punctuation.delimiter
 

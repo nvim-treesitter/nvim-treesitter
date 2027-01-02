@@ -55,23 +55,19 @@
   "filter"
   "workflow"
   "exit"
-  "trap"
   "param"
-  "inlinescript"
 ] @keyword.function
 
 "return" @keyword.return
 
-[
-  "data"
-  (class_attribute)
-] @keyword.modifier
+(class_attribute) @keyword.modifier
 
 [
   "throw"
   "try"
   "catch"
   "finally"
+  "trap"
 ] @keyword.exception
 
 [
@@ -85,17 +81,13 @@
   "begin"
   "process"
   "end"
+  "data"
+  "inlinescript"
 ] @keyword
 
 ; Operators
 ;----------
 [
-  "-and"
-  "-or"
-  "-xor"
-  "-band"
-  "-bor"
-  "-bxor"
   "+"
   "-"
   "/"
@@ -103,8 +95,6 @@
   "%"
   "*"
   ".."
-  "-not"
-  "-bnot"
   "!"
   "&&"
   "||"
@@ -114,10 +104,21 @@
   (pre_decrement_expression)
   (post_increment_expression)
   (post_decrement_expression)
-  (comparison_operator)
   (assignement_operator)
   (background_operator)
 ] @operator
+
+[
+  "-and"
+  "-or"
+  "-xor"
+  "-band"
+  "-bor"
+  "-bxor"
+  "-not"
+  "-bnot"
+  (comparison_operator)
+] @keyword.operator
 
 ; Generic types
 ;--------------
@@ -134,13 +135,16 @@
     "$$" "$?" "$^" "$_" "$args" "$ConsoleFileName" "$EnabledExperimentalFeatures" "$Error" "$Event"
     "$EventArgs" "$EventSubscriber" "$ExecutionContext" "$false" "$foreach" "$HOME" "$Host" "$input"
     "$IsCoreCLR" "$IsLinux" "$IsMacOS" "$IsWindows" "$LASTEXITCODE" "$Matches" "$MyInvocation"
-    "$NestedPromptLevel" "$null" "$PID" "$PROFILE" "$PSBoundParameters" "$PSCmdlet" "$PSCommandPath"
+    "$NestedPromptLevel" "$PID" "$PROFILE" "$PSBoundParameters" "$PSCmdlet" "$PSCommandPath"
     "$PSCulture" "$PSDebugContext" "$PSEdition" "$PSHOME" "$PSItem" "$PSScriptRoot" "$PSSenderInfo"
     "$PSUICulture" "$PSVersionTable" "$PWD" "$Sender" "ShellId" "$StackTrace" "$switch" "$this"
     "$true"))
 
 ((variable) @variable.builtin
   (#lua-match? @variable.builtin "^$env:"))
+
+((variable) @constant.builtin
+  (#eq? @constant.builtin "$null"))
 
 (data_name
   (simple_name) @constant)
@@ -174,14 +178,6 @@
           (string_literal) @string.regexp))))
   (#eq? @_parameter "-regex")
   (#offset! @string.regexp 0 1 0 -1))
-
-; Multiline strings
-;------------------
-([
-  (verbatim_here_string_characters)
-  (expandable_here_string_literal)
-] @markup.raw.block
-  (#offset! @markup.raw.block 0 2 0 -2))
 
 ; Type references and definitions
 ;--------------------------------
@@ -265,7 +261,7 @@
 (command_invokation_operator) @operator
 
 (invokation_expression
-  (member_name) @function.call)
+  (member_name) @function.method.call)
 
 (invokation_expression
   (member_name) @constructor
@@ -315,7 +311,7 @@
 
 (switch_parameter) @variable.parameter.builtin
 
-(command_parameter) @variable.parameter.builtin
+(command_parameter) @variable.parameter
 
 (script_parameter
   (variable) @variable.parameter)

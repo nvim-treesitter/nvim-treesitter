@@ -1,6 +1,6 @@
 (ns test {:clj-kondo/ignore true})
 ; <- @punctuation.bracket
-; ^ @keyword.import
+; ^ @keyword.type
 ;    ^ @module
 
  ; asdf
@@ -16,7 +16,7 @@
  #(+ % %1 %& %a)
 ;^ @punctuation.special
 ;  ^ @function.call
-;    ^ ^^ ^^ @variable.builtin
+;    ^ ^^ ^^ @variable.parameter.builtin
 ;            ^^ @variable
 
  abc#
@@ -35,10 +35,10 @@
 ;^^ ^^ ^^ ^^ @variable.builtin
 
  .method
-;^^^^^^^ @function.method
+;^^^^^^^ @function.method.call
 
 (.method foo)
-;^^^^^^^ @function.method
+;^^^^^^^ @function.method.call
 
 (.-field foo)
 ;^^^^^^^ @variable.member
@@ -47,13 +47,13 @@
 ;^^^^^^^^^^ @variable.member
 
 (Abc/method)
-;^^^^^^^^^^ @function.method
+;^^^^^^^^^^ @function.method.call
 
  Abc
 ;^^^ @type
 
  abc.
-;^^^^ @type
+;^^^^ @constructor
 
  ^abc
 ;^ @punctuation.special
@@ -66,12 +66,12 @@
 ^java.io.File java.io.File.
 ; <- @punctuation.special
 ;^^^^^^^^^^^^ @type
-;             ^^^^ @variable
+;             ^^^^ @constructor
 
 ^java.io.File file.
 ; <- @punctuation.special
 ;^^^^^^^^^^^^ @type
-;             ^^^^ @variable
+;             ^^^^ @constructor
 
 (^java.io.File file)
 ;^ @punctuation.special
@@ -81,7 +81,7 @@
 (^java.io.File .file foo)
 ;^ @punctuation.special
 ; ^^^^^^^^^^^^ @type
-;              ^^^^ @function.method
+;              ^^^^ @function.method.call
 ;                    ^^^@variable
 
 (^java.io.File .-file foo)
@@ -93,7 +93,7 @@
 (^java.io.File Abc/method foo)
 ;^ @punctuation.special
 ; ^^^^^^^^^^^^ @type
-;              ^^^^^^^^^^ @function.method
+;              ^^^^^^^^^^ @function.method.call
 ;                         ^^^ @variable
 
  (defn foo [arg1] (+ arg1 1))

@@ -1,7 +1,8 @@
 (comment) @comment @spell
 
+"source" @keyword.import
+
 [
-  "source"
   "exec"
   "execr"
   "exec-once"

@@ -5,10 +5,9 @@
   "]"
 ] @punctuation.bracket
 
-[
-  ":"
-  "."
-] @character.special
+":" @character.special
+
+"." @punctuation.delimiter
 
 [
   (interpolation)

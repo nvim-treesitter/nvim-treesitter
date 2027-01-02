@@ -15,10 +15,10 @@
   definition: (identifier) @variable.member)
 
 (global_metadata
-  key: (identifier) @variable.member)
+  key: (identifier) @property)
 
 (function_metadata
-  function_name: (identifier) @variable.member)
+  function_name: (identifier) @function)
 
 ; Literals
 (documentation) @string.documentation @spell
@@ -54,7 +54,7 @@
   (double_precision)
   (quad_precision)
   (fixed_point_precision)
-] @attribute
+] @keyword.modifier
 
 ; Functions
 (function_definition
@@ -110,6 +110,7 @@
   (prod)
   (component)
   (library)
+  (mem)
   (vslider_type)
   (hslider_type)
   (nentry_type)
@@ -181,7 +182,6 @@
 [
   (wire)
   (cut)
-  (mem)
   "declare"
   "with"
   "letrec"

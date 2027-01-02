@@ -4,10 +4,10 @@
   (priority) @keyword)
 
 (task
-  (date) @comment)
+  (date) @string.special)
 
 (task
-  (kv) @comment)
+  (kv) @property)
 
 (task
   (project) @string)

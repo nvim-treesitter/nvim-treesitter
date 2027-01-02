@@ -10,7 +10,7 @@
 [
   (octal)
   (hex)
-] @number
+] @string.escape
 
 [
   (modifier)
@@ -30,9 +30,12 @@
 
 [
   ":"
-  "<"
-  ">"
   "\""
 ] @punctuation.delimiter
+
+[
+  "<"
+  ">"
+] @punctuation.bracket
 
 (comment) @comment @spell

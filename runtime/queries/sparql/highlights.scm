@@ -21,10 +21,9 @@
   (namespace)
 ] @module
 
-[
-  "UNDEF"
-  "a"
-] @variable.builtin
+"UNDEF" @constant.builtin
+
+"a" @variable.builtin
 
 [
   "ADD"
@@ -60,7 +59,6 @@
   "MINUS"
   "MOVE"
   "NAMED"
-  "NOT"
   "OFFSET"
   "OPTIONAL"
   "ORDER"
@@ -174,18 +172,17 @@
 
 [
   "IN"
-  ("NOT"
-    "IN")
+  "NOT"
 ] @keyword.operator
 
 (comment) @comment @spell
 
 ; Could this be summarized?
 (select_clause
-  [
-    bound_variable: (var)
-    "*"
-  ] @variable.parameter)
+  bound_variable: (var) @variable.parameter)
+
+(select_clause
+  "*" @character.special)
 
 (bind
   bound_variable: (var) @variable.parameter)
@@ -200,12 +197,12 @@
   [
     "<"
     ">"
-  ] @module)
+  ] @string.special.url) @string.special.url
 
 (lang_tag) @type
 
 (rdf_literal
-  "^^" @type
+  "^^" @punctuation.delimiter
   datatype: (_
     [
       "<"
@@ -227,23 +224,8 @@
   identifier: (prefixed_name
     (namespace) @function))
 
-(base_declaration
-  (iri_reference
-    [
-      "<"
-      ">"
-    ] @variable))
-
-(prefix_declaration
-  (iri_reference
-    [
-      "<"
-      ">"
-    ] @variable))
-
 [
   (var)
   (blank_node_label)
-  (iri_reference)
   (prefixed_name)
 ] @variable

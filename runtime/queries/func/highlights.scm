@@ -1,7 +1,7 @@
 ; Include
 "#include" @keyword.import
 
-(include_path) @string
+(include_path) @string.special.path
 
 ; Preproc
 "#pragma" @keyword.directive
@@ -16,11 +16,10 @@
 ; Keywords
 [
   "asm"
-  "impure"
-  "inline_ref"
-  "method_id"
   "const"
+  "forall"
   "global"
+  (var)
 ] @keyword
 
 "type" @keyword.type
@@ -34,7 +33,6 @@
   "else"
   "elseif"
   "elseifnot"
-  "until"
 ] @keyword.conditional
 
 ; Exceptions
@@ -46,15 +44,17 @@
 ; Repeats
 [
   "do"
-  "forall"
   "repeat"
+  "until"
   "while"
 ] @keyword.repeat
 
 ; Qualifiers
 [
-  (var)
+  "impure"
   "inline"
+  "inline_ref"
+  "method_id"
 ] @keyword.modifier
 
 ; Variables
@@ -69,7 +69,7 @@
   name: (function_name) @function)
 
 (function_application
-  function: (identifier) @function)
+  function: (identifier) @function.call)
 
 (method_call
   method_name: (identifier) @function.method.call)

@@ -37,14 +37,27 @@
   (parameter_modifier)
   (inheritance_modifier)
   (mutation_modifier)
+  "convenience"
+  "indirect"
+  "nonisolated"
   "override"
   "required"
+  "unowned"
+  "weak"
 ] @keyword.modifier
 
 (simple_identifier) @variable
 
 (function_declaration
-  (simple_identifier) @function.method)
+  (simple_identifier) @function)
+
+(class_body
+  (function_declaration
+    (simple_identifier) @function.method))
+
+(enum_class_body
+  (function_declaration
+    (simple_identifier) @function.method))
 
 (protocol_function_declaration
   name: (simple_identifier) @function.method)
@@ -58,45 +71,40 @@
 (parameter
   name: (simple_identifier) @variable.parameter)
 
-(type_parameter
-  (type_identifier) @variable.parameter)
+((parameter
+  (simple_identifier) @variable.parameter.builtin)
+  (#eq? @variable.parameter.builtin "_"))
 
 (inheritance_constraint
   (identifier
-    (simple_identifier) @variable.parameter))
+    (simple_identifier) @type))
 
 (equality_constraint
   (identifier
-    (simple_identifier) @variable.parameter))
+    (simple_identifier) @type))
 
 [
-  "protocol"
   "extension"
-  "indirect"
-  "nonisolated"
-  "convenience"
   "some"
   "any"
-  "weak"
-  "unowned"
   "didSet"
   "willSet"
   "subscript"
   "let"
   "var"
-  (throws)
   (where_keyword)
   (getter_specifier)
   (setter_specifier)
   (modify_specifier)
-  (else)
-  (as_operator)
 ] @keyword
+
+(as_operator) @keyword.operator
 
 [
   "enum"
   "struct"
   "class"
+  "protocol"
   "typealias"
 ] @keyword.type
 
@@ -127,6 +135,25 @@
 (import_declaration
   "import" @keyword.import)
 
+(import_declaration
+  (identifier
+    (simple_identifier) @module))
+
+; the last identifier is not a module in `import struct Foo.Bar`
+(import_declaration
+  [
+    "typealias"
+    "struct"
+    "class"
+    "enum"
+    "protocol"
+    "let"
+    "var"
+    "func"
+  ]
+  (identifier
+    (simple_identifier) @variable .))
+
 (enum_entry
   "case" @keyword)
 
@@ -144,7 +171,7 @@
   ; foo.bar.baz(): highlight the baz()
   (navigation_expression
     (navigation_suffix
-      (simple_identifier) @function.call)))
+      (simple_identifier) @function.method.call)))
 
 (call_expression
   (prefix_expression
@@ -188,17 +215,19 @@
 (if_statement
   "if" @keyword.conditional)
 
+(else) @keyword.conditional
+
 (switch_statement
   "switch" @keyword.conditional)
 
 (switch_entry
-  "case" @keyword)
+  "case" @keyword.conditional)
 
 (switch_entry
   "fallthrough" @keyword)
 
 (switch_entry
-  (default_keyword) @keyword)
+  (default_keyword) @keyword.conditional)
 
 "return" @keyword.return
 
@@ -212,10 +241,18 @@
   (try_operator)
   "do"
   (throw_keyword)
+  (throws)
   (catch_keyword)
 ] @keyword.exception
 
 (statement_label) @label
+
+(control_transfer_statement
+  [
+    "break"
+    "continue"
+  ]
+  (simple_identifier) @label)
 
 ; Comments
 [
@@ -330,6 +367,12 @@
 ] @operator
 
 (type_arguments
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(type_parameters
   [
     "<"
     ">"

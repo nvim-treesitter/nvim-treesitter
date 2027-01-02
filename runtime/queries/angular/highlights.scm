@@ -4,35 +4,34 @@
 
 (style_unit) @variable
 
-(pipe_operator) @operator
+[
+  (pipe_operator)
+  (conditional_operator)
+] @operator
 
 (string) @string
 
 (number) @number
 
 (pipe_call
-  name: (identifier) @function)
-
-(pipe_call
-  arguments: (pipe_arguments
-    (identifier) @variable.parameter))
+  name: (identifier) @function.call)
 
 (structural_directive
   "*" @keyword
   (identifier) @keyword)
 
 (attribute
-  (attribute_name) @variable.member
-  (#lua-match? @variable.member "#.*"))
+  (attribute_name) @variable
+  (#lua-match? @variable "#.*"))
 
 (binding_name
   (identifier) @keyword)
 
 (class_binding
-  [
-    (identifier)
-    (class_name)
-  ] @keyword)
+  (identifier) @tag.attribute)
+
+(class_binding
+  (class_name) @type)
 
 (event_binding
   (binding_name
@@ -51,23 +50,29 @@
   operator: (identifier) @keyword)
 
 (member_expression
-  property: (identifier) @property)
+  property: (identifier) @variable.member)
 
 (call_expression
-  function: (identifier) @function)
+  function: (identifier) @function.call)
+
+(member_expression
+  call: (call_expression
+    function: (identifier) @function.method.call))
 
 (call_expression
   function: ((identifier) @function.builtin
     (#eq? @function.builtin "$any")))
 
 (pair
-  key: ((identifier) @variable.builtin
-    (#eq? @variable.builtin "$implicit")))
+  key: (identifier) @property)
 
 [
   (control_keyword)
   (special_keyword)
 ] @keyword
+
+((special_keyword) @keyword.conditional
+  (#eq? @keyword.conditional "else"))
 
 ((control_keyword) @keyword.repeat
   (#any-of? @keyword.repeat "for" "empty"))
@@ -90,10 +95,7 @@
 ((identifier) @constant.builtin
   (#eq? @constant.builtin "null"))
 
-[
-  (ternary_operator)
-  (conditional_operator)
-] @keyword.conditional.ternary
+(ternary_operator) @keyword.conditional.ternary
 
 [
   "("
@@ -102,7 +104,6 @@
   "]"
   "{"
   "}"
-  "@"
 ] @punctuation.bracket
 
 (two_way_binding
@@ -112,6 +113,7 @@
   ] @punctuation.bracket)
 
 [
+  "@"
   "{{"
   "}}"
 ] @punctuation.special
@@ -138,9 +140,10 @@
 (concatenation_expression
   "+" @operator)
 
-(icu_clause) @keyword.operator
-
-(icu_category) @keyword.conditional
+[
+  (icu_clause)
+  (icu_category)
+] @keyword.conditional
 
 (binary_expression
   [

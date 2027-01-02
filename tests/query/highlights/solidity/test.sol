@@ -181,6 +181,10 @@ contract Ballot {
 contract Another {
   Ballot b = new Ballot(new bytes32[](1));
 //           ^ @keyword.operator
+  function pay(address payable to) public {
+    to.call{value: 1}("");
+//     ^ @function.method.call
+  }
 }
 
 // vim:ft=solidity

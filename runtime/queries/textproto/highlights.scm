@@ -1,6 +1,6 @@
 (string) @string
 
-(field_name) @variable.member
+(field_name) @property
 
 (comment) @comment @spell
 

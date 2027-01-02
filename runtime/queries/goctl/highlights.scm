@@ -48,6 +48,14 @@
 ; Field
 (fieldType) @type.builtin
 
+(fieldType
+  (normalFieldType
+    (referenceId) @type))
+
+(starFieldType
+  (normalFieldType
+    (referenceId) @type))
+
 (fieldName) @variable.member
 
 (anonymousField) @variable.member
@@ -56,16 +64,17 @@
 (handlerValue) @function.method
 
 ; Strings
-(VALUE) @string
-
-(tag) @string.documentation
+[
+  (VALUE)
+  (tag)
+] @string
 
 (PATH) @string.special.path
 
 ; Comments
 (comment) @comment @spell
 
-(key) @variable.member
+(key) @property
 
 (identValue) @string
 

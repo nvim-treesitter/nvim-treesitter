@@ -46,10 +46,10 @@
   name: (substitution) @constant)
 
 (footnote
-  name: (label) @constant)
+  name: (label) @markup.link.label)
 
 (citation
-  name: (label) @constant)
+  name: (label) @markup.link.label)
 
 (target
   name: (name)? @markup.link.label
@@ -63,7 +63,7 @@
 
 ; Field lists
 (field
-  (field_name) @constant)
+  (field_name) @property)
 
 ; Inline markup
 (emphasis) @markup.italic

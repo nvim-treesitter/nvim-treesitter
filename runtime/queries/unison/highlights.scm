@@ -11,6 +11,10 @@
 
 (literal_boolean) @boolean
 
+; Before all patterns for its children (e.g. "forall"), since the pattern for functions in
+; (type_signature) delays these captures until "->", and they are then sorted by pattern
+(term_type) @type
+
 ; Keywords
 [
   "type"
@@ -32,7 +36,7 @@
   "unique"
 ] @keyword.modifier
 
-(type_constructor) @constructor
+(type_constructor) @type
 
 ((doc_block) @comment.documentation @spell
   (#set! priority 90))
@@ -53,7 +57,10 @@
   "cases"
 ] @keyword.conditional
 
-(blank_pattern) @variable.builtin
+(handler
+  "with" @keyword)
+
+(blank_pattern) @character.special
 
 (pattern) @variable
 
@@ -72,13 +79,21 @@
 (type_declaration
   (regular_identifier) @type)
 
+(type_declaration
+  [
+    "="
+    "|"
+  ]
+  .
+  (regular_identifier) @constructor)
+
 (ability_name
   (path)? @module
   (regular_identifier) @type)
 
 (ability_declaration
   (ability_name) @type
-  (type_argument) @variable.parameter)
+  (type_argument) @type)
 
 (constructor
   (constructor_name) @constructor)
@@ -102,13 +117,21 @@
 (type_signature
   term_name: (regular_identifier) @variable)
 
-(term_type) @type
+(type_signature
+  term_name: (regular_identifier) @function
+  (term_type
+    "->"))
 
 (term_definition
   name: (path) @module)
 
 (term_definition
   name: (regular_identifier) @variable)
+
+(term_definition
+  name: (regular_identifier) @function
+  .
+  param: (_))
 
 (term_definition
   param: (regular_identifier) @variable.parameter)

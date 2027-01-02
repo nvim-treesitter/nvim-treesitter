@@ -14,23 +14,35 @@
 
 (operator) @operator
 
+((operator) @keyword.operator
+  (#lua-match? @keyword.operator "^%a"))
+
 (number) @number
 
 (boolean) @boolean
 
 (null) @constant.builtin
 
-(keyword) @keyword
+[
+  (keyword)
+  (attribute)
+  (tag)
+] @keyword
 
-(attribute) @attribute
+((tag) @keyword.import
+  (#any-of? @keyword.import "include" "embed" "import" "from" "extends" "use"))
 
-(tag) @tag
+(import_statement
+  (keyword) @keyword.import)
+
+(from_statement
+  (keyword) @keyword.import)
 
 (conditional) @keyword.conditional
 
 (repeat) @keyword.repeat
 
-(method) @function.method
+(method) @function
 
 (parameter) @variable.parameter
 
@@ -52,14 +64,19 @@
 [
   ","
   "."
+  ":"
 ] @punctuation.delimiter
 
 [
-  "?"
-  ":"
   "="
   "|"
 ] @operator
+
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 (interpolated_string
   [

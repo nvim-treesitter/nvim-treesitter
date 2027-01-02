@@ -5,7 +5,7 @@
 
 (pattern
   (character
-    "." @variable.builtin))
+    "." @character.special))
 
 [
   "["

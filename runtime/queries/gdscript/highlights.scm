@@ -50,7 +50,6 @@
   (name) @type) @keyword
 
 (const_statement
-  "const" @keyword.modifier
   (name) @constant)
 
 (expression_statement
@@ -83,13 +82,12 @@
   (#any-of? @keyword.import "preload" "load"))
 
 ; Properties and Methods
-; We'll use @property since that's the term Godot uses.
-; But, should (source (variable_statement (name))) be @property, too? Since a
+; Should (source (variable_statement (name))) be @variable.member, too? Since a
 ; script file is a class in gdscript.
 (class_definition
   (body
     (variable_statement
-      (name) @property)))
+      (name) @variable.member)))
 
 ; Same question but for methods?
 (class_definition
@@ -101,11 +99,11 @@
   (identifier) @function.method.call)
 
 (attribute_subscript
-  (identifier) @property)
+  (identifier) @variable.member)
 
 (attribute
   (_)
-  (identifier) @property)
+  (identifier) @variable.member)
 
 ; Identifier naming conventions
 ; - Make sure the following query is below the attribute queries so that it
@@ -215,25 +213,28 @@
 
 [
   "pass"
-  "class_name"
+  "const"
   "extends"
   "signal"
   "var"
-  "onready"
   "setget"
+] @keyword
+
+[
+  "export"
+  "onready"
   "remote"
   "master"
   "puppet"
   "remotesync"
   "mastersync"
   "puppetsync"
-] @keyword
-
-"export" @keyword.import
+] @keyword.modifier
 
 [
   "enum"
   "class"
+  "class_name"
 ] @keyword.type
 
 "func" @keyword.function
@@ -254,9 +255,9 @@
 ; - https://github.com/godotengine/godot/blob/10c7cb878a/modules/gdscript/doc_classes/@GDScript.xml
 ; Built-in Annotations
 ((annotation
-  "@" @attribute
-  (identifier) @attribute)
-  (#any-of? @attribute
+  "@" @attribute.builtin
+  (identifier) @attribute.builtin)
+  (#any-of? @attribute.builtin
     ; from modules/gdscript/doc_classes/@GDScript.xml
     "abstract" "export" "export_category" "export_color_no_alpha" "export_custom" "export_dir"
     "export_enum" "export_exp_easing" "export_file" "export_file_path" "export_flags"

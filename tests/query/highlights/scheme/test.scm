@@ -1,5 +1,5 @@
 (import (rnrs))
-;^^^^^^ @keyword
+;^^^^^^ @keyword.import
 ; <- @punctuation.bracket
 
 (define limit 10)
@@ -24,5 +24,5 @@
 ;                    ^^ @boolean
 
 (add 'sym `(a ,b))
-;^^^ @function
+;^^^ @function.call
 ;    ^^^^ @string.special.symbol

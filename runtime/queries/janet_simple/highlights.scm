@@ -71,12 +71,11 @@
     ; special forms
     "quasiquote" "quote" "splice" "unquote" "upscope"
     ; macros
-    "%=" "*=" "++" "+=" "--" "-=" "->" "->>" "-?>" "-?>>" "/=" "as->" "as-macro" "as?->" "catseq"
-    "chr" "comment" "compif" "comptime" "compwhen" "coro" "default" "defdyn" "defer" "delay" "doc"
-    "edefer" "ev/do-thread" "ev/gather" "ev/spawn" "ev/spawn-thread" "ev/with-deadline"
-    "ev/with-lock" "ev/with-rlock" "ev/with-wlock" "ffi/defbind" "ffi/defbind-alias" "fiber-fn"
-    "generate" "juxt" "label" "prompt" "seq" "short-fn" "tabseq" "toggle" "tracev" "with"
-    "with-dyns" "with-env" "with-syms" "with-vars"
+    "->" "->>" "-?>" "-?>>" "as->" "as-macro" "as?->" "catseq" "chr" "comment" "comptime" "coro"
+    "default" "defdyn" "defer" "delay" "doc" "edefer" "ev/do-thread" "ev/gather" "ev/spawn"
+    "ev/spawn-thread" "ev/with-deadline" "ev/with-lock" "ev/with-rlock" "ev/with-wlock"
+    "ffi/defbind" "ffi/defbind-alias" "fiber-fn" "generate" "juxt" "label" "prompt" "seq" "tabseq"
+    "toggle" "tracev" "with" "with-dyns" "with-env" "with-syms" "with-vars"
     ; obsolete builtin macros
     "eachy"))
 
@@ -90,7 +89,6 @@
 ;       (print name))))
 ((sym_lit) @function.builtin
   (#any-of? @function.builtin
-    "%" "*" "+" "-" "/" "<" "<=" "=" ">" ">="
     ; debugging -- start janet with -d and use (debug) to see these
     ".break" ".breakall" ".bytecode" ".clear" ".clearall" ".disasm" ".fiber" ".fn" ".frame"
     ".locals" ".next" ".nextc" ".ppasm" ".signal" ".slot" ".slots" ".source" ".stack" ".step"
@@ -173,13 +171,18 @@
     "tarray/slice" "tarray/swap-bytes" "thread/close" "thread/current" "thread/exit" "thread/new"
     "thread/receive" "thread/send"))
 
+; Operators
+((sym_lit) @operator
+  (#any-of? @operator "%" "*" "+" "-" "/" "<" "<=" "=" ">" ">=" "%=" "*=" "++" "+=" "--" "-=" "/="))
+
 ; Special forms
 ((sym_lit) @keyword.conditional
   (#any-of? @keyword.conditional
-    "case" "cond" "if" "if-let" "if-not" "if-with" "match" "unless" "when" "when-let" "when-with"))
+    "case" "compif" "compwhen" "cond" "if" "if-let" "if-not" "if-with" "match" "unless" "when"
+    "when-let" "when-with"))
 
 ((sym_lit) @keyword.function
-  (#any-of? @keyword.function "defmacro" "defmacro-" "defn" "defn-" "fn" "varfn"))
+  (#any-of? @keyword.function "defmacro" "defmacro-" "defn" "defn-" "fn" "short-fn" "varfn"))
 
 ((sym_lit) @keyword.repeat
   (#any-of? @keyword.repeat

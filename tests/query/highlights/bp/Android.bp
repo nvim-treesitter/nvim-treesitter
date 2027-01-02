@@ -8,11 +8,11 @@ cc_library {
 // <- @function.call
 //         ^ @punctuation.bracket
     name: "libfoo",
-//  ^^^^ @variable.parameter
+//  ^^^^ @property
 //      ^ @punctuation.delimiter
 //        ^^^^^^^^ @string
     enabled: true,
-//  ^^^^^^^ @variable.parameter
+//  ^^^^^^^ @property
 //           ^^^^ @boolean
     min_sdk: 30,
 //           ^^ @number

@@ -12,11 +12,11 @@
   "alias"
   "set"
   "shell"
-  "mod"
 ] @keyword
 
 [
   "import"
+  "mod"
   "export"
 ] @keyword.import
 
@@ -92,11 +92,6 @@
 
 (parameter
   (identifier) @variable.parameter)
-
-(dependency_expression
-  (expression
-    (value
-      (identifier) @variable.parameter)))
 
 ; Fallback highlighting for recipe bodies
 (recipe

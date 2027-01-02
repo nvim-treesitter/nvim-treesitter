@@ -4,15 +4,12 @@
 
 [
   "_:"
-  "<"
-  ">"
   (namespace)
 ] @module
 
-[
-  (iri_reference)
-  (prefixed_name)
-] @variable
+(iri_reference) @string.special.url
+
+(prefixed_name) @variable
 
 (blank_node_label) @variable
 
@@ -53,7 +50,7 @@
 (echar) @string.escape
 
 (rdf_literal
-  "^^" @type
+  "^^" @punctuation.delimiter
   datatype: (_
     [
       "<"

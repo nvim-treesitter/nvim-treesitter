@@ -72,7 +72,7 @@
     "if"
   ] @keyword.conditional)
 
-; Loops/Blocks
+; Loops
 (while_statement
   [
     "while"
@@ -85,13 +85,13 @@
     "end"
   ] @keyword.repeat)
 
+; Keywords
 (begin_statement
   [
     "begin"
     "end"
-  ] @keyword.repeat)
+  ] @keyword)
 
-; Keywords
 "in" @keyword
 
 [

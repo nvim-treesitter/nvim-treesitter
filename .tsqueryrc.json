@@ -15,12 +15,12 @@
       "variable": "various variable names",
       "variable.builtin": "built-in variable names (e.g. `this`)",
       "variable.parameter": "parameters of a function",
-      "variable.parameter.builtin": "special parameters (e.g. `_` as a parameter name, `it`)",
+      "variable.parameter.builtin": "special parameters (e.g. `_` as a parameter name, and implicit ones like `it` in Kotlin or `value` in C# setters)",
       "variable.member": "object and struct fields (declarations and accesses)",
 
       "constant": "constant identifiers",
       "constant.builtin": "built-in constant values (e.g. `nil` / `null` / `undefined`)",
-      "constant.macro": "constants defined by the preprocessor",
+      "constant.macro": "constants defined by the preprocessor (including in conditions, e.g. `#ifdef FOO`)",
 
       "module": "modules or namespaces",
       "module.builtin": "built-in modules or namespaces",
@@ -36,13 +36,13 @@
       "string.special.path": "filenames",
 
       "character": "character literals",
-      "character.special": "special characters (e.g. wildcards, including `_` in patterns)",
+      "character.special": "special characters (e.g. wildcards, including `_` in patterns and `*` in imports)",
 
       "boolean": "boolean literals",
       "number": "numeric literals",
       "number.float": "floating-point number literals",
 
-      "type": "type or class definitions and annotations",
+      "type": "type or class definitions and annotations, including type parameters (e.g. `T` in `Foo<T>`)",
       "type.builtin": "built-in types",
       "type.definition": "identifiers in type definitions (e.g. `typedef <type> <identifier>` in C)",
 
@@ -75,7 +75,7 @@
       "keyword.conditional": "keywords related to conditionals (e.g. `if` / `else`, `switch` / `case` / `default`)",
       "keyword.conditional.ternary": "ternary operator (e.g. `?` / `:`)",
       "keyword.directive": "various preprocessor directives & shebangs",
-      "keyword.directive.define": "preprocessor definition directives",
+      "keyword.directive.define": "preprocessor definition directives (e.g. `#define` / `#undef`)",
 
       "punctuation.delimiter": "delimiters (e.g. `;` / `.` / `,`, including `?.`, `::` as path separator, and arrows that separate syntax, e.g. `->` for return types)",
       "punctuation.bracket": "brackets (e.g. `()` / `{}` / `[]`)",

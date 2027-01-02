@@ -24,6 +24,6 @@ in
   /*     ^ @variable.member */
 
   object.meth()
-  /*     ^ @function.method */
+  /*     ^ @function.method.call */
 end
 /* vim: set ft=tiger: */

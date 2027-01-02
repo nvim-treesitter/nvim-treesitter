@@ -8,6 +8,9 @@
   "new"
 ] @keyword.operator
 
+(namespace_use_clause
+  "as" @keyword.import)
+
 [
   "fn"
   "function"
@@ -53,6 +56,9 @@
   "static"
 ] @keyword.modifier
 
+(const_declaration
+  "const" @keyword)
+
 [
   "return"
   "exit"
@@ -70,6 +76,9 @@
   "switch"
   "match"
 ] @keyword.conditional
+
+(enum_case
+  "case" @keyword)
 
 [
   "break"
@@ -98,6 +107,9 @@
   "use"
 ] @keyword.import
 
+(anonymous_function_use_clause
+  "use" @keyword)
+
 [
   ","
   ";"
@@ -112,6 +124,9 @@
 [
   (php_tag)
   (php_end_tag)
+] @punctuation.special
+
+[
   "("
   ")"
   "["
@@ -120,6 +135,24 @@
   "}"
   "#["
 ] @punctuation.bracket
+
+(encapsed_string
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
+(heredoc_body
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
+(shell_command_expression
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
 
 [
   "="
@@ -351,7 +384,7 @@
   ])
 
 (scoped_call_expression
-  name: (name) @function.call)
+  name: (name) @function.method.call)
 
 (member_call_expression
   name: (name) @function.method.call)
@@ -360,7 +393,7 @@
   name: (name) @function)
 
 (nullsafe_member_call_expression
-  name: (name) @function.method)
+  name: (name) @function.method.call)
 
 (use_instead_of_clause
   (class_constant_access_expression
@@ -400,7 +433,7 @@
 
 ; Member
 (property_element
-  (variable_name) @property)
+  (variable_name) @variable.member)
 
 (member_access_expression
   name: (variable_name
@@ -481,10 +514,10 @@
 (named_label_statement) @label
 
 (property_hook
-  (name) @label)
+  (name) @keyword)
 
 (visibility_modifier
-  (operation) @label)
+  (operation) @keyword.modifier)
 
 [
   (argument_placeholder)

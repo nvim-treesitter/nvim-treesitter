@@ -34,45 +34,29 @@
     "none"
   ] @keyword)
 
-; Attributes
-[
-  (none)
-  "implicit"
-  "intent"
-] @attribute
-
-(implicit_statement
-  "type" @attribute)
-
 ; Keywords
 [
   "attributes"
   "associate"
   "block"
-  "classis"
+  "call"
+  "common"
   "contains"
+  "continue"
+  "data"
   "default"
-  "dimension"
   "endassociate"
-  "endselect"
   "enumerator"
   "equivalence"
   "extends"
   "goto"
-  "intrinsic"
-  "non_intrinsic"
+  "implicit"
   "namelist"
-  "parameter"
   "quiet"
   "rank"
-  "save"
-  "selectcase"
-  "selectrank"
-  "selecttype"
   "sequence"
   "stop"
-  "target"
-  "typeis"
+  (none)
 ] @keyword
 
 [
@@ -89,7 +73,8 @@
   "endinterface"
 ] @keyword.type
 
-(default) @keyword
+(implicit_statement
+  "type" @keyword)
 
 ; Types
 (type_name) @type
@@ -101,11 +86,12 @@
   "abstract"
   "allocatable"
   "automatic"
+  "bind"
   "constant"
   "contiguous"
-  "data"
   "deferred"
   "device"
+  "dimension"
   "external"
   "family"
   "final"
@@ -114,12 +100,16 @@
   "grid_global"
   "host"
   "initial"
+  "intent"
+  "intrinsic"
   "local"
   "local_init"
   "managed"
   "nopass"
+  "non_intrinsic"
   "non_overridable"
   "optional"
+  "parameter"
   "pass"
   "pinned"
   "pointer"
@@ -127,8 +117,10 @@
   "property"
   "protected"
   "public"
+  "save"
   "shared"
   "static"
+  "target"
   "texture"
   "value"
   "volatile"
@@ -136,7 +128,6 @@
 ] @keyword.modifier
 
 [
-  "common"
   "in"
   "inout"
   "out"
@@ -149,7 +140,6 @@
 ] @label
 
 [
-  "call"
   "endfunction"
   "endprogram"
   "endprocedure"
@@ -188,9 +178,7 @@
   (identifier) @function.call)
 
 [
-  "character"
   "close"
-  "bind"
   "format"
   "open"
   "print"
@@ -203,15 +191,29 @@
 
 ; Conditionals
 [
+  "classis"
   "else"
   "elseif"
   "elsewhere"
   "endif"
+  "endselect"
   "endwhere"
   "if"
+  "selectcase"
+  "selectrank"
+  "selecttype"
   "then"
+  "typeis"
   "where"
+  (default)
 ] @keyword.conditional
+
+; "rank" is also an attribute in declarations
+(select_rank_statement
+  "rank" @keyword.conditional)
+
+(rank_statement
+  "rank" @keyword.conditional)
 
 ; Repeats
 [
@@ -221,7 +223,6 @@
   "endforall"
   "forall"
   "while"
-  "continue"
   "cycle"
   "exit"
 ] @keyword.repeat
@@ -237,8 +238,6 @@
   (end_coarray_critical_statement
     "end" @keyword)
   (end_coarray_team_statement
-    "end" @keyword)
-  (end_select_statement
     "end" @keyword)
 ]
 
@@ -270,6 +269,8 @@
 
 [
   (end_if_statement
+    "end" @keyword.conditional)
+  (end_select_statement
     "end" @keyword.conditional)
   (end_where_statement
     "end" @keyword.conditional)

@@ -2,7 +2,10 @@
 (identifier) @variable
 
 ; Includes
-"include" @keyword.import
+[
+  "include"
+  "require"
+] @keyword.import
 
 (include_statement
   (identifier) @type)
@@ -11,12 +14,18 @@
   (class_identifier
     (identifier) @type .))
 
+(require_statement
+  (identifier) @type)
+
+(require_statement
+  (class_identifier
+    (identifier) @type .))
+
 ; Keywords
 [
   "inherits"
   "node"
   "tag"
-  "require"
 ] @keyword
 
 [
@@ -42,11 +51,16 @@
 
 ; Attributes
 (attribute
-  name: (identifier) @attribute)
+  name: (identifier) @property)
 
 (attribute
   name: (variable
-    (identifier) @attribute))
+    (identifier) @property))
+
+(selector
+  (attribute
+    name: (identifier) @keyword.conditional
+    (#eq? @keyword.conditional "default")))
 
 ; Parameters
 (lambda
@@ -57,9 +71,6 @@
   (variable
     (identifier) @variable.parameter))
 
-(function_call
-  (identifier) @variable.parameter)
-
 (iterator_statement
   (variable) @variable.parameter)
 
@@ -69,9 +80,19 @@
   .
   (identifier) @function)
 
+(function_declaration
+  "function"
+  .
+  (class_identifier
+    (identifier) @function .))
+
 (function_call
   (identifier) @function.call
   "(")
+
+(function_call
+  (class_identifier
+    (identifier) @function.call .))
 
 (defined_resource_type
   "define"
@@ -79,16 +100,6 @@
   (identifier) @function)
 
 ; Methods
-(function_declaration
-  "function"
-  .
-  (class_identifier
-    (identifier) @function.method .))
-
-(function_call
-  (class_identifier
-    (identifier) @function.method.call .))
-
 (defined_resource_type
   "define"
   .
@@ -232,7 +243,7 @@
 [
   (undef)
   (default)
-] @variable.builtin
+] @constant.builtin
 
 ; Comments
 (comment) @comment @spell

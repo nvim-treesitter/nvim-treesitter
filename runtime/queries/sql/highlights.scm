@@ -10,8 +10,9 @@
   (keyword_gin)
   (keyword_brin)
   (keyword_array)
-  (keyword_object_id)
 ] @function.call
+
+(keyword_object_id) @function.builtin
 
 ((object_reference
   name: (identifier) @type) @_obj_ref
@@ -59,32 +60,10 @@
 [
   (keyword_asc)
   (keyword_desc)
-  (keyword_terminated)
-  (keyword_escaped)
-  (keyword_unsigned)
   (keyword_nulls)
   (keyword_last)
-  (keyword_delimited)
-  (keyword_replication)
-  (keyword_auto_increment)
-  (keyword_identity)
-  (keyword_default)
-  (keyword_collate)
-  (keyword_concurrently)
-  (keyword_engine)
-  (keyword_always)
-  (keyword_generated)
-  (keyword_preceding)
-  (keyword_following)
   (keyword_first)
   (keyword_current_timestamp)
-  (keyword_immutable)
-  (keyword_atomic)
-  (keyword_parallel)
-  (keyword_leakproof)
-  (keyword_safe)
-  (keyword_cost)
-  (keyword_strict)
 ] @attribute
 
 [
@@ -103,6 +82,18 @@
   (keyword_jsonfile)
   (keyword_sequencefile)
   (keyword_volatile)
+  (keyword_unsigned)
+  (keyword_auto_increment)
+  (keyword_concurrently)
+  (keyword_immutable)
+  (keyword_atomic)
+  (keyword_parallel)
+  (keyword_leakproof)
+  (keyword_safe)
+  (keyword_strict)
+  (keyword_out)
+  (keyword_inout)
+  (keyword_variadic)
 ] @keyword.modifier
 
 [
@@ -171,9 +162,7 @@
   (keyword_add)
   (keyword_view)
   (keyword_end)
-  (keyword_is)
   (keyword_using)
-  (keyword_between)
   (keyword_window)
   (keyword_no)
   (keyword_data)
@@ -192,8 +181,6 @@
   (keyword_rollback)
   (keyword_transaction)
   (keyword_only)
-  (keyword_like)
-  (keyword_similar)
   (keyword_over)
   (keyword_change)
   (keyword_modify)
@@ -233,18 +220,9 @@
   (keyword_conflict)
   (keyword_declare)
   (keyword_filter)
-  (keyword_function)
   (keyword_input)
-  (keyword_name)
-  (keyword_oid)
   (keyword_oids)
-  (keyword_precision)
-  (keyword_regclass)
-  (keyword_regnamespace)
-  (keyword_regproc)
-  (keyword_regtype)
   (keyword_restricted)
-  (keyword_return)
   (keyword_returns)
   (keyword_separator)
   (keyword_setof)
@@ -280,9 +258,6 @@
   (keyword_security)
   (keyword_extension)
   (keyword_version)
-  (keyword_out)
-  (keyword_inout)
-  (keyword_variadic)
   (keyword_ordinality)
   (keyword_session)
   (keyword_isolation)
@@ -313,7 +288,6 @@
   (keyword_referencing)
   (keyword_statement)
   (keyword_execute)
-  (keyword_procedure)
   (keyword_copy)
   (keyword_delimiter)
   (keyword_encoding)
@@ -333,9 +307,35 @@
   (keyword_storage)
   (keyword_compression)
   (keyword_duplicate)
+  (keyword_terminated)
+  (keyword_escaped)
+  (keyword_delimited)
+  (keyword_replication)
+  (keyword_identity)
+  (keyword_default)
+  (keyword_collate)
+  (keyword_engine)
+  (keyword_always)
+  (keyword_generated)
+  (keyword_preceding)
+  (keyword_following)
+  (keyword_cost)
+  (keyword_by)
+  (keyword_on)
+  (keyword_do)
 ] @keyword
 
 (keyword_while) @keyword.repeat
+
+(keyword_return) @keyword.return
+
+[
+  (keyword_function)
+  (keyword_procedure)
+] @keyword.function
+
+(create_type
+  (keyword_type) @keyword.type)
 
 [
   (keyword_restrict)
@@ -365,7 +365,6 @@
 
 [
   (keyword_int)
-  (keyword_null)
   (keyword_boolean)
   (keyword_binary)
   (keyword_varbinary)
@@ -414,20 +413,41 @@
   (keyword_box2d)
   (keyword_box3d)
   (keyword_interval)
+  (keyword_name)
+  (keyword_oid)
+  (keyword_precision)
+  (keyword_regclass)
+  (keyword_regnamespace)
+  (keyword_regproc)
+  (keyword_regtype)
 ] @type.builtin
+
+; `ENUM` in a column type stays a built-in type
+(create_type
+  (keyword_enum) @keyword.type)
+
+(keyword_null) @constant.builtin
 
 [
   (keyword_in)
   (keyword_and)
   (keyword_or)
   (keyword_not)
-  (keyword_by)
-  (keyword_on)
-  (keyword_do)
+  (keyword_is)
+  (keyword_between)
+  (keyword_like)
+  (keyword_similar)
   (keyword_union)
   (keyword_except)
   (keyword_intersect)
 ] @keyword.operator
+
+; Parts of clauses, not operators
+(window_frame
+  (keyword_between) @keyword)
+
+(comment_statement
+  (keyword_is) @keyword)
 
 [
   "+"
@@ -447,6 +467,9 @@
   (op_other)
   (op_unary_other)
 ] @operator
+
+(all_fields
+  "*" @character.special)
 
 [
   "("

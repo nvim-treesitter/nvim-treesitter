@@ -10,7 +10,13 @@
 (statement_keyword) @keyword
 
 (statement_keyword
-  "import") @keyword.import
+  [
+    "import"
+    "include"
+  ]) @keyword.import
+
+(statement_keyword
+  "typedef") @keyword.type
 
 (extension_keyword) @function
 
@@ -21,7 +27,7 @@
 
 (boolean) @boolean
 
-(date) @number
+(date) @string.special
 
 (range
   (_
@@ -39,7 +45,7 @@
 
 (yang_version) @constant.builtin
 
-(identifier) @variable
+(identifier) @module
 
 (node_identifier) @variable
 

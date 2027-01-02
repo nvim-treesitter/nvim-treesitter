@@ -24,6 +24,10 @@
 ((identifier) @comment
   (#lua-match? @comment "^_"))
 
+; Wildcard
+((identifier) @character.special
+  (#eq? @character.special "_"))
+
 ; Comments
 (comment) @comment @spell
 
@@ -78,16 +82,19 @@
 (binary_operator
   operator: _ @operator)
 
+(binary_operator
+  operator: "=>" @punctuation.delimiter)
+
 ; Pipe Operator
 (binary_operator
   operator: "|>"
-  right: (identifier) @function)
+  right: (identifier) @function.call)
 
 (dot
-  operator: _ @operator)
+  operator: _ @punctuation.delimiter)
 
 (stab_clause
-  operator: _ @operator)
+  operator: _ @punctuation.delimiter)
 
 ; Local Function Calls
 (call
@@ -97,7 +104,7 @@
 (call
   target: (dot
     left: [
-      (atom) @type
+      (atom) @module
       (_)
     ]
     right: (identifier) @function.call)
@@ -108,7 +115,7 @@
   target: ((identifier) @keyword.function
     (#any-of? @keyword.function
       "def" "defdelegate" "defexception" "defguard" "defguardp" "defimpl" "defmacro" "defmacrop"
-      "defmodule" "defn" "defnp" "defoverridable" "defp" "defprotocol" "defstruct"))
+      "defn" "defnp" "defoverridable" "defp"))
   (arguments
     [
       (call
@@ -120,12 +127,30 @@
         operator: "when")
     ])?)
 
+(call
+  target: ((identifier) @keyword.type
+    (#any-of? @keyword.type "defmodule" "defprotocol" "defstruct")))
+
 ; Kernel Keywords & Special Forms
 (call
   target: ((identifier) @keyword
-    (#any-of? @keyword
-      "alias" "case" "catch" "cond" "else" "for" "if" "import" "quote" "raise" "receive" "require"
-      "reraise" "super" "throw" "try" "unless" "unquote" "unquote_splicing" "use" "with")))
+    (#any-of? @keyword "else" "quote" "receive" "super" "unquote" "unquote_splicing" "with")))
+
+(call
+  target: ((identifier) @keyword.import
+    (#any-of? @keyword.import "alias" "import" "require" "use")))
+
+(call
+  target: ((identifier) @keyword.conditional
+    (#any-of? @keyword.conditional "case" "cond" "if" "unless")))
+
+(call
+  target: ((identifier) @keyword.repeat
+    (#eq? @keyword.repeat "for")))
+
+(call
+  target: ((identifier) @keyword.exception
+    (#any-of? @keyword.exception "catch" "raise" "reraise" "throw" "try")))
 
 ; Special Constants
 ((identifier) @constant.builtin
@@ -136,9 +161,17 @@
   "after"
   "do"
   "end"
+] @keyword
+
+[
   "when"
   "else"
-] @keyword
+] @keyword.conditional
+
+; Constraints of type variables in `@spec`
+(binary_operator
+  operator: "when" @keyword
+  right: (keywords))
 
 [
   "catch"
@@ -159,19 +192,21 @@
 ; Capture Operator
 (unary_operator
   operator: "&"
-  operand: [
-    (integer) @operator
-    (binary_operator
-      left: [
-        (call
-          target: (dot
-            left: (_)
-            right: (identifier) @function))
-        (identifier) @function
-      ]
-      operator: "/"
-      right: (integer) @operator)
-  ])
+  operand: (binary_operator
+    left: [
+      (call
+        target: (dot
+          left: (_)
+          right: (identifier) @function))
+      (identifier) @function
+    ]
+    operator: "/"
+    right: (integer) @operator))
+
+; Capture Argument (e.g. `&1`)
+(unary_operator
+  operator: "&" @variable.parameter.builtin
+  operand: (integer) @variable.parameter.builtin)
 
 ; Non-String Sigils
 (sigil
@@ -209,13 +244,13 @@
       (#any-of? @_identifier "moduledoc" "typedoc" "shortdoc" "doc")) @comment.documentation
     (arguments
       [
-        (string)
+        (string) @string.documentation
         (boolean)
-        (charlist)
+        (charlist) @string.documentation
         (sigil
-          "~" @comment.documentation
-          (sigil_name) @comment.documentation
-          quoted_start: _ @comment.documentation
-          (quoted_content) @comment.documentation
-          quoted_end: _ @comment.documentation)
-      ] @comment.documentation))) @comment.documentation
+          "~" @string.documentation
+          (sigil_name) @string.documentation
+          quoted_start: _ @string.documentation
+          (quoted_content) @string.documentation
+          quoted_end: _ @string.documentation) @string.documentation
+      ]))) @comment.documentation

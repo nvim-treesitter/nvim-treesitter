@@ -84,7 +84,8 @@
 (attribute
   (identifier) @constant)
 
-"~" @constant.builtin
+(ignored_argument
+  "~" @character.special)
 
 ; Fields/Properties
 (field_expression
@@ -105,15 +106,27 @@
 (class_definition
   name: (identifier) @type)
 
+(superclasses
+  (property_name
+    "."
+    .
+    (identifier) @type .))
+
+(superclass
+  "."
+  .
+  (identifier) @type .)
+
 (attributes
   (identifier) @constant)
 
-(enum
-  .
-  (identifier) @type)
-
 ((identifier) @type
   (#lua-match? @type "^_*[A-Z][a-zA-Z0-9_]+$"))
+
+; After the pattern for types, since enum members can have the same case
+(enum
+  .
+  (identifier) @constant)
 
 ; Functions
 ; A capture followed by an optional node keeps the match pending (and all later captures
@@ -130,6 +143,14 @@
 
 (function_signature
   name: (identifier) @function)
+
+(methods
+  (function_definition
+    name: (identifier) @function.method))
+
+(methods
+  (function_signature
+    name: (identifier) @function.method))
 
 (function_call
   name: (identifier) @function.call)
@@ -197,6 +218,9 @@
   "||"
   ":"
 ] @operator
+
+(not_operator
+  "~" @operator)
 
 ; Literals
 (string) @string

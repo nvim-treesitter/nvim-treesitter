@@ -3,9 +3,9 @@
   "clone"
   "extends"
   "rawcall"
-  "resume"
   "var"
   "const"
+  "local"
 ] @keyword
 
 [
@@ -26,6 +26,8 @@
   "return"
   "yield"
 ] @keyword.return
+
+"resume" @keyword.coroutine
 
 ((global_variable
   "::"
@@ -57,9 +59,6 @@
   "catch"
   "throw"
 ] @keyword.exception
-
-; Storageclasses
-"local" @keyword.modifier
 
 ; Qualifiers
 "static" @keyword.modifier
@@ -96,7 +95,7 @@
 
 ((table_slot
   .
-  (identifier) @variable.member
+  (identifier) @property
   .
   [
     "="
@@ -147,7 +146,7 @@
   function: (deref_expression
     "."
     .
-    (identifier) @function.call))
+    (identifier) @function.method.call))
 
 (call_expression
   (global_variable
@@ -278,12 +277,10 @@
   ","
   ";"
   ":"
+  "::"
 ] @punctuation.delimiter
 
-[
-  "::"
-  "..."
-] @punctuation.special
+"..." @punctuation.special
 
 ; Ternaries
 (ternary_expression
@@ -291,9 +288,10 @@
   ":" @keyword.conditional.ternary)
 
 ; Literals
-(string) @string
-
-(verbatim_string) @string.special
+[
+  (string)
+  (verbatim_string)
+] @string
 
 (char) @character
 

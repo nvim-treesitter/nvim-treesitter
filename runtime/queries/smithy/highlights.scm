@@ -26,14 +26,15 @@
 
 ; Fields (Members)
 ; (field) @variable.member
-(key_identifier) @variable.member
-
 (shape_member
   (field) @variable.member)
 
-(operation_field) @variable.member
-
-(operation_error_field) @variable.member
+; Keys
+[
+  (key_identifier)
+  (operation_field)
+  (operation_error_field)
+] @property
 
 ; Constants
 (enum_member
@@ -42,10 +43,24 @@
 ; Types
 (identifier) @type
 
+(shape_member_elided
+  (identifier) @variable.member)
+
+(shape_id_member
+  (identifier) @variable.member)
+
+(operation_member
+  (identifier) @property)
+
+(metadata_statement
+  (identifier) @property)
+
 (structure_resource
   (shape_id) @type)
 
 ; Attributes
+"@" @attribute
+
 (mixins
   (shape_id) @attribute)
 
@@ -55,7 +70,6 @@
 
 ; Operators
 [
-  "@"
   "-"
   "="
   ":="

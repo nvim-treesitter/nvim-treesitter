@@ -12,8 +12,6 @@
 
 (attribute_exclamation_mark) @attribute
 
-(con_unit) @string.special.symbol ; unit, as in ()
-
 (comment) @comment @spell
 
 ; ----------------------------------------------------------------------------
@@ -29,10 +27,13 @@
 
 ; ----------------------------------------------------------------------------
 ; Functions and variables
-(variable) @variable
+(variable) @variable.member ; field names
 
 ; ----------------------------------------------------------------------------
 ; Types
-(type) @type
+[
+  (type)
+  (con_unit) ; unit, as in ()
+] @type
 
 (constructor) @constructor

@@ -8,7 +8,7 @@
 ((tag_name) @constructor
   (#lua-match? @constructor "^%u"))
 
-(attribute_name) @attribute
+(attribute_name) @tag.attribute
 
 (string_literal) @string
 
@@ -18,26 +18,65 @@
 
 (concat_statement) @string
 
+; === Identifiers ===
+(identifier) @variable
+
 ; === Block Statements ===
-; Highlight the brackets
-(block_statement_start) @tag.delimiter
-
-(block_statement_end) @tag.delimiter
-
-; Highlight `if`/`each`/`let`
+; Blocks are components unless they are one of the builtin helpers below
 (block_statement_start
-  path: (identifier) @keyword.conditional)
+  path: (identifier) @function.call)
 
 (block_statement_end
-  path: (identifier) @keyword.conditional)
+  path: (identifier) @function.call)
+
+([
+  (block_statement_start
+    path: (identifier) @keyword.conditional)
+  (block_statement_end
+    path: (identifier) @keyword.conditional)
+]
+  (#any-of? @keyword.conditional "if" "unless"))
+
+([
+  (block_statement_start
+    path: (identifier) @keyword.repeat)
+  (block_statement_end
+    path: (identifier) @keyword.repeat)
+]
+  (#any-of? @keyword.repeat "each" "each-in"))
+
+([
+  (block_statement_start
+    path: (identifier) @keyword)
+  (block_statement_end
+    path: (identifier) @keyword)
+]
+  (#any-of? @keyword "let" "in-element"))
 
 ((mustache_statement
   (identifier) @keyword.conditional)
   (#lua-match? @keyword.conditional "else"))
 
 ; == Mustache Statements ===
-; Highlight the whole statement, to color brackets and separators
-(mustache_statement) @tag.delimiter
+[
+  "{{"
+  "{{~"
+  "{{#"
+  "{{~#"
+  "{{/"
+  "{{~/"
+  "}}"
+  "~}}"
+] @punctuation.special
+
+(sub_expression
+  [
+    "("
+    ")"
+  ] @punctuation.bracket)
+
+(path_expression
+  "." @punctuation.delimiter)
 
 ; An identifier in a mustache expression is a variable
 ((mustache_statement
@@ -69,6 +108,12 @@
   ])
   (#not-eq? @variable "this"))
 
+; Identifiers after a dot are members
+(path_expression
+  "."
+  .
+  (identifier) @variable.member)
+
 ; `this` should be highlighted as a built-in variable
 ((identifier) @variable.builtin
   (#eq? @variable.builtin "this"))
@@ -82,14 +127,14 @@
 ((helper_invocation
   helper: [
     (path_expression
-      (identifier) @function)
-    (identifier) @function
+      (identifier) @function.call)
+    (identifier) @function.call
   ])
-  (#not-any-of? @function "if" "yield"))
+  (#not-any-of? @function.call "if" "unless" "yield"))
 
 ((helper_invocation
   helper: (identifier) @keyword.conditional)
-  (#eq? @keyword.conditional "if"))
+  (#any-of? @keyword.conditional "if" "unless"))
 
 ((helper_invocation
   helper: (identifier) @keyword)
@@ -103,11 +148,14 @@
 (attribute_node
   "=" @operator)
 
+(hash_pair
+  "=" @operator)
+
 (block_params
   "as" @keyword)
 
 (block_params
-  "|" @operator)
+  "|" @punctuation.bracket)
 
 [
   "<"

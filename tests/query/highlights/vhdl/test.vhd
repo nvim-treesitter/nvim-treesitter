@@ -18,7 +18,7 @@ end entity;
 
 architecture rtl of counter is
   signal count : integer := 0;
---^^^^^^ @keyword.type
+--^^^^^^ @keyword
 begin
   process (clk)
 --^^^^^^^ @keyword.coroutine

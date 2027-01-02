@@ -62,7 +62,7 @@
   alias: (id) @type.definition)
 
 (func_item
-  name: (id) @function.method)
+  name: (id) @function)
 
 (handle
   (id) @type)
@@ -99,6 +99,10 @@
   (id) @function.method)
 
 (resource_method
+  (func_item
+    name: (id) @function.method))
+
+(resource_method
   "constructor" @constructor)
 
 (toplevel_use_item
@@ -114,10 +118,10 @@
   (id) @module)
 
 (alias_item
-  (id) @module)
+  (id) @type)
 
 (use_names_item
-  (id) @module)
+  (id) @type)
 
 "func" @keyword.function
 
@@ -142,7 +146,7 @@
 
 "async" @keyword.coroutine
 
-(uint) @constant
+(uint) @number
 
 [
   "include"
@@ -166,9 +170,6 @@
   "char"
   "bool"
   "string"
-] @type.builtin
-
-[
   "tuple"
   "list"
   "option"
@@ -177,7 +178,7 @@
   "borrow"
   "future"
   "stream"
-] @type
+] @type.builtin
 
 "_" @variable.parameter.builtin
 

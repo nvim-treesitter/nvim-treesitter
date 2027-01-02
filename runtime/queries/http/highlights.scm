@@ -3,7 +3,7 @@
 
 ; Headers
 (header
-  name: (_) @constant)
+  name: (_) @property)
 
 (header
   value: (_) @string)

@@ -89,6 +89,15 @@
 ; ----
 (type_identifier) @type
 
+(contract
+  name: (identifier) @type)
+
+(trait
+  name: (identifier) @type)
+
+(trait_list
+  (identifier) @type)
+
 ; type.builtin
 ; ------------
 ((identifier) @type.builtin
@@ -186,6 +195,7 @@
   "trait"
   "struct"
   "message"
+  "primitive"
 ] @keyword.type
 
 ; keyword.function
@@ -254,9 +264,13 @@
   "else"
 ] @keyword.conditional
 
-; keyword.directive.define
-; ------------------------
-"primitive" @keyword.directive.define
+; keyword.conditional.ternary
+; ---------------------------
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 ; function
 ; --------
@@ -306,9 +320,9 @@
 
 (asm_string) @string
 
-(asm_control_register) @string.special.symbol
+(asm_control_register) @variable.builtin
 
-(asm_stack_register) @string.special.symbol
+(asm_stack_register) @variable.builtin
 
 (asm_hex_bitstring) @function.macro
 

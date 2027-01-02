@@ -1,15 +1,15 @@
 ; Variables
 (variable) @variable
 
-((variable) @constant.builtin
-  (#eq? @constant.builtin "$ENV"))
+((variable) @variable.builtin
+  (#eq? @variable.builtin "$ENV"))
 
 ((variable) @constant.macro
   (#eq? @constant.macro "$__loc__"))
 
-; Properties
+; Members
 (index
-  (identifier) @property)
+  (identifier) @variable.member)
 
 ; Labels
 (query
@@ -34,7 +34,7 @@
 [
   "\\("
   ")"
-] @character.special
+] @punctuation.special
 
 ; Format
 (format) @attribute
@@ -44,12 +44,12 @@
   (identifier) @function)
 
 (funcdefargs
-  (identifier) @variable.parameter)
+  [
+    (identifier)
+    (variable)
+  ] @variable.parameter)
 
-[
-  "reduce"
-  "foreach"
-] @function.builtin
+"reduce" @function.builtin
 
 ((funcname) @function.call
   .
@@ -88,7 +88,10 @@
 
 "def" @keyword.function
 
-"break" @keyword.repeat
+[
+  "foreach"
+  "break"
+] @keyword.repeat
 
 [
   "import"
@@ -147,6 +150,17 @@
   ","
   ":"
 ] @punctuation.delimiter
+
+; Member access, as opposed to the identity filter `.`
+(index
+  "." @punctuation.delimiter)
+
+("." @punctuation.delimiter
+  .
+  [
+    (suffix)
+    (string)
+  ])
 
 [
   "["

@@ -39,9 +39,6 @@
 ((attribute_name) @keyword
   (#lua-match? @keyword "^model:"))
 
-((attribute_name) @keyword
-  (#lua-match? @keyword "^data-"))
-
 ((attribute
   (attribute_name) @_attr
   (quoted_attribute_value) @string.special.url)

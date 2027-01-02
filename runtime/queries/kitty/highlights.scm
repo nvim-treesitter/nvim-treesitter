@@ -78,6 +78,12 @@
   "px"
   "%"
   "ratio"
+  "c"
+  (time_suffix)
+  (font_feature)
+] @type
+
+[
   (signal_name)
   (clear_target)
   (ligature_target)
@@ -96,7 +102,6 @@
   (mouse_event)
   (font_modification_type)
   (ease_step_position)
-  "c"
   (filter_element_type)
   "all"
   (ligature_disabled)
@@ -110,12 +115,10 @@
   (launch_type_value)
   (os_window_class)
   (layout_type)
-  (time_suffix)
   (cursor)
   (spacing_type)
   (remote_action)
-  (font_feature)
-] @type
+] @constant.builtin
 
 (kitten
   target: (string) @type)
@@ -131,7 +134,7 @@
   value: (string) @string.special.url)
 
 (handle_click_actions
-  _ @type)
+  _ @constant.builtin)
 
 (title) @string.special
 
@@ -145,6 +148,9 @@
   "set_colors" @function.call)
 
 (include
+  (option_name) @keyword.import)
+
+(include
   environment_variable: (string) @variable.builtin)
 
 (key_focus_on
@@ -154,10 +160,10 @@
   [
     "grabbed"
     "ungrabbed"
-  ] @variable.parameter)
+  ] @constant.builtin)
 
 (font_property
-  name: (string) @variable.parameter)
+  name: (string) @property)
 
 (url_excluded_characters
   value: (string) @character)

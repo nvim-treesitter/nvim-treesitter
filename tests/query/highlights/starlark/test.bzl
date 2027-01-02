@@ -1,7 +1,7 @@
 # split
 # ^ @comment
 assert_eq('foo bar'.split(' '), ['foo', 'bar'])
-# ^ @keyword
+# ^ @keyword.debug
 #        ^ @punctuation.bracket
 #          ^ @string
 #                  ^ @punctuation.delimiter

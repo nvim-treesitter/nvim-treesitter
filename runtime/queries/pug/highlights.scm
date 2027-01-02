@@ -2,9 +2,9 @@
 
 (tag_name) @tag
 
-((tag_name) @constant.builtin
+((tag_name) @tag.builtin
   ; https://www.script-example.com/html-tag-liste
-  (#any-of? @constant.builtin
+  (#any-of? @tag.builtin
     "head" "title" "base" "link" "meta" "style" "body" "article" "section" "nav" "aside" "h1" "h2"
     "h3" "h4" "h5" "h6" "hgroup" "header" "footer" "address" "p" "hr" "pre" "blockquote" "ol" "ul"
     "menu" "li" "dl" "dt" "dd" "figure" "figcaption" "main" "div" "a" "em" "strong" "small" "s"
@@ -97,12 +97,15 @@
 [
   "("
   ")"
+] @punctuation.bracket
+
+[
   "#{"
   "}"
   ; unsupported
   ; "!{"
   ; "#[" "]"
-] @punctuation.bracket
+] @punctuation.special
 
 [
   ","

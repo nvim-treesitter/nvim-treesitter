@@ -27,7 +27,7 @@ interface types {
 //             ^^^ @constant
 
   add: func(a: u32, b: option<point>) -> result<u32>;
-//^^^ @function.method
+//^^^ @function
 //     ^^^^ @keyword.function
 //          ^ @variable.parameter
 //             ^^^ @type.builtin

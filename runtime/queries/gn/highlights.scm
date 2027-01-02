@@ -42,11 +42,12 @@
 ; Literals
 (string) @string
 
-(escape_sequence) @string.escape
+[
+  (escape_sequence)
+  (hex)
+] @string.escape
 
 (integer) @number
-
-(hex) @string.special
 
 (boolean) @boolean
 

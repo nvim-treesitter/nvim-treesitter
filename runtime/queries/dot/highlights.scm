@@ -1,13 +1,14 @@
 (identifier) @type
 
 [
-  "strict"
   "graph"
   "digraph"
   "subgraph"
   "node"
   "edge"
 ] @keyword
+
+"strict" @keyword.modifier
 
 (string_literal) @string
 
@@ -38,7 +39,7 @@
 
 (attribute
   name: (id
-    (identifier) @variable.member))
+    (identifier) @property))
 
 (attribute
   value: (id

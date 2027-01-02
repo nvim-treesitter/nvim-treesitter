@@ -9,9 +9,11 @@
 [
   "uniform"
   "varying"
+  (scope)
+  (parameter_qualifier)
+  (interpolation_specifier)
+  (precision_specifier)
 ] @keyword.modifier
-
-(scope) @keyword
 
 [
   "if"
@@ -26,12 +28,6 @@
 "return" @keyword.return
 
 [
-  (parameter_qualifier)
-  (interpolation_specifier)
-  (precision_specifier)
-] @keyword
-
-[
   "while"
   "for"
   "do"
@@ -40,8 +36,6 @@
 ] @keyword.repeat
 
 [
-  "#undef"
-  "#include"
   "#if"
   "#ifdef"
   "#ifndef"
@@ -50,7 +44,12 @@
   "#endif"
 ] @keyword.directive
 
-"#define" @keyword.directive.define
+[
+  "#define"
+  "#undef"
+] @keyword.directive.define
+
+"#include" @keyword.import
 
 [
   ";"
@@ -200,9 +199,6 @@
 (preproc_include
   path: (_) @string)
 
-(preproc_undef
-  argument: (identifier) @constant)
-
 (comment) @comment @spell
 
 ; technically an injection site for bbcode TODO: maybe add it?
@@ -226,7 +222,7 @@
   method: (_) @function.method.call)
 
 (field_expression
-  field: (_) @property)
+  field: (_) @variable.member)
 
 ((call_expression
   function: (identifier) @function.builtin)
@@ -258,6 +254,9 @@
 ; assume all uppercase variables as constants
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+
+(preproc_undef
+  argument: (identifier) @constant.macro)
 
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin

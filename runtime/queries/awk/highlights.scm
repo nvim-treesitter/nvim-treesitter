@@ -8,16 +8,12 @@
   (_) @variable)
 
 ; https://www.gnu.org/software/gawk/manual/html_node/Auto_002dset.html
-((identifier) @constant.builtin
-  (#any-of? @constant.builtin
-    "ARGC" "ARGV" "ARGIND" "ENVIRON" "ERRNO" "FILENAME" "FNR" "NF" "FUNCTAB" "NR" "PROCINFO"
-    "RLENGTH" "RSTART" "RT" "SYMTAB"))
-
 ; https://www.gnu.org/software/gawk/manual/html_node/User_002dmodified.html
 ((identifier) @variable.builtin
   (#any-of? @variable.builtin
-    "BINMODE" "CONVFMT" "FIELDWIDTHS" "FPAT" "FS" "IGNORECASE" "LINT" "OFMT" "OFS" "ORS" "PREC"
-    "ROUNDMODE" "RS" "SUBSEP" "TEXTDOMAIN"))
+    "ARGC" "ARGV" "ARGIND" "ENVIRON" "ERRNO" "FILENAME" "FNR" "NF" "FUNCTAB" "NR" "PROCINFO"
+    "RLENGTH" "RSTART" "RT" "SYMTAB" "BINMODE" "CONVFMT" "FIELDWIDTHS" "FPAT" "FS" "IGNORECASE"
+    "LINT" "OFMT" "OFS" "ORS" "PREC" "ROUNDMODE" "RS" "SUBSEP" "TEXTDOMAIN"))
 
 (number) @number
 
@@ -46,7 +42,7 @@
 
 (func_call
   name: (_
-    (identifier) @function) @function)
+    (identifier) @function.call) @function.call)
 
 (func_def
   (param_list
@@ -92,8 +88,9 @@
   "getline"
 ] @function.builtin
 
+"delete" @keyword.operator
+
 [
-  (delete_statement)
   (next_statement)
   (nextfile_statement)
 ] @keyword

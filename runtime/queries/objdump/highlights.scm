@@ -1,14 +1,12 @@
-(byte) @constant
-
 [
+  (byte)
   (hexadecimal)
   (integer)
   (address)
+  (section_address)
 ] @number
 
 "Disassembly of section " @markup.heading
-
-(section_address) @string.special
 
 (identifier) @variable
 
@@ -40,16 +38,12 @@
 [
   "<"
   ">"
-] @punctuation.special
-
-[
   "("
   ")"
 ] @punctuation.bracket
 
-[
-  "+"
-  ":"
-] @punctuation.delimiter
+"+" @operator
 
-(comment) @comment.documentation
+":" @punctuation.delimiter
+
+(comment) @comment

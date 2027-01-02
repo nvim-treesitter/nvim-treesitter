@@ -42,6 +42,16 @@
 (type
   (identifier) @type)
 
+(type_alias_statement
+  left: (type
+    (identifier) @type.definition))
+
+(type_alias_statement
+  left: (type
+    (generic_type
+      .
+      (identifier) @type.definition)))
+
 (type
   (subscript
     (identifier) @type)) ; type subscript: Tuple[int]
@@ -54,7 +64,10 @@
   (#eq? @_isinstance "isinstance"))
 
 ; Literals
-(none) @constant.builtin
+[
+  (none)
+  (ellipsis)
+] @constant.builtin
 
 [
   (true)
@@ -260,7 +273,6 @@
   "."
   ":"
   ";"
-  (ellipsis)
   "->"
 ] @punctuation.delimiter
 

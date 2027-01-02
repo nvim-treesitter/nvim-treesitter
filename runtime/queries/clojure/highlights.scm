@@ -34,9 +34,6 @@
 [
   "'"
   "`"
-] @string.escape
-
-[
   "~"
   "~@"
   "#"
@@ -76,13 +73,13 @@
   (#lua-match? @variable.parameter "^[&]"))
 
 ; Inline function variables
-((sym_lit) @variable.builtin
-  (#lua-match? @variable.builtin "^%%%d*$"))
+((sym_lit) @variable.parameter.builtin
+  (#lua-match? @variable.parameter.builtin "^%%[&%d]*$"))
 
 ; Builtin dynamic and repl variables
 ((sym_lit) @variable.builtin
   (#any-of? @variable.builtin
-    "%&" "*agent*" "*allow-unresolved-vars*" "*assert*" "*clojure-version*" "*command-line-args*"
+    "*agent*" "*allow-unresolved-vars*" "*assert*" "*clojure-version*" "*command-line-args*"
     "*compile-files*" "*compile-path*" "*compiler-options*" "*data-readers*"
     "*default-data-reader-fn*" "*err*" "*file*" "*flush-on-newline*" "*fn-loader*" "*in*"
     "*math-context*" "*ns*" "*out*" "*print-dup*" "*print-length*" "*print-level*" "*print-meta*"
@@ -105,11 +102,16 @@
   name: (sym_name) @_name
   (#lua-match? @_name "^[^.]+[.]")) @type
 
+; (Classname. args*)
+((sym_lit
+  name: (sym_name) @_name) @constructor
+  (#lua-match? @_name "^[^.].*[.]$"))
+
 ; Interop
 ; (.instanceMember instance args*)
 ; (.instanceMember Classname args*)
 ((sym_lit
-  name: (sym_name) @_name) @function.method
+  name: (sym_name) @_name) @function.method.call
   (#lua-match? @_name "^%.[^-]"))
 
 ; (.-instanceField instance)
@@ -126,7 +128,7 @@
   .
   (sym_lit
     namespace: (sym_ns) @_namespace
-    (#lua-match? @_namespace "^%u")) @function.method)
+    (#lua-match? @_namespace "^%u")) @function.method.call)
 
 ; TODO: Special casing for the `.` macro
 ; Operators
@@ -138,9 +140,10 @@
 
 ; Definition functions
 ((sym_lit) @keyword
-  (#any-of? @keyword
-    "def" "defonce" "defrecord" "defmacro" "definline" "definterface" "defmulti" "defmethod"
-    "defstruct" "defprotocol" "deftype" "declare"))
+  (#any-of? @keyword "def" "defonce" "declare"))
+
+((sym_lit) @keyword.type
+  (#any-of? @keyword.type "defrecord" "definterface" "defstruct" "defprotocol" "deftype" "ns"))
 
 ((sym_name) @keyword.coroutine
   (#any-of? @keyword.coroutine
@@ -149,7 +152,8 @@
 
 ((sym_lit
   name: (sym_name) @_keyword.function.name) @keyword.function
-  (#any-of? @_keyword.function.name "defn" "defn-" "fn" "fn*"))
+  (#any-of? @_keyword.function.name
+    "defn" "defn-" "fn" "fn*" "defmacro" "definline" "defmulti" "defmethod" "letfn"))
 
 ; Comment
 ((sym_lit) @comment
@@ -171,7 +175,7 @@
 
 ; Includes
 ((sym_lit) @keyword.import
-  (#any-of? @keyword.import "ns" "import" "require" "use"))
+  (#any-of? @keyword.import "import" "require" "use"))
 
 ; Builtin macros
 ; TODO: Do all these items belong here?
@@ -179,7 +183,7 @@
   name: (sym_name) @function.macro)
   (#any-of? @function.macro
     "." ".." "->" "->>" "amap" "areduce" "as->" "binding" "bound-fn" "delay" "dosync" "doto"
-    "extend-protocol" "extend-type" "gen-class" "gen-interface" "io!" "lazy-cat" "lazy-seq" "letfn"
+    "extend-protocol" "extend-type" "gen-class" "gen-interface" "io!" "lazy-cat" "lazy-seq"
     "locking" "memfn" "monitor-enter" "monitor-exit" "proxy" "proxy-super" "pvalues" "refer-clojure"
     "reify" "set!" "some->" "some->>" "time" "unquote" "unquote-splicing" "var" "vswap!"
     "with-bindings" "with-in-str" "with-loading-context" "with-local-vars" "with-open"

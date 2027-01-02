@@ -24,19 +24,13 @@
 ] @keyword.type
 
 (import_dcl
-  "import" @keyword.directive)
+  "import" @keyword.import)
 
 [
   "attribute"
   "factory"
   "manages"
   "const"
-] @keyword
-
-[
-  "readonly"
-  "abstract"
-  "custom"
   "supports"
   "provides"
   "uses"
@@ -47,6 +41,12 @@
   "consumes"
   "primarykey"
   "finder"
+] @keyword
+
+[
+  "readonly"
+  "abstract"
+  "custom"
 ] @keyword.modifier
 
 [
@@ -153,7 +153,7 @@
   (simple_type_spec) @type)
 
 (type_declarator
-  (any_declarators) @variable.member)
+  (any_declarators) @type.definition)
 
 (param_dcl
   (simple_declarator) @variable.parameter)
@@ -243,13 +243,13 @@
     (identifier) @type))
 
 (annotation_appl_param
-  (identifier) @attribute)
+  (identifier) @property)
 
 (home_header
   (identifier) @type)
 
 (factory_dcl
-  (identifier) @type)
+  (identifier) @function.method)
 
 (factory_param_dcl
   "in" @keyword.modifier)
@@ -326,11 +326,17 @@
   (identifier) @type)
 
 (template_module_dcl
-  (identifier) @type)
+  (identifier) @module)
 
 (formal_parameter
-  (formal_parameter_type) @type
   (identifier) @variable.member)
+
+(formal_parameter_type
+  [
+    "typename"
+    "interface"
+    "sequence"
+  ] @keyword.type)
 
 (init_param_dcl
   "in" @keyword.modifier
@@ -349,7 +355,7 @@
   (declarator) @variable.member)
 
 (preproc_include
-  (keyword_include) @type
+  (keyword_include) @keyword.import
   path: (_) @string)
 
 (system_lib_string
@@ -376,4 +382,4 @@
 
 (anno_name) @attribute.builtin
 
-(range_kind) @attribute.builtin
+(range_kind) @property

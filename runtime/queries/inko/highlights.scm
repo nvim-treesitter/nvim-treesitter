@@ -51,17 +51,11 @@
 ; Keywords
 [
   "as"
-  "copy"
   "for"
   "impl"
   "in"
-  "noinline"
   "let"
-  "move"
-  "mut"
   "recover"
-  "ref"
-  "uni"
 ] @keyword
 
 [
@@ -88,7 +82,20 @@
   (modifier)
   (visibility)
   "inline"
+  "noinline"
+  "copy"
+  "move"
+  "mut"
+  "ref"
+  "uni"
 ] @keyword.modifier
+
+; Borrow expressions
+(ref
+  "ref" @keyword)
+
+(mut
+  "mut" @keyword)
 
 [
   "loop"
@@ -96,6 +103,9 @@
   (break)
   (next)
 ] @keyword.repeat
+
+(for
+  "for" @keyword.repeat)
 
 "return" @keyword.return
 
@@ -110,6 +120,9 @@
   "if"
   "match"
 ] @keyword.conditional
+
+(define_case
+  "case" @keyword)
 
 ; Identifiers/variable references
 (identifier) @variable
@@ -156,6 +169,9 @@
 
 (type) @type
 
+(type_parameter
+  name: (constant) @type)
+
 ; Imports
 (extern_import
   path: _ @string)
@@ -199,10 +215,15 @@
   name: _ @variable.parameter)
 
 (call
-  name: [
-    (name)
-    (constant)
-  ] @function)
+  name: (name) @function.call)
+
+(call
+  receiver: (_)
+  name: (name) @function.method.call)
+
+((call
+  name: (name) @constructor)
+  (#lua-match? @constructor "^%u"))
 
 (field) @variable.member
 

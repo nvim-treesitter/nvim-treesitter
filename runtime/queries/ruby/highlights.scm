@@ -30,6 +30,7 @@
   "or"
   "in"
   "not"
+  "defined?"
 ] @keyword.operator
 
 [
@@ -80,14 +81,19 @@
 ] @keyword.exception
 
 ; Function calls
-"defined?" @function
-
 (call
   receiver: (constant)? @type
   method: [
     (identifier)
     (constant)
   ] @function.call)
+
+(call
+  receiver: (_)
+  method: [
+    (identifier)
+    (constant)
+  ] @function.method.call)
 
 (program
   (call
@@ -130,10 +136,11 @@
 
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin
-    "__callee__" "__dir__" "__id__" "__method__" "__send__" "__ENCODING__" "__FILE__" "__LINE__"))
+    "__callee__" "__dir__" "__method__" "__ENCODING__" "__FILE__" "__LINE__"))
 
 ((identifier) @function.builtin
-  (#any-of? @function.builtin "attr_reader" "attr_writer" "attr_accessor" "module_function"))
+  (#any-of? @function.builtin
+    "attr_reader" "attr_writer" "attr_accessor" "module_function" "__id__" "__send__"))
 
 ((call
   !receiver
@@ -292,8 +299,6 @@
   "/="
   "=~"
   "!~"
-  "?"
-  ":"
   ".."
   "..."
 ] @operator
@@ -302,6 +307,7 @@
   ","
   ";"
   "."
+  ":"
   "&."
   "::"
   "=>"
@@ -320,11 +326,11 @@
 (regex
   "/" @punctuation.bracket)
 
-(pair
-  ":" @punctuation.delimiter)
-
-(keyword_pattern
-  ":" @punctuation.delimiter)
+(conditional
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
 
 [
   "("

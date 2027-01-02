@@ -14,7 +14,7 @@
 
 ; Fields
 (field
-  (identifier) @property)
+  (identifier) @variable.member)
 
 ; Parameters
 (function_definition
@@ -201,7 +201,7 @@
 (typedef_identifier) @type.definition
 
 ; Punctuation
-"*" @punctuation.special
+"*" @character.special
 
 [
   "{"

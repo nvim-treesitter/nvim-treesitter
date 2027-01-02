@@ -1,6 +1,5 @@
 ; highlights.scm
 [
-  "|"
   "|["
   "]"
   "("
@@ -13,6 +12,7 @@
   ","
   ";"
   ":"
+  "|"
 ] @punctuation.delimiter
 
 "EXTERNAL" @keyword
@@ -29,10 +29,10 @@
 
 (limit) @property
 
-(time) @function
+(time) @string.special
 
 (limit
-  (identifier) @string)
+  (identifier) @property)
 
 (event_detail
   (event_detail_value) @string)

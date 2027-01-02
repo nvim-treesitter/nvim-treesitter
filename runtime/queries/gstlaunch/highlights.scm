@@ -16,7 +16,7 @@
 ] @punctuation.bracket
 
 (property
-  key: (identifier) @variable.member)
+  key: (identifier) @property)
 
 (value) @string
 

@@ -21,12 +21,6 @@
 ] @punctuation.delimiter
 
 [
-  (attribute_ignore)
-  (attribute_context)
-  "recursive"
-] @attribute.builtin
-
-[
   "("
   ")"
   "["
@@ -37,6 +31,9 @@
 
 (binary_operator) @operator
 
+((binary_operator) @keyword.operator
+  (#any-of? @keyword.operator "and" "in" "is" "not" "or"))
+
 [
   "block"
   "with"
@@ -46,6 +43,7 @@
   "trans"
   "pluralize"
   "autoescape"
+  "call"
 ] @keyword
 
 [
@@ -69,7 +67,11 @@
   "from"
   "extends"
   "as"
+  (attribute_ignore)
 ] @keyword.import
+
+(attribute_context
+  _ @keyword.import)
 
 (identifier) @variable
 
@@ -83,25 +85,31 @@
 [
   "for"
   "in"
+  "recursive"
   "continue"
   "break"
   (endfor_statement)
 ] @keyword.repeat
 
-"call" @function.call
-
 (function_call
   (identifier) @function.call)
+
+(macro_statement
+  (function_call
+    (identifier) @function))
 
 (arg
   (identifier) @variable.parameter)
 
-(arg
-  (expression
-    (binary_expression
-      (unary_expression
-        (primary_expression
-          (identifier) @variable.parameter)))))
+(macro_statement
+  (function_call
+    (arg
+      .
+      (expression
+        (binary_expression
+          (unary_expression
+            (primary_expression
+              (identifier) @variable.parameter)))))))
 
 (primary_expression
   "."
@@ -119,10 +127,23 @@
       (identifier) @function.call))
   (#eq? @_operator "|"))
 
+(filter_statement
+  (expression
+    (binary_expression
+      [
+        (unary_expression
+          (primary_expression
+            (identifier) @function.call))
+        (binary_expression
+          (unary_expression
+            (primary_expression
+              (identifier) @function.call)))
+      ])))
+
 (inline_trans
   "_" @function.builtin)
 
-"debug" @function.builtin
+"debug" @keyword.debug
 
 (raw_end) @keyword
 

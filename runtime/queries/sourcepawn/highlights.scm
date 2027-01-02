@@ -20,7 +20,7 @@
 
 ; Function calls
 (call_expression
-  function: (identifier) @function)
+  function: (identifier) @function.call)
 
 (call_expression
   function: (field_access
@@ -35,6 +35,12 @@
 
 (type
   (identifier) @type)
+
+(old_type
+  (identifier) @type)
+
+(struct_declaration
+  type: (identifier) @type)
 
 ; Variables
 (variable_declaration
@@ -55,15 +61,15 @@
 ] @keyword.import
 
 [
-  (preproc_assert)
-  (preproc_pragma)
-  (preproc_if)
+  "#assert"
+  "#pragma"
+  "#if"
   (preproc_else)
-  (preproc_elseif)
+  "#elseif"
   (preproc_endinput)
   (preproc_endif)
-  (preproc_error)
-  (preproc_warning)
+  "#error"
+  "#warning"
 ] @keyword.directive
 
 [
@@ -84,8 +90,6 @@
 
 ; Expressions
 (view_as) @function.builtin
-
-(sizeof_expression) @function.macro
 
 [
   (this)
@@ -129,12 +133,7 @@
   name: (identifier) @function.method)
 
 (methodmap_property
-  name: (identifier) @property)
-
-[
-  (methodmap_property_getter)
-  (methodmap_property_setter)
-] @function.method
+  name: (identifier) @variable.member)
 
 ; Enum structs
 (enum_struct
@@ -151,15 +150,22 @@
 
 (visibility) @keyword.modifier
 
-(assertion) @function.builtin
+[
+  "assert"
+  "static_assert"
+] @keyword.debug
 
 (function_declaration_kind) @keyword.function
 
-"delete" @keyword.operator
+[
+  "delete"
+  "sizeof"
+] @keyword.operator
 
 [
   "."
   ","
+  "::"
 ] @punctuation.delimiter
 
 ; Operators
@@ -200,9 +206,14 @@
   ">>="
   "..."
   (ignore_argument)
-  (scope_access)
   (rest_operator)
 ] @operator
+
+(view_as
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 ; public Plugin myinfo
 (struct_declaration
@@ -221,7 +232,8 @@
 (typeset
   name: (identifier) @type)
 
-(typedef_expression) @keyword.function ; function void(int x)
+(typedef_expression
+  "function" @keyword.function) ; function void(int x)
 
 ; Enums
 (enum
@@ -271,29 +283,32 @@
 ] @keyword.repeat
 
 [
-  "__nullable__"
   "defined"
   "delete"
-  "functag"
   "get"
-  "methodmap"
   "new"
   "property"
   "set"
-  "typeset"
 ] @keyword
 
 (new_expression
   "new" @keyword.operator)
 
+(dynamic_array
+  "new" @keyword.operator)
+
 [
   "enum"
   "funcenum"
+  "functag"
+  "methodmap"
   "struct"
   "typedef"
+  "typeset"
 ] @keyword.type
 
 [
+  "__nullable__"
   "const"
   "native"
   "static"

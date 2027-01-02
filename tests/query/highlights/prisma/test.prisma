@@ -1,24 +1,24 @@
 generator client {
 // ^ keyword
   provider = "go run github.com/prisma/prisma-client-go"
-  // ^ variable
+  // ^ property
 }
 
 datasource db {
   provider = "postgresql"
   //           ^ string
   url      = env("DATABASE_URL")
-  //          ^ function
+  //          ^ function.call
 }
 
 model User {
   email      String
   //          ^ type
   username   String   @id
-  //                  ^ operator
+  //                  ^ attribute
   password   String
   fullName   String   @map("full_name")
-  //                    ^ function
+  //                    ^ attribute
   avatarUrl  String   @map("avatar_url")
   about      String?
   //               ^ type
@@ -56,7 +56,7 @@ enum ReactionType {
 }
 
 view ReactionView {
-// ^ keyword
+// ^ keyword.type
   id     Int @unique
   postId Int
   userId String

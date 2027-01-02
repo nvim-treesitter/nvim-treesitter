@@ -2,7 +2,6 @@
 [
   (as)
   (port)
-  (exposing)
   (alias)
   (infix)
   "let"
@@ -21,14 +20,12 @@
 ; Keywords - Imports
 [
   (import)
-  (module)
+  (exposing)
 ] @keyword.import
 
 ; Operators
 [
-  (arrow)
   (backslash)
-  (colon)
   (operator_identifier)
   (eq)
 ] @operator
@@ -47,6 +44,8 @@
   ","
   "|"
   (dot)
+  (arrow)
+  (colon)
 ] @punctuation.delimiter
 
 ; Comments
@@ -71,6 +70,9 @@
   (close_char)
 ] @character
 
+(char_constant_expr
+  (regular_string_part) @character)
+
 (type_annotation
   (lower_case_identifier) @function)
 
@@ -81,19 +83,60 @@
   (lower_case_identifier) @function)
 
 (function_call_expr
-  target: (value_expr) @function)
+  target: (value_expr
+    (value_qid
+      (lower_case_identifier) @function.call)))
+
+(function_call_expr
+  target: (value_expr
+    (value_qid
+      (upper_case_identifier) @module)))
 
 (field_access_expr
   (value_expr
     (value_qid) @variable.member))
 
-(lower_pattern) @variable.parameter
+(lower_pattern) @variable
+
+(function_declaration_left
+  [
+    (lower_pattern) @variable.parameter
+    (record_pattern
+      (record_pattern_field
+        (lower_pattern) @variable.parameter))
+  ])
+
+[
+  (function_declaration_left
+    (pattern
+      [
+        (lower_pattern) @variable.parameter
+        (union_pattern
+          (lower_pattern) @variable.parameter)
+        (record_pattern
+          (record_pattern_field
+            (lower_pattern) @variable.parameter))
+      ]))
+  (anonymous_function_expr
+    param: (pattern
+      [
+        (lower_pattern) @variable.parameter
+        (union_pattern
+          (lower_pattern) @variable.parameter)
+        (record_pattern
+          (record_pattern_field
+            (lower_pattern) @variable.parameter))
+      ]))
+]
 
 (record_base_identifier) @variable
 
 (number_constant_expr) @number
 
-(type) @keyword.type
+[
+  (module)
+  (type)
+] @keyword.type
 
 (type_declaration
   (upper_case_identifier) @type)
@@ -104,18 +147,35 @@
   name: (upper_case_identifier) @type)
 
 (union_variant
-  (upper_case_identifier) @type)
+  (upper_case_identifier) @constructor)
 
 (union_pattern
   constructor: (upper_case_qid
-    (upper_case_identifier) @label
-    (dot)
-    (upper_case_identifier) @type))
-
-(union_pattern
-  constructor: (upper_case_qid
-    (upper_case_identifier) @type))
+    (upper_case_identifier) @constructor))
 
 (value_expr
   (upper_case_qid
-    (upper_case_identifier)) @type)
+    (upper_case_identifier)) @constructor)
+
+; Module prefix (e.g. `Maybe` in `Maybe.Just`)
+[
+  (type_ref
+    (upper_case_qid
+      (upper_case_identifier) @module
+      .
+      (dot)))
+  (union_pattern
+    (upper_case_qid
+      (upper_case_identifier) @module
+      .
+      (dot)))
+  (value_expr
+    (upper_case_qid
+      (upper_case_identifier) @module
+      .
+      (dot)))
+]
+
+(upper_case_qid
+  ((upper_case_identifier) @boolean
+    (#any-of? @boolean "True" "False")))

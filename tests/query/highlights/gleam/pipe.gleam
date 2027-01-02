@@ -5,7 +5,7 @@ pub fn run() {
   // <- @operator
   // ^^^ @function.call
   //    ^ @punctuation.bracket
-  //     ^ @comment
+  //     ^ @character.special
   //      ^ @punctuation.delimiter
   //        ^ @number
   //         ^ @punctuation.bracket

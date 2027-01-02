@@ -12,6 +12,9 @@
 
 (private_property_identifier) @variable.member
 
+(pair
+  key: (property_identifier) @property)
+
 (object_pattern
   (shorthand_property_identifier_pattern) @variable)
 

@@ -3,20 +3,11 @@
 
 (pattern) @string.regexp
 
-(token) @character
-
 [
   (number)
   (bytes)
   (time)
 ] @number
-
-[
-  (kex)
-  (mac)
-  (cipher)
-  (key_sig)
-] @variable.parameter
 
 [
   ; generic
@@ -51,6 +42,10 @@
   (verbosity)
   (facility)
   (authentication)
+  (kex)
+  (mac)
+  (cipher)
+  (key_sig)
 ] @constant.builtin
 
 (uri) @string.special.url
@@ -105,4 +100,5 @@
 [
   "*"
   "?"
+  (token)
 ] @character.special

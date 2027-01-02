@@ -39,13 +39,13 @@
 ; symbol ;;
 (symbol) @variable
 
-((symbol) @comment
-  (#lua-match? @comment "^#[cC][iIsS]$"))
+((symbol) @keyword.directive
+  (#lua-match? @keyword.directive "^#[cC][iIsS]$"))
 
 ; extension ;;
 (extension) @keyword
 
-(lang_name) @variable.builtin
+(lang_name) @module
 
 ; quote ;;
 (quote) @string.special.symbol
@@ -63,7 +63,17 @@
 ; procedure ;;
 (list
   .
-  (symbol) @function)
+  (symbol) @function.call)
+
+; `(define (name args) body)`
+(list
+  .
+  (symbol) @_d
+  .
+  (list
+    .
+    (symbol) @function)
+  (#lua-match? @_d "^define"))
 
 ;------------------------------------------------------------------;;
 ;                        Builtin highlights                        ;;
@@ -644,13 +654,72 @@
     "syntax-local-match-introduce" "syntax-pattern-variable?" "the-unsupplied-arg" "unspecified-dom"
     "user-execute-bit" "user-permission-bits" "user-read-bit" "user-write-bit" "writable<%>"))
 
-(dot) @variable.builtin
+(dot) @punctuation.delimiter
 
 ((symbol) @boolean
   (#any-of? @boolean "true" "false"))
 
 ((symbol) @constant.builtin
   (#eq? @constant.builtin "null"))
+
+;------------------------------------------------------------------;;
+;                       Specific keywords                          ;;
+;------------------------------------------------------------------;;
+; These are also in the generated list of keywords above
+(list
+  .
+  (symbol) @keyword.operator
+  (#any-of? @keyword.operator "and" "or" "nand" "nor" "implies" "new"))
+
+(list
+  .
+  (symbol) @character.special
+  (#any-of? @character.special "..." "_"))
+
+(list
+  .
+  (symbol) @keyword.conditional
+  (#any-of? @keyword.conditional
+    "if" "cond" "case" "when" "unless" "else" "match" "match*" "match/derived" "match*/derived"
+    "match/values"))
+
+(list
+  .
+  (symbol) @keyword.repeat
+  (#any-of? @keyword.repeat "for" "for*" "do"))
+
+; for/list, for*/fold, ...
+(list
+  .
+  (symbol) @keyword.repeat
+  (#lua-match? @keyword.repeat "^for%*?/"))
+
+(list
+  .
+  (symbol) @keyword.function
+  (#any-of? @keyword.function
+    "lambda" "λ" "case-lambda" "match-lambda" "match-lambda*" "match-lambda**"))
+
+(list
+  .
+  (symbol) @keyword.type
+  (#any-of? @keyword.type
+    "module" "module*" "module+" "struct" "define-struct" "class" "class*" "interface" "interface*"))
+
+(list
+  .
+  (symbol) @keyword.import
+  (#any-of? @keyword.import
+    "all-defined-out" "all-from-out" "combine-in" "combine-out" "contract-out" "except-in"
+    "except-out" "export" "import" "include" "include-at/relative-to"
+    "include-at/relative-to/reader" "include/reader" "local-require" "only-in" "only-meta-in"
+    "only-space-in" "prefix-in" "prefix-out" "protect-out" "provide" "provide/contract"
+    "recontract-out" "relative-in" "rename-in" "rename-out" "struct-out"))
+
+(list
+  .
+  (symbol) @keyword.exception
+  (#any-of? @keyword.exception "with-handlers" "with-handlers*"))
 
 ;------------------------------------------------------------------;;
 ;                          Special cases                           ;;
@@ -667,8 +736,15 @@
   (list
     (symbol) @variable)
   (#any-of? @_p
-    "lambda" "λ" "define-values" "define-syntaxes" "define-values-for-export"
-    "define-values-for-syntax"))
+    "define-values" "define-syntaxes" "define-values-for-export" "define-values-for-syntax"))
+
+(list
+  .
+  (symbol) @_p
+  .
+  (list
+    (symbol) @variable.parameter)
+  (#any-of? @_p "lambda" "λ"))
 
 ;------------------------------------------------------------------;;
 ;                         Solve conflicts                          ;;

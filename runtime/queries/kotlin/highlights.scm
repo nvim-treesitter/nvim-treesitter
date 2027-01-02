@@ -4,8 +4,11 @@
 ; `it` keyword inside lambdas, `field` keyword inside property getter/setter
 ; FIXME: This will highlight the keywords outside of lambdas, getters, and setters
 ;        since tree-sitter does not allow us to check for arbitrary nestation
+((simple_identifier) @variable.parameter.builtin
+  (#eq? @variable.parameter.builtin "it"))
+
 ((simple_identifier) @variable.builtin
-  (#any-of? @variable.builtin "it" "field"))
+  (#eq? @variable.builtin "field"))
 
 [
   "this"
@@ -69,8 +72,15 @@
 
 (wildcard_import) @character.special
 
+(import_header
+  (identifier
+    (simple_identifier) @module
+    .
+    (simple_identifier)))
+
 ; The last `simple_identifier` in a `import_header` will always either be a function
-; or a type. Classes can appear anywhere in the import path, unlike functions
+; or a type, unless it is followed by a wildcard. Classes can appear anywhere in the
+; import path, unlike functions
 (import_header
   (identifier
     (simple_identifier) @type @_import)
@@ -85,17 +95,32 @@
     (type_identifier) @function)?
   (#lua-match? @_import "^[a-z]"))
 
+(import_header
+  (identifier
+    (simple_identifier) @module .)
+  .
+  (wildcard_import)
+  (#lua-match? @module "^[a-z]"))
+
 (label) @label
 
 ; Function definitions
 (function_declaration
   (simple_identifier) @function)
 
+(class_body
+  (function_declaration
+    (simple_identifier) @function.method))
+
+(enum_class_body
+  (function_declaration
+    (simple_identifier) @function.method))
+
 (getter
-  "get" @function.builtin)
+  "get" @keyword)
 
 (setter
-  "set" @function.builtin)
+  "set" @keyword)
 
 (primary_constructor) @constructor
 
@@ -136,7 +161,7 @@
 (call_expression
   (navigation_expression
     (navigation_suffix
-      (simple_identifier) @function.call) .))
+      (simple_identifier) @function.method.call) .))
 
 (call_expression
   .
@@ -214,11 +239,8 @@
         (string_literal) @string.regexp))))
 
 ; Keywords
-(type_alias
-  "typealias" @keyword)
-
 (companion_object
-  "companion" @keyword)
+  "companion" @keyword.modifier)
 
 [
   (class_modifier)
@@ -244,6 +266,7 @@
   "class"
   "object"
   "interface"
+  "typealias"
 ] @keyword.type
 
 [
@@ -313,6 +336,12 @@
   "as?"
 ] @keyword.operator
 
+(variance_modifier
+  "in" @keyword.modifier)
+
+(import_alias
+  "as" @keyword.import)
+
 [
   "!"
   "!="
@@ -367,19 +396,19 @@
   [
     "<"
     ">"
-  ] @punctuation.delimiter)
+  ] @punctuation.bracket)
 
 (type_arguments
   [
     "<"
     ">"
-  ] @punctuation.delimiter)
+  ] @punctuation.bracket)
 
 (type_parameters
   [
     "<"
     ">"
-  ] @punctuation.delimiter)
+  ] @punctuation.bracket)
 
 ; NOTE: `interpolated_identifier`s can be highlighted in any way
 (string_literal
