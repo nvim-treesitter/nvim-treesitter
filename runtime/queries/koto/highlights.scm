@@ -19,6 +19,8 @@
   ".."
   "..="
   (null_check)
+  "^"
+  "^="
 ] @operator
 
 "let" @keyword

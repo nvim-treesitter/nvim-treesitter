@@ -103,6 +103,9 @@ line of your file_:
 If you want to inherit a language, but don't want the languages inheriting from yours to inherit it,
 you can mark the language as optional (by putting it between parenthesis).
 
+>[!IMPORTANT]
+> All patterns must be valid for every language that inherits them, whose grammar may lack some of the nodes. Run `./scripts/check-queries.lua` to check this for all installed parsers, since `make checkquery` can miss such errors.
+
 #### Formatting
 
 All queries are expected to follow a standard format, with every node on a single line and indented by two spaces for each level of nesting. You can automatically format the bundled queries by running `make formatquery`.
@@ -298,6 +301,7 @@ Mainly for markup languages.
 
 * Capture keywords by their role in the language, not by their spelling. For example, `const x = 1` is `@keyword` (like `let`), but `const int` in C is `@keyword.modifier`; `using` that brings names into scope is `@keyword.import`, but a `using` resource declaration in C# is `@keyword`; `new Foo()` is `@keyword.operator`, but `new` in a declaration is `@keyword`.
   The same holds for words with several roles: `in` is `@keyword.operator` in `x in xs`, but `@keyword.modifier` in `interface Foo<in T>`; `default` is `@keyword.conditional` in a `switch`, but `@keyword.modifier` for a method in a Java interface. Use the most common role for the general pattern and nested patterns for the others.
+* Some keywords can also be used as names (e.g. `prefix` in Swift or `where` in Kotlin), and the grammar may still have the keyword as a child of the identifier. Capture these only in the constructs where they are keywords (e.g. `(operator_declaration "prefix" @keyword)`), and check that a variable with this name is not highlighted as a keyword.
 * Distinguish definitions from uses, and functions from methods: `@function` and `@function.method` are only for the name in a definition, `@function.call` and `@function.method.call` for calls. Functions defined in the body of a class (or interface, trait, etc.) are methods, and so are calls on an object (`x.foo()`).
 * Capture struct and object fields as `@variable.member` in declarations and accesses, even if the language calls them properties; `@property` is for keys in key/value pairs.
 * Capture arrows (`->`, `=>`, `<-`, …) according to one of two categories:
@@ -406,10 +410,7 @@ Loading a query takes time as well, which delays opening the first file of a lan
   _ @_next
   (#kind-eq? @_next "exp_name" "literal"))
 ```
-Also leave out parents that are not needed to identify the child. To measure the time, run this in a new session:
-```vim
-:lua local t = vim.uv.hrtime(); vim.treesitter.query.get('idris', 'highlights'); print((vim.uv.hrtime() - t) / 1e6)
-```
+`#kind-eq?` only accepts named nodes; for others (e.g. `"("`), compare the text with `#any-of?`. Also leave out parents that are not needed to identify the child. Run `./scripts/check-queries.lua idris` to see how long the queries of a language take to load.
 
 ### Injections
 

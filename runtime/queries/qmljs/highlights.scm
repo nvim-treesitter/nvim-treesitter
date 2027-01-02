@@ -157,6 +157,7 @@
   "type"
   "enum"
   "namespace"
+  "component"
 ] @keyword.type
 
 "keyof" @keyword.operator

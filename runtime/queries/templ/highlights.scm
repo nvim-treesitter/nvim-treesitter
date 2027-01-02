@@ -78,6 +78,9 @@
   "script"
 ] @keyword
 
+(component_children_expression
+  "children..." @variable.builtin)
+
 (script_tag_start
   "script" @tag)
 

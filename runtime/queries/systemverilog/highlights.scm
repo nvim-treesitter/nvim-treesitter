@@ -290,6 +290,7 @@
   "string"
   "void"
   "event"
+  "interconnect"
 ] @type.builtin
 
 (data_type

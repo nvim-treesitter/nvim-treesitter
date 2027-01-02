@@ -649,7 +649,16 @@
       "descending"
       "equals"
       "let"
+      "join"
+      "on"
     ] @keyword))
+
+[
+  (query_expression
+    "into" @keyword)
+  (join_into_clause
+    "into" @keyword)
+]
 
 [
   "return"

@@ -25,6 +25,10 @@
   "insteadof"
   "print"
   "echo"
+  "where"
+  "super"
+  "concurrent"
+  "unset"
 ] @keyword
 
 [
@@ -33,6 +37,8 @@
   "interface"
   "namespace"
   "newtype"
+  "trait"
+  "enum"
 ] @keyword.type
 
 [
@@ -62,12 +68,17 @@
   "new"
   "clone"
   "as"
+  "?as"
+  "is"
 ] @keyword.operator
 
 (use_clause
   "as" @keyword.import)
 
-"return" @keyword.return
+[
+  "return"
+  "yield"
+] @keyword.return
 
 [
   (abstract_modifier)
@@ -75,6 +86,7 @@
   (static_modifier)
   (visibility_modifier)
   (xhp_modifier)
+  (inout_modifier)
 ] @keyword.modifier
 
 [
@@ -403,12 +415,14 @@
   "elseif"
   "switch"
   "case"
+  "default"
 ] @keyword.conditional
 
 [
   "try"
   "catch"
   "finally"
+  "throw"
 ] @keyword.exception
 
 [
@@ -434,3 +448,8 @@
 
 (xhp_attribute
   (xhp_identifier) @tag.attribute)
+
+(list_expression
+  "list" @function.builtin)
+
+(scope_identifier) @variable.builtin

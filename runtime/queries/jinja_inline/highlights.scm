@@ -80,6 +80,9 @@
   (endif_statement)
 ] @keyword.conditional
 
+(ternary_expression
+  "else" @keyword.conditional)
+
 [
   "for"
   "in"

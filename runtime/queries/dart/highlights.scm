@@ -271,17 +271,11 @@
   "part"
   "show"
   "hide"
+  (part_of_builtin)
 ] @keyword.import
 
 ; Reserved words (cannot be used as identifiers)
 [
-  ; TODO:
-  ; "rethrow" cannot be targeted at all and seems to be an invisible node
-  ; TODO:
-  ; the assert keyword cannot be specifically targeted
-  ; because the grammar selects the whole node or the content
-  ; of the assertion not just the keyword
-  ; assert
   "on"
   "extends"
   "in"
@@ -304,6 +298,11 @@
   "mixin"
   "typedef"
 ] @keyword.type
+
+(extension_type_declaration
+  "type" @keyword.type)
+
+(assert_builtin) @keyword.debug
 
 [
   "return"
@@ -372,6 +371,7 @@
   "else"
   "switch"
   "default"
+  "when"
 ] @keyword.conditional
 
 (conditional_expression
@@ -385,6 +385,7 @@
   "throw"
   "catch"
   "finally"
+  (rethrow_builtin)
 ] @keyword.exception
 
 (try_statement

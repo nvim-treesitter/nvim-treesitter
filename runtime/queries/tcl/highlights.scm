@@ -63,6 +63,7 @@
   "error"
   "on"
   "try"
+  "finally"
 ] @keyword.exception
 
 "namespace" @keyword.type
@@ -78,6 +79,7 @@
   "if"
   "else"
   "elseif"
+  "then"
 ] @keyword.conditional
 
 [

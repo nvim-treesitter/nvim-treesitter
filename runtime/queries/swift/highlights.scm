@@ -44,6 +44,7 @@
   "required"
   "unowned"
   "weak"
+  (property_behavior_modifier)
 ] @keyword.modifier
 
 (simple_identifier) @variable
@@ -98,7 +99,27 @@
   (modify_specifier)
 ] @keyword
 
-(as_operator) @keyword.operator
+[
+  (as_operator)
+  "is"
+] @keyword.operator
+
+(operator_declaration
+  [
+    "operator"
+    "infix"
+    "prefix"
+    "postfix"
+  ] @keyword)
+
+(precedence_group_declaration
+  "precedencegroup" @keyword)
+
+(macro_declaration
+  "macro" @keyword)
+
+(class_declaration
+  "actor" @keyword.type)
 
 [
   "enum"
@@ -106,6 +127,7 @@
   "class"
   "protocol"
   "typealias"
+  "associatedtype"
 ] @keyword.type
 
 [
@@ -153,6 +175,8 @@
   ]
   (identifier
     (simple_identifier) @variable .))
+
+"case" @keyword.conditional
 
 (enum_entry
   "case" @keyword)
@@ -226,9 +250,6 @@
   "switch" @keyword.conditional)
 
 (switch_entry
-  "case" @keyword.conditional)
-
-(switch_entry
   "fallthrough" @keyword)
 
 (switch_entry
@@ -242,6 +263,7 @@
   (throw_keyword)
   (throws)
   (catch_keyword)
+  (throws_clause)
 ] @keyword.exception
 
 (statement_label) @label

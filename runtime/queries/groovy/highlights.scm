@@ -6,7 +6,10 @@
 
 "assert" @keyword.debug
 
-"class" @keyword.type
+[
+  "class"
+  "interface"
+] @keyword.type
 
 [
   "!in"
@@ -14,6 +17,7 @@
   "as"
   "in"
   "instanceof"
+  "new"
 ] @keyword.operator
 
 [
@@ -46,6 +50,7 @@
   "while"
   (break)
   (continue)
+  "do"
 ] @keyword.repeat
 
 "return" @keyword.return

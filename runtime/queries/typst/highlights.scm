@@ -43,12 +43,14 @@
 [
   "import"
   "include"
+  "as"
 ] @keyword.import
 
 [
   "let"
   "set"
   "show"
+  "context"
 ] @keyword
 
 ; control flow
@@ -63,6 +65,8 @@
   "if"
   "else"
 ] @keyword.conditional
+
+"return" @keyword.return
 
 ; special case: #for (ident) in (expr)
 (for

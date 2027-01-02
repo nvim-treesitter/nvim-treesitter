@@ -5,6 +5,14 @@
 ((reference_identifier) @variable.builtin
   (#eq? @variable.builtin "this"))
 
+[
+  (super_call)
+  (super_constructor_statement)
+] @variable.builtin
+
+(super_call
+  (identifier) @function.method.call)
+
 (member_identifier) @variable.member
 
 ; Classes
@@ -60,6 +68,8 @@
 (string) @string
 
 (bool) @boolean
+
+(nil_value) @constant.builtin
 
 [
   (builtin_type)
@@ -143,6 +153,10 @@
   (phase_specifier)
   "impl"
   "test"
+  "extends"
+  "lift"
+  "defer"
+  (reassignable)
 ] @keyword
 
 (new_expression
@@ -157,11 +171,15 @@
   "class"
   "struct"
   "interface"
+  "enum"
 ] @keyword.type
 
 [
   "for"
   "in"
+  "while"
+  "break"
+  "continue"
 ] @keyword.repeat
 
 (new_expression
@@ -181,6 +199,15 @@
 ] @keyword.modifier
 
 "return" @keyword.return
+
+"await" @keyword.coroutine
+
+[
+  "try"
+  "catch"
+  "finally"
+  "throw"
+] @keyword.exception
 
 (import_statement
   module_name: (identifier) @module)

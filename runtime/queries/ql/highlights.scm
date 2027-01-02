@@ -42,6 +42,7 @@
   "strictcount"
   "strictsum"
   (specialId)
+  "unique"
 ] @function.builtin
 
 "import" @keyword.import

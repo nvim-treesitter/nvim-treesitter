@@ -9,6 +9,7 @@
   "goto"
   "asm"
   "__asm__"
+  "_Generic"
 ] @keyword
 
 [

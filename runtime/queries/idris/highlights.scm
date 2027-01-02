@@ -72,6 +72,7 @@
   "else"
   "case"
   "of"
+  "\\case"
 ] @keyword.conditional
 
 "import" @keyword.import
@@ -135,6 +136,7 @@
   (impossible)
   "with"
   "proof"
+  "mutual"
 ] @keyword
 
 "as" @keyword.operator
@@ -143,6 +145,14 @@
   (visibility)
   (totality)
 ] @keyword.modifier
+
+(import
+  "public" @keyword.modifier)
+
+(auto) @keyword.modifier
+
+(default
+  "default" @keyword.modifier)
 
 [
   "data"

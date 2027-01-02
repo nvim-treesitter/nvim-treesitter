@@ -14,6 +14,7 @@
   "!"
   "|"
   "^"
+  "!="
 ] @operator
 
 [
@@ -72,6 +73,7 @@
   "VALUES"
   "WHERE"
   "WITH"
+  "TO"
 ] @keyword
 
 (string) @string
@@ -151,6 +153,8 @@
   "isNUMERIC"
   "isURI"
   "sameTerm"
+  "SUBSTR"
+  "REPLACE"
 ] @function.builtin
 
 [

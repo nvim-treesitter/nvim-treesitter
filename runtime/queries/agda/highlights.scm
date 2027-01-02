@@ -149,6 +149,27 @@
   "infix"
   "infixl"
   "infixr"
+  "using"
+  "to"
+  "with"
+  "do"
+  "instance"
+  "variable"
+  "macro"
+  "syntax"
+  "pattern"
+  "primitive"
+  "overlap"
+  "inductive"
+  "coinductive"
+  "eta-equality"
+  "no-eta-equality"
+  "unquote"
+  "unquoteDecl"
+  "unquoteDef"
+  "quoteTerm"
+  "quoteGoal"
+  "quoteContext"
 ] @keyword
 
 [
@@ -161,6 +182,7 @@
   "data"
   "record"
   "module"
+  "codata"
 ] @keyword.type
 
 ;(expr

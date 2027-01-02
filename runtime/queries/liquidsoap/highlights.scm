@@ -50,6 +50,7 @@
   "try"
   "catch"
   "try_end"
+  "finally"
 ] @keyword.exception
 
 (try
@@ -73,7 +74,10 @@
   "%typeof"
 ] @keyword.directive
 
-"%include" @keyword.import
+[
+  "%include"
+  "%include_extra"
+] @keyword.import
 
 (encoder_name) @constant.builtin
 

@@ -34,6 +34,8 @@
   "terminate"
   "until"
   "with"
+  "goto"
+  "requeue"
 ] @keyword
 
 [
@@ -72,6 +74,7 @@
   "not"
   "or"
   "xor"
+  "rem"
 ] @keyword.operator
 
 [
@@ -99,6 +102,7 @@
 [
   "exception"
   "raise"
+  "finally"
 ] @keyword.exception
 
 (comment) @comment @spell

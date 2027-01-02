@@ -13,6 +13,7 @@
   "object"
   "where"
   "is"
+  "with"
 ] @keyword
 
 [
@@ -26,6 +27,9 @@
 ] @keyword.type
 
 (recover_statement
+  "end" @keyword)
+
+(object_literal
   "end" @keyword)
 
 "fun" @keyword.function

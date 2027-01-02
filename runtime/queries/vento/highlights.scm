@@ -1,5 +1,7 @@
 (comment) @comment @spell
 
+(comment_tag) @comment
+
 [
   "layout"
   "/layout"
@@ -14,6 +16,7 @@
   "export"
   "/export"
   "include"
+  "from"
 ] @keyword.import
 
 "async" @keyword.coroutine

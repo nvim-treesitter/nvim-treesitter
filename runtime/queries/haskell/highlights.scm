@@ -62,12 +62,16 @@
   "else"
   "case"
   "of"
+  "cases"
 ] @keyword.conditional
 
 [
   "import"
   "qualified"
 ] @keyword.import
+
+(foreign_export
+  "export" @keyword.import)
 
 [
   (operator)
@@ -113,6 +117,12 @@
   "infix"
   "infixl"
   "infixr"
+  "foreign"
+  "default"
+  "role"
+  "by"
+  "using"
+  "group"
 ] @keyword
 
 [
@@ -122,6 +132,8 @@
   "type"
   "module"
 ] @keyword.type
+
+(type_role) @keyword.modifier
 
 ; ----------------------------------------------------------------------------
 ; Functions and variables

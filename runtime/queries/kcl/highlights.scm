@@ -174,6 +174,8 @@
   "not"
   "in"
   "is"
+  "not in"
+  "is not"
 ] @keyword.operator
 
 (as_expr

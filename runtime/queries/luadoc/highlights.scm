@@ -21,6 +21,8 @@
   "@enum"
   "@language"
   "@see"
+  "@link"
+  "@since"
   "@as"
   "extends"
   (diagnostic_identifier)

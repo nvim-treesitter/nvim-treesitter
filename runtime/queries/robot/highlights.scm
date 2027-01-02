@@ -56,6 +56,8 @@
 
 "WHILE" @keyword.repeat
 
+"RETURN" @keyword.return
+
 (while_statement
   "END" @keyword.repeat)
 

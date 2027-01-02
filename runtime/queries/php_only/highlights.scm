@@ -29,6 +29,7 @@
   "insteadof"
   "print"
   "unset"
+  (var_modifier)
 ] @keyword
 
 (default_statement

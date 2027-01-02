@@ -203,6 +203,8 @@
   "set"
   "signal"
   "with"
+  "requires"
+  "ensures"
 ] @keyword
 
 (constructor_declaration
@@ -240,6 +242,7 @@
   "inline"
   "override"
   "virtual"
+  "params"
 ] @keyword.modifier
 
 [

@@ -1,10 +1,14 @@
 (identifier_or_member_expression) @type
 
-"extends" @keyword
+[
+  "extends"
+  "const"
+] @keyword
 
 [
   "is"
   "valueof"
+  "typeof"
 ] @keyword.operator
 
 [

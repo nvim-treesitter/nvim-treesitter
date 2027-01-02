@@ -49,6 +49,9 @@
 ; Members of declaration
 (visibility) @keyword.modifier
 
+(singleton_type
+  "singleton" @keyword.operator)
+
 (comment) @comment @spell
 
 (inline_prefix) @comment

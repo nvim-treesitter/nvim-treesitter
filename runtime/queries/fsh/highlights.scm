@@ -49,6 +49,7 @@
   "Source"
   "XPath"
   "Target"
+  "Expression"
 ] @keyword
 
 ; Rule Keywords

@@ -13,6 +13,8 @@
   "ensure"
   "rescue"
   "then"
+  "BEGIN"
+  "END"
 ] @keyword
 
 [

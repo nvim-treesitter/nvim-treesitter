@@ -288,6 +288,8 @@
   "new"
   "property"
   "set"
+  "decl"
+  "operator"
 ] @keyword
 
 (new_expression

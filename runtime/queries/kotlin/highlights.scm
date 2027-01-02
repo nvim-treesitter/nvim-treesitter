@@ -417,3 +417,13 @@
   (interpolation_expression_start) @punctuation.special
   (interpolated_expression)
   (interpolation_expression_end) @punctuation.special)
+
+(type_constraints
+  "where" @keyword)
+
+[
+  (explicit_delegation
+    "by" @keyword)
+  (property_delegate
+    "by" @keyword)
+]

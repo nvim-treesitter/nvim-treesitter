@@ -68,6 +68,9 @@
 (exp_negation
   "-" @operator)
 
+(pat_negation
+  "-" @operator)
+
 ; Arrows in types are parsed as operators
 ((type_operator) @punctuation.delimiter
   (#any-of? @punctuation.delimiter "->" "→" "=>" "⇒"))

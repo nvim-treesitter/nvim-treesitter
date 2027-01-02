@@ -35,3 +35,11 @@ person() -> #person{status = ok}.
 %           ^^^^^^^ @type
 %                   ^^^^^^ @variable.member
 %                            ^^ @string.special.symbol
+
+-callback init(Args :: term()) -> ok.
+% <- @keyword
+%         ^^^^ @function
+
+bits(X, Y) -> X band Y bsl 1.
+%               ^^^^ @keyword.operator
+%                      ^^^ @keyword.operator

@@ -3,6 +3,9 @@
   (pod_command)
   (command)
   (cut_command)
+  (begin_command)
+  (end_command)
+  (for_command)
 ] @keyword
 
 ((command_paragraph

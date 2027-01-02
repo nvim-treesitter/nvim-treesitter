@@ -8,7 +8,7 @@
   (#any-of? @comment.warning "HACK" "WARNING" "WARN" "FIX"))
 
 ((name) @comment.error @nospell
-  (#any-of? @comment.error "FIXME" "BUG" "ERROR"))
+  (#any-of? @comment.error "FIXME" "BUG" "ERROR" "DEPRECATED"))
 
 ((tag
   (name) @_name
@@ -18,7 +18,7 @@
   ":" @punctuation.delimiter)
   (#any-of? @_name
     "TODO" "WIP" "NOTE" "XXX" "INFO" "DOCS" "PERF" "TEST" "HACK" "WARNING" "WARN" "FIX" "FIXME"
-    "BUG" "ERROR"))
+    "BUG" "ERROR" "DEPRECATED"))
 
 (issue) @number
 
