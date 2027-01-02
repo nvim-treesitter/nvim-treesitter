@@ -1,5 +1,5 @@
-; c_sharp queries copied from before the tree-sitter-c-sharp 0.25 update, since razor
-; still bundles tree-sitter-c-sharp 0.23; restore `; inherits: c_sharp` once it updates
+; c_sharp queries without `(file_scoped_namespace_declaration)`, `"assembly"`, and `"module"`, which
+; the razor grammar does not include; use `; inherits: c_sharp` instead if this changes
 [
   (identifier)
   (preproc_arg)
@@ -66,14 +66,11 @@
 (namespace_declaration
   name: (identifier) @module)
 
-(file_scoped_namespace_declaration
-  name: (identifier) @module)
-
 (qualified_name
   (identifier) @module
   (#not-has-ancestor? @module method_declaration)
   (#not-has-ancestor? @module record_declaration)
-  (#has-ancestor? @module namespace_declaration file_scoped_namespace_declaration))
+  (#has-ancestor? @module namespace_declaration))
 
 (invocation_expression
   (identifier) @function.method.call)
@@ -145,11 +142,7 @@
 ((comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
 
-((comment) @comment.documentation
-  (#lua-match? @comment.documentation "^///[^/]"))
-
-((comment) @comment.documentation
-  (#lua-match? @comment.documentation "^///$"))
+(documentation_comment) @comment.documentation @spell
 
 (using_directive
   (identifier) @type)
@@ -190,6 +183,12 @@
 (struct_declaration
   name: (identifier) @type)
 
+(union_declaration
+  name: (identifier) @type)
+
+(union_case_list
+  (identifier) @type)
+
 (enum_declaration
   name: (identifier) @type)
 
@@ -219,8 +218,6 @@
   type: (identifier) @type)
 
 [
-  "assembly"
-  "module"
   "this"
   "base"
 ] @variable.builtin
@@ -335,39 +332,6 @@
 
 (typeof_expression
   (identifier) @type)
-
-(preproc_error) @keyword.exception
-
-[
-  "#define"
-  "#undef"
-] @keyword.directive.define
-
-[
-  "#if"
-  "#elif"
-  "#else"
-  "#endif"
-  "#region"
-  "#endregion"
-  "#line"
-  "#pragma"
-  "#nullable"
-  "#error"
-  (shebang_directive)
-] @keyword.directive
-
-[
-  (preproc_line)
-  (preproc_pragma)
-  (preproc_nullable)
-] @constant.macro
-
-(preproc_pragma
-  (identifier) @constant)
-
-(preproc_if
-  (identifier) @constant)
 
 [
   "if"
@@ -521,6 +485,7 @@
   "set"
   "init"
   "where"
+  "allows"
   "add"
   "remove"
   "checked"
@@ -548,6 +513,7 @@
   "namespace"
   "event"
   "delegate"
+  "union"
 ] @keyword.type
 
 [
@@ -574,6 +540,8 @@
   "sealed"
   "virtual"
   "global"
+  "closed"
+  "safe"
   "override"
 ] @keyword.modifier
 
@@ -598,6 +566,66 @@
   "return"
   "yield"
 ] @keyword.return
+
+; Preprocessor directives: the `#` is a separate token preceding the directive node
+"#" @keyword.directive
+
+(_
+  "#" @keyword.directive.define
+  .
+  [
+    (preproc_define)
+    (preproc_undef)
+  ])
+
+(preproc_define
+  "define" @keyword.directive.define)
+
+(preproc_undef
+  "undef" @keyword.directive.define)
+
+(preproc_if
+  "if" @keyword.directive)
+
+(preproc_endif
+  "endif" @keyword.directive)
+
+(preproc_region
+  "region" @keyword.directive)
+
+(preproc_endregion
+  "endregion" @keyword.directive)
+
+(preproc_line
+  "line" @keyword.directive)
+
+(preproc_pragma
+  "pragma" @keyword.directive)
+
+(preproc_nullable
+  "nullable" @keyword.directive)
+
+(preproc_error
+  "error" @keyword.directive)
+
+(preproc_warning
+  "warning" @keyword.directive)
+
+(shebang_directive) @keyword.directive
+
+(preproc_error) @keyword.exception
+
+[
+  (preproc_line)
+  (preproc_pragma)
+  (preproc_nullable)
+] @constant.macro
+
+(preproc_pragma
+  (identifier) @constant)
+
+(preproc_if
+  condition: (identifier) @constant)
 
 [
   (razor_comment)
