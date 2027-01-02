@@ -1,10 +1,9 @@
 ; Regular expressions
 (regexp_name) @variable
 
-[
-  (eof)
-  (any)
-] @constant
+(eof) @constant.builtin
+
+(any) @character.special
 
 (character) @character
 
@@ -37,10 +36,10 @@
 (lexer_argument) @variable.parameter
 
 (lexer_entry
-  [
-    "="
-    "|"
-  ] @punctuation.delimiter)
+  "=" @operator)
+
+(lexer_entry
+  "|" @punctuation.delimiter)
 
 ; keywords
 [

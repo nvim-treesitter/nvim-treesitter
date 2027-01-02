@@ -23,9 +23,12 @@
   (port)
   (alias)
   (infix)
+] @keyword
+
+[
   (module)
   (type)
-] @keyword
+] @keyword.type
 
 [
   (import)
@@ -40,6 +43,8 @@
   ","
   "|"
   (dot)
+  (colon)
+  (arrow)
 ] @punctuation.delimiter
 
 [
@@ -94,6 +99,11 @@
   (lower_pattern
     (lower_case_identifier) @variable.parameter))
 
+(anonymous_function_expr
+  param: (pattern
+    (lower_pattern
+      (lower_case_identifier) @variable.parameter)))
+
 ; Functions
 ;----------
 (value_declaration
@@ -131,8 +141,6 @@
 [
   (operator_identifier)
   (eq)
-  (colon)
-  (arrow)
   (backslash)
   "::"
 ] @operator
@@ -169,6 +177,10 @@
 (lower_type_name
   (lower_case_identifier) @type)
 
+(record_type
+  (record_base_identifier
+    (lower_case_identifier) @type))
+
 (exposed_type
   (upper_case_identifier) @type)
 
@@ -176,7 +188,7 @@
   (upper_case_identifier) @type.definition)
 
 (field_type
-  name: (lower_case_identifier) @property)
+  name: (lower_case_identifier) @variable.member)
 
 (field
   name: (lower_case_identifier) @property)
@@ -196,6 +208,12 @@
 (value_expr
   (upper_case_qid
     (upper_case_identifier)) @constructor)
+
+; Module prefix (e.g. `Maybe` in `Maybe.Just`)
+(upper_case_qid
+  (upper_case_identifier) @module
+  .
+  (dot))
 
 ; Literals
 ;---------

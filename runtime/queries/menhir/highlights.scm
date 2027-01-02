@@ -7,18 +7,20 @@
   "%left"
   "%right"
   "%nonassoc"
-  "%public"
-  "%inline"
   "%prec"
   "%merge"
 ] @keyword
+
+[
+  "%public"
+  "%inline"
+] @keyword.modifier
 
 "%on_error_reduce" @keyword.exception
 
 "let" @keyword.function
 
 [
-  (equality_symbol)
   ":"
   "|"
   ";"
@@ -26,6 +28,7 @@
 ] @punctuation.delimiter
 
 [
+  (equality_symbol)
   "="
   "~"
 ] @operator

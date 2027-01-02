@@ -38,7 +38,7 @@
           name: (_) @variable.parameter)))))
 
 (union_type_case
-  (identifier) @constant)
+  (identifier) @constructor)
 
 (rules
   (rule
@@ -49,7 +49,7 @@
 
 (identifier_pattern
   .
-  (_) @constant
+  (_) @constructor
   .
   (_) @variable)
 
@@ -83,7 +83,7 @@
 (record_fields
   (record_field
     .
-    (identifier) @property))
+    (identifier) @variable.member))
 
 (value_declaration_left
   .
@@ -122,7 +122,7 @@
 ((argument_patterns
   (long_identifier
     (identifier) @character.special))
-  (#lua-match? @character.special "^_.*"))
+  (#eq? @character.special "_"))
 
 (member_defn
   (method_or_prop_defn
@@ -133,6 +133,11 @@
         method: (identifier) @function.method)
     ]
     args: (_)* @variable.parameter))
+
+(member_defn
+  (method_or_prop_defn
+    (property_or_ident
+      !instance) @function.method))
 
 (dot_expression
   .
@@ -190,8 +195,9 @@
   (string)
   (triple_quoted_string)
   (verbatim_string)
-  (char)
 ] @spell @string
+
+(char) @character
 
 (compiler_directive_decl) @keyword.directive
 
@@ -261,6 +267,16 @@
     ">"
   ] @punctuation.bracket)
 
+(type_arguments
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+; The "<" is not in the tree
+(typed_expression
+  ">" @punctuation.bracket)
+
 [
   "if"
   "then"
@@ -271,8 +287,10 @@
   "match!"
 ] @keyword.conditional
 
+(type_argument_constraints
+  "when" @keyword)
+
 [
-  "and"
   "or"
   "not"
   "upcast"
@@ -302,7 +320,6 @@
 
 [
   "abstract"
-  "delegate"
   "static"
   "inline"
   "mutable"
@@ -313,21 +330,16 @@
 ] @keyword.modifier
 
 [
-  "let"
-  "let!"
-  "use"
-  "use!"
   "member"
   "fun"
   "function"
 ] @keyword.function
 
 [
+  "delegate"
   "enum"
   "type"
-  "inherit"
   "interface"
-  "and"
   "class"
   "struct"
   "namespace"
@@ -338,6 +350,12 @@
   (#any-of? @keyword.exception "failwith" "failwithf" "raise" "reraise"))
 
 [
+  "let"
+  "let!"
+  "use"
+  "use!"
+  "and"
+  "inherit"
   "as"
   "begin"
   "end"
@@ -374,9 +392,6 @@
     "with"
     "finally"
   ] @keyword.exception)
-
-(application_expression
-  (unit) @function.call)
 
 ((_type
   (simple_type

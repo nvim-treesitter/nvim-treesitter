@@ -275,7 +275,6 @@
   "."
   ";"
   ":"
-  "="
   "|"
   "~"
   "?"
@@ -286,8 +285,6 @@
   "&"
   ";;"
   ":>"
-  "+="
-  ":="
   ".."
   ".#"
   "->"
@@ -325,6 +322,9 @@
   ] @keyword)
 
 [
+  "="
+  "+="
+  ":="
   "*"
   "#"
   "::"
@@ -337,8 +337,11 @@
 
 ; Comments
 ;---------
+(comment) @comment @spell
+
+; Directives
+;-----------
 [
-  (comment)
   (line_number_directive)
   (directive)
-] @comment @spell
+] @keyword.directive

@@ -1,7 +1,10 @@
-((atom) @constant
+((atom) @string.special.symbol
   (#set! priority "90"))
 
 (var) @variable
+
+((var) @character.special
+  (#eq? @character.special "_"))
 
 (char) @character
 
@@ -43,7 +46,6 @@
 
 ; operator
 [
-  ":"
   ":="
   "!"
   ; "-"
@@ -56,6 +58,7 @@
 [
   ","
   "."
+  ":"
   ";"
   "->"
   "=>"
@@ -69,7 +72,6 @@
   "of"
   "when"
   "after"
-  "begin"
   "end"
   "maybe"
   "else"
@@ -80,6 +82,11 @@
   "try"
 ] @keyword.exception
 
+(try_after
+  "after" @keyword.exception)
+
+"begin" @keyword
+
 ((atom) @boolean
   (#any-of? @boolean "true" "false"))
 
@@ -89,11 +96,33 @@
 
 ; Preprocessor
 (pp_define
-  lhs: _ @constant.macro
-  (#set! priority 101))
+  lhs: (macro_lhs
+    name: _ @constant.macro))
+
+(pp_define
+  lhs: (macro_lhs
+    name: _ @function.macro
+    args: (var_args)))
+
+(pp_define
+  lhs: (macro_lhs
+    args: (var_args
+      (var) @variable.parameter)))
 
 ((_preprocessor_directive) @keyword.directive
   (#set! priority 99))
+
+([
+  (pp_define)
+  (pp_undef)
+] @keyword.directive.define
+  (#set! priority 99))
+
+(pp_if
+  "if" @keyword.directive)
+
+(pp_else
+  "else" @keyword.directive)
 
 ; Attributes
 (pp_include) @keyword.import
@@ -102,21 +131,28 @@
 
 [
   (export_attribute)
+  (export_type_attribute)
   (export_record_attribute)
   (import_record_attribute)
 ] @keyword.import
-
-(export_type_attribute) @type.definition
 
 (export_type_attribute
   types: (fa
     fun: _ @type
     (#set! priority 101)))
 
-(behaviour_attribute) @keyword.import
+(behaviour_attribute
+  name: _ @module) @keyword
 
 (module_attribute
-  (atom) @module) @keyword.import
+  (atom) @module) @keyword.type
+
+; Module names
+(import_attribute
+  module: (atom) @module)
+
+(remote_module
+  module: (atom) @module)
 
 (wild_attribute
   name: (attr_name
@@ -149,7 +185,13 @@
   name: _ @type) @type
 
 (record_decl
-  name: _ @type) @type.definition
+  [
+    "-"
+    "record"
+  ] @keyword.type)
+
+(record_decl
+  name: _ @type)
 
 (record_field
   name: _ @variable.member)
@@ -160,9 +202,28 @@
 
 ; Type alias
 (type_alias
-  name: _ @type) @type.definition
+  [
+    "-"
+    "type"
+  ] @keyword.type)
 
-(spec) @type.definition
+(type_alias
+  name: _ @type)
+
+(spec
+  [
+    "-"
+    "spec"
+  ] @keyword)
+
+(spec
+  fun: (atom) @function)
+
+(type_alias
+  "::" @punctuation.delimiter)
+
+(ann_var
+  "::" @punctuation.delimiter)
 
 [
   (string)
@@ -175,11 +236,27 @@
     (atom)
     (remote)
     (var)
-  ] @function)
+  ] @function.call)
 
 (call
   (atom) @keyword.exception
   (#any-of? @keyword.exception "error" "throw" "exit"))
+
+; Types, e.g. `integer()` in `-spec`
+((call
+  expr: (atom) @type)
+  (#has-ancestor? @type spec type_alias opaque callback field_type))
+
+((call
+  expr: (atom) @type.builtin)
+  (#any-of? @type.builtin
+    "any" "arity" "atom" "binary" "bitstring" "boolean" "byte" "char" "dynamic" "float" "function"
+    "identifier" "integer" "iodata" "iolist" "list" "map" "maybe_improper_list" "mfa" "module"
+    "neg_integer" "nil" "no_return" "node" "non_neg_integer" "none" "nonempty_binary"
+    "nonempty_bitstring" "nonempty_improper_list" "nonempty_list" "nonempty_maybe_improper_list"
+    "nonempty_string" "number" "pid" "port" "pos_integer" "reference" "string" "term" "timeout"
+    "tuple")
+  (#has-ancestor? @type.builtin spec type_alias opaque callback field_type))
 
 ; Parenthesized expression: (SomeFunc)(), only highlight the parens
 (call
@@ -189,6 +266,9 @@
 
 ; function
 (external_fun) @function.call
+
+(module
+  name: (atom) @module)
 
 (internal_fun
   fun: (atom) @function.call)

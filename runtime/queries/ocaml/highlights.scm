@@ -34,7 +34,10 @@
   (type_variable)
 ] @variable
 
-(value_pattern) @variable.parameter
+(value_pattern) @variable
+
+((value_pattern) @variable.parameter
+  (#has-ancestor? @variable.parameter parameter))
 
 ((value_pattern) @character.special
   (#eq? @character.special "_"))
@@ -59,6 +62,9 @@
   (value_name) @function)
 
 (method_name) @function.method
+
+(method_invocation
+  method: (method_name) @function.method.call)
 
 ; Application
 ;------------
@@ -275,7 +281,6 @@
   "."
   ";"
   ":"
-  "="
   "|"
   "~"
   "?"
@@ -286,8 +291,6 @@
   "&"
   ";;"
   ":>"
-  "+="
-  ":="
   ".."
   ".#"
   "->"
@@ -315,8 +318,15 @@
   (match_operator)
 ] @operator
 
+([
+  (pow_operator)
+  (mult_operator)
+  (or_operator)
+] @keyword.operator
+  (#any-of? @keyword.operator "mod" "land" "lor" "lxor" "lsl" "lsr" "asr" "or"))
+
 (match_expression
-  (match_operator) @keyword)
+  (match_operator) @keyword.conditional)
 
 (match_expression
   "with" @keyword.conditional)
@@ -331,6 +341,9 @@
   ] @keyword)
 
 [
+  "="
+  "+="
+  ":="
   "*"
   "#"
   "::"
@@ -343,10 +356,12 @@
 
 ; Comments
 ;---------
+(comment) @comment @spell
+
+; Directives
+;-----------
 [
-  (comment)
   (line_number_directive)
   (directive)
-] @comment @spell
-
-(shebang) @keyword.directive
+  (shebang)
+] @keyword.directive

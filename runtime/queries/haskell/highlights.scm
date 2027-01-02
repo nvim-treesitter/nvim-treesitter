@@ -51,15 +51,11 @@
   "->"
   "=>"
   "::"
+  "."
 ] @punctuation.delimiter
 
 ; ----------------------------------------------------------------------------
 ; Keywords, operators, includes
-[
-  "forall"
-  ; "∀" ; utf-8 is not cross-platform safe
-] @keyword.repeat
-
 (pragma) @keyword.directive
 
 [
@@ -79,7 +75,6 @@
   (operator)
   (constructor_operator)
   (all_names)
-  "."
   ".."
   "="
   "|"
@@ -95,6 +90,8 @@
   (module_id) @module)
 
 [
+  "forall"
+  ; "∀" ; utf-8 is not cross-platform safe
   "where"
   "let"
   "in"

@@ -22,7 +22,7 @@
       .
       (sym_lit)
       .
-      (sym_lit) @string.special.symbol)))
+      (sym_lit) @type)))
 
 (defun_header
   lambda_list: (list_lit
@@ -35,11 +35,15 @@
 (defun_header
   specifier: (sym_lit) @string.special.symbol)
 
+":" @punctuation.special
+
 [
-  ":"
   "::"
   "."
-] @punctuation.special
+] @punctuation.delimiter
+
+(package_lit
+  ":" @punctuation.delimiter)
 
 [
   (accumulation_verb)
@@ -61,17 +65,17 @@
 
 "=" @operator
 
-(include_reader_macro) @string.special.symbol
+(include_reader_macro
+  marker: _ @keyword.directive)
 
 [
   "#C"
   "#c"
 ] @number
 
-[
-  (kwd_lit)
-  (self_referential_reader_macro)
-] @string.special.symbol
+(kwd_lit) @string.special.symbol
+
+(self_referential_reader_macro) @label
 
 (package_lit
   package: (_) @module)
@@ -97,16 +101,16 @@
 (format_specifier) @string.escape
 
 (quoting_lit
-  "'" @string.escape)
+  "'" @punctuation.special)
 
 (syn_quoting_lit
-  "`" @string.escape)
+  "`" @punctuation.special)
 
 (unquoting_lit
-  "," @string.escape)
+  "," @punctuation.special)
 
 (unquote_splicing_lit
-  ",@" @string.escape)
+  ",@" @punctuation.special)
 
 [
   "("
@@ -309,7 +313,14 @@
 (list_lit
   .
   (sym_lit) @keyword.function
-  (#any-of? @keyword.function "defgeneric" "defmacro" "defmethod" "defun" "lambda" "flet" "labels"))
+  (#any-of? @keyword.function
+    "defgeneric" "defmacro" "defmethod" "defun" "lambda" "flet" "labels" "macrolet"))
+
+(list_lit
+  .
+  (sym_lit) @keyword.type
+  (#any-of? @keyword.type
+    "defclass" "defstruct" "define-condition" "deftype" "defpackage" "in-package"))
 
 (list_lit
   .

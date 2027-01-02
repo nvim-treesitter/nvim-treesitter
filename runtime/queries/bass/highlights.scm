@@ -18,7 +18,7 @@
 ; Functions
 (list
   .
-  (symbol) @function)
+  (symbol) @function.call)
 
 ; Namespaces
 (symbind
@@ -32,19 +32,19 @@
 
 ; Keywords
 ((symbol) @keyword
-  (#any-of? @keyword "do" "doc"))
+  (#any-of? @keyword "def" "do" "doc" "let"))
+
+; Keyword literals (e.g. `:foo`)
+(keyword) @string.special.symbol
 
 ; Special Functions
-; Keywords construct a symbol
-(keyword) @constructor
-
 ((list
   .
   (symbol) @keyword.function
   .
   (symbol) @function
   (symbol)? @variable.parameter)
-  (#any-of? @keyword.function "def" "defop" "defn" "fn"))
+  (#any-of? @keyword.function "defop" "defn" "fn"))
 
 ((cons
   .
@@ -52,7 +52,7 @@
   .
   (symbol) @function
   (symbol)? @variable.parameter)
-  (#any-of? @keyword.function "def" "defop" "defn" "fn"))
+  (#any-of? @keyword.function "defop" "defn" "fn"))
 
 ((symbol) @function.builtin
   (#any-of? @function.builtin
@@ -70,7 +70,7 @@
     "take" "take-all" "insecure!" "from" "cd" "wrap-cmd" "mkfile" "path-base" "not"))
 
 ((symbol) @function.macro
-  (#any-of? @function.macro "op" "current-scope" "quote" "provide" "module" "curryfn" "$" "linux"))
+  (#any-of? @function.macro "current-scope" "quote" "provide" "module" "curryfn" "$" "linux"))
 
 ; Conditionals
 ((symbol) @keyword.conditional
@@ -103,12 +103,18 @@
 ((symbol) @punctuation.delimiter
   (#eq? @punctuation.delimiter "->"))
 
+; Threading macro
+(list
+  .
+  (symbol) @function.macro
+  (#eq? @function.macro "->"))
+
 ; Literals
 (string) @string
 
 (escape_sequence) @string.escape
 
-(path) @string.special.url
+(path) @string.special.path
 
 (number) @number
 
@@ -119,17 +125,17 @@
   (null)
 ] @constant.builtin
 
-"^" @character.special
+"^" @punctuation.special
 
 ; Comments
 (comment) @comment @spell
 
 ; Special forms
+((symbol) @keyword.function
+  (#eq? @keyword.function "op"))
+
 ((symbol) @keyword.repeat
   (#eq? @keyword.repeat "for"))
-
-((symbol) @keyword
-  (#eq? @keyword "let"))
 
 ((symbol) @keyword.operator
   (#any-of? @keyword.operator "or" "and"))

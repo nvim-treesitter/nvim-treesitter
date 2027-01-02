@@ -368,7 +368,6 @@
   "by?"
   "calc"
   "coinductive_fixpoint"
-  "configuration"
   "decreasing_by"
   "deriving"
   "do"
@@ -487,6 +486,7 @@
 ] @keyword.function
 
 [
+  "configuration"
   "structure"
   "inductive"
   "coinductive"

@@ -27,7 +27,7 @@
 ] @constructor
 
 (record_type_field
-  (property_identifier) @property)
+  (property_identifier) @variable.member)
 
 (record_field
   (property_identifier) @property)
@@ -58,14 +58,6 @@
 
 (labeled_argument
   label: (value_identifier) @variable.parameter)
-
-; Parameters
-;----------------
-(list_pattern
-  (value_identifier) @variable.parameter)
-
-(spread_pattern
-  (value_identifier) @variable.parameter)
 
 ; String literals
 ;----------------
@@ -111,11 +103,26 @@
 
 (parameter
   (array_pattern
-    (value_identifier) @variable.parameter))
+    [
+      (value_identifier) @variable.parameter
+      (spread_pattern
+        (value_identifier) @variable.parameter)
+    ]))
+
+(parameter
+  (list_pattern
+    [
+      (value_identifier) @variable.parameter
+      (spread_pattern
+        (value_identifier) @variable.parameter)
+    ]))
 
 (parameter
   (record_pattern
     (value_identifier) @variable.parameter))
+
+((value_identifier) @character.special
+  (#eq? @character.special "_"))
 
 ; function identifier in let binding
 (let_binding
@@ -125,7 +132,7 @@
 ; function calls
 (call_expression
   function: (value_identifier_path
-    (value_identifier) @function.method.call .))
+    (value_identifier) @function.call .))
 
 (call_expression
   function: (value_identifier) @function.call)
@@ -136,7 +143,7 @@
 
 (pipe_expression
   (value_identifier_path
-    (value_identifier) @function.method.call .) .)
+    (value_identifier) @function.call .) .)
 
 ; Meta
 ;-----
@@ -169,12 +176,12 @@
 ] @keyword.type
 
 [
-  "and"
   "with"
   "as"
 ] @keyword.operator
 
 [
+  "and"
   "external"
   "let"
   "await"

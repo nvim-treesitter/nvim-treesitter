@@ -8,11 +8,25 @@
 (quoted_attribute_value) @string
 
 ; Surface blocks are highlighted as keywords
+(block_name
+  [
+    "if"
+    "unless"
+    "case"
+  ] @keyword.conditional)
+
+(block_name
+  "for" @keyword.repeat)
+
+(subblock_name) @keyword.conditional
+
+; Block and expression delimiters
 [
-  (start_block)
-  (end_block)
-  (subblock)
-] @keyword
+  "{#"
+  "{/"
+  "{"
+  "}"
+] @punctuation.special
 
 ; Surface supports HTML tags and are highlighted as such
 [
@@ -20,12 +34,6 @@
   ">"
   "</"
   "/>"
-  "{"
-  "}"
-  "<!--"
-  "-->"
-  "{!--"
-  "--}"
 ] @tag.delimiter
 
 ; Surface tags are highlighted as HTML

@@ -5,7 +5,7 @@ open Printf
 module Shape = struct
 (* <- @keyword.type *)
 (*     ^^^^^ @module *)
-(*           ^ @punctuation.delimiter *)
+(*           ^ @operator *)
 (*             ^^^^^^ @keyword.type *)
   type t = Circle of float | Empty
 (*^^^^ @keyword.type *)

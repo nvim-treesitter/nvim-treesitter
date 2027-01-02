@@ -101,14 +101,14 @@
       member: (symbol_fragment) @variable .)
   ])
 
-((symbol) @variable.parameter
-  (#lua-match? @variable.parameter "^%$[1-9]?$"))
+((symbol) @variable.parameter.builtin
+  (#lua-match? @variable.parameter.builtin "^%$[1-9]?$"))
 
-((symbol_fragment) @variable.parameter
-  (#lua-match? @variable.parameter "^%$[1-9]?$"))
+((symbol_fragment) @variable.parameter.builtin
+  (#lua-match? @variable.parameter.builtin "^%$[1-9]?$"))
 
-((symbol) @variable.parameter
-  (#eq? @variable.parameter "$..."))
+((symbol) @variable.parameter.builtin
+  (#any-of? @variable.parameter.builtin "$..." "..."))
 
 ((symbol) @operator
   (#any-of? @operator
@@ -137,7 +137,7 @@
   call: (_) @keyword.conditional)
 
 ((symbol) @keyword.function
-  (#any-of? @keyword.function "fn" "lambda" "λ" "hashfn"))
+  (#any-of? @keyword.function "fn" "lambda" "λ" "hashfn" "macro"))
 
 ((symbol) @keyword.repeat
   (#any-of? @keyword.repeat "for" "each" "while"))
@@ -156,7 +156,7 @@
 ((symbol) @function.macro
   (#any-of? @function.macro
     "collect" "icollect" "fcollect" "accumulate" "faccumulate" "->" "->>" "-?>" "-?>>" "?." "doto"
-    "macro" "macrodebug" "partial" "pick-args" "pick-values" "with-open"))
+    "macrodebug" "partial" "pick-args" "pick-values" "with-open"))
 
 (case_catch
   call: (symbol) @keyword)
@@ -182,9 +182,6 @@
     (symbol_fragment) @variable.builtin)
 ]
   (#eq? @variable.builtin "arg"))
-
-((symbol) @variable.builtin
-  (#eq? @variable.builtin "..."))
 
 ((symbol) @constant.builtin
   (#eq? @constant.builtin "_VERSION"))
