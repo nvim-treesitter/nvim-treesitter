@@ -118,9 +118,8 @@
 [
   (uint)
   (number)
+  (number_str)
 ] @number
-
-(number_str) @string.special
 
 (double) @number.float
 

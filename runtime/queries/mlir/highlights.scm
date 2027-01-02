@@ -290,11 +290,7 @@
 
 (bool_literal) @boolean
 
-[
-  (tensor_literal)
-  (array_literal)
-  (unit_literal)
-] @constant.builtin
+(unit_literal) @constant.builtin
 
 (string_literal) @string
 

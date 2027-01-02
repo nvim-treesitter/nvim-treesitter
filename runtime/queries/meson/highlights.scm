@@ -83,7 +83,7 @@
       command: (identifier) @function.method.call)))
 
 (pair
-  key: (identifier) @property)
+  key: (identifier) @variable.parameter)
 
 (escape_sequence) @string.escape
 

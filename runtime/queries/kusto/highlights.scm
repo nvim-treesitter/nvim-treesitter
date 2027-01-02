@@ -62,5 +62,6 @@
 [
   ","
   ":"
-  (pipe)
 ] @punctuation.delimiter
+
+(pipe) @operator

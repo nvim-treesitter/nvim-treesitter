@@ -80,6 +80,7 @@
 [
   "let"
   "in"
+  (forall_operator)
 ] @keyword
 
 "assert" @keyword.debug
@@ -92,7 +93,6 @@
   (lambda_operator)
   (infix_operator)
   (completion_operator)
-  (forall_operator)
   (empty_record_literal)
 ] @operator
 

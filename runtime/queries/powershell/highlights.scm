@@ -54,11 +54,13 @@
   "function"
   "filter"
   "workflow"
-  "exit"
   "param"
 ] @keyword.function
 
-"return" @keyword.return
+[
+  "return"
+  "exit"
+] @keyword.return
 
 (class_attribute) @keyword.modifier
 

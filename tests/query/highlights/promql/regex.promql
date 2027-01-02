@@ -1,4 +1,5 @@
 foo{path=~"^foo$"}[5m] or
+# <- @variable
 #          ^ @string.regexp
 foo{path!~"[a-zA-Z0-9]{1,3}"}[5m] or
 #          ^ @string.regexp

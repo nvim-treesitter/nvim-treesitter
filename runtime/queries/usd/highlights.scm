@@ -1,6 +1,6 @@
 (None) @constant.builtin
 
-(asset_path) @string.special.url
+(asset_path) @string.special.path
 
 (attribute_property) @property
 

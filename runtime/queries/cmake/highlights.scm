@@ -84,21 +84,25 @@
     (argument) @function.macro
     (argument)* @variable.parameter))
 
-(block_def
-  (block_command
-    (block) @function.builtin
-    (argument_list
-      (argument
-        (unquoted_argument) @constant))
-    (#any-of? @constant "SCOPE_FOR" "POLICIES" "VARIABLES" "PROPAGATE"))
-  (endblock_command
-    (endblock) @function.builtin))
+[
+  (block)
+  (endblock)
+] @keyword
+
+(block_command
+  (argument_list
+    (argument
+      (unquoted_argument) @constant))
+  (#any-of? @constant "SCOPE_FOR" "POLICIES" "VARIABLES" "PROPAGATE"))
 
 ;
 ((argument) @boolean
   (#any-of? @boolean
-    "1" "0" "ON" "on" "YES" "yes" "TRUE" "true" "Y" "y" "OFF" "off" "NO" "no" "FALSE" "false" "N"
-    "n" "IGNORE" "ignore" "NOTFOUND" "notfound"))
+    "ON" "on" "YES" "yes" "TRUE" "true" "Y" "y" "OFF" "off" "NO" "no" "FALSE" "false" "N" "n"
+    "IGNORE" "ignore" "NOTFOUND" "notfound"))
+
+((argument) @number
+  (#lua-match? @number "^%d+$"))
 
 ;
 ((argument) @boolean

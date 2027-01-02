@@ -105,9 +105,8 @@
 [
   (target_ref)
   (target_artifact)
-] @function
-
-(function_ref) @function.call
+  (function_ref)
+] @function.call
 
 (target
   (identifier) @function)

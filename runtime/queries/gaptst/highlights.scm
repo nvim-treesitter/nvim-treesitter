@@ -11,6 +11,6 @@
 [
   "gap> "
   "> "
-] @keyword.debug
+] @punctuation.special
 
 (comment) @comment @spell

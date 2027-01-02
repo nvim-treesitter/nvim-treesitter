@@ -1,6 +1,7 @@
 let
   class A extends Object {}
   /* <- @keyword.type */
+  /*    ^ @type.definition */
   /*      ^ @keyword */
   /*              ^ @type.builtin */
 

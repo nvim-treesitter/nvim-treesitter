@@ -24,15 +24,9 @@
 [
   ":"
   "@"
-] @operator
+] @punctuation.delimiter
 
 (comment) @comment @spell
-
-(image_tag
-  ":" @punctuation.special)
-
-(image_digest
-  "@" @punctuation.special)
 
 (double_quoted_string) @string
 

@@ -14,11 +14,11 @@
 
 (block
   (relation
-    (identifier) @constant))
+    (identifier) @variable.member))
 
 (block
   (permission
-    (identifier) @type))
+    (identifier) @variable.member))
 
 ; relations
 (rel_expression
@@ -28,11 +28,11 @@
   (rel_expression
     (hash_literal)
     .
-    (identifier) @constant))
+    (identifier) @variable.member))
 
 ; permissions
 (perm_expression
-  (identifier) @property)
+  (identifier) @variable.member)
 
 (call_expression
   function: (identifier) @function.call)
@@ -41,11 +41,6 @@
   function: (selector_expression
     operand: (identifier) @constant
     field: (field_identifier) @function.method.call))
-
-(perm_expression
-  (stabby)
-  .
-  (identifier) @function)
 
 ; misc
 [

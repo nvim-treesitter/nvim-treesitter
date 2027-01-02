@@ -5,9 +5,9 @@ def Xform "cube" (
         # <- @type
         #    ^ @punctuation.bracket
         #       ^ @property
-        #                                   ^ @string.special.url
+        #                                   ^ @string.special.path
         #                                             ^ @punctuation.delimiter
-        #                                               ^ @string.special.url
+        #                                               ^ @string.special.path
     }
 )
 {
@@ -15,7 +15,7 @@ def Xform "cube" (
 
 def "root" (
     add references = @foo.usda@</Model> (offset = 1; scale = 2.0)
-                      # <- @string.special.url
+                      # <- @string.special.path
                       #        ^ @string.special
                       #                  ^ @property
                       #                           ^ @number
@@ -95,7 +95,7 @@ over "Parent" (
     # <- @keyword.modifier
     #       ^ @property
     #                     ^ @string.special
-    #                                     ^ @string.special.url
+    #                                     ^ @string.special.path
     #                                                 ^ @string.special
 )
 {

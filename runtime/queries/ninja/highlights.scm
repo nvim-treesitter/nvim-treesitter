@@ -60,7 +60,7 @@
 
 (build
   rule: (identifier) @function.builtin
-  (#any-of? @function.builtin "phony" "dyndep"))
+  (#eq? @function.builtin "phony"))
 
 ; Top level bindings
 ; ------------------

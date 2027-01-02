@@ -3,6 +3,8 @@
 [
   "grammar"
   "extern"
+  "match"
+  "else"
 ] @keyword
 
 [
@@ -16,11 +18,6 @@
 ] @keyword.modifier
 
 [
-  "match"
-  "else"
-] @keyword.conditional
-
-[
   "+"
   "*"
   "?"
@@ -29,7 +26,7 @@
 ] @operator
 
 (binding_symbol
-  name: (identifier) @variable.parameter)
+  name: (identifier) @variable)
 
 (annotation
   "#" @punctuation.special)
