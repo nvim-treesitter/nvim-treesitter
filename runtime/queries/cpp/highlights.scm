@@ -214,6 +214,10 @@
   "catch"
   "noexcept"
   "throw"
+  "__try"
+  "__except"
+  "__finally"
+  "__leave"
 ] @keyword.exception
 
 [

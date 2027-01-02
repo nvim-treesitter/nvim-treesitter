@@ -125,6 +125,8 @@
 
 "export" @keyword.import
 
+"coproc" @keyword.coroutine
+
 "function" @keyword.function
 
 (special_variable_name) @variable.builtin

@@ -3,13 +3,33 @@
 [
   (preproc_include)
   (dtsi_include)
+  "/incbin/"
 ] @keyword.import
 
-"#define" @keyword.directive.define
+[
+  "#define"
+  "#undef"
+] @keyword.directive.define
+
+[
+  "#if"
+  "#ifdef"
+  "#ifndef"
+  "#elif"
+  "#elifdef"
+  "#elifndef"
+  "#else"
+  "#endif"
+] @keyword.directive
 
 [
   (memory_reservation)
   (file_version)
+  "/plugin/"
+  "/bits/"
+  "/delete-node/"
+  "/delete-property/"
+  "/omit-if-no-ref/"
 ] @attribute
 
 [
@@ -24,6 +44,20 @@
 
 (preproc_def
   name: (identifier) @constant.macro)
+
+(preproc_undef
+  name: (identifier) @constant.macro)
+
+(preproc_ifdef
+  name: (identifier) @constant.macro)
+
+(preproc_elifdef
+  name: (identifier) @constant.macro)
+
+(preproc_defined) @function.macro
+
+(preproc_defined
+  (identifier) @constant.macro)
 
 (preproc_function_def
   name: (identifier) @function.macro)

@@ -1,6 +1,23 @@
 (core) @function.builtin
 
+(io) @function.builtin
+
 (operator) @operator
+
+(control_flow) @keyword
+
+((control_flow) @keyword.conditional
+  (#any-of? @keyword.conditional
+    "IF" "THEN" "ELSE" "CASE" "OF" "ENDOF" "ENDCASE" "if" "then" "else" "case" "of" "endof"
+    "endcase"))
+
+((control_flow) @keyword.repeat
+  (#any-of? @keyword.repeat
+    "BEGIN" "UNTIL" "WHILE" "REPEAT" "AGAIN" "DO" "?DO" "LOOP" "+LOOP" "UNLOOP" "LEAVE" "begin"
+    "until" "while" "repeat" "again" "do" "?do" "loop" "+loop" "unloop" "leave"))
+
+((control_flow) @keyword.return
+  (#any-of? @keyword.return "EXIT" "exit"))
 
 (word) @variable
 

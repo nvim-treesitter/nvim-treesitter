@@ -7,6 +7,7 @@
 [
   "pragma"
   "circom"
+  "custom_templates"
 ] @keyword.directive
 
 (circom_version) @string.special
@@ -58,6 +59,8 @@
   "input"
   "output"
   "public"
+  (custom)
+  (parallel)
 ] @keyword.modifier
 
 [

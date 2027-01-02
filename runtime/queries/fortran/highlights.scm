@@ -30,6 +30,9 @@
   "use"
 ] @keyword.import
 
+(included_items
+  "only" @keyword.import)
+
 (import_statement
   ","
   [
@@ -78,6 +81,12 @@
 
 (implicit_statement
   "type" @keyword)
+
+(keyword_statement
+  [
+    "go"
+    "to"
+  ] @keyword)
 
 ; Types
 (type_name) @type
@@ -214,6 +223,34 @@
 ; "rank" is also an attribute in declarations
 (select_rank_statement
   "rank" @keyword.conditional)
+
+(select_case_statement
+  [
+    "select"
+    "case"
+  ] @keyword.conditional)
+
+(case_statement
+  "case" @keyword.conditional)
+
+(select_type_statement
+  [
+    "select"
+    "type"
+  ] @keyword.conditional)
+
+(select_rank_statement
+  "select" @keyword.conditional)
+
+(end_select_statement
+  "select" @keyword.conditional)
+
+(type_statement
+  [
+    "type"
+    "class"
+    "is"
+  ] @keyword.conditional)
 
 (rank_statement
   "rank" @keyword.conditional)

@@ -48,6 +48,10 @@
   (#eq? @keyword.return "return"))
 
 ((command
+  head: (identifier) @keyword.repeat)
+  (#any-of? @keyword.repeat "break" "continue"))
+
+((command
   (identifier) @keyword.operator)
   (#any-of? @keyword.operator "and" "or" "coalesce"))
 

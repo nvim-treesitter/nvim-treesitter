@@ -14,7 +14,18 @@
   "Sleep"
   "Hide"
   "Show"
+  "Copy"
+  "Env"
+  "PageDown"
+  "PageUp"
+  "Paste"
+  "Require"
+  "Wait"
+  "Line"
+  "Screen"
 ] @keyword
+
+"Source" @keyword.import
 
 [
   "Shell"
@@ -38,9 +49,18 @@
   "CursorBlink"
 ] @property
 
-"@" @operator
+[
+  "@"
+  "+"
+] @operator
 
-(control) @function.macro
+[
+  (control)
+  (alt)
+  (shift)
+] @function.macro
+
+(regex) @string.regexp
 
 (float) @number.float
 

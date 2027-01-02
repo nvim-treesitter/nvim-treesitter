@@ -312,6 +312,8 @@
   "triangleadj"
   "lineadj"
   "triangle"
+  "dyn"
+  "some"
 ] @keyword.modifier
 
 "discard" @keyword
