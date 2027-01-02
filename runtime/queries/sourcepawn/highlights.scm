@@ -114,7 +114,11 @@
 ; Constructors
 (new_expression
   class: (identifier) @type
-  arguments: (call_arguments) @constructor)
+  arguments: (call_arguments
+    [
+      "("
+      ")"
+    ] @punctuation.bracket))
 
 ; Methodmaps
 (methodmap
@@ -210,8 +214,9 @@
   "<<="
   ">>="
   "..."
-  (ignore_argument)
 ] @operator
+
+(ignore_argument) @character.special
 
 [
   (rest_operator
@@ -258,9 +263,6 @@
 
 (enum_entry
   name: (identifier) @constant)
-
-(enum_entry
-  value: (_) @constant)
 
 ; Literals
 (int_literal) @number

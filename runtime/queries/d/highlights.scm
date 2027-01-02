@@ -264,12 +264,7 @@
   (identifier) @constant)
 
 (type
-  .
   (identifier) @type .)
-
-(new_expression
-  (type
-    (identifier) @type .))
 
 [
   (auto)

@@ -295,7 +295,7 @@
   (symbol) @module)
 
 (symbol
-  "global::" @module)
+  "global::" @module.builtin)
 
 (array_creation_expression
   "new" @keyword.operator)

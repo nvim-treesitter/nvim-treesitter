@@ -42,7 +42,6 @@
   "@property"
   "@defs"
   "@synchronized"
-  "availability"
   "@end"
   "asm"
   "__asm"
@@ -106,7 +105,6 @@
 
 ; Functions & Methods
 [
-  "objc_bridge_related"
   "@available"
   "__builtin_available"
   "va_arg"
@@ -132,6 +130,11 @@
   (#eq? @constructor "init"))
 
 ; Attributes
+[
+  "availability"
+  "objc_bridge_related"
+] @attribute
+
 (availability_attribute_specifier
   [
     "CF_FORMAT_FUNCTION"

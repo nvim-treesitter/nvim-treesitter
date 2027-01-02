@@ -82,12 +82,12 @@
 (initOf
   name: (identifier) @constructor)
 
-(codeOf
-  name: (identifier) @constructor)
-
 ; type
 ; ----
 (type_identifier) @type
+
+(codeOf
+  name: (identifier) @type)
 
 (contract
   name: (identifier) @type)

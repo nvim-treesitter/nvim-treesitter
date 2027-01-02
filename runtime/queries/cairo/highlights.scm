@@ -408,6 +408,11 @@
   "#" @punctuation.special)
 
 [
+  "%{"
+  "%}"
+] @punctuation.special
+
+[
   "."
   ","
   ":"
@@ -424,8 +429,6 @@
   ")"
   "["
   "]"
-  "%{"
-  "%}"
 ] @punctuation.bracket
 
 (type_parameters

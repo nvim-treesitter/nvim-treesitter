@@ -4,12 +4,6 @@
   "solidity"
 ] @keyword.directive
 
-(solidity_pragma_token
-  "||" @string.special.symbol)
-
-(solidity_pragma_token
-  "-" @string.special.symbol)
-
 (solidity_version_comparison_operator) @operator
 
 (solidity_version) @string.special

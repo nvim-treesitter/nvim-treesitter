@@ -342,7 +342,7 @@
     (groovy_doc_param)
     (groovy_doc_throws)
     (groovy_doc_tag)
-  ] @string.special @nospell)
+  ] @keyword @nospell)
 
 (groovy_doc
   (groovy_doc_param

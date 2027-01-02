@@ -20,7 +20,7 @@
   name: (identifier) @function.method)
 
 (local_function_statement
-  name: (identifier) @function.method)
+  name: (identifier) @function)
 
 (method_declaration
   returns: [
@@ -56,6 +56,9 @@
   type: (identifier) @type)
 
 (member_access_expression
+  name: (identifier) @variable.member)
+
+(member_binding_expression
   name: (identifier) @variable.member)
 
 (invocation_expression
@@ -492,6 +495,7 @@
   ":"
   "::"
   "=>"
+  "->"
 ] @punctuation.delimiter
 
 (conditional_expression
@@ -603,6 +607,9 @@
   "(")
 
 (switch_section
+  "default" @keyword.conditional)
+
+(goto_statement
   "default" @keyword.conditional)
 
 (attribute_target_specifier
@@ -732,6 +739,9 @@
   "return"
   "yield"
 ] @keyword.return
+
+(yield_statement
+  "break" @keyword.return)
 
 ; Preprocessor directives: the `#` is a separate token preceding the directive node
 "#" @keyword.directive

@@ -133,18 +133,18 @@
 
 (variable) @variable
 
-(program_id) @string.special
+(program_id) @module
 
 ;record declaration
 (record_declaration
-  (identifier) @type.definition)
+  (identifier) @type)
 
 ;struct component
 (struct_component_declaration
   (identifier) @variable.member)
 
 (struct_expression
-  (identifier) @type.definition)
+  (identifier) @type)
 
 (struct_component_initializer
   (identifier) @variable.member)
@@ -213,7 +213,7 @@
   (identifier) @variable.parameter)
 
 (struct_declaration
-  name: (identifier) @type.definition)
+  name: (identifier) @type)
 
 (variable_declaration
   (identifier) @variable)
