@@ -138,6 +138,11 @@
 ((sym_lit) @keyword.operator
   (#any-of? @keyword.operator "not" "not=" "and" "or"))
 
+(list_lit
+  .
+  ((sym_lit) @keyword.operator
+    (#eq? @keyword.operator "new")))
+
 ; Definition functions
 ((sym_lit) @keyword
   (#any-of? @keyword "def" "defonce" "declare"))

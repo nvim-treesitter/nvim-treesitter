@@ -95,9 +95,30 @@
   .
   (_) @variable)
 
+(value_declaration_left
+  .
+  (access_modifier)
+  .
+  (_) @variable)
+
 (function_declaration_left
   .
   (_) @function)
+
+(function_declaration_left
+  .
+  (access_modifier)
+  .
+  (_) @function)
+
+(extern_binding
+  (identifier) @function)
+
+(exception_definition
+  .
+  "exception"
+  .
+  (long_identifier) @type.definition)
 
 (argument_patterns
   [
@@ -330,6 +351,7 @@
   "downto"
   "to"
   "done"
+  "while!"
 ] @keyword.repeat
 
 [
@@ -347,6 +369,7 @@
   "rec"
   "global"
   (access_modifier)
+  "extern"
 ] @keyword.modifier
 
 [
@@ -390,6 +413,7 @@
   "of"
   "val"
   "with"
+  "and!"
 ] @keyword
 
 "assert" @keyword.debug
@@ -411,6 +435,8 @@
     "with"
     "finally"
   ] @keyword.exception)
+
+"exception" @keyword.exception
 
 ((_type
   (simple_type

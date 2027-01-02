@@ -18,7 +18,22 @@
   (#lua-match? @comment.documentation "^[%%][%%]"))
 
 ; keyword
-"div" @keyword.operator
+[
+  "div"
+  "rem"
+  "not"
+  "and"
+  "or"
+  "xor"
+  "andalso"
+  "orelse"
+  "band"
+  "bor"
+  "bxor"
+  "bnot"
+  "bsl"
+  "bsr"
+] @keyword.operator
 
 "fun" @keyword.function
 
@@ -124,6 +139,18 @@
 ] @keyword.directive.define
   (#set! priority 99))
 
+(feature_attribute
+  [
+    "-"
+    "feature"
+  ] @keyword.directive)
+
+(file_attribute
+  [
+    "-"
+    "file"
+  ] @keyword.directive)
+
 (pp_if
   "if" @keyword.directive)
 
@@ -140,6 +167,7 @@
   (export_type_attribute)
   (export_record_attribute)
   (import_record_attribute)
+  (import_attribute)
 ] @keyword.import
 
 (export_type_attribute
@@ -199,7 +227,25 @@
     "type"
   ] @keyword.type)
 
+(opaque
+  [
+    "-"
+    "opaque"
+  ] @keyword.type)
+
+(nominal
+  [
+    "-"
+    "nominal"
+  ] @keyword.type)
+
 (type_alias
+  name: _ @type)
+
+(opaque
+  name: _ @type)
+
+(nominal
   name: _ @type)
 
 (spec
@@ -211,7 +257,40 @@
 (spec
   fun: (atom) @function)
 
+(callback
+  [
+    "-"
+    "callback"
+  ] @keyword)
+
+(callback
+  fun: (atom) @function)
+
+(optional_callbacks_attribute
+  [
+    "-"
+    "optional_callbacks"
+  ] @keyword)
+
+(compile_options_attribute
+  [
+    "-"
+    "compile"
+  ] @keyword)
+
+(deprecated_attribute
+  [
+    "-"
+    "deprecated"
+  ] @keyword)
+
 (type_alias
+  "::" @punctuation.delimiter)
+
+(opaque
+  "::" @punctuation.delimiter)
+
+(nominal
   "::" @punctuation.delimiter)
 
 (ann_var
@@ -270,3 +349,6 @@
 
 (fa
   fun: (atom) @function)
+
+(macro_string
+  "?" @operator)

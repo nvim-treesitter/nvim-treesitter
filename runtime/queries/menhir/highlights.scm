@@ -64,6 +64,9 @@
 (new_rule
   (lid) @function)
 
+(new_rule
+  (symbol) @variable.parameter)
+
 (precedence
   (symbol) @variable.parameter)
 

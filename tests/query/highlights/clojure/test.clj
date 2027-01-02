@@ -112,3 +112,7 @@
 
  any-ns/defn
 ;^^^^^^^^^^^ @keyword.function
+
+(new Date old new)
+;^^^ @keyword.operator
+;             ^^^ @variable

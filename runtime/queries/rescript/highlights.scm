@@ -171,6 +171,9 @@
   "module"
 ] @keyword.type
 
+(module_type_of
+  "of" @keyword.type)
+
 [
   "with"
   "as"
