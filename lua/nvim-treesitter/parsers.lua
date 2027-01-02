@@ -519,7 +519,7 @@ return {
   },
   foam = {
     install_info = {
-      revision = 'f72e493dadcca6a334c113b4cbaf864460541de4',
+      revision = 'a7e18f5b6edd1e54f19941e8a7d03d503192dbf5',
       url = 'https://github.com/FoamScience/tree-sitter-foam',
     },
     tier = 2,
@@ -742,7 +742,7 @@ return {
   },
   graphql = {
     install_info = {
-      revision = '53ca05c707af1d1d01185452378006881815a203',
+      revision = '5d140793243a8f4a22e05b099cf597b6d5187fcd',
       url = 'https://github.com/joowani/tree-sitter-graphql',
     },
     tier = 2,
@@ -1259,7 +1259,7 @@ return {
   mlir = {
     install_info = {
       generate = true,
-      revision = '1f9d500117b15d8ef0cc80991225f89daed96c29',
+      revision = 'f7890078a923a3693cfca3cc31bec11bf2672a09',
       url = 'https://github.com/artagnon/tree-sitter-mlir',
     },
     tier = 2,
@@ -1310,7 +1310,7 @@ return {
   },
   nix = {
     install_info = {
-      revision = 'a122db16a4d7886c838f5ecc2183d38e35fdb921',
+      revision = '962f63aa00c60182c666d2c5375b9950c740bc45',
       url = 'https://github.com/nix-community/tree-sitter-nix',
     },
     tier = 2,
@@ -1974,7 +1974,7 @@ return {
   swift = {
     install_info = {
       generate = true,
-      revision = 'cfa327833a465b80e38add31f0bfe5764d0dc01d',
+      revision = '3f7b242a167e9cbcd9fb26e5b6e01a2caaad9e8b',
       url = 'https://github.com/alex-pinkus/tree-sitter-swift',
     },
     tier = 2,
@@ -2247,21 +2247,21 @@ return {
   },
   vhs = {
     install_info = {
-      revision = '0c6fae9d2cfc5b217bfd1fe84a7678f5917116db',
+      revision = '758956ead44468745c675e0432005f05960c77ce',
       url = 'https://github.com/charmbracelet/tree-sitter-vhs',
     },
     tier = 2,
   },
   vim = {
     install_info = {
-      revision = 'b2c1be06818564dd1131b66df982ae90df945725',
+      revision = 'c1c86d9eac016c5ae269b2b67fe122a923d66dda',
       url = 'https://github.com/tree-sitter-grammars/tree-sitter-vim',
     },
     tier = 2,
   },
   vimdoc = {
     install_info = {
-      revision = 'b2d85c1f9d6a756d1d594c49f20cf1a6ee0da03a',
+      revision = '5fa43410e77e8313e95b15606cc422031fa9f530',
       url = 'https://github.com/neovim/tree-sitter-vimdoc',
     },
     tier = 2,
