@@ -409,3 +409,10 @@
 
 ((comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[+][+][^+].*[+]/$"))
+
+[
+  (constructor
+    "~" @punctuation.special)
+  (destructor
+    "~" @punctuation.special)
+]

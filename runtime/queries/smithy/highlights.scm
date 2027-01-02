@@ -97,10 +97,7 @@
 (null) @constant.builtin
 
 ; Misc
-[
-  "$"
-  "#"
-] @punctuation.special
+"$" @punctuation.special
 
 [
   "{"
@@ -120,7 +117,11 @@
 [
   ":"
   "."
+  "#"
 ] @punctuation.delimiter
+
+(shape_id_member
+  "$" @punctuation.delimiter)
 
 ; Comments
 (comment) @comment @spell

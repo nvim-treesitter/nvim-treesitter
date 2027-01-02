@@ -115,12 +115,6 @@
     "|}"
   ] @punctuation.bracket)
 
-(union_type
-  "|" @punctuation.delimiter)
-
-(intersection_type
-  "&" @punctuation.delimiter)
-
 (type_annotation
   ":" @punctuation.delimiter)
 
@@ -157,7 +151,7 @@
   "?" @punctuation.special)
 
 (optional_type
-  "?" @punctuation.special)
+  "?" @operator)
 
 (public_field_definition
   [
@@ -166,7 +160,7 @@
   ] @punctuation.special)
 
 (flow_maybe_type
-  "?" @punctuation.special)
+  "?" @operator)
 
 (template_type
   [

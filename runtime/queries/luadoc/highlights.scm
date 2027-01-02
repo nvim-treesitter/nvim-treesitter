@@ -62,10 +62,9 @@
 ; Variables
 (identifier) @variable @nospell
 
-[
-  "..."
-  "self"
-] @variable.builtin @nospell
+"self" @variable.builtin @nospell
+
+"..." @variable.parameter.builtin @nospell
 
 (language_injection
   "@language"
@@ -186,6 +185,10 @@
   "@"
   "?"
 ] @punctuation.special
+
+; `string?`, but not `name? string`
+(optional_type
+  "?" @operator)
 
 ; Comments
 (comment) @comment @spell

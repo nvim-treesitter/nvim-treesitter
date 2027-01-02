@@ -169,10 +169,29 @@
   "|"
   "^"
   "?"
+] @operator
+
+[
   (rest_operator)
   (block_operator)
   (optional_block_operator)
-] @operator
+] @punctuation.special
+
+; variadic and optional parameters
+(rest_positional
+  "*" @punctuation.special)
+
+(splat_keyword
+  "**" @punctuation.special)
+
+(optional_positionals
+  "?" @punctuation.special)
+
+(optional_keywords
+  "?" @punctuation.special)
+
+(block
+  "?" @punctuation.special)
 
 (use_clause
   "*" @character.special)

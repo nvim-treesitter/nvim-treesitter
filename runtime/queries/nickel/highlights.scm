@@ -71,7 +71,6 @@
   ">"
   ">="
   "@"
-  ".."
   "++"
 ] @operator
 
@@ -119,6 +118,7 @@
 [
   (interpolation_start)
   (interpolation_end)
+  ".."
 ] @punctuation.special
 
 (builtin) @function.builtin

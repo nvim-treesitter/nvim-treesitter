@@ -28,6 +28,10 @@
 ((identifier) @character.special
   (#eq? @character.special "_"))
 
+; `...` in type specifications
+(identifier
+  "..." @punctuation.special)
+
 ; Comments
 (comment) @comment @spell
 

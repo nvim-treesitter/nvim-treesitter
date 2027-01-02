@@ -76,6 +76,10 @@
 (sequence_arguments
   (symbol_binding) @variable.parameter)
 
+((sequence_arguments
+  (symbol_binding) @punctuation.special)
+  (#eq? @punctuation.special "..."))
+
 (sequence_arguments
   (rest_binding
     rhs: (symbol_binding) @variable.parameter))

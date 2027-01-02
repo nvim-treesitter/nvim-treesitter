@@ -65,6 +65,8 @@
 
 "_" @character.special
 
+"..." @punctuation.special
+
 [
   (line)
   ;"async"
@@ -132,7 +134,6 @@
   (logical_operator)
   (unary_operator)
   "->"
-  "..."
   "="
   "?"
 ] @operator

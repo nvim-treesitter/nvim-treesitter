@@ -33,7 +33,7 @@
 (parameters
   (identifier) @variable.parameter)
 
-"..." @variable.parameter.builtin
+"..." @punctuation.special
 
 (undef_directive
   name: (identifier) @constant.macro)

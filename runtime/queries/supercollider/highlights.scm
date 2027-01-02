@@ -9,7 +9,7 @@
 (argument
   name: (identifier) @variable.parameter)
 
-"..." @variable.parameter ; variable argument
+"..." @punctuation.special ; variable argument
 
 ; For function calls
 (named_argument
@@ -116,6 +116,32 @@
   ; Duplication
   "!"
 ] @operator
+
+; class method
+(class_def_body
+  "*" @punctuation.special)
+
+; getter and setter
+(instance_var
+  [
+    "<"
+    ">"
+    "<>"
+  ] @punctuation.special)
+
+(classvar
+  [
+    "<"
+    ">"
+    "<>"
+  ] @punctuation.special)
+
+(const
+  [
+    "<"
+    ">"
+    "<>"
+  ] @punctuation.special)
 
 ; Keywords
 [

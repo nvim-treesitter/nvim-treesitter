@@ -6,8 +6,6 @@
 
 (injector) @keyword.import
 
-(directive_sign) @keyword.directive
-
 [
   (string_start)
   (string_content)
@@ -19,6 +17,7 @@
 [
   "#{"
   "}"
+  (directive_sign)
 ] @punctuation.special
 
 (delimiter) @operator

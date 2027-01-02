@@ -37,10 +37,6 @@
 
 (range
   (_
-    ".." @punctuation.special))
-
-(range
-  (_
     "|" @punctuation.special))
 
 (quoted_range
@@ -81,7 +77,10 @@
     (string) @string.regexp))
 
 ; Punctuation
-(plus_symbol) @operator
+[
+  (plus_symbol)
+  ".."
+] @operator
 
 [
   "{"

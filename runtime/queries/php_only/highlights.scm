@@ -215,6 +215,16 @@
   "@"
 ] @operator
 
+(optional_type
+  "?" @operator)
+
+[
+  (variadic_parameter
+    "..." @punctuation.special)
+  (variadic_unpacking
+    "..." @punctuation.special)
+]
+
 ; Variables
 (variable_name) @variable
 
@@ -434,7 +444,6 @@
 
 ; Parameters
 (variadic_parameter
-  "..." @operator
   name: (variable_name) @variable.parameter)
 
 (simple_parameter

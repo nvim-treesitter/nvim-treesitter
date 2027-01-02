@@ -34,11 +34,8 @@
 [
   "{"
   "}"
-] @punctuation.special
-
-[
   "#"
   ":"
   "/"
   "@"
-] @tag.delimiter
+] @punctuation.special

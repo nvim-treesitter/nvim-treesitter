@@ -228,8 +228,6 @@
       (block_pointer_declarator
         declarator: (identifier) @variable.parameter))))
 
-"..." @variable.parameter.builtin
-
 ; Operators
 "^" @operator
 

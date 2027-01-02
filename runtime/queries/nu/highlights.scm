@@ -203,7 +203,7 @@ file_path: (val_string) @string.special.path
   "-" @punctuation.delimiter)
 
 (param_rest
-  "..." @punctuation.delimiter)
+  "..." @punctuation.special)
 
 (param_value
   "=" @punctuation.delimiter)
@@ -212,7 +212,7 @@ file_path: (val_string) @string.special.path
   "@" @punctuation.delimiter)
 
 (param_opt
-  "?" @punctuation.delimiter)
+  "?" @punctuation.special)
 
 (returns
   "->" @punctuation.delimiter)
@@ -340,17 +340,19 @@ key: (identifier) @property
   (#eq? @keyword.import "as"))
 
 (command
-  "^" @punctuation.delimiter
+  "^" @punctuation.special
   head: (_) @function.call)
 
 "where" @function.builtin
 
 (path
+  "." @punctuation.delimiter) @variable.member
+
+(path
   [
-    "."
     "?"
     "!"
-  ] @punctuation.delimiter) @variable.member
+  ] @punctuation.special)
 
 (stmt_let
   (identifier) @variable)

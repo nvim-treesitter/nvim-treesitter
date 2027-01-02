@@ -51,7 +51,7 @@
 (type_identifier) @type
 
 ; '?' operator, replacement for Java @Nullable
-(nullable_type) @punctuation.special
+(nullable_type) @operator
 
 (type_alias
   (type_identifier) @type.definition)
@@ -382,6 +382,9 @@
   ".."
   "..<"
 ] @operator
+
+(spread_expression
+  "*" @punctuation.special)
 
 [
   "("

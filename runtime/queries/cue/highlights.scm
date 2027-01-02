@@ -142,6 +142,13 @@
   "?"
 ] @punctuation.special
 
+(required
+  "!" @punctuation.special)
+
+; marks the default value
+(unary_expression
+  "*" @punctuation.special)
+
 (spread_expression
   "..." @punctuation.special)
 

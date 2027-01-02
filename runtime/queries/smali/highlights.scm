@@ -198,7 +198,7 @@
 
 (character) @character
 
-"L" @character.special
+"L" @punctuation.special
 
 (number) @number
 

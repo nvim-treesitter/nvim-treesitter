@@ -208,8 +208,18 @@
   ">>="
   "..."
   (ignore_argument)
-  (rest_operator)
 ] @operator
+
+[
+  (rest_operator
+    "..." @punctuation.special)
+  (rest_parameter
+    "..." @punctuation.special)
+  (methodmap_method_destructor
+    "~" @punctuation.special)
+  (methodmap_native_destructor
+    "~" @punctuation.special)
+]
 
 (view_as
   [

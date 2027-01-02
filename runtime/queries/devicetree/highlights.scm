@@ -80,6 +80,8 @@
 
 "=" @operator
 
+"..." @punctuation.special
+
 [
   "("
   ")"

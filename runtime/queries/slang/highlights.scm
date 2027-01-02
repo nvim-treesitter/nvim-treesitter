@@ -378,3 +378,6 @@
 
 (property_declaration
   (identifier) @variable.member)
+
+(destructor_name
+  "~" @punctuation.special)

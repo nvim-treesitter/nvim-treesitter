@@ -311,12 +311,13 @@
 [
   ";"
   "."
-  "..."
   ","
   ":"
   "->"
   "::"
 ] @punctuation.delimiter
+
+"..." @punctuation.special
 
 (ternary_expression
   [

@@ -81,6 +81,11 @@
 
 (encoder_name) @constant.builtin
 
+(spread
+  (op) @punctuation.special)
+
+"~" @punctuation.special
+
 (anonymous_argument
   (var) @variable.parameter)
 

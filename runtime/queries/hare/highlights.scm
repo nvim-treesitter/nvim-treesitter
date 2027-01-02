@@ -212,6 +212,7 @@
   "^^="
   "="
   "?"
+  ".."
 ] @operator
 
 ; Punctuation
@@ -230,24 +231,12 @@
   ")"
 ] @punctuation.bracket
 
-[
-  ".."
-  "..."
-] @punctuation.special
+"..." @punctuation.special
 
 "_" @character.special
 
 (parameter
   "_" @variable.parameter.builtin)
-
-(pointer_type
-  "*" @punctuation.special)
-
-(slice_type
-  "*" @punctuation.special)
-
-(error_type
-  "!" @punctuation.special)
 
 [
   ","

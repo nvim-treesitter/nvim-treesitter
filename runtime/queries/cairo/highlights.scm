@@ -385,6 +385,9 @@
 ] @string
 
 ; Punctuation
+(base_field_initializer
+  ".." @punctuation.special)
+
 (attribute_item
   "#" @punctuation.special)
 

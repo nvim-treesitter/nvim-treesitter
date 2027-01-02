@@ -360,6 +360,8 @@
   "]"
 ] @punctuation.bracket
 
+"..." @punctuation.special
+
 (interpolation
   "#{" @punctuation.special
   "}" @punctuation.special)

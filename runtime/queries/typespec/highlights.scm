@@ -56,10 +56,12 @@
   "|"
   "&"
   "="
-  "..."
 ] @operator
 
-"?" @punctuation.special
+[
+  "?"
+  "..."
+] @punctuation.special
 
 [
   (single_line_comment)

@@ -56,7 +56,6 @@
 [
   (operator)
   (type_operator)
-  (all_names)
   "="
   "|"
   "<="
@@ -73,6 +72,12 @@
 
 (pat_negation
   "-" @operator)
+
+(exp_type_application
+  "@" @punctuation.special)
+
+(forall
+  "@" @punctuation.special)
 
 ; Arrows in types are parsed as operators
 ((type_operator) @punctuation.delimiter
@@ -148,6 +153,7 @@
 [
   "_"
   (hole)
+  (all_names)
 ] @character.special
 
 ; ----------------------------------------------------------------------------

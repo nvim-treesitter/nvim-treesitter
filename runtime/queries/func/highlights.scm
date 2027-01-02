@@ -142,6 +142,12 @@
 (number) @number
 
 ; Punctuation
+(method_call
+  [
+    "."
+    "~"
+  ] @punctuation.delimiter)
+
 [
   "{"
   "}"

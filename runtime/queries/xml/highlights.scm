@@ -61,7 +61,7 @@
 ; Parsed entity declaration
 (PEDecl
   "ENTITY" @keyword.directive.define
-  "%" @operator
+  "%" @punctuation.special
   (Name) @function.macro)
 
 (PEDecl

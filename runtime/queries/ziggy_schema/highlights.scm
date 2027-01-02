@@ -14,12 +14,6 @@
   key: (_) @variable.member)
 
 [
-  "?"
-  "[]"
-  "{:}"
-] @type
-
-[
   "any"
   "bool"
   "bytes"
@@ -29,7 +23,12 @@
 
 (doc_comment) @comment.documentation @spell
 
-"=" @operator
+[
+  "="
+  "?"
+  "[]"
+  "{:}"
+] @operator
 
 [
   ","

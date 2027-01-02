@@ -288,6 +288,16 @@
       "}"
     ] @punctuation.special))
 
+; variadic parameters and arguments
+[
+  (repeated_parameter_type
+    "*" @punctuation.special)
+  (vararg
+    "*" @punctuation.special)
+  (repeat_pattern
+    "*" @punctuation.special)
+]
+
 [
   "."
   ","

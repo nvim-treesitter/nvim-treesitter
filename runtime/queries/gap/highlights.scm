@@ -122,7 +122,6 @@
   ">"
   ">="
   ".."
-  (ellipsis)
 ] @operator
 
 (help_statement
@@ -205,6 +204,8 @@
   "{"
   "}"
 ] @punctuation.bracket
+
+(ellipsis) @punctuation.special
 
 (help_statement
   "?" @punctuation.special)

@@ -59,14 +59,17 @@
 
 [
   ":"
+  (state_division)
+] @punctuation.delimiter
+
+[
   (sequence_signal_plus_sign)
   (sequence_signal_minus_sign)
   (class_visibility_public)
   (class_visibility_private)
   (class_visibility_protected)
   (class_visibility_internal)
-  (state_division)
-] @punctuation.delimiter
+] @punctuation.special
 
 [
   "("

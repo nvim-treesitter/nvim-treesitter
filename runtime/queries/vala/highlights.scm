@@ -386,6 +386,11 @@
   "]"
 ] @punctuation.bracket
 
+"..." @punctuation.special
+
+(destructor_declaration
+  "~" @punctuation.special)
+
 (type_arguments
   [
     "<"

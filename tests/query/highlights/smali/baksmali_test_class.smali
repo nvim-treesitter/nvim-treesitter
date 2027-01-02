@@ -2,7 +2,7 @@
 # <- @keyword.type
 #      ^^^^^^ @keyword.modifier
 .super Ljava/lang/Object;
-#      ^ @character.special
+#      ^ @punctuation.special
 #       ^^^^ @module.builtin
 #           ^ @punctuation.delimiter
 

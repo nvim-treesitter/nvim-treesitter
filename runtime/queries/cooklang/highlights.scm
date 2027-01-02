@@ -7,24 +7,24 @@
   "}"
 ] @punctuation.bracket
 
-"%" @punctuation.special
+"%" @punctuation.delimiter
 
 (ingredient
-  "@" @punctuation.delimiter
+  "@" @punctuation.special
   (name)? @string.special.symbol
   (amount
     (quantity)? @number
     (units)? @constant)?)
 
 (timer
-  "~" @punctuation.delimiter
+  "~" @punctuation.special
   (name)? @string.special.symbol
   (amount
     (quantity)? @number
     (units)? @constant)?)
 
 (cookware
-  "#" @punctuation.delimiter
+  "#" @punctuation.special
   (name)? @string.special.symbol
   (amount
     (quantity)? @number

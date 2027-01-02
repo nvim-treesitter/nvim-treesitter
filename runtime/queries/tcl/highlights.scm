@@ -72,7 +72,7 @@
 
 "namespace" @keyword.type
 
-(unpack) @operator
+(unpack) @punctuation.special
 
 [
   "while"

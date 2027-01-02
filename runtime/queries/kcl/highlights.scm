@@ -125,10 +125,11 @@
   ":"
   "."
   "?."
-  "?:"
   "?"
   "->"
 ] @punctuation.delimiter
+
+"?:" @punctuation.special
 
 (interpolation
   "${" @punctuation.special

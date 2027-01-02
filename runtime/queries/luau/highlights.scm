@@ -160,7 +160,8 @@
 ((identifier) @variable.builtin
   (#eq? @variable.builtin "self"))
 
-"..." @variable.builtin
+; variadic types (`...number`, `T...`)
+"..." @punctuation.special
 
 ((identifier) @module.builtin
   (#any-of? @module.builtin
@@ -227,7 +228,8 @@
 
 (nil) @constant.builtin
 
-(vararg_expression) @variable.builtin
+(vararg_expression
+  "..." @variable.parameter.builtin)
 
 [
   (false)

@@ -89,6 +89,9 @@
 (use_wildcard
   "*" @character.special)
 
+(remaining_field_pattern
+  ".." @character.special)
+
 [
   (string_literal)
   (raw_string_literal)
@@ -138,7 +141,13 @@
   "}"
 ] @punctuation.bracket
 
-"#" @punctuation.special
+[
+  "#"
+  "..."
+] @punctuation.special
+
+(base_field_initializer
+  ".." @punctuation.special)
 
 (type_arguments
   [

@@ -327,6 +327,34 @@
     "=>" @operator)
 ]
 
+; unpacking and variadic parameters
+[
+  (splat_parameter
+    "*" @punctuation.special)
+  (splat_argument
+    "*" @punctuation.special)
+  (rest_assignment
+    "*" @punctuation.special)
+  (hash_splat_parameter
+    "**" @punctuation.special)
+  (hash_splat_argument
+    "**" @punctuation.special)
+  (hash_splat_nil
+    "**" @punctuation.special)
+  (block_parameter
+    "&" @punctuation.special)
+  (block_argument
+    "&" @punctuation.special)
+]
+
+; `def f(...) = g(...)`
+[
+  (forward_parameter
+    "..." @variable.parameter.builtin)
+  (forward_argument
+    "..." @variable.parameter.builtin)
+]
+
 (regex
   "/" @punctuation.bracket)
 

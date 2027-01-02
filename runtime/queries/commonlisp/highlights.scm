@@ -148,14 +148,14 @@
   (#lua-match? @constant "^[+].+[+]$"))
 
 (var_quoting_lit
-  marker: "#'" @string.special.symbol
+  marker: "#'" @punctuation.special
   value: (_) @string.special.symbol)
 
 [
   "#"
   "#p"
   "#P"
-] @string.special.symbol
+] @punctuation.special
 
 (list_lit
   .

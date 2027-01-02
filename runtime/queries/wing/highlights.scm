@@ -48,8 +48,6 @@
 (parameter_definition
   name: (identifier) @variable.parameter)
 
-(variadic) @variable.parameter.builtin
-
 (call
   caller: (reference
     (nested_identifier
@@ -119,6 +117,8 @@
   "["
   "]"
 ] @punctuation.bracket
+
+(variadic) @punctuation.special
 
 (template_substitution
   [

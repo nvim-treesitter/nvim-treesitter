@@ -4,8 +4,8 @@
 ] @punctuation.bracket
 
 [
-  "^"
   "="
+  ".."
 ] @operator
 
 [
@@ -18,7 +18,7 @@
 
 [
   "#"
-  ".."
+  "^"
   "*"
 ] @punctuation.special
 

@@ -582,7 +582,6 @@
 [
   (operator)
   (star)
-  (ellipsis)
   ":="
   "←"
   "<-"
@@ -614,8 +613,6 @@
   "↑"
   "↓"
   "↾"
-  "@"
-  "&"
   "*...*"
   "*..."
 ] @operator
@@ -679,6 +676,19 @@
 ; `xs[i]'h`
 (index
   "'" @punctuation.bracket)
+
+[
+  (ellipsis)
+  "@"
+  "&"
+] @punctuation.special
+
+(named_pattern
+  "@" @operator)
+
+; `?foo`
+(synthetic_hole
+  "?" @punctuation.special)
 
 (tactic_block
   [

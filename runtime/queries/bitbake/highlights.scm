@@ -407,6 +407,23 @@
   "{" @punctuation.special
   "}" @punctuation.special)
 
+; unpacking and variadic parameters
+[
+  (list_splat
+    "*" @punctuation.special)
+  (list_splat_pattern
+    "*" @punctuation.special)
+  (splat_type
+    [
+      "*"
+      "**"
+    ] @punctuation.special)
+  (dictionary_splat
+    "**" @punctuation.special)
+  (dictionary_splat_pattern
+    "**" @punctuation.special)
+]
+
 (type_conversion) @function.macro
 
 (comment) @comment @spell

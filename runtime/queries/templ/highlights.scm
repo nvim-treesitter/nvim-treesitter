@@ -70,7 +70,7 @@
     ">"
   ] @operator)
 
-"@" @operator
+"@" @punctuation.special
 
 [
   "templ"

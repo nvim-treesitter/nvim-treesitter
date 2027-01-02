@@ -15,7 +15,7 @@
   "^" @punctuation.special)
 
 (character_range
-  "-" @punctuation.delimiter)
+  "-" @operator)
 
 (regexp_difference
   "#" @operator)

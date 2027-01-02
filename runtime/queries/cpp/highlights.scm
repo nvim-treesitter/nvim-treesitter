@@ -297,3 +297,6 @@
   ] @punctuation.bracket)
 
 (literal_suffix) @operator
+
+(destructor_name
+  "~" @punctuation.special)

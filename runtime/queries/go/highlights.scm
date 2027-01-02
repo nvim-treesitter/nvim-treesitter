@@ -65,7 +65,6 @@
   ":="
   "!"
   "!="
-  "..."
   "*"
   "*="
   "/"
@@ -167,6 +166,8 @@
   ":"
   ";"
 ] @punctuation.delimiter
+
+"..." @punctuation.special
 
 [
   "("

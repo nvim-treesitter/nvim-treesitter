@@ -30,7 +30,7 @@
   "inout"
 ] @keyword.modifier
 
-"~" @operator
+"~" @punctuation.special
 
 [
   "<a"

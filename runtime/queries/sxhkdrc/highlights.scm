@@ -4,7 +4,7 @@
 
 (attribute) @attribute
 
-(command_sync_prefix) @type
+(command_sync_prefix) @punctuation.special
 
 (punctuation) @punctuation.bracket
 

@@ -184,8 +184,9 @@
   "="
   "|"
   "x"
-  "..."
 ] @operator
+
+"..." @punctuation.special
 
 [
   "true"

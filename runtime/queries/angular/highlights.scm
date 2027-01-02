@@ -17,7 +17,7 @@
   name: (identifier) @function.call)
 
 (structural_directive
-  "*" @keyword
+  "*" @punctuation.special
   (identifier) @keyword)
 
 (attribute

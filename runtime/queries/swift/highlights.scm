@@ -393,6 +393,21 @@
   (bang)
 ] @operator
 
+(type_annotation
+  "!" @operator)
+
+(parameter
+  "..." @punctuation.special)
+
+; optional chaining; `?` is nested in another node `?`, which would win otherwise
+("?" @punctuation.delimiter
+  .
+  [
+    (navigation_suffix)
+    (call_suffix)
+  ]
+  (#set! priority 101))
+
 (ternary_expression
   [
     "?"

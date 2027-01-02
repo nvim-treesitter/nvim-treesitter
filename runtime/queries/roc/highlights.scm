@@ -102,7 +102,6 @@
 [
   "="
   "&"
-  ".."
   (colon_equals)
   (double_colon)
   (default_value)
@@ -127,6 +126,8 @@
     "and"
     "or"
   ] @keyword.operator)
+
+".." @punctuation.special
 
 [
   (wildcard_pattern)

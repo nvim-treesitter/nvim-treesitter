@@ -73,7 +73,7 @@
   "?"? @operator)
 
 ; `...` in `{ ... }`, used to ignore unknown named function arguments (see above)
-(ellipses) @variable.parameter.builtin
+(ellipses) @punctuation.special
 
 ; universal is the parameter of the function expression
 (function_expression

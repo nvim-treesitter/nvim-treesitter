@@ -57,8 +57,9 @@
 [
   (operator)
   "="
-  "#"
 ] @operator
+
+"#" @punctuation.special
 
 [
   "."

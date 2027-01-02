@@ -19,6 +19,8 @@
   "."
 ] @punctuation.delimiter
 
+"..." @punctuation.special
+
 ; Constant
 (const_ident) @constant
 
@@ -216,7 +218,6 @@
   "??"
   "<<"
   ">>"
-  "..."
   "<<="
   ">>="
   "&&&"

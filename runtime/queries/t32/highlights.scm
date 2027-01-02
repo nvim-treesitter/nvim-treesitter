@@ -75,6 +75,13 @@
     ":"
   ] @keyword.conditional.ternary)
 
+; Prefixes of formats and options
+(format_expression
+  "%" @punctuation.special)
+
+(option_expression
+  "/" @punctuation.special)
+
 ; Strings and others literal types
 (access_class) @constant.builtin
 

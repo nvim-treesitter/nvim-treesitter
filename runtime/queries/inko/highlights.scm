@@ -154,6 +154,8 @@
 
 (escape_sequence) @string.escape
 
+(rest_argument) @punctuation.special
+
 (interpolation
   "${" @punctuation.special
   "}" @punctuation.special)

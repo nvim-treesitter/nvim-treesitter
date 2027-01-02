@@ -1,5 +1,5 @@
 @ENDPOINT=http://localhost:8080/api
-# <- @character.special
+# <- @punctuation.special
 # ^^^^^^^ @variable
 #        ^ @operator
 #         ^^^^^^^^^^^^^^^^^^^^^^^^^ @string

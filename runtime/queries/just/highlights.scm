@@ -23,19 +23,12 @@
 
 [
   ":="
-  "?"
   "=="
   "!="
   "=~"
-  "@"
   "="
-  "$"
-  "*"
   "+"
   "&&"
-  "@-"
-  "-@"
-  "-"
   "/"
   ":"
 ] @operator
@@ -54,7 +47,17 @@
   "```"
   "{{"
   "}}"
+  "?"
+  "@"
+  "-"
+  "@-"
+  "-@"
+  "$"
+  "*"
 ] @punctuation.special
+
+(variadic_parameter
+  "+" @punctuation.special)
 
 "," @punctuation.delimiter
 

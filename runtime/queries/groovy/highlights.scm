@@ -132,6 +132,9 @@
   ","
   "."
   "?."
+  ".&"
+  ".@"
+  "*."
 ] @punctuation.delimiter
 
 (number_literal) @number
@@ -196,16 +199,19 @@
   "&&"
   "||"
   "?:"
-  ".&"
-  ".@"
-  "*."
-  "*:"
   "++"
   "--"
   "!"
 ] @operator
 
 (wildcard_import) @character.special
+
+; spread values
+(access_op
+  [
+    "*"
+    "*:"
+  ] @punctuation.special)
 
 (string
   "/" @string)

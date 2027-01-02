@@ -267,8 +267,9 @@
   "&&="
   "||="
   "??="
-  "..."
 ] @operator
+
+"..." @punctuation.special
 
 (binary_expression
   "/" @operator)

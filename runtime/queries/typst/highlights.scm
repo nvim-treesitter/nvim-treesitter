@@ -1,6 +1,9 @@
 ; punctuation
 "#" @punctuation.special
 
+(elude
+  ".." @punctuation.special)
+
 [
   ":"
   ";"

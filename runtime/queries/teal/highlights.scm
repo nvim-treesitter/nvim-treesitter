@@ -25,6 +25,11 @@
 (varargs
   "..." @variable.parameter.builtin)
 
+(variadic_type
+  "..." @punctuation.special)
+
+(optional_marker) @punctuation.special
+
 [
   ","
   "."

@@ -66,7 +66,7 @@ pub fn have_birthday(person) {
   Person(..person, age: person.age + 1, is_happy: True)
   // <- @constructor
   //    ^ @punctuation.bracket
-  //     ^^ @operator
+  //     ^^ @punctuation.special
   //       ^^^^^^ @variable
   //             ^ @punctuation.delimiter
   //               ^^^ @variable.member

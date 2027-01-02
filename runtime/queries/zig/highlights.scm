@@ -171,8 +171,6 @@
     (#any-of? @keyword.import "@import" "@cImport")))
 
 ; Builtins
-"..." @variable.builtin
-
 ((identifier) @character.special
   (#eq? @character.special "_"))
 
@@ -322,9 +320,6 @@
   ".."
 ] @operator
 
-(switch_case
-  "..." @operator)
-
 ; Literals
 (character) @character
 
@@ -346,6 +341,11 @@
 (escape_sequence) @string.escape
 
 ; Punctuation
+"..." @punctuation.special
+
+(switch_case
+  "..." @operator)
+
 [
   "["
   "]"

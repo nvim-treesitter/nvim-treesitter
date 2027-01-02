@@ -184,6 +184,8 @@
 (nullable_type
   "?" @operator)
 
+(nullable_return_type) @operator
+
 ; Literals
 (string) @string
 
@@ -198,8 +200,6 @@
 ; Misc
 (compatible_identifier
   "?" @punctuation.special)
-
-(nullable_return_type) @punctuation.special
 
 [
   "{"

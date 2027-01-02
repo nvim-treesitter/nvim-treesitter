@@ -113,9 +113,9 @@
 ; dereference operator
 (bracket_expression
   !right
-  "[" @punctuation.special
+  "[" @operator
   .
-  "]" @punctuation.special)
+  "]" @operator)
 
 ; =============================================================================
 ; @string               ; string literals

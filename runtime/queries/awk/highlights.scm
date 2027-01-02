@@ -209,13 +209,16 @@
   ] @operator)
 
 (field_ref
-  "$" @punctuation.delimiter)
+  "$" @operator)
 
 (regex
   "/" @punctuation.delimiter)
 
 (regex_constant
-  "@" @punctuation.delimiter)
+  "@" @punctuation.special)
+
+(indirect_func_call
+  "@" @punctuation.special)
 
 [
   ";"

@@ -56,7 +56,10 @@
   "->"
 ] @punctuation.delimiter
 
-"#" @punctuation.special
+[
+  "#"
+  ".."
+] @punctuation.special
 
 ; Operators
 [
@@ -68,7 +71,6 @@
   "+."
   "-"
   "-."
-  ".."
   "/"
   "/."
   "<"

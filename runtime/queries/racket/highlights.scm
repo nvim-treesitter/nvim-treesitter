@@ -48,7 +48,8 @@
 (lang_name) @module
 
 ; quote ;;
-(quote) @string.special.symbol
+(quote
+  "'" @punctuation.special)
 
 ; list ;;
 [
@@ -802,8 +803,8 @@
 
 (quote
   .
-  (symbol)
-  (#set! priority 105)) @string.special.symbol
+  (symbol) @string.special.symbol
+  (#set! priority 105))
 
 ((sexp_comment) @comment
   (#set! priority 110))

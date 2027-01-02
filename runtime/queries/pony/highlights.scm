@@ -247,6 +247,8 @@
   "%%?"
   "<:"
   "->"
+  "!"
+  "^"
 ] @operator
 
 ; Literals
@@ -341,8 +343,6 @@
 
 [
   "@"
-  "!"
-  "^"
   "..."
 ] @punctuation.special
 

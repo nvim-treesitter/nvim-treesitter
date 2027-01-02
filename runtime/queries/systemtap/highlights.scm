@@ -103,6 +103,12 @@
 (probe_point
   "." @punctuation.delimiter)
 
+(sufficiency_mark
+  [
+    "!"
+    "?"
+  ] @punctuation.special)
+
 (ternary_expression
   [
     "?"

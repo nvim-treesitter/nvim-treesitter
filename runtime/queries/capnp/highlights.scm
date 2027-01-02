@@ -79,6 +79,7 @@
   (annotation_definition_identifier)
   (annotation_identifier)
   (attribute)
+  "$"
 ] @attribute
 
 ; Operators
@@ -107,8 +108,6 @@
 (data_hex) @string.special.symbol
 
 ; Punctuation
-"$" @punctuation.special
-
 "*" @character.special
 
 [

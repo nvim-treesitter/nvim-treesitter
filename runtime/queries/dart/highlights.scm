@@ -23,7 +23,6 @@
 (escape_sequence) @string.escape
 
 [
-  ".."
   "??"
   "=="
   "!"
@@ -82,9 +81,19 @@
   ","
   ":"
   "?."
-  "?"
+  ".."
+  "?.."
   "=>"
 ] @punctuation.delimiter
+
+; `a?[0]`
+(conditional_assignable_selector
+  "?" @punctuation.delimiter)
+
+"..." @punctuation.special
+
+(spread_element
+  "?" @punctuation.special)
 
 ; Types
 ; --------------------

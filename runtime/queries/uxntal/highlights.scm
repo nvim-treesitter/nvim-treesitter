@@ -47,7 +47,7 @@
 (raw_ascii) @string
 
 (hex_literal
-  "#" @string.special.symbol
+  "#" @punctuation.special
   (hex_lit_value) @number)
 
 (number) @number

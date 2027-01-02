@@ -64,10 +64,11 @@
   "/"
   "."
   ","
-  "..."
   "#"
   "##"
 ] @punctuation.delimiter
+
+"..." @punctuation.special
 
 [
   "{"

@@ -20,6 +20,7 @@ module App
 #   ^^ @variable.member
 
     def add: (Integer n, ?by: "a") -> bool
+#                        ^ @punctuation.special
 #   ^^^ @keyword.function
 #       ^^^ @function.method
 #                     ^ @variable.parameter

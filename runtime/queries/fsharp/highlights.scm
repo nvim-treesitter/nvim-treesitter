@@ -34,7 +34,7 @@
     (arguments_spec
       (argument_spec
         (argument_name_spec
-          "?"? @character.special
+          "?"? @punctuation.special
           name: (_) @variable.parameter)))))
 
 (union_type_case
@@ -64,7 +64,7 @@
 (wildcard_pattern) @character.special
 
 (optional_pattern
-  "?" @character.special)
+  "?" @punctuation.special)
 
 (import_decl
   .

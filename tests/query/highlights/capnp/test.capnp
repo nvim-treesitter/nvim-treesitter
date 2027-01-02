@@ -281,7 +281,7 @@ struct TestGenericsUnion(Foo, Bar) {
 }
 
 struct TestUseGenerics $TestGenerics(Text, Data).ann("foo") {
-#                      ^ @punctuation.special
+#                      ^ @attribute
 #                       ^^^^^^^^^^^^ @attribute
 #                                               ^ @punctuation.delimiter
 #                                                ^^^ @attribute

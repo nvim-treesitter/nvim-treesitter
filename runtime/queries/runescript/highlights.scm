@@ -2,16 +2,16 @@
 (identifier) @variable
 
 (local_variable
-  "$" @attribute.builtin)
+  "$" @punctuation.special)
 
 (game_variable
   [
     "%"
     ".%"
-  ] @attribute.builtin)
+  ] @punctuation.special)
 
 (constant_variable
-  "^" @attribute.builtin)
+  "^" @punctuation.special)
 
 (parameter
   (local_variable
@@ -27,7 +27,9 @@
   [
     "~"
     "@"
-  ]? @attribute.builtin
+  ] @punctuation.special)
+
+(call
   callee: (identifier) @function.call)
 
 ; Literals

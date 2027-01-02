@@ -143,7 +143,11 @@
   (#set! priority 105))
 
 (recipe_line
-  "@" @character.special)
+  [
+    "@"
+    "-"
+    "+"
+  ] @punctuation.special)
 
 (function_call
   [

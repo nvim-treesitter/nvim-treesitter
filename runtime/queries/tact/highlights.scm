@@ -22,7 +22,6 @@
   ","
   "."
   ":"
-  "?"
   "->"
 ] @punctuation.delimiter
 
@@ -72,6 +71,7 @@
   "||"
   "||="
   ".."
+  "?"
 ] @operator
 
 ; constructor

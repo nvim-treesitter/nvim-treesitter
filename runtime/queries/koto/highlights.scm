@@ -178,7 +178,10 @@
     (variable
       (identifier) @variable.parameter)))
 
-(ellipsis) @variable.parameter
+(ellipsis) @punctuation.special
 
 (type
   _ @type)
+
+(type
+  "?" @operator)

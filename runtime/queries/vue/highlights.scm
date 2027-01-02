@@ -5,15 +5,25 @@
   "]"
 ] @punctuation.bracket
 
-":" @character.special
-
-"." @punctuation.delimiter
-
 [
   "{{"
   "}}"
   "@"
+  ":"
+  "#"
 ] @punctuation.special
+
+"." @punctuation.delimiter
+
+; `.foo` is short for `:foo.prop`
+(directive_attribute
+  "." @punctuation.special)
+
+; v-on:click
+(directive_attribute
+  (directive_name)
+  .
+  ":" @punctuation.delimiter)
 
 (dynamic_directive_inner_value) @variable
 

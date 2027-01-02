@@ -45,7 +45,11 @@
 (symbol) @variable
 
 ((symbol) @variable.builtin
-  (#any-of? @variable.builtin "..." "."))
+  (#eq? @variable.builtin "."))
+
+; Ellipsis in patterns and templates
+((symbol) @character.special
+  (#eq? @character.special "..."))
 
 ; procedure
 (list
@@ -185,11 +189,11 @@
 
 ; quoted symbols
 (quote
-  "'" @string.special.symbol
+  "'" @punctuation.special
   (symbol) @string.special.symbol)
 
 (syntax_quote
-  "#'" @string.special.symbol
+  "#'" @punctuation.special
   (symbol) @string.special.symbol)
 
 (list

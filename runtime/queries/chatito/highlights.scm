@@ -19,11 +19,12 @@ eq: _ @operator
 ] @punctuation.special
   (#set! conceal ""))
 
+"%" @character.special
+
 [
-  "%"
   "?"
   "#"
-] @character.special
+] @punctuation.special
 
 ; Entities
 (intent) @module

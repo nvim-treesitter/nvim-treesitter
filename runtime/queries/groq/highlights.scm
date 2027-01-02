@@ -29,7 +29,6 @@
   "%"
   "**"
   ".."
-  "..."
   "|"
 ] @operator
 
@@ -50,6 +49,12 @@
   "->"
   "=>"
 ] @punctuation.delimiter
+
+"..." @punctuation.special
+
+; Exclusive range
+(binary_expression
+  "..." @operator)
 
 ; Literals
 (string) @string

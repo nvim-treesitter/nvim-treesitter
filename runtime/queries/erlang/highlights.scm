@@ -43,8 +43,9 @@
   "}"
   "["
   "]"
-  "#"
 ] @punctuation.bracket
+
+"#" @punctuation.special
 
 ; Comparisons
 [

@@ -190,7 +190,13 @@
     "*" @character.special)
 ]
 
-"#" @constructor
+[
+  "#"
+  "##"
+  "##[*]"
+  "##[+]"
+  "@"
+] @punctuation.special
 
 [
   ";"
@@ -270,13 +276,7 @@
   (block_comment)
 ] @comment @spell
 
-[
-  "@"
-  (cycle_delay_range)
-  (delay_control)
-  (cycle_delay)
-  (attribute_instance)
-] @attribute
+(attribute_instance) @attribute
 
 (attribute_instance
   (attr_spec
@@ -286,6 +286,7 @@
   (integral_number)
   (unbased_unsized_literal)
   (unsigned_number)
+  "1step"
 ] @number
 
 (fixed_point_number) @number.float

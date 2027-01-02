@@ -18,6 +18,7 @@ match command.split():
 match command.split():
 # ^ @keyword.conditional
     case ["drop", *objects]:
+#                 ^ @punctuation.special
     # ^ @keyword.conditional
         for obj in objects:
         #       ^^ @keyword.repeat

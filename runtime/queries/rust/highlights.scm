@@ -187,8 +187,6 @@
   (#any-of? @constant.builtin "Some" "None" "Ok" "Err"))
 
 ; Macro definitions
-"$" @function.macro
-
 (metavariable) @function.macro
 
 ; Attributes
@@ -389,7 +387,6 @@
   "-="
   ".."
   "..="
-  "..."
   "/"
   "/="
   "<"
@@ -417,14 +414,18 @@
 (remaining_field_pattern
   ".." @character.special)
 
-(range_pattern
-  [
-    ".."
-    "..="
-    "..."
-  ] @character.special)
-
 ; Punctuation
+[
+  "$"
+  "..."
+] @punctuation.special
+
+(range_pattern
+  "..." @operator)
+
+(base_field_initializer
+  ".." @punctuation.special)
+
 [
   "("
   ")"
@@ -485,21 +486,6 @@
 
 (never_type
   "!" @type.builtin)
-
-(macro_invocation
-  macro: (identifier) @_identifier @keyword.exception
-  "!" @keyword.exception
-  (#eq? @_identifier "panic"))
-
-(macro_invocation
-  macro: (identifier) @_identifier @keyword.debug
-  "!" @keyword.debug
-  (#contains? @_identifier "assert"))
-
-(macro_invocation
-  macro: (identifier) @_identifier @keyword.debug
-  "!" @keyword.debug
-  (#eq? @_identifier "dbg"))
 
 ; Comments
 [

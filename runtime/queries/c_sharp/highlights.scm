@@ -487,6 +487,15 @@
 
 (interpolation_brace) @punctuation.special
 
+[
+  (spread_element
+    ".." @punctuation.special)
+  (slice_pattern
+    ".." @punctuation.special)
+  (destructor_declaration
+    "~" @punctuation.special)
+]
+
 (type_parameter_list
   [
     "<"

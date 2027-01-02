@@ -46,7 +46,7 @@
 
 ; Punctuation
 ;------------
-(double_dot) @punctuation.special
+(double_dot) @character.special
 
 [
   ","

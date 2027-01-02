@@ -234,11 +234,19 @@
   "--"
   "!"
   "?:"
-  ; type modifiers
   "@"
   "?"
   "~"
+  (like_modifier)
+  (nullable_modifier)
+  (soft_modifier)
 ] @operator
+
+[
+  "..."
+  (open_modifier)
+  (optional_modifier)
+] @punctuation.special
 
 (integer) @number
 

@@ -279,9 +279,7 @@
   "=="
   "?"
   "<-"
-  "$"
   ".."
-  "..."
 ] @operator
 
 ; Punctuation
@@ -300,6 +298,11 @@
   "["
   "]"
 ] @punctuation.bracket
+
+[
+  "$"
+  "..."
+] @punctuation.special
 
 ; Literals
 (int_literal) @number

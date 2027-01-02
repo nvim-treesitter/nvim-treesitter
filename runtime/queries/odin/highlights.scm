@@ -159,8 +159,6 @@
     "complex_float" "complex_double" "quaternion64" "quaternion128" "quaternion256" "rune" "string"
     "cstring" "rawptr" "typeid" "any"))
 
-"..." @type.builtin
-
 (struct_declaration
   (identifier) @type
   "::")
@@ -252,6 +250,9 @@
 (attribute
   (identifier) @attribute
   "="?)
+
+(attribute
+  "@" @attribute)
 
 ; Labels
 (label_statement
@@ -367,9 +368,15 @@
 ] @punctuation.delimiter
 
 [
-  "@"
   "$"
+  "..."
 ] @punctuation.special
+
+(variadic_type
+  ".." @punctuation.special)
+
+(variadic_expression
+  ".." @punctuation.special)
 
 ; Comments
 [

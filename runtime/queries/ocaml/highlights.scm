@@ -269,7 +269,15 @@
     "}"
   ] @punctuation.special)
 
-"%" @punctuation.special
+[
+  "%"
+  "~"
+  "?"
+  "+"
+  "-"
+  "!"
+  "#"
+] @punctuation.special
 
 [
   ","
@@ -277,15 +285,8 @@
   ";"
   ":"
   "|"
-  "~"
-  "?"
-  "+"
-  "-"
-  "!"
   ">"
-  "&"
   ";;"
-  ":>"
   ".."
   ".#"
   "->"
@@ -297,8 +298,8 @@
     ">"
   ] @punctuation.bracket)
 
-(range_pattern
-  ".." @character.special)
+(method_invocation
+  "#" @punctuation.delimiter)
 
 ; Operators
 ;----------
@@ -346,10 +347,14 @@
   "+="
   ":="
   "*"
-  "#"
   "::"
   "<-"
+  "&"
+  ":>"
 ] @operator
+
+(range_pattern
+  ".." @operator)
 
 ; Attributes
 ;-----------

@@ -22,7 +22,7 @@ b <- list(TRUE, FALSE, NA, Inf)
 b <- list(name = "r", version = R.version$major)
 #          ^ @variable.parameter
 #                 ^ @string
-#                                        ^ @operator
+#                                        ^ @punctuation.delimiter
 #                                           ^ @variable.member
 
 Lang$new(name = "r")$print()

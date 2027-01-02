@@ -78,22 +78,31 @@
 [
   (operator)
   (constructor_operator)
-  (all_names)
   ".."
   "="
   "|"
   "<-"
   "\\"
   "`"
-  "@"
-  "!"
-  "~"
 ] @operator
 
 (negation
   "-" @operator)
 
-(wildcard) @character.special
+; Marks on types, patterns, and type arguments
+[
+  "!"
+  "~"
+  "@"
+] @punctuation.special
+
+(as
+  "@" @operator)
+
+[
+  (wildcard)
+  (all_names)
+] @character.special
 
 (module
   (module_id) @module)

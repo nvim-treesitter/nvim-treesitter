@@ -1,4 +1,4 @@
-"#" @keyword.directive
+"#" @punctuation.special
 
 (string_literal) @string
 

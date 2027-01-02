@@ -37,6 +37,8 @@
 
 (column_type) @type
 
+(maybe) @operator
+
 (enumeral) @constant
 
 (column_declaration

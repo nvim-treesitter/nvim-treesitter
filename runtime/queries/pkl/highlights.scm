@@ -29,8 +29,6 @@
   "~/"
   "%"
   "|>"
-  "..."
-  "...?"
   "!!"
   "|"
 ] @operator
@@ -142,7 +140,16 @@
   ")" @punctuation.special)
 
 (nullableType
-  "?" @punctuation.special)
+  "?" @operator)
+
+[
+  "..."
+  "...?"
+] @punctuation.special
+
+; marks the default type
+(defaultUnionType
+  "*" @punctuation.special)
 
 [
   (lineComment)
