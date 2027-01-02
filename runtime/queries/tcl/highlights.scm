@@ -9,7 +9,7 @@
   name: (_) @function)
 
 (set
-  (simple_word) @variable)
+  (id) @variable)
 
 (argument
   name: (_) @variable.parameter)
@@ -20,14 +20,18 @@
     "tcl_nonwordchars" "tcl_patchLevel" "tcl_pkgPath" "tcl_platform" "tcl_precision"
     "tcl_rcFileName" "tcl_traceCompile" "tcl_traceExec" "tcl_wordchars" "tcl_version"))
 
-"expr" @function.builtin
+[
+  "expr"
+  "regexp"
+  "regsub"
+] @function.builtin
 
 (command
   name: (simple_word) @function.builtin
   (#any-of? @function.builtin
     "append" "cd" "dict" "eval" "exec" "exit" "incr" "info" "join" "lappend" "lassign" "lindex"
     "linsert" "list" "llength" "lrange" "lrepeat" "lreplace" "lreverse" "lsearch" "lset" "lsort"
-    "puts" "regexp" "regsub" "source" "split" "subst" "trace" "unset"))
+    "puts" "source" "split" "subst" "trace" "unset"))
 
 (command
   name: (simple_word) @keyword.return
@@ -35,7 +39,7 @@
 
 (command
   name: (simple_word) @keyword.exception
-  (#any-of? @keyword.exception "catch" "error" "throw"))
+  (#any-of? @keyword.exception "error" "throw"))
 
 (command
   name: (simple_word) @keyword.conditional
@@ -47,11 +51,15 @@
 
 (command
   name: (simple_word) @keyword
-  (#any-of? @keyword "global" "lmap" "package" "variable"))
-
-"set" @keyword
+  (#any-of? @keyword "lmap" "package" "variable"))
 
 [
+  "global"
+  "set"
+] @keyword
+
+[
+  "catch"
   "error"
   "on"
   "try"

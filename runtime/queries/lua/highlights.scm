@@ -106,9 +106,6 @@
 ; Variables
 (identifier) @variable
 
-((identifier) @constant.builtin
-  (#eq? @constant.builtin "_VERSION"))
-
 ((identifier) @variable.builtin
   (#eq? @variable.builtin "self"))
 
@@ -132,6 +129,9 @@
 ; Constants
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+
+((identifier) @constant.builtin
+  (#eq? @constant.builtin "_VERSION"))
 
 (nil) @constant.builtin
 

@@ -8,7 +8,6 @@
 
 [
   "assign"
-  "const"
   "entry"
   "exit"
   "foreign"
@@ -160,20 +159,17 @@
 (call_expression
   function: (identifier) @function.call)
 
-(call_expression
-  function: (field_expression
-    field: (identifier) @function.call))
-
 (function_declarator
   declarator: (identifier) @function)
-
-(preproc_function_def
-  name: (identifier) @function.macro)
 
 (field_expression
   field: (identifier) @variable.member)
 
-(type_qualifier) @keyword.modifier
+(call_expression
+  function: (field_expression
+    field: (identifier) @function.call))
+
+"const" @keyword.modifier
 
 (structdef
   name: (identifier) @type.definition)
@@ -206,6 +202,9 @@
 (preproc_def
   name: (_) @constant.macro)
 
+(preproc_function_def
+  name: (identifier) @function.macro)
+
 (preproc_call
   directive: (preproc_directive) @_u
   argument: (_) @constant.macro
@@ -226,6 +225,9 @@
 
 (preproc_params
   (identifier) @variable.parameter)
+
+(basetype
+  (identifier) @type)
 
 ((call_expression
   function: (_) @function.builtin)

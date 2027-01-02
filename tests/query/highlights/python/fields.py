@@ -22,3 +22,8 @@ class Fields:
 Fields(type="schema", fields=[0, 1])
 #      ^^^^ @variable.parameter
 #                     ^^^^^^ @variable.parameter
+
+
+def type(x):
+#   ^^^^ @function
+    return x

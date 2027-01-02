@@ -137,10 +137,6 @@
     "setfieldonce!" "setglobal!" "setglobalonce!" "swapfield!" "swapglobal!" "throw" "tuple"
     "typeassert" "typeof"))
 
-; Type definitions
-(type_head
-  (_) @type.definition)
-
 ; Type annotations
 (parametrized_type_expression
   [
@@ -184,6 +180,23 @@
   (operator) @operator
   (_) @type
   (#any-of? @operator "<:" ">:"))
+
+; Type definitions
+(type_head
+  [
+    (identifier) @type.definition
+    (parametrized_type_expression
+      .
+      (identifier) @type.definition)
+    (binary_expression
+      .
+      [
+        (identifier) @type.definition
+        (parametrized_type_expression
+          .
+          (identifier) @type.definition)
+      ])
+  ])
 
 ; Built-in types
 ; print.("\"", filter(name -> typeof(Base.eval(Core, name)) in [DataType, UnionAll], names(Core)), "\" ")
@@ -334,7 +347,6 @@
 
 (struct_definition
   [
-    "mutable"
     "struct"
     "end"
   ] @keyword.type)

@@ -81,6 +81,19 @@
 ; Types
 (type_specifier) @type
 
+[
+  (type_specifier
+    (identifier) @type)
+  (pointer_type
+    (identifier) @type)
+  (struct_type
+    (identifier) @type)
+  (union_type
+    (identifier) @type)
+  (enum_type
+    (identifier) @type)
+]
+
 (offsetof_expression
   "("
   .
@@ -98,7 +111,7 @@
 ; Keywords
 (hashbang) @keyword.directive
 
-(return_statement) @keyword.return
+"return" @keyword.return
 
 [
   "config"

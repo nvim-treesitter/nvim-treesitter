@@ -94,12 +94,16 @@
 (import_item
   (identifier) @module)
 
-(chain
-  (lookup
-    (identifier)) @variable.member)
+(lookup
+  "." @punctuation.delimiter)
+
+(lookup
+  (identifier) @variable.member)
 
 (chain
-  start: (identifier) @function.call)
+  start: (identifier) @function.call
+  .
+  (call_args))
 
 (chain
   (lookup
@@ -125,7 +129,7 @@
 
 (comment) @comment @spell
 
-(debug) @keyword.debug
+"debug" @keyword.debug
 
 (string) @string
 
@@ -156,7 +160,11 @@
 (self) @variable.builtin
 
 (arg
-  (identifier) @variable.parameter)
+  [
+    (identifier) @variable.parameter
+    (variable
+      (identifier) @variable.parameter)
+  ])
 
 (arg
   (map

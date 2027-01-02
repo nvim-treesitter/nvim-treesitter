@@ -28,19 +28,11 @@
 
 "@async" @keyword.coroutine @nospell
 
-(language_injection
-  "@language"
-  (identifier) @keyword @nospell)
-
 (function_type
   [
     "fun"
     "function"
   ] @keyword.function @nospell)
-
-(source_annotation
-  filename: (identifier) @string.special.path @nospell
-  extension: (identifier) @string.special.path @nospell)
 
 (version_annotation
   version: _ @constant.builtin @nospell)
@@ -68,6 +60,14 @@
   "..."
   "self"
 ] @variable.builtin @nospell
+
+(language_injection
+  "@language"
+  (identifier) @keyword @nospell)
+
+(source_annotation
+  filename: (identifier) @string.special.path @nospell
+  extension: (identifier) @string.special.path @nospell)
 
 ; Type definitions
 (alias_annotation
@@ -105,8 +105,6 @@
 (table_type
   "table" @type.builtin @nospell)
 
-(builtin_type) @type.builtin @nospell
-
 (class_annotation
   (identifier) @type @nospell)
 
@@ -121,6 +119,8 @@
   (#set! priority 105))
 
 (type) @type
+
+(builtin_type) @type.builtin @nospell
 
 ; Operators
 [
