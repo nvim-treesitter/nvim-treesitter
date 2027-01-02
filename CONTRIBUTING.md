@@ -354,7 +354,7 @@ set priorities between `90` and `120`, to avoid conflict with other sources of h
 > Precedence is also influenced by pattern order in a query file: if several patterns capture the same node, the last one wins. Put general patterns (e.g. `(identifier) @variable`, lists of all keywords) before specific ones. If possible, try to achieve the correct result by reordering patterns before resorting to explicit priorities.
 
 >[!NOTE]
-> Captures on a node take precedence over those on its parents, regardless of pattern order. A capture on a parent is therefore only visible where its children have none.
+> Captures on a node usually take precedence over those on its parents, regardless of pattern order. A capture on a parent is therefore only visible where its children have none. The exception is nodes that start at the same position: if the pattern for the parent also has to match a later sibling (e.g. `(call . (_) @function.call . (argument_list))`), the capture on the parent can win.
 
 >[!IMPORTANT]
 > The tests in `tests/query/highlights` check that a node has the expected capture, not that this capture wins. Use `:Inspect` to verify what is actually visible.
