@@ -1,23 +1,16 @@
 ; highlights.scm
-; highlight comments and symbols
+; highlight comments
 (comment) @comment @spell
 
 ((comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
 
-(symbol) @string.special.symbol
-
 (member_access_expression
   (_)
-  (identifier) @string.special.symbol)
+  (identifier) @variable.member)
 
 ; highlight constants
 ((member_access_expression
-  (identifier) @constant)
-  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
-
-((member_access_expression
-  (member_access_expression) @keyword.import
   (identifier) @constant)
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
@@ -32,12 +25,21 @@
   (identifier) @type)
   (#lua-match? @type "^%u[%w_][%w_]+$"))
 
+; highlight the qualifier of a constant (`Namespace.Type.CONSTANT`)
+((member_access_expression
+  (member_access_expression
+    (member_access_expression) @module
+    (identifier) @type)
+  (identifier) @constant)
+  (#lua-match? @type "^%u")
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+
 ; highlight creation methods in object creation expressions
 ((object_creation_expression
   (type
     (symbol
       (symbol
-        (symbol)? @keyword.import
+        (symbol)? @module
         (identifier) @type)
       (identifier) @constructor)))
   (#lua-match? @constructor "^[%l][%l%d_]*$"))
@@ -57,14 +59,25 @@
 (namespace_declaration
   (symbol) @module)
 
-(method_declaration
-  (symbol
-    (symbol) @type
-    (identifier) @function))
+(delegate_declaration
+  (symbol) @type.definition)
+
+(signal_declaration
+  (symbol) @variable.member)
 
 (method_declaration
   (symbol
-    (identifier) @function))
+    (symbol) @type
+    (identifier) @function.method))
+
+(method_declaration
+  (symbol
+    (identifier) @function.method))
+
+(namespace_member
+  (method_declaration
+    (symbol
+      (identifier) @function)))
 
 (local_declaration
   (assignment
@@ -106,7 +119,12 @@
 
 (method_call_expression
   (member_access_expression
-    (identifier) @function))
+    (identifier) @function.call))
+
+(method_call_expression
+  (member_access_expression
+    (_)
+    (identifier) @function.method.call))
 
 ; highlight macros
 ((method_call_expression
@@ -127,7 +145,12 @@
 
 (property_declaration
   (symbol
-    (identifier) @property))
+    (symbol) @type
+    (identifier) @variable.member))
+
+(property_declaration
+  (symbol
+    (identifier) @variable.member))
 
 (field_declaration
   (identifier) @variable.member)
@@ -135,8 +158,9 @@
 [
   (this_access)
   (base_access)
-  (value_access)
-] @constant.builtin
+] @variable.builtin
+
+(value_access) @variable.parameter.builtin
 
 (boolean) @boolean
 
@@ -158,7 +182,8 @@
 
 (template_string) @string
 
-(template_string_expression) @string.special
+; for identifiers in template strings without a capture of their own
+(template_string_expression) @variable
 
 (verbatim_string) @string
 
@@ -168,24 +193,17 @@
 ] @type.builtin
 
 (if_directive
-  expression: (_) @keyword.directive) @keyword
+  expression: (identifier) @constant.macro)
 
 (elif_directive
-  expression: (_) @keyword.directive) @keyword
-
-(else_directive) @keyword
-
-(endif_directive) @keyword
+  expression: (identifier) @constant.macro)
 
 [
   "construct"
   "default"
-  "errordomain"
   "get"
+  "lock"
   "new"
-  "out"
-  "partial"
-  "ref"
   "set"
   "signal"
   "with"
@@ -196,6 +214,7 @@
 
 [
   "enum"
+  "errordomain"
   "class"
   "struct"
   "interface"
@@ -212,7 +231,10 @@
 [
   "const"
   "dynamic"
+  "out"
   "owned"
+  "partial"
+  "ref"
   "weak"
   "unowned"
   "abstract"
@@ -227,6 +249,17 @@
   "if"
   "switch"
 ] @keyword.conditional
+
+(if_directive
+  "if" @keyword.directive)
+
+(elif_directive
+  "elif" @keyword.directive)
+
+(else_directive
+  "else" @keyword.directive)
+
+(endif_directive) @keyword.directive
 
 [
   "extern"
@@ -243,7 +276,6 @@
   "delete"
   "in"
   "is"
-  "lock"
   "not"
   "or"
   "sizeof"
@@ -319,7 +351,6 @@
   "~"
   "??"
   "?"
-  ":"
   "<"
   "<="
   ">"
@@ -331,14 +362,20 @@
 [
   ","
   ";"
+  ":"
   "->"
   "=>"
   "."
   "?."
 ] @punctuation.delimiter
 
+(ternary_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
+
 [
-  "$("
   "("
   ")"
   "{"
@@ -346,3 +383,16 @@
   "["
   "]"
 ] @punctuation.bracket
+
+(type_arguments
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+(template_string_expression
+  [
+    "$"
+    "$("
+    ")"
+  ] @punctuation.special)

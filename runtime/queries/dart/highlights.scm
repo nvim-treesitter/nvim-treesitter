@@ -1,14 +1,9 @@
 (identifier) @variable
 
-(dotted_identifier_list) @string
-
 ; Methods
 ; --------------------
 ; TODO: add method/call_expression to grammar and
 ; distinguish method call from variable access
-(function_expression_body
-  (identifier) @function.call)
-
 ; ((identifier)(selector (argument_part)) @function)
 ; NOTE: This query is a bit of a work around for the fact that the dart grammar doesn't
 ; specifically identify a node as a function call
@@ -27,11 +22,6 @@
 
 ; Operators and Tokens
 ; --------------------
-(template_substitution
-  "$" @punctuation.special
-  "{" @punctuation.special
-  "}" @punctuation.special)
-
 (template_substitution
   "$" @punctuation.special
   (identifier_dollar_escaped) @variable)
@@ -83,6 +73,13 @@
   "}"
 ] @punctuation.bracket
 
+(template_substitution
+  [
+    "$"
+    "{"
+    "}"
+  ] @punctuation.special)
+
 ; Delimiters
 ; --------------------
 [
@@ -100,14 +97,19 @@
 (class_definition
   name: (identifier) @type)
 
-(constructor_signature
-  name: (identifier) @type)
-
 (scoped_identifier
   scope: (identifier) @type)
 
 (function_signature
-  name: (identifier) @function.method)
+  name: (identifier) @function)
+
+(method_signature
+  (function_signature
+    name: (identifier) @function.method))
+
+(declaration
+  (function_signature
+    name: (identifier) @function.method))
 
 (getter_signature
   (identifier) @function.method)
@@ -121,7 +123,7 @@
 (enum_constant
   name: (identifier) @type)
 
-(void_type) @type
+(void_type) @type.builtin
 
 ((scoped_identifier
   scope: (identifier) @type
@@ -139,6 +141,12 @@
     ">"
   ] @punctuation.bracket)
 
+(type_parameters
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
 ; Variables
 ; --------------------
 ; var keyword
@@ -149,14 +157,74 @@
 
 "Function" @type
 
-; properties
+; constructors
+(constructor_signature
+  name: (identifier) @constructor)
+
+(constant_constructor_signature
+  name: (identifier) @constructor)
+
+(factory_constructor_signature
+  (identifier) @constructor)
+
+(redirecting_factory_constructor_signature
+  (identifier) @constructor)
+
+; members
 (unconditional_assignable_selector
-  (identifier) @property)
+  (identifier) @variable.member)
 
 (conditional_assignable_selector
-  (identifier) @property)
+  (identifier) @variable.member)
 
-(this) @variable.builtin
+; method calls
+((selector
+  [
+    (unconditional_assignable_selector
+      (identifier) @function.method.call)
+    (conditional_assignable_selector
+      (identifier) @function.method.call)
+  ])
+  .
+  (selector
+    .
+    (argument_part)))
+
+; after `super`
+((unconditional_assignable_selector
+  (identifier) @function.method.call)
+  .
+  (selector
+    .
+    (argument_part)))
+
+; in cascades
+(cascade_section
+  [
+    (unconditional_assignable_selector
+      (identifier) @function.method.call)
+    (conditional_assignable_selector
+      (identifier) @function.method.call)
+  ]
+  .
+  (argument_part))
+
+[
+  (this)
+  (super)
+] @variable.builtin
+
+; Labels
+; --------------------
+(labeled_statement
+  .
+  (identifier) @label)
+
+(break_statement
+  (identifier) @label)
+
+(continue_statement
+  (identifier) @label)
 
 ; Parameters
 ; --------------------
@@ -199,7 +267,7 @@
   "import"
   "library"
   "export"
-  "as"
+  "part"
   "show"
   "hide"
 ] @keyword.import
@@ -213,29 +281,33 @@
   ; because the grammar selects the whole node or the content
   ; of the assertion not just the keyword
   ; assert
-  (case_builtin)
-  "late"
   "on"
   "extends"
   "in"
-  "super"
   "with"
 ] @keyword
 
 [
+  "as"
   "is"
   "new"
 ] @keyword.operator
+
+(import_specification
+  "as" @keyword.import)
 
 [
   "class"
   "enum"
   "extension"
-  "interface"
+  "mixin"
   "typedef"
 ] @keyword.type
 
-"return" @keyword.return
+[
+  "return"
+  "yield"
+] @keyword.return
 
 ; Built in identifiers:
 ; alone these are marked as keywords
@@ -246,8 +318,6 @@
   "implements"
   "library"
   "operator"
-  "mixin"
-  "part"
   "set"
 ] @keyword
 
@@ -256,7 +326,6 @@
   "async*"
   "sync*"
   "await"
-  "yield"
 ] @keyword.coroutine
 
 [
@@ -268,6 +337,8 @@
   "static"
   "final"
   "base"
+  "interface"
+  "late"
   "sealed"
   "required"
 ] @keyword.modifier
@@ -278,7 +349,11 @@
     "abstract" "as" "covariant" "deferred" "dynamic" "export" "external" "factory" "Function" "get"
     "implements" "import" "interface" "library" "operator" "mixin" "part" "set" "static" "typedef"))
 
+(dotted_identifier_list
+  (identifier) @module)
+
 [
+  (case_builtin)
   "if"
   "else"
   "switch"
@@ -297,6 +372,9 @@
   "catch"
   "finally"
 ] @keyword.exception
+
+(try_statement
+  "on" @keyword.exception)
 
 [
   "do"

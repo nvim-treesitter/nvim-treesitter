@@ -66,6 +66,13 @@
       (function_definition
         name: (identifier) @function.method)
     ])
+  (with_template_body
+    [
+      (function_declaration
+        name: (identifier) @function.method)
+      (function_definition
+        name: (identifier) @function.method)
+    ])
   (extension_definition
     (function_definition
       name: (identifier) @function.method))
@@ -138,6 +145,10 @@
 (field_expression
   field: (identifier) @variable.member)
 
+(generic_function
+  function: (field_expression
+    field: (identifier) @function.method.call))
+
 (field_expression
   value: (identifier) @type
   (#lua-match? @type "^[A-Z]"))
@@ -174,7 +185,7 @@
 ; keywords
 (opaque_modifier) @keyword.modifier
 
-(infix_modifier) @keyword
+(infix_modifier) @keyword.modifier
 
 (transparent_modifier) @keyword.modifier
 
@@ -192,7 +203,6 @@
   "with"
   "given"
   "using"
-  "implicit"
   "extension"
 ] @keyword
 
@@ -209,6 +219,7 @@
 [
   "abstract"
   "final"
+  "implicit"
   "lazy"
   "sealed"
   "private"
@@ -241,8 +252,6 @@
     "_"
   ] @character.special)
 
-(annotation) @attribute
-
 ; special keywords
 "new" @keyword.operator
 
@@ -262,12 +271,27 @@
   "}"
 ] @punctuation.bracket
 
+(interpolation
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
+(interpolation
+  (block
+    [
+      "{"
+      "}"
+    ] @punctuation.special))
+
 [
   "."
   ","
   ":"
   "->"
   "?->"
+  "=>"
+  "?=>"
 ] @punctuation.delimiter
 
 [
@@ -280,14 +304,24 @@
 "def" @keyword.function
 
 [
-  "=>"
-  "?=>"
   "="
   "!"
   "<-"
   "←"
   "@"
 ] @operator
+
+(annotation) @attribute
+
+(annotation
+  "@" @attribute
+  name: [
+    (type_identifier) @attribute
+    (generic_type
+      type: (type_identifier) @attribute)
+    (stable_type_identifier
+      (type_identifier) @attribute)
+  ])
 
 ; Capture checking
 (capturing_type
@@ -326,14 +360,9 @@
 ((block_comment) @comment.documentation
   (#lua-match? @comment.documentation "^/[*][*][^*].*[*]/$"))
 
-; `case` is a conditional keyword in case_block
-(case_block
-  (case_clause
-    "case" @keyword.conditional))
-
-(case_block
-  (case_clause
-    "=>" @punctuation.delimiter))
+; `case` is a conditional keyword in `match` and `catch`, but not in `case class`
+(case_clause
+  "case" @keyword.conditional)
 
 (operator_identifier) @operator
 
@@ -341,13 +370,10 @@
   (#lua-match? @type "^[A-Z]"))
 
 ((identifier) @variable.builtin
-  (#lua-match? @variable.builtin "^this$"))
-
-((identifier) @function.builtin
-  (#lua-match? @function.builtin "^super$"))
+  (#any-of? @variable.builtin "this" "super"))
 
 ; Scala CLI using directives
-(using_directive_key) @variable.parameter
+(using_directive_key) @property
 
 (using_directive_value) @string
 

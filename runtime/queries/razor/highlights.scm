@@ -8,9 +8,15 @@
 ((preproc_arg) @constant.macro
   (#lua-match? @constant.macro "^[_A-Z][_A-Z0-9]*$"))
 
-((identifier) @keyword
-  (#eq? @keyword "value")
-  (#has-ancestor? @keyword accessor_declaration))
+(preproc_define
+  (preproc_arg) @constant.macro)
+
+(preproc_undef
+  (preproc_arg) @constant.macro)
+
+((identifier) @variable.parameter.builtin
+  (#eq? @variable.parameter.builtin "value")
+  (#has-ancestor? @variable.parameter.builtin accessor_declaration))
 
 (method_declaration
   name: (identifier) @function.method)
@@ -38,6 +44,15 @@
 
 (declaration_pattern
   type: (identifier) @type)
+
+(recursive_pattern
+  type: (identifier) @type)
+
+(subpattern
+  .
+  (identifier) @variable.member
+  .
+  ":")
 
 (local_function_statement
   type: (identifier) @type)
@@ -144,14 +159,46 @@
 
 (documentation_comment) @comment.documentation @spell
 
+; `using` names a namespace, `using static` and the target of an alias a type
 (using_directive
-  (identifier) @type)
+  "using"
+  .
+  [
+    (identifier) @module
+    (qualified_name
+      name: (identifier) @module)
+  ])
+
+((qualified_name
+  qualifier: [
+    (identifier) @module
+    (qualified_name
+      name: (identifier) @module)
+  ])
+  (#has-ancestor? @module using_directive))
 
 (using_directive
-  (type) @type.definition)
+  "static"
+  [
+    (identifier) @type
+    (qualified_name
+      name: (identifier) @type)
+  ])
+
+(using_directive
+  name: (identifier) @type.definition)
+
+(using_directive
+  "="
+  .
+  [
+    (identifier) @type
+    (generic_name
+      (identifier) @type)
+  ])
 
 (property_declaration
-  name: (identifier) @property)
+  name: (identifier) @variable.member)
 
 (property_declaration
   type: (identifier) @type)
@@ -279,7 +326,7 @@
 (invocation_expression
   (member_access_expression
     (generic_name
-      (identifier) @function.method)))
+      (identifier) @function.method.call)))
 
 (base_list
   (identifier) @type)
@@ -417,6 +464,9 @@
     ":"
   ] @keyword.conditional.ternary)
 
+(conditional_access_expression
+  "?" @punctuation.delimiter)
+
 [
   "["
   "]"
@@ -440,10 +490,13 @@
     ">"
   ] @punctuation.bracket)
 
-[
-  "using"
-  "as"
-] @keyword.import
+(function_pointer_type
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
+"using" @keyword.import
 
 [
   (using_statement
@@ -452,13 +505,10 @@
     "using" @keyword)
 ]
 
-(alias_qualified_name
-  (identifier
-    "global") @keyword.import)
-
 [
   "with"
   "new"
+  "as"
   "typeof"
   "sizeof"
   "is"
@@ -476,7 +526,6 @@
 
 [
   "lock"
-  "params"
   "operator"
   "default"
   "implicit"
@@ -492,7 +541,6 @@
   "unchecked"
   "fixed"
   "alias"
-  "file"
   "unsafe"
   "goto"
 ] @keyword
@@ -515,6 +563,9 @@
   "delegate"
   "union"
 ] @keyword.type
+
+(anonymous_method_expression
+  "delegate" @keyword.function)
 
 [
   "async"
@@ -543,7 +594,34 @@
   "closed"
   "safe"
   "override"
+  "params"
 ] @keyword.modifier
+
+(modifier
+  [
+    "fixed"
+    "file"
+    "unsafe"
+  ] @keyword.modifier)
+
+(type_parameter
+  [
+    "in"
+    "out"
+  ] @keyword.modifier)
+
+(type_parameter_constraint
+  "ref" @keyword.modifier)
+
+(ref_type
+  "ref" @keyword.modifier)
+
+(struct_declaration
+  "ref" @keyword.modifier)
+
+(alias_qualified_name
+  (identifier
+    "global" @module.builtin))
 
 (scoped_type
   "scoped" @keyword.modifier)
@@ -625,7 +703,18 @@
   (identifier) @constant)
 
 (preproc_if
-  condition: (identifier) @constant)
+  condition: (identifier) @constant.macro)
+
+; compound conditions
+([
+  (binary_expression
+    (identifier) @constant.macro)
+  (parenthesized_expression
+    (identifier) @constant.macro)
+  (unary_expression
+    (identifier) @constant.macro)
+]
+  (#has-ancestor? @constant.macro preproc_if))
 
 ; Razor
 [

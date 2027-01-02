@@ -22,7 +22,7 @@ namespace Test
 
         public string Name { get; set; }
 //             ^^^^^^ @type.builtin
-//                    ^^^^ @property
+//                    ^^^^ @variable.member
 //                           ^^^ @keyword
 
         public async Task<int> Run(string arg, double x = 1.5)

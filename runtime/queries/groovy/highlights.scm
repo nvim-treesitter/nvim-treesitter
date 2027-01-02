@@ -1,7 +1,6 @@
 [
-  "!instanceof"
+  "def"
   "extends"
-  "instanceof"
   "package"
 ] @keyword
 
@@ -11,8 +10,10 @@
 
 [
   "!in"
+  "!instanceof"
   "as"
   "in"
+  "instanceof"
 ] @keyword.operator
 
 [
@@ -29,9 +30,16 @@
   "try"
 ] @keyword.exception
 
-"def" @keyword.function
+(function_definition
+  "def" @keyword.function)
+
+(function_declaration
+  "def" @keyword.function)
 
 "import" @keyword.import
+
+(groovy_import
+  "as" @keyword.import)
 
 [
   "for"
@@ -93,6 +101,12 @@
   "}"
 ] @punctuation.bracket
 
+(interpolation
+  [
+    "{"
+    "}"
+  ] @punctuation.special)
+
 [
   ":"
   ","
@@ -103,6 +117,31 @@
 (number_literal) @number
 
 (identifier) @variable
+
+(groovy_package
+  (qualified_name
+    (identifier) @module))
+
+; the last identifier is a class or a static member, unless it is followed by a wildcard
+(groovy_import
+  (qualified_name
+    (identifier) @module
+    .
+    (identifier)))
+
+(groovy_import
+  (qualified_name
+    (identifier) @module .)
+  .
+  (wildcard_import))
+
+(groovy_import
+  (qualified_name
+    (identifier) @type)
+  (#lua-match? @type "^[A-Z]"))
+
+(label
+  name: (identifier) @label)
 
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
@@ -159,14 +198,14 @@
 
 (map
   (map_item
-    key: (identifier) @variable.parameter))
+    key: (identifier) @property))
 
 (parameter
   type: (identifier) @type
   name: (identifier) @variable.parameter)
 
 (generic_param
-  name: (identifier) @variable.parameter)
+  name: (identifier) @type)
 
 (declaration
   type: (identifier) @type)
@@ -213,11 +252,11 @@
   "=" @operator)
 
 (function_call
-  function: (identifier) @function)
+  function: (identifier) @function.call)
 
 (function_call
   function: (dotted_identifier
-    (identifier) @function .))
+    (identifier) @function.method.call .))
 
 (function_call
   (argument_list
@@ -225,11 +264,11 @@
       key: (identifier) @variable.parameter)))
 
 (juxt_function_call
-  function: (identifier) @function)
+  function: (identifier) @function.call)
 
 (juxt_function_call
   function: (dotted_identifier
-    (identifier) @function .))
+    (identifier) @function.method.call .))
 
 (juxt_function_call
   (argument_list
