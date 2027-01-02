@@ -51,8 +51,6 @@
   (user_type_identifier) @constant)
 
 ; Functions and callbacks
-(argument) @variable.parameter
-
 (function_call
   name: (_) @function.call)
 
@@ -127,9 +125,6 @@
   ] @punctuation.bracket)
 
 ; Properties, Variables and Constants:
-(component
-  id: (simple_identifier) @constant)
-
 (property
   name: (simple_identifier) @property)
 
@@ -138,6 +133,8 @@
 
 (binding
   name: (simple_identifier) @property)
+
+(animate_option_identifier) @property
 
 (struct_block
   (simple_identifier) @variable.member)
@@ -155,7 +152,7 @@
   name: (simple_identifier) @variable)
 
 (typed_identifier
-  name: (_) @variable)
+  name: (_) @variable.parameter)
 
 (simple_indexed_identifier
   name: (simple_identifier) @variable
@@ -166,7 +163,7 @@
 
 (member_access
   member: (expression
-    (simple_identifier) @property))
+    (simple_identifier) @variable.member))
 
 (states_definition
   name: (simple_identifier) @constant)
@@ -185,8 +182,6 @@
   "@tr" @attribute)
 
 ; Keywords:
-(animate_option_identifier) @keyword
-
 (export) @keyword.import
 
 (if_statement
@@ -247,10 +242,10 @@
   "property" @keyword)
 
 (states_definition
-  [
-    "states"
-    "when"
-  ] @keyword)
+  "states" @keyword)
+
+(states_definition
+  "when" @keyword.conditional)
 
 (struct_definition
   "struct" @keyword.type)

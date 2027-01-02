@@ -58,24 +58,11 @@
 ; Properties
 (keyword) @property
 
-(json_access
-  (_)
-  "["
-  (simplexpr
-    (ident) @property))
-
-(json_safe_access
-  (_)
-  "?."
-  "["
-  (simplexpr
-    (ident) @property))
-
 (json_dot_access
-  (index) @property)
+  (index) @variable.member)
 
 (json_safe_dot_access
-  (index) @property)
+  (index) @variable.member)
 
 (json_object
   (simplexpr

@@ -26,7 +26,7 @@
   (line))
 
 (column_heading
-  (delimiter) @markup.heading.4
+  (delimiter) @markup.heading.5
   (#set! conceal ""))
 
 (tag

@@ -8,6 +8,10 @@
 ((identifier) @variable
   (#set! priority 110))
 
+(access
+  property: (identifier) @variable.member
+  (#set! priority 110))
+
 ((string) @string
   (#set! priority 110))
 
@@ -103,7 +107,6 @@
 
 [
   "|"
-  ":"
   "="
   "+"
   "-"
@@ -129,6 +132,7 @@
 [
   ","
   "."
+  ":"
 ] @punctuation.delimiter
 
 (front_matter) @keyword.directive

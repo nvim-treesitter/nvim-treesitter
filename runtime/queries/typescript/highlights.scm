@@ -6,7 +6,6 @@
   source: (string) @string.special.url)
 
 [
-  "declare"
   "implements"
   "asserts"
   "infer"
@@ -35,12 +34,19 @@
 
 [
   "abstract"
+  "declare"
   "private"
   "protected"
   "public"
   "readonly"
   "override"
 ] @keyword.modifier
+
+(enum_declaration
+  "const" @keyword.modifier)
+
+(type_parameter
+  "const" @keyword.modifier)
 
 ; types
 (type_identifier) @type
@@ -180,14 +186,46 @@
 (arrow_function
   parameter: (identifier) @variable.parameter)
 
+; namespaces
+(internal_module
+  name: [
+    (identifier) @module
+    (nested_identifier
+      [
+        (identifier)
+        (property_identifier)
+      ] @module)
+    (nested_identifier
+      (member_expression
+        [
+          (identifier)
+          (property_identifier)
+        ] @module))
+  ])
+
+(module
+  name: [
+    (identifier) @module
+    (nested_identifier
+      [
+        (identifier)
+        (property_identifier)
+      ] @module)
+    (nested_identifier
+      (member_expression
+        [
+          (identifier)
+          (property_identifier)
+        ] @module))
+  ])
+
 ; global declaration
 (ambient_declaration
   "global" @module)
 
 ; function signatures
-(ambient_declaration
-  (function_signature
-    name: (identifier) @function))
+(function_signature
+  name: (identifier) @function)
 
 ; method signatures
 (method_signature

@@ -33,10 +33,18 @@
 
 (tag
   (tag_name) @_name
-  (identifier) @property
+  (optional_identifier
+    "["
+    .
+    (identifier) @variable.parameter)
+  (#any-of? @_name "@param" "@arg" "@argument"))
+
+(tag
+  (tag_name) @_name
+  (identifier) @variable.member
   (#any-of? @_name "@prop" "@property"))
 
 (tag
   (tag_name) @_name
-  (identifier) @type
+  (identifier) @type.definition
   (#eq? @_name "@typedef"))

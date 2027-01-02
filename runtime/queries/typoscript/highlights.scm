@@ -18,12 +18,6 @@
 
 (modifier_parameter) @variable.parameter
 
-(symfony_function_parameter
-  (symfony_variable) @variable.parameter)
-
-(symfony_method_parameter
-  (symfony_variable) @variable.parameter)
-
 [
   (condition)
   (condition_end)
@@ -71,6 +65,9 @@
 
 (symfony_ternary_operator) @keyword.conditional.ternary
 
+((condition_bool_legacy) @keyword.operator
+  (#any-of? @keyword.operator "AND" "OR"))
+
 ((symfony_condition_operator) @keyword.operator
   (#any-of? @keyword.operator
     "and" "or" "xor" "not" "not in" "in" "contains" "starts with" "ends with" "matches"))
@@ -80,12 +77,6 @@
   "."
   "?."
 ] @punctuation.delimiter
-
-(symfony_property_access
-  "." @operator)
-
-(symfony_method_call
-  "." @operator)
 
 [
   "("

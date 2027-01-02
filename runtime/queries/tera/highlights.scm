@@ -124,6 +124,14 @@
     (optional_parameter
       name: (identifier) @variable.parameter)))
 
+(macro_statement
+  "endmacro"
+  .
+  (identifier) @function)
+
+(filter_statement
+  filter: (identifier) @function.call)
+
 (call_expression
   scope: (identifier)? @module
   name: (identifier) @function.call)

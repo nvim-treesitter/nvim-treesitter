@@ -24,7 +24,7 @@
   (marker) @_heading.marker) @markup.heading.6
   (#eq? @_heading.marker "####### "))
 
-(thematic_break) @string.special
+(thematic_break) @punctuation.special
 
 [
   (div_marker_begin)
@@ -45,7 +45,7 @@
   (raw_block_marker_end)
 ] @punctuation.delimiter
 
-(language) @attribute
+(language) @label
 
 (inline_attribute
   _ @conceal
@@ -293,7 +293,7 @@
     "]"
   ] @punctuation.bracket)
 
-(image_description) @markup.italic
+(image_description) @markup.link.label
 
 (link_reference_definition
   [

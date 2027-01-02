@@ -1,20 +1,20 @@
 ; General syntax
-(command_name) @function @nospell
+(command_name) @function.call @nospell
 
 (caption
-  command: _ @function)
+  command: _ @function.call)
 
 ; Turn spelling on for text
 (text) @spell
 
 ; \text, \intertext, \shortintertext, ...
 (text_mode
-  command: _ @function @nospell
+  command: _ @function.call @nospell
   content: (curly_group
     (_) @spell))
 
 ; Variables, parameters
-(placeholder) @variable
+(placeholder) @variable.parameter
 
 (key_value_pair
   key: (_) @variable.parameter @nospell
@@ -24,9 +24,10 @@
   (text) @variable.parameter)
 
 (curly_group_value
-  (value_literal) @constant)
+  (value_literal) @number)
 
-(brack_group_argc) @variable.parameter
+(brack_group_argc
+  (argc) @number)
 
 [
   (operator)
@@ -35,7 +36,7 @@
   "^"
 ] @operator
 
-"\\item" @punctuation.special
+"\\item" @markup.list
 
 (delimiter) @punctuation.delimiter
 
@@ -67,11 +68,24 @@
 (new_command_definition
   command: _ @function.macro @nospell)
 
+(new_command_definition
+  declaration: [
+    (command_name) @function
+    (curly_group_command_name
+      (command_name) @function)
+  ])
+
 (old_command_definition
   command: _ @function.macro @nospell)
 
+(old_command_definition
+  declaration: (command_name) @function)
+
 (let_command_definition
   command: _ @function.macro @nospell)
+
+(let_command_definition
+  declaration: (command_name) @function)
 
 (environment_definition
   command: _ @function.macro @nospell
@@ -164,7 +178,7 @@
   keys: (curly_group_text_list) @markup.link @nospell)
 
 ((hyperlink
-  command: _ @function @nospell
+  command: _ @function.call @nospell
   uri: (curly_group_uri
     (_) @markup.link.url @nospell)) @_hyperlink
   (#set! @_hyperlink url @markup.link.url))
@@ -347,7 +361,7 @@
 
 (biblatex_include
   "\\addbibresource" @keyword.import
-  glob: (curly_group_glob_pattern) @string.regexp)
+  glob: (curly_group_glob_pattern) @string.special.path)
 
 (graphics_include
   command: _ @keyword.import

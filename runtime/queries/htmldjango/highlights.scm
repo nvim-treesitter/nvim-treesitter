@@ -12,13 +12,16 @@
   (end_paired_statement)
 ] @punctuation.special
 
-(tag_name) @function
+(tag_name) @keyword
+
+((tag_name) @keyword.import
+  (#any-of? @keyword.import "extends" "include" "load"))
 
 ((tag_name) @keyword.conditional
   (#any-of? @keyword.conditional "if" "elif" "else" "endif"))
 
 ((tag_name) @keyword.repeat
-  (#any-of? @keyword.repeat "for" "endfor"))
+  (#any-of? @keyword.repeat "for" "empty" "endfor"))
 
 (variable_name) @variable
 
@@ -31,9 +34,9 @@
   .
   (_))
 
-(filter_name) @function.method
+(filter_name) @function.call
 
-(filter_argument) @variable.parameter
+(filter_argument) @variable
 
 (keyword) @keyword
 

@@ -4,10 +4,10 @@
 
 (tag_name) @tag
 
-((tag_name) @string.special
-  (#any-of? @string.special "super" "extend"))
+((tag_name) @tag.builtin
+  (#any-of? @tag.builtin "super" "extend"))
 
-(attribute_name) @attribute
+(attribute_name) @tag.attribute
 
 (attribute_value) @string
 
@@ -28,8 +28,8 @@
 
 (element
   (start_tag
-    (tag_name) @string.special)
-  (#eq? @string.special "super"))
+    (tag_name) @tag.builtin)
+  (#eq? @tag.builtin "super"))
 
 "\"" @string
 
@@ -39,6 +39,6 @@
   "</"
   "/>"
   "<!"
-] @punctuation.bracket
+] @tag.delimiter
 
 "=" @punctuation.delimiter

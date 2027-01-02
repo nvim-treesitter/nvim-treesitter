@@ -31,7 +31,7 @@
 
 (contentspec
   (_
-    (Name) @tag.attribute))
+    (Name) @tag))
 
 "#PCDATA" @type.builtin
 
@@ -69,7 +69,7 @@
 
 ; Notation declaration
 (NotationDecl
-  "NOTATION" @keyword.directive
+  "NOTATION" @keyword.directive.define
   (Name) @label)
 
 ; Attlist declaration
@@ -96,7 +96,7 @@
   "#REQUIRED"
   "#IMPLIED"
   "#FIXED"
-] @attribute
+] @keyword.modifier
 
 ; Entities
 (EntityRef) @constant

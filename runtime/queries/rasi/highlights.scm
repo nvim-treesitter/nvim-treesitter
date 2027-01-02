@@ -1,6 +1,6 @@
 (comment) @comment @spell
 
-"@media" @keyword
+"@media" @keyword.directive
 
 "@import" @keyword.import
 
@@ -18,7 +18,6 @@
 (boolean_value) @boolean
 
 [
-  (feature_name)
   (url_image_scale)
   (direction)
   (text_style_value)
@@ -136,4 +135,7 @@
   "env" @function.builtin
   (identifier) @variable)
 
-(property_name) @property
+[
+  (feature_name)
+  (property_name)
+] @property

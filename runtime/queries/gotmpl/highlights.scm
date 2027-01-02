@@ -13,12 +13,12 @@
 
 ; Function calls
 (function_call
-  function: (identifier) @function
+  function: (identifier) @function.call
   (#set! priority 110))
 
 (method_call
   method: (selector_expression
-    field: (field_identifier) @function
+    field: (field_identifier) @function.method.call
     (#set! priority 110)))
 
 ; Builtin functions
@@ -42,6 +42,10 @@
   "."
   ","
 ] @punctuation.delimiter
+  (#set! priority 110))
+
+(dot
+  "." @variable.builtin
   (#set! priority 110))
 
 ([
@@ -116,7 +120,7 @@
 ] @string
   (#set! priority 110))
 
-((rune_literal) @string.special.symbol
+((rune_literal) @character
   (#set! priority 110))
 
 ((escape_sequence) @string.escape
