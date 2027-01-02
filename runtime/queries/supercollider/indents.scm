@@ -13,7 +13,7 @@
   (variable_definition_sequence
     (variable_definition))
   (return_statement)
-] @indent.begin
+] @indent
 
 [
   (parameter_call_list
@@ -21,22 +21,22 @@
   ")"
   "}"
   "]"
-] @indent.branch
+] @outdent
 
 ; for auto-indent while typing
 (ERROR
-  "{") @indent.begin
+  "{") @indent
 
 (ERROR
-  "}") @indent.branch
+  "}") @outdent
 
 (ERROR
-  "[") @indent.begin
+  "[") @indent
 
 (ERROR
-  "]") @indent.branch
+  "]") @outdent
 
 [
   (block_comment)
   (line_comment)
-] @indent.ignore
+] @opaque

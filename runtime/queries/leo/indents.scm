@@ -5,6 +5,8 @@
   (block)
   (constant_declaration)
   (expression_statement)
+  (function_arguments)
+  (function_parameters)
   (items_block)
   (loop_statement)
   (mapping_declaration)
@@ -15,47 +17,23 @@
   (struct_expression)
   (tuple_expression)
   (variable_declaration)
-] @indent.begin
+] @indent
 
-((function_parameters) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
+([
+  (function_parameters)
+  (function_arguments)
+]
+  "("
+  .
+  (_) @anchor) @align
 
-((function_arguments) @indent.align
-  (#set! indent.open_delimiter "(")
-  (#set! indent.close_delimiter ")"))
-
-(parenthesized_expression
-  ")" @indent.branch)
-
-(function_parameters
-  ")" @indent.branch)
-
-(function_arguments
-  ")" @indent.branch)
-
-(record_declaration
-  "}" @indent.branch)
-
-(struct_declaration
-  "}" @indent.branch)
-
-(struct_expression
-  "}" @indent.branch)
-
-(array_expression
-  "]" @indent.branch)
-
-(tuple_expression
-  ")" @indent.branch)
-
-(items_block
-  "}" @indent.branch)
-
-(block
-  "}" @indent.branch)
+[
+  ")"
+  "]"
+  "}"
+] @outdent
 
 [
   (comment)
   (ERROR)
-] @indent.auto
+] @opaque

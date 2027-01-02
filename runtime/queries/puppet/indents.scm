@@ -8,16 +8,16 @@
   (case_statement)
   (hash)
   (array)
-] @indent.begin
+] @indent
 
 [
   "}"
   "]"
   ")"
-] @indent.branch @indent.end
+] @outdent
 
 [
   (string)
   (comment)
   (ERROR)
-] @indent.auto
+] @opaque

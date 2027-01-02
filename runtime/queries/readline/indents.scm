@@ -1,11 +1,9 @@
-(conditional_construct) @indent.begin
+(conditional_construct) @indent
 
 (ERROR
-  "$if") @indent.begin
+  "$if") @indent
 
 [
   "$else"
   "$endif"
-] @indent.branch
-
-"$endif" @indent.end
+] @outdent

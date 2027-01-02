@@ -8,7 +8,7 @@ local runner = Runner:new('tests/indent/angular', {
 
 t.describe('indent HTML Angular:', function()
   t.describe('whole file:', function()
-    runner:whole_file('.')
+    runner:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()

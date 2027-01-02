@@ -6,13 +6,13 @@ if (
     pass
 
 if (
-    True
-    or 1
+        True
+        or 1
         or False):
     pass
 
 if (True
-    or 1
+        or 1
         or False):
     pass
 
@@ -24,8 +24,8 @@ while (
     pass
 
 while (
-    False
-    or 1
+        False
+        or 1
         or False):
     pass
 

@@ -1,11 +1,11 @@
 [
   (re2c)
   (action)
-] @indent.begin
+] @indent
 
-"}" @indent.branch @indent.end
+"}" @outdent
 
 [
   (comment)
   (linedir)
-] @indent.ignore
+] @opaque

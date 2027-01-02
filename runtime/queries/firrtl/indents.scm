@@ -4,9 +4,9 @@
   (memory)
   (when)
   (else)
-] @indent.begin
+] @indent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

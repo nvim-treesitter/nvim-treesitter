@@ -1,29 +1,27 @@
 [
-  (select)
-  (cte)
-  (column_definitions)
   (case)
-  (subquery)
+  (column_definitions)
+  (cte)
   (insert)
+  (select)
+  (subquery)
   (when_clause)
-] @indent.begin
+] @indent
 
 (block
-  (keyword_begin)) @indent.begin
+  (keyword_begin)) @indent
 
-(column_definitions
-  ")" @indent.branch)
-
-(subquery
-  ")" @indent.branch)
-
-(cte
-  ")" @indent.branch)
+[
+  (column_definitions
+    ")" @outdent)
+  (subquery
+    ")" @outdent)
+  (cte
+    ")" @outdent)
+]
 
 [
   (keyword_end)
   (keyword_values)
   (keyword_into)
-] @indent.branch
-
-(keyword_end) @indent.end
+] @outdent

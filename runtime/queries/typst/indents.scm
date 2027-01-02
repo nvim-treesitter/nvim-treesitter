@@ -1,14 +1,14 @@
 [
-  (set)
-  (let)
-  (show)
+  (branch)
   (call)
   (for)
-  (branch)
-] @indent.begin
+  (let)
+  (set)
+  (show)
+] @indent
 
 [
+  ")"
   "]"
   "}"
-  ")"
-] @indent.end @indent.branch
+] @outdent

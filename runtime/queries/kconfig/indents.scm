@@ -1,5 +1,5 @@
 (help_text
-  (text) @indent.auto)
+  (text) @opaque)
 
 [
   (config)
@@ -9,4 +9,4 @@
   (menu)
   (if)
   (help_text)
-] @indent.begin
+] @indent

@@ -9,5 +9,5 @@ local run = Runner:new('tests/indent/typst', {
 })
 
 t.describe('indent typst:', function()
-  run:whole_file('.')
+  run:whole_file('.', { scratch = true })
 end)

@@ -28,14 +28,14 @@
   (tuple)
   (tuple_pattern)
   (type_arguments)
-] @indent.begin
+] @indent
 
 [
   ")"
   "]"
   "}"
-] @indent.end @indent.branch
+] @outdent
 
-(line_comment) @indent.auto
+(line_comment) @opaque
 
-(string) @indent.auto
+(string) @opaque

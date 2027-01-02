@@ -12,4 +12,4 @@
   (stack)
   (switch)
   (verbatim)
-] @indent.begin
+] @indent

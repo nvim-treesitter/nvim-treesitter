@@ -9,6 +9,8 @@ local run = Runner:new('tests/indent/ruby', {
 t.describe('indent Ruby:', function()
   t.describe('whole file:', function()
     run:whole_file('.', {
+      scratch = true,
+      -- `self.` followed by `end` is parsed as a call of the method `end`
       expected_failures = { './period-issue-3364.rb' },
     })
   end)

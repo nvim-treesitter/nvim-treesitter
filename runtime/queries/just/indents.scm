@@ -3,12 +3,12 @@
   (recipe)
   (string)
   (external_command)
-] @indent.begin
+] @indent
 
 (string
   [
     "'''"
     "\"\"\""
-  ] @indent.branch @indent.end)
+  ] @outdent)
 
-(comment) @indent.auto
+(comment) @opaque

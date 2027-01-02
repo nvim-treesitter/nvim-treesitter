@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+type pub Point {
+  let @x: Int
+  let @y: Int
+
+  fn pub add(n: Int) -> Int {
+    if n > 1 {
+      foo(
+        n,
+        1,
+      )
+    } else {
+      n
+    }
+    match n {
+      case 1 -> 2
+      case _ -> 3
+    }
+  }
+}

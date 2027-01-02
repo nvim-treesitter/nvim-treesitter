@@ -11,9 +11,7 @@ local run = Runner:new('tests/indent/lua', {
 
 t.describe('indent Lua:', function()
   t.describe('whole file:', function()
-    run:whole_file('.', {
-      expected_failures = {},
-    })
+    run:whole_file('.', { scratch = true })
   end)
 
   t.describe('new line:', function()
@@ -46,5 +44,17 @@ t.describe('indent Lua:', function()
     run:new_line('nested-table.lua', { on_line = 5, text = '{}', indent = 4 })
     run:new_line('method_index_expr.lua', { on_line = 1, text = ':test()', indent = 2 })
     run:new_line('method_index_expr.lua', { on_line = 3, text = 'local a = 1', indent = 0 })
+    run:new_line('stylua.lua', { on_line = 1, text = 'node,', indent = 2 })
+    run:new_line('stylua.lua', { on_line = 9, text = '.. value', indent = 2 })
+    run:new_line('stylua.lua', { on_line = 17, text = 'x = x + 1', indent = 0 })
+    run:new_line('stylua.lua', { on_line = 18, text = 'value,', indent = 2 })
+    run:new_line('stylua.lua', { on_line = 34, text = 'x = x + 1', indent = 4 })
+    run:new_line('stylua.lua', { on_line = 40, text = 'x = x + 1', indent = 0 })
+    run:new_line('stylua.lua', { on_line = 53, text = 'value', indent = 6 })
+    run:new_line('stylua.lua', { on_line = 58, text = 'x = x + 1', indent = 4 })
+    run:new_line('stylua.lua', { on_line = 79, text = 'x = x + 1', indent = 4 })
+    run:new_line('unfinished_for.lua', { on_line = 2, text = 'pairs(b)', indent = 2 })
+    run:new_line('unfinished_if.lua', { on_line = 2, text = 'a', indent = 2 })
+    run:new_line('unfinished_table.lua', { on_line = 2, text = 'b = 2,', indent = 2 })
   end)
 end)

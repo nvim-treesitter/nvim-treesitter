@@ -1,9 +1,11 @@
 ; inherits: c
 
-((foreach_statement
-  body: (_) @_body) @indent.begin
-  (#not-kind-eq? @_body "compound_statement"))
+(foreach_statement
+  body: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))
 
-((foreach_instance_statement
-  body: (_) @_body) @indent.begin
-  (#not-kind-eq? @_body "compound_statement"))
+(foreach_instance_statement
+  body: (_) @indent
+  (#not-kind-eq? @indent "compound_statement")
+  (#set! scope "header"))

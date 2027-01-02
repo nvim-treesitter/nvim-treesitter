@@ -1,5 +1,5 @@
 ; format-ignore
-[ 
+[
   (let_binding)                 ; let = ...
   (type_binding)
 
@@ -18,60 +18,45 @@
   (record_expression)           ; { foo = bar ... }
   (list_expression)             ; [...;...]
   (try_expression)              ; try ... with
-] @indent.begin
+] @indent
 
-; handle if-else if-else case
 (if_expression
-  condition: (_) @indent.begin)
+  condition: (_) @indent)
 
-(then_clause) @indent.begin
+(then_clause) @indent
 
 ((else_clause
-  (_) @_not_if) @indent.begin
+  (_) @_not_if) @indent
   (#not-kind-eq? @_not_if "if_expression"))
 
-((parameter) @indent.begin
-  (#set! indent.start_at_same_line))
-
-(_
-  (ERROR) @indent.begin
-  (#set! indent.start_at_same_line))
-
-(ERROR
-  "|" @indent.begin
-  (#set! indent.start_at_same_line))
-
+; the cases of `try ... with` are not indented
 (try_expression
-  "with" @indent.branch
+  "with" @outdent
   [
-    (match_case) @indent.dedent
+    (match_case) @outdent
     (match_case
       [
         (parenthesized_expression)
         (list_expression)
-      ] @indent.dedent)
+      ] @outdent)
   ])
 
-"}" @indent.branch @indent.end
-
-(list_expression
-  "]" @indent.branch)
-
-(parenthesized_expression
-  ")" @indent.branch)
-
-";;" @indent.end
-
-(do_clause
-  "done" @indent.end @indent.branch)
-
-(structure
-  "end" @indent.end @indent.branch)
-
-(signature
-  "end" @indent.end @indent.branch)
+[
+  "}"
+  "]"
+  ")"
+  "done"
+  "end"
+] @outdent
 
 [
   (string)
   (comment)
-] @indent.auto
+] @opaque
+
+; unfinished code
+(_
+  (ERROR) @indent @extend)
+
+(ERROR
+  "|" @indent @extend)

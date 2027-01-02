@@ -7,14 +7,14 @@
   (map_init_expression)
   (call_expression)
   (parameter_list)
-] @indent.begin
+] @indent
 
-"}" @indent.branch
+"}" @outdent
 
 (parameter_list
-  ")" @indent.branch)
+  ")" @outdent)
 
 [
   (line_comment)
   (block_comment)
-] @indent.ignore
+] @opaque

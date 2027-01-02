@@ -1,6 +1,6 @@
-(reduction) @indent.begin
+(reduction) @indent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

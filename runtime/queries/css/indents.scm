@@ -1,11 +1,11 @@
 [
   (block)
   (declaration)
-] @indent.begin
+] @indent
 
-(block
-  "}" @indent.branch)
+"}" @outdent
 
-"}" @indent.dedent
+(comment) @opaque
 
-(comment) @indent.ignore
+(ERROR
+  "{" @indent @extend)

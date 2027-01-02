@@ -1,75 +1,44 @@
 [
-  (list_expression)
+  (binding)
+  (if_expression)
   (indented_string_expression)
   (let_expression)
-  (if_expression)
-  (binding)
+  (list_expression)
   (parenthesized_expression)
-] @indent.begin
+] @indent
 
-((attrset_expression) @indent.begin
-  (#not-has-parent? @indent.begin if_expression))
-
-((rec_attrset_expression) @indent.begin
-  (#not-has-parent? @indent.begin if_expression))
-
-((binding
-  "=" @indent.begin)
-  (#set! indent.immediate 1))
-
-(binding
-  ";" @indent.end)
-
-(parenthesized_expression
-  ")" @indent.branch @indent.end)
-
-(attrset_expression
-  "}" @indent.branch @indent.end)
-
-(rec_attrset_expression
-  "}" @indent.branch @indent.end)
-
-(list_expression
-  "]" @indent.branch @indent.dedent)
-
-(indented_string_expression
-  "''" @indent.branch @indent.end .)
+([
+  (attrset_expression)
+  (rec_attrset_expression)
+] @indent
+  (#not-has-parent? @indent if_expression))
 
 [
+  ")"
+  "]"
+  "}"
   "else"
   "in"
-] @indent.branch
+] @outdent
 
-(let_expression
-  body: (_) @indent.end @indent.dedent)
+(indented_string_expression
+  "''" @outdent .)
 
-(string_fragment) @indent.ignore @indent.auto
-
+; `else if` is not nested
 (if_expression
-  condition: (_) @indent.auto)
+  alternative: (if_expression) @outdent)
 
-alternative: (if_expression) @indent.dedent
+[
+  (comment)
+  (string_fragment)
+] @opaque
 
-(interpolation) @indent.begin @indent.dedent
-
-(interpolation
-  "}" @indent.end @indent.branch)
-
-(ERROR
-  "then" @indent.begin)
-
-(ERROR
-  "then"
-  .
-  (formals) @indent.begin)
+; (the lines of a condition keep their indent)
+(if_expression
+  condition: (_) @opaque)
 
 (ERROR
-  "then"
-  .
-  (formals
-    "}" @indent.branch @indent.end))
-
-(ERROR
-  "let") @indent.begin
-
-(comment) @indent.ignore
+  [
+    "then"
+    "let"
+  ] @indent @extend)

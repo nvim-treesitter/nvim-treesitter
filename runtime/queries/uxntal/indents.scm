@@ -1,23 +1,21 @@
-(memory_execution) @indent.auto
+(memory_execution) @opaque
 
 [
   (subroutine)
   (brackets)
-] @indent.begin
-
-"}" @indent.end
+] @indent
 
 [
   "{"
   "}"
-] @indent.branch
+] @outdent
 
 [
   "["
   "]"
-] @indent.branch
+] @outdent
 
 [
   (ERROR)
   (comment)
-] @indent.auto
+] @opaque

@@ -1,6 +1,6 @@
 [
   (struct)
   (union)
-] @indent.begin
+] @indent
 
-"}" @indent.end
+"}" @outdent

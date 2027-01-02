@@ -3,9 +3,9 @@
   (triple)
   (blank_node_property_list)
   (collection)
-] @indent.begin
+] @indent
 
 [
   "]"
   ")"
-] @indent.branch
+] @outdent

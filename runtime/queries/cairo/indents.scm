@@ -16,42 +16,19 @@
   (field_declaration_list)
   (enum_variant_list)
   (tuple_pattern)
-] @indent.begin
+] @indent
 
 (import_statement
-  "(") @indent.begin
-
-(block
-  "}" @indent.end)
-
-(enum_item
-  body: (enum_variant_list
-    "}" @indent.end))
-
-(match_expression
-  body: (match_block
-    "}" @indent.end))
-
-(mod_item
-  body: (declaration_list
-    "}" @indent.end))
-
-(struct_item
-  body: (field_declaration_list
-    "}" @indent.end))
-
-(trait_item
-  body: (declaration_list
-    "}" @indent.end))
+  "(") @indent
 
 [
   ")"
   "]"
   "}"
-] @indent.branch
+] @outdent
 
 [
   (comment)
   (string)
   (short_string)
-] @indent.ignore
+] @opaque

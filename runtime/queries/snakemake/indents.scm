@@ -1,33 +1,18 @@
 ; inherits: python
 
-([
+[
   (rule_definition)
   (checkpoint_definition)
   (rule_inheritance)
   (module_definition)
   (directive)
-] @indent.begin
-  (#set! indent.immediate 1))
+] @indent @extend
 
-((rule_import
+(rule_import
   "with"
-  ":") @indent.begin
-  (#set! indent.immediate 1))
+  ":") @indent @extend
 
-; ; end indentation after last parameter node (no following ',')
-; ; accommodate different levels of nesting
-; ; see also queries/python/indents.scm: return_statement
+; the last parameter (without a following ",") ends the directive
 (directive
   (directive_parameters
-    [
-      (_) @indent.dedent
-      (_
-        [
-          (_)
-          ")"
-          "}"
-          "]"
-        ] .) @indent.dedent
-    ]
-    . ; anchor at end: no subsequent ','
-    ))
+    (_) @extend.prevent-once .))

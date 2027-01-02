@@ -2,7 +2,7 @@
   (intent_def)
   (slot_def)
   (alias_def)
-] @indent.begin
+] @indent
 
 (ERROR
-  "]") @indent.begin
+  "]") @indent

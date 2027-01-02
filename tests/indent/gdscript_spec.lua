@@ -10,9 +10,7 @@ local run = Runner:new('tests/indent/gdscript', {
 
 t.describe('indent GDScript:', function()
   t.describe('whole file:', function()
-    run:whole_file('.', {
-      expected_failures = {},
-    })
+    run:whole_file('.')
   end)
 
   t.describe('new line:', function()

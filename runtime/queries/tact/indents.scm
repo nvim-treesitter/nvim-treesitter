@@ -1,5 +1,3 @@
-; indent.begin       ; indent children when matching this node
-; ------------
 [
   ; (..., ...)
   (parameter_list)
@@ -21,32 +19,15 @@
   (return_statement)
   (static_call_expression)
   (method_call_expression)
-] @indent.begin
+] @indent
 
-; indent.branch      ; dedent itself when matching this node
-; -------------
 [
   "}"
   ")"
   ">"
-] @indent.branch
+] @outdent
 
-; indent.end         ; marks the end of indented block
-; ----------
-[
-  "}"
-  ")"
-  ">"
-] @indent.end
-
-; indent.auto        ; behaves like 'autoindent' buffer option
-; -----------
 [
   (comment)
   (ERROR)
-] @indent.auto
-
-; indent.align       ; behaves like python aligned/hanging indent
-; indent.dedent      ; dedent children when matching this node
-; indent.ignore      ; do not indent in this node
-; indent.zero        ; sets this node at position 0 (no indent)
+] @opaque
