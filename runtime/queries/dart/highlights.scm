@@ -14,12 +14,6 @@
     .
     (argument_part))) @function.call
 
-; Annotations
-; --------------------
-(annotation
-  "@" @attribute
-  name: (identifier) @attribute)
-
 ; Operators and Tokens
 ; --------------------
 (template_substitution
@@ -132,8 +126,15 @@
 
 (type_identifier) @type
 
+; the name, not the return type or the target
 (type_alias
-  (type_identifier) @type.definition)
+  (type_identifier) @type.definition
+  .
+  [
+    "="
+    (type_parameters)
+    (formal_parameter_list)
+  ])
 
 (type_arguments
   [
@@ -349,11 +350,18 @@
     "abstract" "as" "covariant" "deferred" "dynamic" "export" "external" "factory" "Function" "get"
     "implements" "import" "interface" "library" "operator" "mixin" "part" "set" "static" "typedef"))
 
-; after the pattern for capitalized identifiers
+(symbol_literal
+  (identifier) @string.special.symbol)
+
+; Annotations (after the pattern for capitalized identifiers)
+; --------------------
 (annotation
   "@" @attribute
-  name: (scoped_identifier
-    name: (identifier) @attribute))
+  name: [
+    (identifier) @attribute
+    (scoped_identifier
+      name: (identifier) @attribute)
+  ])
 
 (dotted_identifier_list
   (identifier) @module)

@@ -1,4 +1,5 @@
 <<A1>>
+//^ @attribute
 newtype T1 = ?shape(
 //     TODO: ?operator (? not captureable at the moment)
   ?'int' => int
@@ -9,6 +10,7 @@ newtype T1 = ?shape(
 //       ^ @attribute
 type T2 = (function(T1): string);
 //    ^ @type
+//                  ^ @type
 //          TODO: keyword.function (currently not in AST)
 
 <<A4(1), A5, A6(1,3,4)>>

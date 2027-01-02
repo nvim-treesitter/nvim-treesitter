@@ -98,10 +98,6 @@
   (symbol
     (identifier) @constructor))
 
-(constructor_declaration
-  (_)?
-  "construct" @keyword.function)
-
 (enum_declaration
   (symbol) @type)
 
@@ -208,6 +204,9 @@
   "signal"
   "with"
 ] @keyword
+
+(constructor_declaration
+  "construct" @keyword.function)
 
 (switch_section
   "default" @keyword.conditional)

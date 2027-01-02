@@ -102,8 +102,16 @@
 
 (type_specifier) @type
 
+(type_specifier
+  (qualified_identifier
+    (identifier) @type .))
+
 (new_expression
-  (_) @type)
+  (scope_identifier) @type)
+
+(new_expression
+  (qualified_identifier
+    (identifier) @type .))
 
 (alias_declaration
   "newtype"
@@ -133,21 +141,6 @@
 (abstract_enum_class_declaration
   name: (identifier) @type)
 
-(extends_clause
-  (type_specifier
-    (qualified_identifier
-      (identifier) @type .)))
-
-(implements_clause
-  (type_specifier
-    (qualified_identifier
-      (identifier) @type .)))
-
-(trait_use_clause
-  (type_specifier
-    (qualified_identifier
-      (identifier) @type .)))
-
 (type_parameter
   name: (identifier) @type)
 
@@ -158,10 +151,13 @@
 [
   "@required"
   "@lateinit"
-  (attribute_modifier)
 ] @attribute
 
 (module_attribute
+  (qualified_identifier
+    (identifier) @attribute .))
+
+(attribute_modifier
   (qualified_identifier
     (identifier) @attribute .))
 
@@ -357,6 +353,12 @@
   "<<"
   ">>"
 ] @punctuation.bracket
+
+(binary_expression
+  [
+    "<<"
+    ">>"
+  ] @operator)
 
 (xhp_open
   [

@@ -54,7 +54,19 @@ namespace Test
 //          ^^^^^^ @keyword.return
 //                 ^^^^^ @keyword.coroutine
 //                       ^^^^ @function.method.call
+            arg?.Trim();
+//             ^ @punctuation.delimiter
+//               ^^^^ @function.method.call
         }
+
+        [field: Foo]
+//       ^^^^^ @keyword
+//            ^ @punctuation.delimiter
+//              ^^^ @attribute
+        private System.Text.Encoding encoding;
+//              ^^^^^^ @module
+//                     ^^^^ @module
+//                          ^^^^^^^^ @type
 
         [System.Obsolete]
 //              ^^^^^^^^ @attribute

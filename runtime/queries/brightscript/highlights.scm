@@ -123,7 +123,13 @@
 
 (print) @keyword
 
-(constant) @constant
+(constant
+  "#const" @keyword.directive.define)
+
+(constant
+  (assignment_statement
+    (variable_declarator
+      (identifier) @constant.macro)))
 
 (conditional_compl
   (prefix_exp

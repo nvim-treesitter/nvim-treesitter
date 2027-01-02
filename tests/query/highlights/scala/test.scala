@@ -31,6 +31,10 @@ abstract class Point(val x: Int, y: Double) extends Shape {
         println(s"value: $x\n")
 //      ^^^^^^^ @function.call
 //                ^^^^^ @string
+        mutable.ListBuffer(other).append(Some(1))
+//              ^^^^^^^^^^ @constructor
+//                                ^^^^^^ @function.method.call
+//                                       ^^^^ @constructor
       }
     }
     other match {

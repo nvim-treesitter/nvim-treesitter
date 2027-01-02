@@ -50,7 +50,8 @@
 (attribute
   name: (identifier) @nospell @property)
 
-(system_property) @nospell @property
+(system_property
+  (identifier) @nospell @property)
 
 (unsigned_integer) @number
 

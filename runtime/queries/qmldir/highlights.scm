@@ -1,7 +1,3 @@
-; Preproc
-(command
-  (identifier) @keyword.directive)
-
 ; Keywords
 (keyword) @keyword
 
@@ -15,6 +11,16 @@
   (identifier)
   (unit)
 ] @variable
+
+; Types
+((command
+  (identifier) @type)
+  (#lua-match? @type "^[A-Z]"))
+
+; not a keyword in the grammar
+((command
+  (identifier) @keyword.import)
+  (#eq? @keyword.import "import"))
 
 ; Comments
 (comment) @comment @spell

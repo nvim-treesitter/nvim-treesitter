@@ -29,11 +29,6 @@
 
 "resume" @keyword.coroutine
 
-((global_variable
-  "::"
-  (_) @keyword.coroutine)
-  (#any-of? @keyword.coroutine "suspend" "newthread"))
-
 ; Conditionals
 [
   "if"
@@ -114,6 +109,8 @@
   (identifier)? @type)
 
 (enum_declaration
+  "enum"
+  .
   (identifier) @type)
 
 ; Attributes
@@ -195,7 +192,7 @@
     ; Generator Methods
     "getstatus"
     ; Thread Methods
-    "call" "wakeup" "wakeupthrow" "getstackinfos"
+    "call" "wakeup" "wakeupthrow" "getstackinfos" "newthread" "suspend"
     ; Weak Reference Methods
     "ref" "weakref"))
 
@@ -210,7 +207,6 @@
 
 (enum_declaration
   "{"
-  .
   (identifier) @constant)
 
 ((identifier) @constant

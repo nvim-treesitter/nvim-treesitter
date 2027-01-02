@@ -13,6 +13,10 @@ Rectangle {
     signal activated(string name)
 //  ^^^^^^ @keyword
 //         ^^^^^^^^^ @function
+    font.a.b: 2
+//  ^^^^ @property
+//       ^ @property
+//         ^ @property
     width: 1.5
 //  ^^^^^ @property
 

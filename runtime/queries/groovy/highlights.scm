@@ -201,7 +201,9 @@
     key: (identifier) @property))
 
 (parameter
-  type: (identifier) @type
+  type: (identifier) @type)
+
+(parameter
   name: (identifier) @variable.parameter)
 
 (generic_param

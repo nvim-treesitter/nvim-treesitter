@@ -70,11 +70,31 @@
 (enum_assignment
   name: (identifier) @constant)
 
+; grouped properties with several levels (`a.b.c: 1`)
+(nested_identifier
+  (nested_identifier
+    (identifier) @property))
+
 ; namespace
 (ui_object_definition
   type_name: (nested_identifier
     .
     (identifier) @module))
+
+[
+  (ui_object_definition
+    type_name: (nested_identifier
+      (nested_identifier
+        (identifier) @module)))
+  (ui_object_definition_binding
+    type_name: (nested_identifier
+      (nested_identifier
+        (identifier) @module)))
+  (ui_annotation
+    type_name: (nested_identifier
+      (nested_identifier
+        (identifier) @module)))
+]
 
 (ui_import
   source: [
@@ -86,9 +106,10 @@
 (ui_import
   alias: (identifier) @module)
 
-(nested_identifier
+((nested_identifier
   (nested_identifier
     (identifier) @module))
+  (#has-ancestor? @module ui_import nested_type_identifier))
 
 ; Tokens
 ;-------
@@ -97,12 +118,14 @@
   "private"
   "protected"
   "public"
-  "default"
   "readonly"
   "required"
   "override"
   "virtual"
 ] @keyword.modifier
+
+(ui_property_modifier
+  "default" @keyword.modifier)
 
 ; from typescript
 (type_identifier) @type
