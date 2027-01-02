@@ -12,16 +12,19 @@
 
 [
   "pins"
-  "x"
-  "y"
   "null"
-  "isr"
-  "osr"
   "osre"
   "status"
-  "pc"
   "exec"
 ] @constant.builtin
+
+[
+  "x"
+  "y"
+  "isr"
+  "osr"
+  "pc"
+] @variable.builtin
 
 (wait_source
   [
@@ -37,7 +40,7 @@
   "pindirs" @constant.builtin)
 
 (directive
-  "pindirs" @attribute)
+  "pindirs" @keyword.modifier)
 
 (condition
   [
@@ -62,13 +65,10 @@
 [
   (optional)
   (irq_modifiers)
-] @keyword.modifier
-
-[
   "block"
   "noblock"
   "rel"
-] @attribute
+] @keyword.modifier
 
 [
   "iffull"
@@ -91,3 +91,6 @@
 
 (directive
   directive: _ @keyword.directive)
+
+(directive
+  directive: ".define" @keyword.directive.define)

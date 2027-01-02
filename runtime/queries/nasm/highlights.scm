@@ -84,8 +84,6 @@
 
 [
   (preproc_alias)
-  (preproc_multiline_macro)
-  (preproc_multiline_unmacro)
   (preproc_rotate)
   (preproc_pathsearch)
   (preproc_depend)
@@ -100,20 +98,20 @@
   (preproc_pragma)
   (preproc_line)
   (preproc_clear)
+  (preproc_if)
 ] @keyword.directive
 
 (preproc_include) @keyword.import
 
 (preproc_rep_loop) @keyword.repeat
 
-(preproc_if) @keyword.conditional
-
 [
   (preproc_def)
   (preproc_undef)
+  (preproc_function_def)
+  (preproc_multiline_macro)
+  (preproc_multiline_unmacro)
 ] @keyword.directive.define
-
-(preproc_function_def) @keyword.function
 
 [
   (preproc_expression)
@@ -121,7 +119,7 @@
 ] @constant.macro
 
 (preproc_multiline_macro
-  name: (word) @function)
+  name: (word) @function.macro)
 
 [
   (pseudo_instruction_dx)

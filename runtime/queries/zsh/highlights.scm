@@ -104,6 +104,12 @@
   "repeat"
 ] @keyword.repeat
 
+(for_statement
+  "in" @keyword.repeat)
+
+(select_statement
+  "in" @keyword.repeat)
+
 "always" @keyword.exception
 
 [
@@ -187,11 +193,19 @@
 (command_name
   (word) @function.builtin
   (#any-of? @function.builtin
-    "." ":" "alias" "bg" "bind" "break" "builtin" "caller" "cd" "command" "compgen" "complete"
-    "compopt" "continue" "coproc" "dirs" "disown" "echo" "enable" "eval" "exec" "exit" "false" "fc"
-    "fg" "getopts" "hash" "help" "history" "jobs" "kill" "let" "logout" "mapfile" "popd" "printf"
-    "pushd" "pwd" "read" "readarray" "return" "set" "shift" "shopt" "source" "suspend" "test" "time"
-    "times" "trap" "true" "type" "typeset" "ulimit" "umask" "unalias" "wait"))
+    "." ":" "alias" "bg" "bind" "builtin" "caller" "cd" "command" "compgen" "complete" "compopt"
+    "coproc" "dirs" "disown" "echo" "enable" "eval" "exec" "exit" "false" "fc" "fg" "getopts" "hash"
+    "help" "history" "jobs" "kill" "let" "logout" "mapfile" "popd" "printf" "pushd" "pwd" "read"
+    "readarray" "set" "shift" "shopt" "source" "suspend" "test" "time" "times" "trap" "true" "type"
+    "typeset" "ulimit" "umask" "unalias" "wait"))
+
+(command_name
+  (word) @keyword.repeat
+  (#any-of? @keyword.repeat "break" "continue"))
+
+(command_name
+  (word) @keyword.return
+  (#eq? @keyword.return "return"))
 
 (command
   argument: [
@@ -228,9 +242,10 @@
 
 "``" @punctuation.special
 
-(array_star) @variable.builtin
-
-(array_at) @variable.builtin
+[
+  (array_star)
+  (array_at)
+] @character.special
 
 (expansion_flags) @attribute.builtin
 

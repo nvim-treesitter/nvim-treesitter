@@ -16,19 +16,19 @@ function Get-Thing {
 #               ^^ @keyword.repeat
         if ($i -gt 1.5 -and $true) {
 #       ^^ @keyword.conditional
-#              ^^^ @operator
+#              ^^^ @keyword.operator
 #                  ^^^ @number.float
 #                           ^^^^^ @boolean
             Write-Host "a" -NoNewline
 #           ^^^^^^^^^^ @function.builtin
 #                      ^^^ @string
-#                          ^^^^^^^^^^ @variable.parameter.builtin
+#                          ^^^^^^^^^^ @variable.parameter
         }
     }
     try { $x.Run($null) } catch { throw }
 #   ^^^ @keyword.exception
-#            ^^^ @function.call
-#                ^^^^^ @variable.builtin
+#            ^^^ @function.method.call
+#                ^^^^^ @constant.builtin
 #                         ^^^^^ @keyword.exception
 #                                 ^^^^^ @keyword.exception
     return $this

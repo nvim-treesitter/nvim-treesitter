@@ -12,6 +12,7 @@
   "defm"
   "defset"
   "defvar"
+  "in"
 ] @keyword
 
 "assert" @keyword.debug
@@ -20,8 +21,6 @@
   "multiclass"
   "class"
 ] @keyword.type
-
-"in" @keyword.operator
 
 ; Conditionals
 [
@@ -69,9 +68,6 @@
   name: (value
     (_) @type))
 
-(defset
-  name: (identifier) @type)
-
 (parent_class_list
   (identifier) @type
   (value
@@ -98,7 +94,7 @@
 ([
   (bang_operator)
   (cond_operator)
-] @function
+] @function.builtin
   (#set! priority 105))
 
 ; Operators
@@ -106,7 +102,6 @@
   "="
   "#"
   "-"
-  ":"
   "..."
 ] @operator
 
@@ -146,6 +141,7 @@
   "."
   ","
   ";"
+  ":"
 ] @punctuation.delimiter
 
 "!" @punctuation.special

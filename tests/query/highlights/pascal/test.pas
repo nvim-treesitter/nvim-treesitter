@@ -17,12 +17,12 @@ begin
 // ^ @variable
 //       ^ @variable
   foo;
-// ^ @function
+// ^ @function.call
   foo();
-// ^ @function
+// ^ @function.call
   foo(bar(xyz));
-// ^ @function
-//    ^ @function
+// ^ @function.call
+//    ^ @function.call
 //        ^ @variable
   xx + yy;
 // ^ @variable
@@ -31,7 +31,7 @@ begin
 // ^ @variable
 //      ^ @variable
 //          ^ @variable
-//              ^ @function
+//              ^ @function.call
 //                   ^ @variable
 //                      ^ @variable
 //                         ^ @variable

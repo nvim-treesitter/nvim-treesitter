@@ -5,7 +5,6 @@
 ; highlights in neovim.
 [
   "abort"
-  "abs"
   "accept"
   "access"
   "all"
@@ -20,26 +19,21 @@
   "do"
   "end"
   "entry"
-  "exit"
   "generic"
   "is"
-  "limited"
   "mod"
   "new"
   "null"
   "of"
   "others"
-  "out"
-  "overriding"
   "package"
-  "pragma"
   "range"
+  "renames"
   "separate"
-  "synchronized"
-  "tagged"
   "task"
   "terminate"
   "until"
+  "with"
 ] @keyword
 
 [
@@ -52,16 +46,19 @@
 [
   "aliased"
   "constant"
-  "renames"
   "abstract"
+  "limited"
+  "out"
+  "overriding"
   "private"
   "protected"
+  "synchronized"
+  "tagged"
 ] @keyword.modifier
 
-[
-  "with"
-  "use"
-] @keyword.import
+"use" @keyword.import
+
+"pragma" @keyword.directive
 
 [
   "function"
@@ -69,6 +66,7 @@
 ] @keyword.function
 
 [
+  "abs"
   "and"
   "in"
   "not"
@@ -77,6 +75,7 @@
 ] @keyword.operator
 
 [
+  "exit"
   "while"
   "loop"
   "for"
@@ -106,7 +105,7 @@
 
 (string_literal) @string
 
-(character_literal) @string
+(character_literal) @character
 
 (numeric_literal) @number
 
@@ -117,20 +116,73 @@
 (function_specification
   name: (_) @function)
 
-(package_declaration
-  name: (_) @function)
-
-(package_body
-  name: (_) @function)
-
 (generic_instantiation
   name: (_) @function)
+
+(package_declaration
+  name: (_) @module)
+
+(package_body
+  name: (_) @module)
+
+(generic_instantiation
+  "package"
+  .
+  name: (_) @module)
 
 (entry_declaration
   .
   (identifier) @function)
 
 ; Some keywords should take different categories depending on the context
+(multiplying_operator
+  "mod" @keyword.operator)
+
+(allocator
+  "new" @keyword.operator)
+
+(primary_null
+  "null" @constant.builtin)
+
+(protected_type_declaration
+  "protected" @keyword.type)
+
+(single_protected_declaration
+  "protected" @keyword.type)
+
+(non_empty_mode
+  "in" @keyword.modifier)
+
+(general_access_modifier
+  "all" @keyword.modifier)
+
+; representation clauses
+[
+  (at_clause
+    [
+      "for"
+      "use"
+    ] @keyword)
+  (attribute_definition_clause
+    [
+      "for"
+      "use"
+    ] @keyword)
+  (enumeration_representation_clause
+    [
+      "for"
+      "use"
+    ] @keyword)
+  (record_representation_clause
+    [
+      "for"
+      "use"
+    ] @keyword)
+]
+
+(with_clause
+  "with" @keyword.import)
+
 (use_clause
   "use" @keyword.import
   "type" @keyword.import)
@@ -175,14 +227,10 @@
 
 (gnatprep_if_statement) @keyword.directive
 
-(gnatprep_identifier) @keyword.directive
+(gnatprep_identifier) @constant.macro
 
 (subprogram_declaration
-  "is" @keyword.function
-  "abstract" @keyword.function)
-
-(aspect_specification
-  "with" @keyword.function)
+  "is" @keyword.function)
 
 (full_type_declaration
   "is" @keyword.type)
@@ -204,15 +252,6 @@
 (access_to_object_definition
   "access" @keyword.type)
 
-(access_to_object_definition
-  "access" @keyword.type
-  [
-    (general_access_modifier
-      "constant" @keyword.type)
-    (general_access_modifier
-      "all" @keyword.type)
-  ])
-
 (range_constraint
   "range" @keyword.type)
 
@@ -223,37 +262,15 @@
   "range" @keyword.type)
 
 (record_type_definition
-  "abstract" @keyword.type)
-
-(record_type_definition
-  "tagged" @keyword.type)
-
-(record_type_definition
-  "limited" @keyword.type)
-
-(record_type_definition
   (record_definition
     "null" @keyword.type))
 
 (private_type_declaration
-  "is" @keyword.type
-  "private" @keyword.type)
-
-(private_type_declaration
-  "tagged" @keyword.type)
-
-(private_type_declaration
-  "limited" @keyword.type)
+  "is" @keyword.type)
 
 (task_type_declaration
   "task" @keyword.type
   "is" @keyword.type)
-
-; Gray the body of expression functions
-(expression_function_declaration
-  (function_specification)
-  "is"
-  (_) @attribute)
 
 (subprogram_declaration
   (aspect_specification) @attribute)

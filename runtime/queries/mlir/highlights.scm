@@ -1,8 +1,6 @@
 [
   "ins"
   "outs"
-  "else"
-  "do"
   "loc"
   "attributes"
   "into"
@@ -19,9 +17,15 @@
   "outer_dims_perm"
   "inner_dims_pos"
   "shared_outs"
-  "default"
   (arith_cmp_predicate)
 ] @keyword
+
+[
+  "else"
+  "default"
+] @keyword.conditional
+
+"do" @keyword.repeat
 
 ; format-ignore
 [
@@ -325,7 +329,7 @@
 "=" @operator
 
 (builtin_dialect
-  name: (symbol_ref_id) @function)
+  name: (symbol_ref_id) @module)
 
 (func_dialect
   name: (symbol_ref_id) @function)
@@ -339,7 +343,7 @@
 (block_arg_list
   (value_use) @variable.parameter)
 
-(caret_id) @string.special
+(caret_id) @label
 
 (value_use) @variable
 

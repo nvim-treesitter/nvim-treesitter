@@ -1,8 +1,9 @@
-(line_comment
-  (comment_content) @spell) @comment
-
-(block_comment
-  (comment_content) @spell) @comment.documentation
+[
+  (line_comment
+    (comment_content) @spell)
+  (block_comment
+    (comment_content) @spell)
+] @comment
 
 (identifier) @variable
 
@@ -18,6 +19,7 @@
   "body"
   "component"
   "configuration"
+  "constant"
   "context"
   ; "cover"
   "disconnect"
@@ -31,6 +33,7 @@
   "label"
   "literal"
   "map"
+  "of"
   "package"
   "parameter"
   "port"
@@ -40,8 +43,10 @@
   "release"
   ; "restrict"
   "sequence"
+  "signal"
   "transport"
   "unaffected"
+  "variable"
   "view"
   ; "vmode"
   ; "vpkg"
@@ -90,7 +95,6 @@
 [
   "to"
   "downto"
-  "of"
   "new"
 ] @keyword.operator
 
@@ -99,18 +103,18 @@
   "use"
 ] @keyword.import
 
+(context_reference
+  "context" @keyword.import)
+
 [
   "subtype"
   "type"
   "record"
   "units"
-  "constant"
-  "signal"
-  "variable"
+  "protected"
 ] @keyword.type
 
 [
-  "protected"
   "private"
   "pure"
   "impure"
@@ -171,6 +175,8 @@
   "then"
   "elsif"
   "case"
+  "with"
+  "select"
 ] @keyword.conditional
 
 (end_if
@@ -191,11 +197,6 @@
 (else_generate
   "else" @keyword.conditional)
 
-[
-  "with"
-  "select"
-] @keyword.conditional.ternary
-
 (when_expression
   "when" @keyword.conditional.ternary)
 
@@ -209,6 +210,9 @@
   "else" @keyword.conditional.ternary)
 
 "null" @constant.builtin
+
+(null_statement
+  "null" @keyword)
 
 (user_directive) @keyword.directive
 
@@ -240,11 +244,11 @@
 
 (directive_constant_builtin) @constant.macro
 
-(directive_error) @comment.error
+(directive_error) @keyword.directive
 
 (directive_protect) @keyword.directive
 
-(directive_warning) @comment.warning
+(directive_warning) @keyword.directive
 
 [
   (condition_conversion)
@@ -256,7 +260,6 @@
   (signal_assignment)
   "*"
   "/"
-  ":"
   "|"
 ] @operator
 
@@ -274,6 +277,7 @@
   ","
   "."
   ";"
+  ":"
   "=>"
 ] @punctuation.delimiter
 
@@ -291,23 +295,17 @@
 [
   (decimal_integer)
   (string_literal_std_logic)
+  (bit_string_length)
+  (bit_string_base)
+  (bit_string_value)
+  (based_base)
+  (based_integer)
 ] @number
 
-(decimal_float) @number.float
-
-(bit_string_length) @property
-
-(bit_string_base) @type.builtin
-
-(bit_string_value) @number
-
-(based_literal
-  (based_base) @type.builtin
-  (based_integer) @number)
-
-(based_literal
-  (based_base) @type.builtin
-  (based_float) @number.float)
+[
+  (decimal_float)
+  (based_float)
+] @number.float
 
 (string_literal) @string @spell
 
@@ -323,21 +321,13 @@
 
 (library_constant_character) @character
 
-(library_constant_debug) @keyword.debug
+(library_constant_debug) @constant.builtin
 
 (unit) @keyword.modifier
 
 (library_constant_unit) @keyword.modifier
 
 (label) @label
-
-(generic_map_aspect
-  "generic" @constructor
-  "map" @constructor)
-
-(port_map_aspect
-  "port" @constructor
-  "map" @constructor)
 
 (selection
   (identifier) @variable.member)
@@ -370,7 +360,7 @@
   function: (_) @function)
 
 (_
-  procedure: (_) @function.method)
+  procedure: (_) @function)
 
 (_
   attribute: (_) @attribute)

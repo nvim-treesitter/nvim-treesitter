@@ -1,4 +1,4 @@
-(core) @function
+(core) @function.builtin
 
 (operator) @operator
 
@@ -7,7 +7,19 @@
 ((word) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
+(word_definition
+  .
+  (start_definition)
+  .
+  (word) @function)
+
 (number) @number
+
+(number
+  (float_number) @number.float)
+
+(number
+  (character_literal) @character)
 
 (string) @string
 

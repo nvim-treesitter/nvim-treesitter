@@ -12,9 +12,6 @@
 ; Keywords
 [
   "circuit"
-  "module"
-  "extmodule"
-  "flip"
   "parameter"
   "reset"
   "wire"
@@ -37,6 +34,11 @@
   "defname"
 ] @keyword
 
+[
+  "module"
+  "extmodule"
+] @keyword.type
+
 ; Qualifiers
 (qualifier) @keyword.modifier
 
@@ -44,6 +46,7 @@
 [
   "input"
   "output"
+  "flip"
 ] @keyword.modifier
 
 ; Conditionals
@@ -77,7 +80,7 @@
   "Reset"
 ] @type.builtin
 
-; Fields
+; Memory options
 [
   "data-type"
   "depth"
@@ -87,8 +90,9 @@
   "reader"
   "writer"
   "readwriter"
-] @variable.member
+] @property
 
+; Fields
 ((field_id) @variable.member
   (#set! priority 105))
 

@@ -1,6 +1,5 @@
-(byte) @constant
-
 [
+  (byte)
   (address)
   (hexadecimal)
   (integer)
@@ -22,9 +21,8 @@
 [
   "<"
   ">"
-] @punctuation.special
+] @punctuation.bracket
 
-[
-  "+"
-  ":"
-] @punctuation.delimiter
+"+" @operator
+
+":" @punctuation.delimiter

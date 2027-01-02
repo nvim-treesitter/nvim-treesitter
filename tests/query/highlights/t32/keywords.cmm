@@ -1,6 +1,6 @@
 PRIVATE &password
 ; <- @keyword
-;        ^ @variable.builtin
+;        ^ @variable
 ENTRY &password
 ; <- @keyword
 ;        ^ @variable.parameter
@@ -13,7 +13,7 @@ ENTRY %LINE &salt
 IF "&password"==""
 ; <- @keyword.conditional
 ;  ^ @string
-;    ^ @variable.builtin
+;    ^ @variable
 ;             ^ @operator
 (
     ECHO "Failed to provide password."
@@ -51,14 +51,14 @@ ELSE
 )
 
 LOCAL &num
-;      ^ @variable.builtin
+;      ^ @variable
 
 &num = 2.
 ;      ^ @number
 
 RePeaT &num PRINT "Password: &password"
-;       ^ @variable.builtin
-;                             ^ @variable.builtin
+;       ^ @variable
+;                             ^ @variable
 
 WinCLEAR
 FramePOS ,,,,Maximized

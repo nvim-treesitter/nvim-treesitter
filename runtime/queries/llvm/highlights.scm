@@ -24,27 +24,29 @@
 [
   "catch"
   "filter"
-] @keyword.operator
+] @keyword.exception
 
 [
   "to"
-  "nuw"
-  "nsw"
-  "exact"
   "unwind"
   "from"
   "cleanup"
+] @keyword
+
+[
+  "nuw"
+  "nsw"
+  "exact"
   "swifterror"
   "volatile"
   "inbounds"
   "inrange"
-] @keyword
+  (fast_math)
+] @keyword.modifier
 
 (icmp_cond) @keyword
 
 (fcmp_cond) @keyword
-
-(fast_math) @keyword
 
 (_
   callee: _ @function)
@@ -56,8 +58,6 @@
   "declare"
   "define"
 ] @keyword.function
-
-(calling_conv) @keyword.function
 
 [
   "target"
@@ -73,9 +73,6 @@
   "uselistorder_bb"
   "module"
   "asm"
-  "sideeffect"
-  "alignstack"
-  "inteldialect"
   "unwind"
   "global"
   "constant"
@@ -101,6 +98,10 @@
   (dso_local)
   (linkage_aux)
   (visibility)
+  (calling_conv)
+  "sideeffect"
+  "alignstack"
+  "inteldialect"
 ] @keyword.modifier
 
 [
@@ -113,13 +114,6 @@
 ] @keyword.modifier
 
 (attribute_name) @attribute
-
-(function_header
-  [
-    (linkage)
-    (calling_conv)
-    (unnamed_addr)
-  ] @keyword.function)
 
 (number) @number
 

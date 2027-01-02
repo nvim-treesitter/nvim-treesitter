@@ -1,7 +1,6 @@
 ; Includes
 (include
-  "~" @keyword.import
-  _ @string.special.url)
+  "~" @keyword.import) @string.special.path
 
 ; Variables
 (identifier) @variable
@@ -36,7 +35,7 @@
 
 ; Labels
 (label
-  "@" @string.special.symbol
+  "@" @punctuation.special
   (identifier) @function)
 
 (sublabel_reference
@@ -44,16 +43,12 @@
   "/" @punctuation.delimiter
   (identifier) @label)
 
-; Repeats
-((identifier) @keyword.repeat
-  (#eq? @keyword.repeat "while"))
-
 ; Literals
 (raw_ascii) @string
 
 (hex_literal
   "#" @string.special.symbol
-  (hex_lit_value) @string.special)
+  (hex_lit_value) @number)
 
 (number) @number
 
