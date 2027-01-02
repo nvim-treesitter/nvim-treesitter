@@ -71,11 +71,11 @@
     ; special forms
     "quasiquote" "quote" "splice" "unquote" "upscope"
     ; macros
-    "->" "->>" "-?>" "-?>>" "as->" "as-macro" "as?->" "catseq" "chr" "comment" "comptime" "coro"
-    "default" "defdyn" "defer" "delay" "doc" "edefer" "ev/do-thread" "ev/gather" "ev/spawn"
-    "ev/spawn-thread" "ev/with-deadline" "ev/with-lock" "ev/with-rlock" "ev/with-wlock"
-    "ffi/defbind" "ffi/defbind-alias" "fiber-fn" "generate" "juxt" "label" "prompt" "seq" "tabseq"
-    "toggle" "tracev" "with" "with-dyns" "with-env" "with-syms" "with-vars"
+    "->" "->>" "-?>" "-?>>" "as->" "as-macro" "as?->" "catseq" "chr" "comptime" "coro" "default"
+    "defdyn" "defer" "delay" "doc" "edefer" "ev/do-thread" "ev/gather" "ev/spawn" "ev/spawn-thread"
+    "ev/with-deadline" "ev/with-lock" "ev/with-rlock" "ev/with-wlock" "ffi/defbind"
+    "ffi/defbind-alias" "fiber-fn" "generate" "juxt" "label" "prompt" "seq" "tabseq" "toggle"
+    "tracev" "with" "with-dyns" "with-env" "with-syms" "with-vars"
     ; obsolete builtin macros
     "eachy"))
 

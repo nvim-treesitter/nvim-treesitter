@@ -729,6 +729,13 @@
   (symbol) @variable
   "]")
 
+; [else body]
+(list
+  "["
+  .
+  (symbol) @keyword.conditional
+  (#eq? @keyword.conditional "else"))
+
 (list
   .
   (symbol) @_p

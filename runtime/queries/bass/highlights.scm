@@ -20,12 +20,6 @@
   .
   (symbol) @function.call)
 
-; Namespaces
-(symbind
-  (symbol) @module
-  .
-  (keyword))
-
 ; Includes
 ((symbol) @keyword.import
   (#any-of? @keyword.import "use" "import" "load"))
@@ -36,23 +30,6 @@
 
 ; Keyword literals (e.g. `:foo`)
 (keyword) @string.special.symbol
-
-; Special Functions
-((list
-  .
-  (symbol) @keyword.function
-  .
-  (symbol) @function
-  (symbol)? @variable.parameter)
-  (#any-of? @keyword.function "defop" "defn" "fn"))
-
-((cons
-  .
-  (symbol) @keyword.function
-  .
-  (symbol) @function
-  (symbol)? @variable.parameter)
-  (#any-of? @keyword.function "defop" "defn" "fn"))
 
 ((symbol) @function.builtin
   (#any-of? @function.builtin
@@ -71,6 +48,82 @@
 
 ((symbol) @function.macro
   (#any-of? @function.macro "current-scope" "quote" "provide" "module" "curryfn" "$" "linux"))
+
+; Namespaces (`foo:bar`, but not `foo :bar`, which is parsed as the same node)
+((symbind
+  (symbol) @module
+  .
+  (keyword)) @_symbind
+  (#lua-match? @_symbind "^%S+$"))
+
+((list
+  .
+  (symbind
+    (keyword
+      (symbol) @function.call)) @_symbind)
+  (#lua-match? @_symbind "^%S+$"))
+
+; Special Functions
+((list
+  .
+  (symbol) @keyword.function
+  .
+  (symbol) @function)
+  (#any-of? @keyword.function "defop" "defn"))
+
+((cons
+  .
+  (symbol) @keyword.function
+  .
+  (symbol) @function)
+  (#any-of? @keyword.function "defop" "defn"))
+
+; Parameters
+((list
+  .
+  (symbol) @_keyword
+  .
+  (symbol)
+  .
+  [
+    (symbol) @variable.parameter
+    (cons
+      (symbol) @variable.parameter)
+  ])
+  (#any-of? @_keyword "defop" "defn"))
+
+((list
+  .
+  (symbol) @_keyword
+  .
+  [
+    (symbol) @variable.parameter
+    (cons
+      (symbol) @variable.parameter)
+  ])
+  (#any-of? @_keyword "fn" "op"))
+
+; (defop name params scope body)
+((list
+  .
+  (symbol) @_keyword
+  .
+  (symbol)
+  .
+  (_)
+  .
+  (symbol) @variable.parameter)
+  (#eq? @_keyword "defop"))
+
+; (op params scope body)
+((list
+  .
+  (symbol) @_keyword
+  .
+  (_)
+  .
+  (symbol) @variable.parameter)
+  (#eq? @_keyword "op"))
 
 ; Conditionals
 ((symbol) @keyword.conditional
@@ -132,28 +185,7 @@
 
 ; Special forms
 ((symbol) @keyword.function
-  (#eq? @keyword.function "op"))
-
-; (op params scope body)
-((list
-  .
-  (symbol) @_op
-  .
-  [
-    (symbol) @variable.parameter
-    (cons
-      (symbol) @variable.parameter)
-  ])
-  (#eq? @_op "op"))
-
-((list
-  .
-  (symbol) @_op
-  .
-  (_)
-  .
-  (symbol) @variable.parameter)
-  (#eq? @_op "op"))
+  (#any-of? @keyword.function "op" "fn"))
 
 ((symbol) @keyword.repeat
   (#eq? @keyword.repeat "for"))

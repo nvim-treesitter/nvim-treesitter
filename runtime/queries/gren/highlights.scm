@@ -93,8 +93,14 @@
       (upper_case_identifier) @module)))
 
 (field_access_expr
-  (value_expr
-    (value_qid) @variable.member))
+  target: (value_expr
+    (value_qid
+      (lower_case_identifier) @variable)))
+
+(field_access_expr
+  (dot)
+  .
+  (lower_case_identifier) @variable.member)
 
 (lower_pattern) @variable
 

@@ -35,6 +35,7 @@ let rec add ?(n = 1) x = function
 (*                             ^^ @operator *)
 (*                                ^^^ @number *)
   | _ -> if n > 1 then raise (Bad "a\n") else x
+(*  ^ @character.special *)
 (*       ^^ @keyword.conditional *)
 (*                     ^^^^^ @function.builtin *)
 (*                                ^^ @string *)

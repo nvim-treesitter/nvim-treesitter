@@ -7,11 +7,6 @@
 
 ; Types
 ;------
-((type_constructor) @type.builtin
-  (#any-of? @type.builtin
-    "int" "char" "bytes" "string" "float" "bool" "unit" "exn" "array" "list" "option" "int32"
-    "int64" "nativeint" "format6" "lazy_t"))
-
 [
   (class_name)
   (class_type_name)
@@ -21,6 +16,11 @@
   (modality)
   (kind_name)
 ] @type
+
+((type_constructor) @type.builtin
+  (#any-of? @type.builtin
+    "int" "char" "bytes" "string" "float" "bool" "unit" "exn" "array" "list" "option" "int32"
+    "int64" "nativeint" "format6" "lazy_t"))
 
 [
   (constructor_name)
@@ -36,8 +36,7 @@
 
 (value_pattern) @variable.parameter
 
-((value_pattern) @character.special
-  (#eq? @character.special "_"))
+(any_pattern) @character.special
 
 ; Functions
 ;----------
@@ -203,6 +202,23 @@
 
 ; Punctuation
 ;------------
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+  "[|"
+  "|]"
+  "[<"
+  "[>"
+  "[:"
+  ":]"
+  "#("
+  "#{"
+] @punctuation.bracket
+
 (attribute
   [
     "[@"
@@ -248,29 +264,6 @@
 "%" @punctuation.special
 
 [
-  "("
-  ")"
-  "["
-  "]"
-  "{"
-  "}"
-  "[|"
-  "|]"
-  "[<"
-  "[>"
-  "[:"
-  ":]"
-  "#("
-  "#{"
-] @punctuation.bracket
-
-(object_type
-  [
-    "<"
-    ">"
-  ] @punctuation.bracket)
-
-[
   ","
   "."
   ";"
@@ -289,6 +282,12 @@
   ".#"
   "->"
 ] @punctuation.delimiter
+
+(object_type
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
 
 (range_pattern
   ".." @character.special)

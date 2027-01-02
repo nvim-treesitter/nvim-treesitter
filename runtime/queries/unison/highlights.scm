@@ -64,10 +64,7 @@
 
 (pattern) @variable
 
-[
-  (use_clause)
-  "use"
-] @keyword.import
+"use" @keyword.import
 
 ; Types
 (record_field
@@ -151,6 +148,13 @@
   "]"
 ] @punctuation.bracket
 
+; The ">" is not in the tree, so the expression after it needs its own capture
 (watch_expression) @keyword.directive
 
-(test_watch_expression) @keyword.directive
+(watch_expression
+  (_) @variable)
+
+[
+  "test>"
+  "test.io>"
+] @keyword.directive

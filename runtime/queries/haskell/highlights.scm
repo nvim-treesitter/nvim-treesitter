@@ -21,8 +21,6 @@
 ; Literals and comments
 (integer) @number
 
-(negation) @number
-
 (expression/literal
   (float)) @number.float
 
@@ -82,7 +80,12 @@
   "\\"
   "`"
   "@"
+  "!"
+  "~"
 ] @operator
+
+(negation
+  "-" @operator)
 
 (wildcard) @character.special
 
@@ -193,7 +196,8 @@
   match: (_)
   (#eq? @_name @function))
 
-((decl/signature) @function
+((decl/signature
+  name: (variable) @function)
   .
   (decl/function
     name: (variable) @function))
@@ -221,17 +225,12 @@
 
 ; decl/function calls with an infix operator
 ; e.g. func <$> a <*> b
-(infix
-  left_operand: [
-    (variable) @function.call
-    (qualified
-      ((module) @module
-        (variable) @function.call))
-  ]
-  operator: (operator))
-
 ; infix operators applied to variables
-((expression/variable) @variable
+([
+  (expression/variable) @variable
+  (expression/qualified
+    (variable) @variable)
+]
   .
   (operator))
 
