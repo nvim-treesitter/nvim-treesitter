@@ -18,4 +18,5 @@ process = _ : *(gain) <: _, _ with { a = 1; };
 // <- @variable.builtin
 //          ^ @operator
 //                    ^^ @operator
+//                        ^ @operator
 //                            ^^^^ @keyword

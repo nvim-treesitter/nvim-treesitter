@@ -164,7 +164,11 @@
   ";"
 ] @punctuation.delimiter
 
-">" @punctuation.special
+(region
+  ">" @punctuation.special)
+
+(lma_region
+  ">" @punctuation.special)
 
 ; Comments
 (comment) @comment @spell

@@ -69,16 +69,10 @@
     (_) @type))
 
 (parent_class_list
-  (identifier) @type
-  (value
-    (_) @type)?)
-
-(anonymous_record
   (identifier) @type)
 
 (anonymous_record
-  (value
-    (_) @type))
+  (identifier) @type)
 
 ((identifier) @type
   (#lua-match? @type "^_*[A-Z][A-Z0-9_]+$"))

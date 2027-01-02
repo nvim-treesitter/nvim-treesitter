@@ -264,8 +264,6 @@
   "linalg.yield"
 ] @function.builtin
 
-(generic_operation) @function
-
 (builtin_type) @type.builtin
 
 [
@@ -290,6 +288,10 @@
 ] @constant.builtin
 
 (string_literal) @string
+
+(generic_operation
+  .
+  (string_literal) @function.builtin)
 
 [
   (attribute_alias_def)
@@ -337,6 +339,8 @@
 (llvm_dialect
   name: (symbol_ref_id) @function)
 
+(value_use) @variable
+
 (func_arg_list
   (value_use) @variable.parameter)
 
@@ -344,7 +348,5 @@
   (value_use) @variable.parameter)
 
 (caret_id) @label
-
-(value_use) @variable
 
 (comment) @comment @spell

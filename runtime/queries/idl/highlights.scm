@@ -85,6 +85,10 @@
 
 (scoped_name) @type
 
+; names in expressions
+(primary_expr
+  (scoped_name) @constant)
+
 (boolean_literal) @boolean
 
 (integer_literal) @number
@@ -234,9 +238,6 @@
 (const_dcl
   (const_type) @type
   (identifier) @constant)
-
-(case_label
-  (const_expr) @constant)
 
 (simple_type_spec
   (scoped_name

@@ -1,3 +1,8 @@
+; Variables
+(identifier) @variable
+
+(self) @variable.builtin
+
 ; Preproc
 [
   "%builtins"
@@ -18,9 +23,6 @@
   "use"
   "mod"
 ] @keyword.import
-
-; Variables
-(identifier) @variable
 
 ; Namespaces
 (namespace_definition
@@ -209,7 +211,6 @@
 [
   "ap"
   "fp"
-  (self)
 ] @variable.builtin
 
 ; Functions
@@ -301,10 +302,6 @@
   (#lua-match? @constructor "^%u"))
 
 ; Attributes
-(decorator
-  "@" @attribute
-  (identifier) @attribute)
-
 (attribute_item
   (identifier) @attribute)
 
@@ -365,6 +362,10 @@
   ">>="
   "?"
 ] @operator
+
+(decorator
+  "@" @attribute
+  (identifier) @attribute)
 
 ; Literals
 (number) @number

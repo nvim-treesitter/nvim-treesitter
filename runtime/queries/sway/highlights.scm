@@ -104,9 +104,6 @@
 ; ---
 (self) @variable.builtin
 
-(enum_variant
-  (identifier) @constant)
-
 (field_initializer
   (field_identifier) @variable.member)
 
@@ -185,6 +182,20 @@
 (closure_parameters
   (identifier) @variable.parameter)
 
+[
+  "as"
+  "mod"
+  "impl"
+  "where"
+  "for"
+  "let"
+  "contract"
+  "script"
+  "predicate"
+  "library"
+  "const"
+] @keyword
+
 (for_expression
   "for" @keyword.repeat)
 
@@ -220,20 +231,6 @@
   "as" @keyword.operator)
 
 [
-  "as"
-  "mod"
-  "impl"
-  "where"
-  "for"
-  "let"
-  "contract"
-  "script"
-  "predicate"
-  "library"
-  "const"
-] @keyword
-
-[
   "struct"
   "enum"
   "storage"
@@ -261,21 +258,15 @@
 ; -------
 ; Guess Other Types
 ; -------
+; PascalCase identifiers are assumed to be structs, unless a pattern below matches.
+((identifier) @type
+  (#lua-match? @type "^[A-Z]"))
+
 ((identifier) @constant
   (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
 
-; ---
-; PascalCase identifiers in call_expressions (e.g. `Ok()`)
-; are assumed to be enum constructors.
-; ---
-(call_expression
-  function: [
-    ((identifier) @constant
-      (#lua-match? @constant "^[A-Z]"))
-    (scoped_identifier
-      name: ((identifier) @constant
-        (#lua-match? @constant "^[A-Z]")))
-  ])
+(enum_variant
+  (identifier) @constant)
 
 ; ---
 ; Assume that types in match arms are enums and not
@@ -299,12 +290,6 @@
       name: (type_identifier) @constructor)
   ])
 
-; ---
-; Other PascalCase identifiers are assumed to be structs.
-; ---
-((identifier) @type
-  (#lua-match? @type "^[A-Z]"))
-
 ; -------
 ; Functions
 ; -------
@@ -324,6 +309,19 @@
       name: (identifier) @function.call)
     (field_expression
       field: (field_identifier) @function.method.call)
+  ])
+
+; ---
+; PascalCase identifiers in call_expressions (e.g. `Ok()`)
+; are assumed to be enum constructors.
+; ---
+(call_expression
+  function: [
+    ((identifier) @constant
+      (#lua-match? @constant "^[A-Z]"))
+    (scoped_identifier
+      name: ((identifier) @constant
+        (#lua-match? @constant "^[A-Z]")))
   ])
 
 (function_item

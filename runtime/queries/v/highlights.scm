@@ -88,10 +88,12 @@
   (identifier) @module)
 
 (import_path
-  (import_name) @module)
+  (import_name
+    (identifier) @module))
 
 (import_alias
-  (import_name) @module)
+  (import_name
+    (identifier) @module))
 
 ; Literals
 [
@@ -118,7 +120,8 @@
   (identifier) @type)
 
 ; Labels
-(label_reference) @label
+(label_reference
+  (identifier) @label)
 
 (label_definition
   (identifier) @label)
@@ -141,11 +144,27 @@
   name: (identifier) @variable.parameter)
 
 ; Constants
-((identifier) @constant
-  (#has-ancestor? @constant compile_time_if_expression))
+(compile_time_if_expression
+  condition: [
+    (reference_expression
+      (identifier) @constant)
+    (_
+      (reference_expression
+        (identifier) @constant))
+    (_
+      (_
+        (reference_expression
+          (identifier) @constant)))
+    (_
+      (_
+        (_
+          (reference_expression
+            (identifier) @constant))))
+  ])
 
 (enum_fetch
-  (reference_expression) @constant)
+  (reference_expression
+    (identifier) @constant))
 
 (enum_field_definition
   (identifier) @constant)
@@ -169,12 +188,21 @@
 
 (call_expression
   name: (selector_expression
-    field: (reference_expression) @function.method.call))
+    field: (reference_expression
+      (identifier) @function.method.call)))
 
 (call_expression
-  name: (reference_expression) @function.call)
+  name: (reference_expression
+    (identifier) @function.call))
 
-((identifier) @function.builtin
+((call_expression
+  name: [
+    (reference_expression
+      (identifier) @function.builtin)
+    (selector_expression
+      field: (reference_expression
+        (identifier) @function.builtin))
+  ])
   (#any-of? @function.builtin
     "eprint" "eprintln" "error" "exit" "panic" "print" "println" "after" "after_char" "all"
     "all_after" "all_after_last" "all_before" "all_before_last" "any" "ascii_str" "before" "bool"
@@ -204,7 +232,7 @@
     "vmemset" "vstring" "vstring_literal" "vstring_literal_with_len" "vstring_with_len" "vstrlen"
     "vstrlen_char" "winapi_lasterr_str"))
 
-; Built-in types, some of which are also names of built-in functions
+; Built-in types
 ((type_reference_expression
   (identifier) @type.builtin)
   (#any-of? @type.builtin

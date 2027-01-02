@@ -1,5 +1,6 @@
 PRIVATE &password
 ; <- @keyword
+;       ^ @punctuation.special
 ;        ^ @variable
 ENTRY &password
 ; <- @keyword

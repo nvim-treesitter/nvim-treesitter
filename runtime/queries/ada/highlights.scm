@@ -223,9 +223,25 @@
 (raise_statement
   "with" @keyword.exception)
 
-(gnatprep_declarative_if_statement) @keyword.directive
+(gnatprep_declarative_if_statement
+  [
+    "#if"
+    "#elsif"
+    "#else"
+    "#end"
+    "then"
+    "if"
+  ] @keyword.directive)
 
-(gnatprep_if_statement) @keyword.directive
+(gnatprep_if_statement
+  [
+    "#if"
+    "#elsif"
+    "#else"
+    "#end"
+    "then"
+    "if"
+  ] @keyword.directive)
 
 (gnatprep_identifier) @constant.macro
 

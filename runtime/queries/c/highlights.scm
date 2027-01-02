@@ -237,18 +237,17 @@
   (argument_list
     (identifier) @variable.builtin))
 
-(attribute_specifier
-  (argument_list
-    (call_expression
-      function: (identifier) @variable.builtin)))
+(call_expression
+  function: (identifier) @function.call)
 
 ((call_expression
   function: (identifier) @function.builtin)
   (#lua-match? @function.builtin "^__builtin_"))
 
-((call_expression
-  function: (identifier) @function.builtin)
-  (#has-ancestor? @function.builtin attribute_specifier))
+(attribute_specifier
+  (argument_list
+    (call_expression
+      function: (identifier) @attribute)))
 
 ; Preproc def / undef
 (preproc_def
@@ -267,9 +266,6 @@
 
 (preproc_defined
   (identifier) @constant.macro)
-
-(call_expression
-  function: (identifier) @function.call)
 
 (call_expression
   function: (field_expression

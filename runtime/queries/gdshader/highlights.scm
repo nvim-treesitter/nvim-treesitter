@@ -110,7 +110,7 @@
   [
     ":"
     "?"
-  ]) @keyword.conditional.ternary
+  ] @keyword.conditional.ternary)
 
 (primitive_type) @type.builtin
 
@@ -127,7 +127,7 @@
 
 (shader_type_statement
   (shader_type) @keyword
-  (#any-of? @keyword "spatial" "canvas_item" "particle" "sky" "fog"))
+  (#any-of? @keyword "spatial" "canvas_item" "particles" "sky" "fog"))
 
 ; The render mode statement must directly follow the shader type: without the anchor, the
 ; match keeps the shader type captured (and all later captures waiting) until the file ends.
@@ -161,11 +161,11 @@
     "blend_mix" "blend_add" "blend_sub" "blend_mul" "blend_premul_alpha" "blend_disabled" "unshaded"
     "light_only" "skip_vertex_transform" "world_vertex_coords"))
 
-; particle
+; particles
 (source_file
   (shader_type_statement
     (shader_type) @_shader_type)
-  (#eq? @_shader_type "particle")
+  (#eq? @_shader_type "particles")
   .
   (render_mode_statement
     (render_mode) @keyword)
